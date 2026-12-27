@@ -65,6 +65,12 @@ export class Viewport {
     return Math.max(0,x*d.x+y*d.y+z*d.z+d.w)*d.scale;
   }
 
+  // The same for the corner of a box that lies closest to the camera.
+  spanTo({min,max}) {
+    const d=this.depth;
+    return this.span(d.x>0?min.x:max.x,(d.y>0?min.y:max.y)*this.scale,d.z>0?min.z:max.z);
+  }
+
   // Perbarui sebelum simulasi dan render, juga saat beralih kamera ortografis.
   // Kamera yang ikut bergerak di jalan memakai bidang pandang yang sedikit lebih
   // lebar, sehingga seluruh kota tidak perlu diperiksa ulang di setiap frame.

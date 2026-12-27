@@ -64,13 +64,13 @@ export function createFinish(renderer,eco){
       target.setSize(size.x,size.y);
       bloom?.setSize(size.x,size.y);
     },
-    // Without the blur the edges have to be smooth themselves. Packed floats keep
-    // four samples as small as those of the plain picture.
+    // Without the blur the edges have to be smooth themselves. The picture has
+    // more pixels than the screen already, so two samples in packed floats do.
     look(wanted){
       if(eco||real===wanted)return;
       real=wanted;
       target.dispose();
-      target.samples=real?4:0;
+      target.samples=real?2:0;
       target.texture.type=real?THREE.UnsignedInt101111Type:THREE.HalfFloatType;
       target.texture.format=real?THREE.RGBFormat:THREE.RGBAFormat;
       material.defines.CREASES=real?CREASES.real:CREASES.model;

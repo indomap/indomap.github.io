@@ -508,12 +508,23 @@ scene.add(hemi, sun, sun.target);
 const skylight = createSkylight(renderer,scene);
 // Reflections, sharp shadows and the finish of the realistic view need a computer.
 const rich = () => !phone && !eco;
+// Three.js adds a colour picture to the depths of the shadows that nobody reads.
+// One byte per pixel instead of four saves 50 MB.
+function shadowMap() {
+  const {shadow}=sun,size=shadow.mapSize.x;
+  const map=shadow.map=new THREE.WebGLRenderTarget(size,size,{format:THREE.RedFormat});
+  const depth=map.depthTexture=new THREE.DepthTexture(size,size,THREE.UnsignedIntType);
+  depth.format=THREE.DepthFormat;
+  depth.compareFunction=THREE.LessEqualCompare;
+  depth.minFilter=depth.magFilter=THREE.LinearFilter;
+}
+shadowMap();
 function syncShadowSize() {
   const wanted=phone ? 1024 : eco ? 2048 : 4096;
   if(sun.shadow.mapSize.x===wanted)return;
   sun.shadow.mapSize.setScalar(wanted);
   sun.shadow.map?.dispose();
-  sun.shadow.map=null;
+  shadowMap();
   lastShadow=null;
 }
 
@@ -931,7 +942,8 @@ function plantTrees(onDeck) {
   const free = (x, y) => x > X0 && x < X1 && y > Y0 && y < Y1 && !occ[cell(x, y)];
   const take = (x, y) => { occ[cell(x, y)] = 1; };
 
-  const pts = [];
+  // Computers show every tree, power saving on phones only a part of them.
+  const pts = [], share = phone ? 1 : .6;
   const add = (x, y, k) => { if (free(x, y) && inside(B, x, y) && !onDeck(x,y) &&
       Math.hypot(x + 1341, y + 1522) > 44 &&
       // Keep the ceremonial lawn south of Istana Merdeka clear.
@@ -946,7 +958,7 @@ function plantTrees(onDeck) {
     const r = g.rings[0];
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
-    const n = Math.min(3000, (x1 - x0) * (y1 - y0) / (g.cls === 4 ? 75 : 150));
+    const n = Math.min(3000, (x1 - x0) * (y1 - y0) / (g.cls === 4 ? 75 : 150) * share);
     for (let k = 0; k < n; k++) { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0); if (inside(r, x, y)) add(x, y, 1.15); }
   }
   // 3. pohon peneduh di tepi jalan
@@ -967,7 +979,7 @@ function plantTrees(onDeck) {
     }
   }
   // 4. pekarangan kampung: pohon acak di lahan kosong
-  for (let k = 0; k < 90000; k++) add(X0 + rnd() * (X1 - X0), Y0 + rnd() * (Y1 - Y0), .8);
+  for (let k = 0; k < 90000 * share; k++) add(X0 + rnd() * (X1 - X0), Y0 + rnd() * (Y1 - Y0), .8);
 
   surfaceMap(X0, Y0, X1, Y1, pts, RW, inside);
   // acak urutan agar mode Hemat bisa memotong jumlah instance secara merata
