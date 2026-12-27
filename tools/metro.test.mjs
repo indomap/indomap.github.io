@@ -19,7 +19,7 @@ test('the startup and reloaded maps interleave the two packed channels identical
   const bytes=readFileSync(new URL('../data/metro.bin.gz',import.meta.url));
   const raw=gunzipSync(bytes),start=4+raw.readUInt32LE(),n=size/2;
   t.mock.method(globalThis,'fetch',async url=>new Response(readFileSync(new URL('../'+url,import.meta.url))));
-  const first=await loadRegion(),again=await loadOverview('metro');
+  const first=await(await loadRegion()).full,again=await loadOverview('metro');
   assert.deepEqual(first.mask,again.mask);
   for(let i=0;i<n;i+=997){
     assert.equal(first.mask[2*i],raw[start+(index.planes?i:2*i)]);

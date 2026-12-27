@@ -640,7 +640,8 @@ export function createTraffic(world,roads,glow,routes,flyovers=[],onDeck,control
     return v;
   }
   const touching=body=>space.previous.find(v=>overlaps(body,v));
-  const api={head,update,setPlaces(places){space.find=placeIndex(places);},touching,player:null,addRoads,poke,names:new Set([...fleet.names,'mobil','motor','bus','busCoach','busSingle','busDouble']),
+  const api={head,update,setPlaces(places){space.find=placeIndex(places);},touching,player:null,addRoads,poke,
+    get names(){return new Set([...fleet.names,'mobil','motor','bus','busCoach','busSingle','busDouble']);},
     greet:(x,z)=>activity?.actors.greet(x,z),follow:null};
   return api;
 }

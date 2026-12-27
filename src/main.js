@@ -45,6 +45,10 @@ import { createLightning } from './lightning.js';
 import { airBoards, airQuality } from './air-quality.js';
 import { createBotany } from './materials/botany.js';
 import { masonryTextures } from './materials/architecture.js';
+import { within } from './within.js';
+import { aside, joined } from './aside.js';
+import { surfaceBytes } from './surface-map.js';
+import { holdFleets, releaseFleets } from './models/fleet.js';
 import { clearings, cityDetails, fallbackMaterial, fallbackDepth } from './details.js';
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
@@ -568,6 +572,9 @@ const surfaces={
 };
 const lam = (color, layer = 0, extra = {}) => new THREE.MeshLambertMaterial({ color, polygonOffset: layer > 0, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer * 2, ...extra });
 
+// Resolves once the map is ready for use.
+let open;
+const opened=new Promise(done=>{open=done;});
 let gameData, modelled=[];
 let D, region, districts, overviews, updateRelief, updateCover, updateInfra, moreRoads = 0, updateDetails, traffic, transit, destinations, controlsRoad, B_COUNT = 0, groundTex;
 const labels = [];
@@ -714,6 +721,16 @@ function fineGrid(uniforms,data,coarse) {
 // The land beyond the first map comes after the first picture, so the start
 // stays as quick as without it. Its fine grid and tiles wait for the camera.
 async function extendMap() {
+  // The grid of the first map comes at the end of its file, see loadRegion.
+  await region.full;
+  updateMap.light(region);
+  const plain=SURF.uMetro.value;
+  SURF.uMetroXf.value=gridFrame(region);
+  SURF.uMetro.value=firstGrid=gridTexture(region);
+  plain.dispose();
+  region.mask=null;
+  lastShadow=null;
+  await raf();
   const java=await loadOverview('java');
   const coarse={uMetro:gridTexture(java),uMetroXf:gridFrame(java)};
   // The start has brought the first map in detail.
@@ -756,10 +773,6 @@ async function extendMap() {
 async function buildLand(texture) {
   [region, groundTex] = await Promise.all([loadRegion(), texture]);
   // Daratan dan pulau memakai proyeksi meter yang sama.
-  const grid=gridTexture(region);
-  SURF.uMetro.value.dispose();
-  SURF.uMetro.value=firstGrid=grid;
-  SURF.uMetroXf.value=gridFrame(region);
   if(groundTex)mats.land=cutGround(texGroundMaterial(groundTex,'#8f8a80','land'));
   mats.soil=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   mats.soil.defines={RELIEF_SKIRT:''};
@@ -814,7 +827,7 @@ async function buildMap() {
   $('stage').textContent = 'Menyusun gedung dan jembatan…';
   await show();
   B_COUNT=D.buildings.length;
-  if(!phone)addCentreGrounds(onDeck);
+  if(!phone)opened.then(async()=>{await raf();addCentreGrounds(onDeck);viewport.scale=null;});
   const facade=fallbackMaterial(buildingMaterial());
   viewport.batch(tall,D.buildings,b=>mapBounds(b.rings[0],b.h+7,2),(items,mode)=>{
     const mesh=surfaceMesh(buildingGeometry(items,mode),facade,true);
@@ -908,7 +921,6 @@ function plantTrees(onDeck) {
   let X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9;
   const B = D.boundary;
   for (let i = 0; i < B.length; i += 2) { X0 = Math.min(X0, B[i]); X1 = Math.max(X1, B[i]); Y0 = Math.min(Y0, B[i + 1]); Y1 = Math.max(Y1, B[i + 1]); }
-  const inside = (r, x, y) => { let c = false; for (let i = 0, j = r.length / 2 - 1; i < r.length / 2; j = i++) { const xi = r[i * 2], yi = r[i * 2 + 1], xj = r[j * 2], yj = r[j * 2 + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   const CS = 4, GW = Math.ceil((X1 - X0) / CS) + 1, GH = Math.ceil((Y1 - Y0) / CS) + 1;
   let occ = new Uint8Array(GW * GH);
   const cell = (x, y) => ((y - Y0) / CS | 0) * GW + ((x - X0) / CS | 0);
@@ -932,9 +944,9 @@ function plantTrees(onDeck) {
   for (const w of D.waterLines) stampLine(w.pts, 8);
   // plaza, kolam, dan pelataran Monas tetap kosong
   const fillPoly = rings => {
-    const r = rings[0]; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    const r = rings[0], hit = within(r); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
-    for (let y = y0; y < y1; y += CS) for (let x = x0; x < x1; x += CS) if (inside(r, x, y)) fillBox(x, y, x, y);
+    for (let y = y0; y < y1; y += CS) for (let x = x0; x < x1; x += CS) if (hit(x, y)) fillBox(x, y, x, y);
   };
   for (const g of D.greens) if (g.cls === 5 || g.cls === 1) fillPoly(g.rings);
   for (const w of D.waterPolys) fillPoly(w);
@@ -942,9 +954,10 @@ function plantTrees(onDeck) {
   const free = (x, y) => x > X0 && x < X1 && y > Y0 && y < Y1 && !occ[cell(x, y)];
   const take = (x, y) => { occ[cell(x, y)] = 1; };
 
+  const land = within(B);
   // Computers show every tree, power saving on phones only a part of them.
   const pts = [], share = phone ? 1 : .6;
-  const add = (x, y, k) => { if (free(x, y) && inside(B, x, y) && !onDeck(x,y) &&
+  const add = (x, y, k) => { if (free(x, y) && land(x, y) && !onDeck(x,y) &&
       Math.hypot(x + 1341, y + 1522) > 44 &&
       // Keep the ceremonial lawn south of Istana Merdeka clear.
       !(Math.abs(x+1208)<33 && Math.abs(y-1143)<31) &&
@@ -955,11 +968,11 @@ function plantTrees(onDeck) {
   // 2. taman, hutan kota, makam: kanopi rapat
   for (const g of D.greens) {
     if (![0, 2, 3, 4].includes(g.cls)) continue;
-    const r = g.rings[0];
+    const r = g.rings[0], hit = within(r);
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
     const n = Math.min(3000, (x1 - x0) * (y1 - y0) / (g.cls === 4 ? 75 : 150) * share);
-    for (let k = 0; k < n; k++) { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0); if (inside(r, x, y)) add(x, y, 1.15); }
+    for (let k = 0; k < n; k++) { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0); if (hit(x, y)) add(x, y, 1.15); }
   }
   // 3. pohon peneduh di tepi jalan
   for (const r of D.roads) {
@@ -981,7 +994,7 @@ function plantTrees(onDeck) {
   // 4. pekarangan kampung: pohon acak di lahan kosong
   for (let k = 0; k < 90000 * share; k++) add(X0 + rnd() * (X1 - X0), Y0 + rnd() * (Y1 - Y0), .8);
 
-  surfaceMap(X0, Y0, X1, Y1, pts, RW, inside);
+  surfaceMap(X0, Y0, X1, Y1, pts, RW);
   // acak urutan agar mode Hemat bisa memotong jumlah instance secara merata
   for (let i = pts.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
   const botany = createBotany(renderer);
@@ -1051,68 +1064,44 @@ function plantTrees(onDeck) {
 
 // ------------------------------------------------------------------ peta permukaan untuk shader tanah
 // grid 6 m: R = jalan (+ bahu 2,4 m), G = tapak gedung, B = tajuk pohon, A = rel; lalu diburamkan
-function surfaceMap(X0, Y0, X1, Y1, trees, RW, inside) {
-  const CS = phone ? 8 : 6, W = Math.ceil((X1 - X0) / CS) + 2, H = Math.ceil((Y1 - Y0) / CS) + 2, N = W * H;
-  const ch = [0, 1, 2, 3].map(() => new Float32Array(N));
-  const stampDisc = (g, x, y, r) => {
-    const i0 = Math.max(0, Math.floor((x - r - X0) / CS)), i1 = Math.min(W - 1, Math.floor((x + r - X0) / CS)), j0 = Math.max(0, Math.floor((y - r - Y0) / CS)), j1 = Math.min(H - 1, Math.floor((y + r - Y0) / CS));
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-      const cx = X0 + (i + .5) * CS, cy = Y0 + (j + .5) * CS, d = Math.hypot(cx - x, cy - y);
-      const v = clamp((r + CS * .5 - d) / CS, 0, 1); if (v > g[j * W + i]) g[j * W + i] = v;
-    }
-  };
-  const stampLine = (g, a, hw) => {
-    for (let i = 0; i < a.length / 2 - 1; i++) {
-      const ax = a[i * 2], ay = a[i * 2 + 1], bx = a[i * 2 + 2], by = a[i * 2 + 3], L = Math.hypot(bx - ax, by - ay), n = Math.ceil(L / 3);
-      for (let k = 0; k <= n; k++) stampDisc(g, ax + (bx - ax) * k / n, ay + (by - ay) * k / n, hw);
-    }
-  };
-  for (const r of D.roads) stampLine(ch[0], r.pts, RW[r.cls] / 2 + 2.4);
-  for (const r of D.rails) stampLine(ch[3], r.pts, 5);
-  for (const t of trees) stampDisc(ch[2], t[0], t[1], 3.2 * t[2]);
-  for (const b of D.buildings) {
-    const r = b.rings[0]; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
-    let hit = false;
-    for (let j = Math.floor((y0 - Y0) / CS); j <= Math.floor((y1 - Y0) / CS); j++) for (let i = Math.floor((x0 - X0) / CS); i <= Math.floor((x1 - X0) / CS); i++) {
-      if (i < 0 || j < 0 || i >= W || j >= H) continue;
-      if (inside(r, X0 + (i + .5) * CS, Y0 + (j + .5) * CS)) { ch[1][j * W + i] = 1; hit = true; }
-    }
-    if (!hit) { const i = Math.floor(((x0 + x1) / 2 - X0) / CS), j = Math.floor(((y0 + y1) / 2 - Y0) / CS); if (i >= 0 && j >= 0 && i < W && j < H) ch[1][j * W + i] = Math.max(ch[1][j * W + i], .6); }
-  }
-  // buram kotak 3×3 (dua kali untuk gedung = kepadatan lingkungan)
-  const t = new Float32Array(N);
-  const blur = g => {
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let s = 0; for (let d = -1; d <= 1; d++) s += g[j * W + clamp(i + d, 0, W - 1)]; t[j * W + i] = s / 3; }
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let s = 0; for (let d = -1; d <= 1; d++) s += t[clamp(j + d, 0, H - 1) * W + i]; g[j * W + i] = s / 3; }
-  };
-  blur(ch[0]); blur(ch[1]); blur(ch[1]); blur(ch[2]); blur(ch[3]);
-  const data = new Uint8Array(N * 4);
-  for (let k = 0; k < N; k++) for (let c = 0; c < 4; c++) data[k * 4 + c] = Math.min(255, ch[c][k] * 255);
-  const tex = new THREE.DataTexture(data, W, H, THREE.RGBAFormat);
-  tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
-  uploadOnce(tex);
-  SURF.uSurf.value = tex; SURF.uSurfXf.value.set(X0, Y0, W * CS, H * CS); SURF.uSurfOn.value = 1;
+function surfaceMap(X0, Y0, X1, Y1, trees, RW) {
+  const CS = phone ? 8 : 6, W = Math.ceil((X1 - X0) / CS) + 2, H = Math.ceil((Y1 - Y0) / CS) + 2;
+  aside(surfaceBytes,X0,Y0,CS,W,H,joined(D.roads.map(r=>r.pts)),D.roads.map(r=>RW[r.cls]),joined(D.rails.map(r=>r.pts)),
+    Float64Array.from(trees.flat()),joined(D.buildings.map(b=>b.rings[0]))).then(([data])=>{
+    const tex = new THREE.DataTexture(data, W, H, THREE.RGBAFormat);
+    tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+    uploadOnce(tex);
+    SURF.uSurf.value = tex; SURF.uSurfXf.value.set(X0, Y0, W * CS, H * CS); SURF.uSurfOn.value = 1;
+  }).catch(error=>console.warn('Peta permukaan',error));
 }
-async function loadGround() {
-  const layer = async (name, color) => {
-    const image = await new THREE.ImageLoader().loadAsync(dataUrl('assets/terrain/ground_'+name+'.webp'));
-    const c = document.createElement('canvas');
-    c.width = image.width; c.height = image.height;
-    const ctx = c.getContext('2d');
-    ctx.drawImage(image,0,0);
-    const t = new THREE.DataArrayTexture(new Uint8Array(ctx.getImageData(0,0,c.width,c.height).data.buffer),
-      c.width,c.height/4,4);
+const GROUND_A=[[96,109,48,255],[68,92,40,255],[153,147,87,255],[156,139,109,255]];
+const GROUND_D=[[87,67,206,255],[92,139,207,255],[134,118,247,255],[165,170,235,255]];
+// Plain colours at first, the mean of each layer. The pictures follow.
+function loadGround() {
+  const layer = (name, means, color) => {
+    const size=512,bytes=new Uint8Array(size*size*16),fill=new Uint32Array(bytes.buffer);
+    means.forEach((mean,i)=>fill.fill(new Uint32Array(new Uint8Array(mean).buffer)[0],i*size*size,(i+1)*size*size));
+    const t = new THREE.DataArrayTexture(bytes,size,size,4);
     if (color) t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.generateMipmaps = true;
     t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
     t.anisotropy = 4; t.needsUpdate = true;
     uploadOnce(t);
+    const arrive=async()=>{
+      const image = await new THREE.ImageLoader().loadAsync(dataUrl('assets/terrain/ground_'+name+'.webp'));
+      const c = document.createElement('canvas');
+      c.width = image.width; c.height = image.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(image,0,0);
+      t.image.data=new Uint8Array(ctx.getImageData(0,0,c.width,c.height).data.buffer);
+      uploadOnce(t);
+      t.needsUpdate=true;
+    };
+    opened.then(arrive).catch(error=>console.warn('Tekstur tanah',error));
     return {value:t};
   };
-  const [uGndA,uGndD] = await Promise.all([layer('albedo',true), layer('data',false)]);
-  return {uGndA,uGndD};
+  return {uGndA:layer('albedo',GROUND_A,true),uGndD:layer('data',GROUND_D,false)};
 }
 
 // ------------------------------------------------------------------ landmark
@@ -1718,7 +1707,6 @@ function ui() {
   updateMap = navigation({ ...region, roads:D.roads, inPoly }, areasForHud, controls, state,
     p => (LAT0 - p.z / KY).toFixed(5) + '°  ' + (LON0 + p.x / KX).toFixed(5) + '°',
     p => flyTo(p, Math.min(2400, viewDistance())));
-  region.mask=null;
   canvas.addEventListener('dblclick', () => {if(!explore.mode&&!photo.active&&!interact.recent&&games.mode!=='quiz'&&games.mode!=='build'&&games.mode!=='tour')$('home').onclick();});
 }
 
@@ -1847,7 +1835,8 @@ const drawing = {from:-Infinity, cost:0, due:true, open:false, now:false};
 // Put what was just made on screen before the next long step.
 async function show() {
   drawing.now = true;
-  await raf(); await raf();
+  // Go on right after that frame, not only when the next one is due.
+  await raf(); await new Promise(done => setTimeout(done));
 }
 function drawMap(now) {
   if (!building) return;
@@ -2078,12 +2067,19 @@ function countCity() {
   $('stats').innerHTML = `<div><b>${B_COUNT.toLocaleString(document.documentElement.lang==='en'?'en-GB':'id-ID')}</b>gedung</div><div><b>${roadCount.toLocaleString(document.documentElement.lang==='en'?'en-GB':'id-ID')}</b>ruas jalan</div><div><span id="vehicleCount">${$('vehicleCount')?.textContent??0}</span>kendaraan terlihat</div>`;
 }
 
+holdFleets();
 export const ready = build().finally(() => { building=false; }).then(async () => {
   ui();
   countCity();
   await setupLanguage();
   last=performance.now();
   loop(await raf(), true);
-  extendMap().catch(error=>console.warn('Wilayah di luar peta pertama belum tersedia',error));
+  // What the first picture can do without comes in steps, with frames in between.
+  (async()=>{
+    await raf(); await raf();
+    open();
+    await releaseFleets(raf);
+    await extendMap();
+  })().catch(error=>console.warn('Wilayah di luar peta pertama belum tersedia',error));
 });
 createInstall($('install'),ready);
