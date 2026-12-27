@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { phoneProfile, renderRatio, nearLandmark, createEase, adaptiveQuality } from '../src/performance.js';
+import { phoneProfile, renderRatio, nearLandmark, createEase, adaptiveQuality, wantsTile } from '../src/performance.js';
 
 test('a phone starts in the light profile in either orientation, a narrow desktop does not',()=>{
   assert.equal(phoneProfile(true,390,844),true);
@@ -59,4 +59,17 @@ test('eco adjusts in small steps, recovers after sustained headroom and resets f
   assert.equal(auto(33,true),1);
   assert.ok(auto(800,true)<1);
   assert.equal(auto(80,false),1);
+});
+
+test('fine details load per tile, only where they cover a pixel',()=>{
+  assert(!wantsTile('d',840,840)&&wantsTile('c',840,840));
+  assert(!wantsTile('m',3500,900));
+  assert(wantsTile('d',300,320));
+  assert(!wantsTile('d',300,470));
+  assert(wantsTile('m',300,470));
+  // Looking straight down everything is as far away as the target.
+  assert(wantsTile('d',590,590));
+  assert(wantsTile('m',3300,3300));
+  // A loaded tile survives a small step back.
+  assert(wantsTile('d',300,470,true));
 });

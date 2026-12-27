@@ -17,6 +17,18 @@ export function nearLandmark(distance,height,resident) {
   return height<(resident?2850:2700) && distance<(resident?680:600);
 }
 
+// Whether a tile seen from `height` metres is worth its memory. What counts is
+// how many metres the screen shows where the tile starts: window frames far
+// down the street cover less than a pixel. The tile under the camera always
+// counts, and a loaded one stays a little longer.
+const REACH={d:[600,450],c:[910,1600]}, MODELS=[3400,2600];
+export function wantsTile(layer,height,span,resident) {
+  const [zoom,far]=REACH[layer]??MODELS;
+  return height<zoom && span<Math.max(far,height*1.05)*(resident?1.12:1);
+}
+// Bytes of tiles out of view that a computer keeps for when you turn back.
+export const RESTING=48e6;
+
 // Milliseconds of loading work in one frame. Slow frames take a larger share,
 // otherwise a computer that draws slowly would also load slowly.
 export const frameShare=ms=>Math.min(120,Math.max(8,ms*.4));

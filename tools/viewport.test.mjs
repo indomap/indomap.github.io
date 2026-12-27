@@ -110,3 +110,13 @@ test('a riding camera checks the city again only after a real move and never mis
   assert.equal(view.sync(camera,1,80,false,false),true);
   assert.equal(view.beyond(1e6,0,380),false);
 });
+
+test('the span of a box counts from its corner closest to the camera',()=>{
+  const view=new Viewport(),camera=new THREE.PerspectiveCamera(90,1,1,1000);
+  camera.position.set(0,0,100);
+  view.sync(camera,1,200,false,false);
+  const box=new THREE.Box3(new THREE.Vector3(-5,0,-300),new THREE.Vector3(5,10,0));
+  assert(Math.abs(view.spanTo(box)-200)<1e-6);
+  box.max.z=200;
+  assert.equal(view.spanTo(box),0);
+});

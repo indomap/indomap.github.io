@@ -1,9 +1,7 @@
 import * as THREE from 'three';
-import { onGrid } from './outage.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { landmarkMaterial, parcelMaterial } from './shaders.js';
-import { nearLandmark, frameQueue, frameShare, ridingShare } from './performance.js';
+import { nearLandmark, wantsTile, RESTING, frameQueue, frameShare, ridingShare } from './performance.js';
 import { clearGrounds } from './models/pertamina.js';
 import { replaced } from './models/bumn/index.js';
 import { clearBasin, roundabout } from './models/bundaran-hi.js';
@@ -371,14 +369,17 @@ export async function cityDetails(parent, at, refresh) {
   const start = at(106.82752125,-6.1836195);
   origin.set(start.x,start.z);
   const materials={m:tileMaterial(landmarkMaterial()),b:tileMaterial(parcelMaterial())};
-  materials.d=materials.m;
+  materials.c=materials.d=materials.m;
   const tiles=manifest.map(([x,z,layers,bounds])=>{
     const center=new THREE.Vector3(start.x+x*SIZE,0,start.z+z*SIZE);
-    const parts=[...layers].map(k=>{
-      const b=bounds[k];
+    // `d` holds every detail, `c` only its larger faces, see tools/build-coarse.mjs.
+    const parts=[...layers.replace('d','cd')].map(k=>{
+      const b=bounds[k==='c'?'d':k];
       const box=new THREE.Box3(new THREE.Vector3().fromArray(b),new THREE.Vector3().fromArray(b,3));
       return {k,box:box.translate(center),mesh:null,request:null,retry:0};
     });
+    const fine=parts.find(p=>p.k==='d'),rough=parts.find(p=>p.k==='c');
+    if(fine){fine.twin=rough;rough.twin=fine;}
     return {x,z,center,key:(z+16)*32+x+16,parts};
   });
   let pending=0;
@@ -386,6 +387,7 @@ export async function cityDetails(parent, at, refresh) {
   const later=frameQueue(undefined,undefined,ms=>riding?ridingShare:frameShare(ms));
   // Tiles that just left a close view. Turning back must not load them again.
   const resting=new Set();
+  const restingSize=()=>{let sum=0;for(const p of resting)sum+=p.size;return sum;};
   function drop(part){
     resting.delete(part);
     held.delete(part.mesh);
@@ -393,9 +395,16 @@ export async function cityDetails(parent, at, refresh) {
     part.mesh.geometry.dispose();
     part.mesh=null;
   }
+  // One version of the details at a time. The old one stays until the new one is there.
+  function swap(part){
+    const {twin}=part;
+    if(!twin?.mesh||twin.wanted)return;
+    twin.visible=twin.mesh.visible=false;
+    resting.add(twin);
+  }
   function syncMask(tile){
     // Jangan sembunyikan bangunan dasar jika salah satu lapisan utama belum tersedia.
-    const visible=tile.parts.filter(p=>p.k!=='d'&&p.visible);
+    const visible=tile.parts.filter(p=>!p.twin&&p.visible);
     const value=visible.length&&visible.every(p=>p.mesh) ? 255 : 0;
     if(resident.image.data[tile.key]===value)return;
     resident.image.data[tile.key]=value;
@@ -422,11 +431,13 @@ export async function cityDetails(parent, at, refresh) {
       mesh.scale.copy(tileScale);
       lightenTile(mesh,buffer,parcel,tile.center);
       selectParts(mesh,view.tall);
-      mesh.castShadow=part.k!=='d';
+      mesh.castShadow=!part.twin;
       mesh.receiveShadow=true;
       mesh.name='jakarta/'+name;
       part.mesh=mesh;
+      part.size=[geometry.index,...Object.values(geometry.attributes)].reduce((sum,a)=>sum+a.array.byteLength,0);
       parent.add(mesh);
+      swap(part);
       syncMask(tile);
       refresh();
     } catch(e){
@@ -449,8 +460,14 @@ export async function cityDetails(parent, at, refresh) {
         const near=view.eco && (view.phone || view.height<650) && nearLandmark(distance,view.height,tile.near);
         tile.near=near;
         for(const part of tile.parts){
-          const detail=part.k==='d';
-          const needed=view.eco ? near && !detail : view.height<(detail?910:3400);
+          const detail=!!part.twin;
+          part.wanted=view.eco ? near && !detail : wantsTile(part.k,view.height,view.spanTo(part.box),!!part.mesh&&!resting.has(part));
+        }
+        const [fine,rough]=['d','c'].map(k=>tile.parts.find(p=>p.k===k));
+        if(fine?.wanted)rough.wanted=false;
+        for(const part of tile.parts){
+          const detail=!!part.twin;
+          const needed=part.wanted || detail && part.twin.wanted && !part.twin.mesh && !!part.mesh;
           part.visible=needed && view.tall.intersectsBox(part.box);
           if(!part.visible){
             part.request?.abort();
@@ -469,7 +486,7 @@ export async function cityDetails(parent, at, refresh) {
         syncMask(tile);
       }
       for(const part of resting){
-        if(resting.size<=(view.eco||view.height>1250?0:6))break;
+        if(!view.eco&&view.height<=1250&&restingSize()<=RESTING)break;
         drop(part);
       }
       queue.sort((a,b)=>a.priority-b.priority);
