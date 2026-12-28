@@ -400,8 +400,8 @@ canvas.addEventListener('webglcontextrestored',()=>{
   history.replaceState(null,'',encodeView({...measure({pos:camera.position,tgt:controls.target}),minutes,weather:state.weather}));
   location.reload();
 });
-renderer.toneMapping = phone ? THREE.ACESFilmicToneMapping : THREE.AgXToneMapping;
-renderer.toneMappingExposure = 1.26;
+// The same filmic curve on every screen. AgX washes out the greens and the shade.
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
 let eco = phone;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -1211,8 +1211,8 @@ function lookUp() {
 function applyTime(cloud,haze=0) {
   const {times,sun:sunny,moon} = lookUp();
   const h = minutes / 60, painted = skyHour(minutes,times), night = nightAt(painted), day = 1 - night;
-  // Keep the darker end of the phone's filmic curve legible after sunset.
-  if(phone)renderer.toneMappingExposure=1.18+night*1.55;
+  // Keep the darker end of the filmic curve legible after sunset.
+  renderer.toneMappingExposure=1.18+night*1.55;
   U.uNight.value = night;
   U.uHour.value = h; U.uWet.value = raining ? 1 : 0;
   if (Math.abs(painted*60 - lastSky) > .5 || cloud!==lastCloud || haze!==lastHaze) {
