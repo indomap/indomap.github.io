@@ -9,7 +9,8 @@ export function initialLanguage(saved,language){
   return ['id','en'].includes(saved)?saved:/^en(?:-|$)/i.test(language)?'en':'id';
 }
 
-export async function setupLanguage(){
+// `wanted` comes from the page around the map. It isn't stored as the choice of the visitor.
+export async function setupLanguage(wanted){
   const root=document.documentElement;
   let english,revision=0;
   const size=document.getElementById('textSizes'),languages=document.getElementById('languages');
@@ -49,5 +50,6 @@ export async function setupLanguage(){
   };
   resize(preference('size'));
   select(languages,'id');
-  await change(initialLanguage(preference('language'),navigator.language));
+  await change(wanted??initialLanguage(preference('language'),navigator.language));
+  return change;
 }

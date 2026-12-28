@@ -54,6 +54,8 @@ function scrollbar(){
 function measure(windows){
   // On Windows the ratio combines display scaling and browser zoom.
   if(windows)return devicePixelRatio;
+  // In a frame the width of the window says nothing. The map zooms with the page around it.
+  if(self!==top&&!('mozInnerScreenX' in window))return 1;
   const engine='mozInnerScreenX' in window?'firefox':/^Apple/.test(navigator.vendor)?'safari':'chromium';
   return browserZoom({engine,mac:/Mac/.test(navigator.platform),windows,
     dpr:devicePixelRatio,inner:innerWidth,outer:outerWidth,screen:screen.height,avail:screen.availHeight,

@@ -34,7 +34,7 @@ export function prefixes(at=root){
 // Files of the page and data that every region needs are 'umum'.
 export const regionOf=(path,table)=>table.find(([prefix])=>path.startsWith(prefix))?.[1]??'umum';
 
-const pages=['index.html','404.html','kunjungan.js','app.js','sw.js','robots.txt','sitemap.xml','v1-canvas.html','THIRD_PARTY_NOTICES.txt'];
+const pages=['index.html','404.html','kunjungan.js','embed.js','app.js','sw.js','robots.txt','sitemap.xml','v1-canvas.html','THIRD_PARTY_NOTICES.txt'];
 
 const walk=(at,dir)=>readdirSync(join(at,dir),{withFileTypes:true}).flatMap(f=>{
   const path=(dir?dir+'/':'')+f.name;
