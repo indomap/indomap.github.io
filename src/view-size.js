@@ -1,11 +1,11 @@
-// Keep the interface the same size on screen at any browser zoom. The body gets
-// the inverse zoom, and everything inside works in the pixels it would have at
-// 100%: view.w and view.h replace innerWidth and innerHeight, and pointer
-// positions are multiplied by view.zoom.
+// Work in pixels at 100% browser zoom and, on Windows, 100% display scale.
+// The body gets the inverse scale. Use view.w and view.h for the viewport
+// and multiply pointer positions by view.zoom.
 //
 // tools/inline-view-size.mjs also puts this file inline in index.html, so that the
 // first paint already has the right size. Both copies share one object.
 
+export const hudScale=0.8;
 const near=(a,b,part)=>Math.abs(a/b-1)<part;
 const chromium=[.25,1/3,.5,2/3,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5,3,4,5];
 const firefox=[.3,.5,2/3,.8,.9,1,1.1,1.2,4/3,1.5,1.7,2,2.4,3,4,5];
@@ -51,17 +51,17 @@ function scrollbar(){
   return width;
 }
 
-function measure(){
-  // Phones and tablets pinch instead, which leaves the layout alone.
-  if(matchMedia('(pointer: coarse)').matches)return 1;
+function measure(windows){
+  // On Windows the ratio combines display scaling and browser zoom.
+  if(windows)return devicePixelRatio;
   const engine='mozInnerScreenX' in window?'firefox':/^Apple/.test(navigator.vendor)?'safari':'chromium';
-  return browserZoom({engine,mac:/Mac/.test(navigator.platform),windows:/Win/.test(navigator.platform),
+  return browserZoom({engine,mac:/Mac/.test(navigator.platform),windows,
     dpr:devicePixelRatio,inner:innerWidth,outer:outerWidth,screen:screen.height,avail:screen.availHeight,
     bar:engine==='firefox'?scrollbar():0});
 }
 
 function create(){
-  const view={w:1,h:1,zoom:1};
+  const view={w:1,h:1,zoom:1,hudScale};
   if(typeof document==='undefined'){
     // Node tests set the window size themselves.
     return Object.defineProperties(view,{w:{get:()=>globalThis.innerWidth},h:{get:()=>globalThis.innerHeight}});
@@ -76,9 +76,16 @@ function create(){
   };
   for(const sheet of document.styleSheets)collect(sheet.cssRules);
   const root=document.documentElement.style;
+  const windows=/^Win/.test(navigator.platform);
   let applied=1;
   function update(){
-    const zoom=measure();
+    // Use the screen's short edge so rotation and a mouse leave the phone
+    // layout intact. A narrow desktop window still respects display scaling.
+    const mobile=navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+      || Math.min(screen.width,screen.height)<=480;
+    const zoom=mobile?1:measure(windows);
+    view.hudScale=mobile?1:hudScale;
+    root.setProperty('--hud-scale',view.hudScale);
     Object.assign(view,{zoom,w:innerWidth*zoom,h:innerHeight*zoom});
     if(zoom!==applied){
       document.body.style.zoom=zoom===1?'':1/zoom;
@@ -94,7 +101,22 @@ function create(){
   update();
   // Before any other resize listener reads the size.
   addEventListener('resize',update,{capture:true});
+  // Moving to another monitor can change the ratio without a window resize.
+  function watchScale(){
+    matchMedia('(resolution: '+devicePixelRatio+'dppx)').addEventListener('change',()=>{
+      watchScale();
+      if(view.zoom!==devicePixelRatio)dispatchEvent(new Event('resize'));
+    },{once:true});
+  }
+  if(windows)watchScale();
   return view;
 }
 
 export const view=globalThis.dioramaView??=create();
+
+// Coordinates for controls inside the scaled interface.
+export const hudView={
+  get w(){return view.w/view.hudScale;},
+  get h(){return view.h/view.hudScale;},
+  get zoom(){return view.zoom/view.hudScale;}
+};

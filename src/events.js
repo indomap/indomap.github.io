@@ -1,6 +1,6 @@
 ﻿import { projectOn } from './relief.js';
 import * as THREE from 'three';
-import { view as size } from './view-size.js';
+import { hudView as size } from './view-size.js';
 import { label } from './icons.js';
 
 import * as laga from './models/laga.js';

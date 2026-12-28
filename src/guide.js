@@ -1,4 +1,4 @@
-import { view as size } from './view-size.js';
+import { hudView as size } from './view-size.js';
 import { label } from './icons.js';
 
 // Opened from the About dialog. The map keeps working underneath.
