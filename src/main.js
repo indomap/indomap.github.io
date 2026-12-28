@@ -74,6 +74,7 @@ import { encodeView, decodeView, shareLink, toast } from './share.js';
 import { decodeChallenge } from './challenge.js';
 import { createGuide } from './guide.js';
 import { setupLanguage } from './language.js';
+import { decodeOptions, kept, news } from './embed.js';
 import { runoff } from './runoff.js';
 import { CELL, WIDE, buried, clearance, drape, drawRelief, isFine, patched, landGeometry, lookFrom, projectOn, squaresOf, streamRelief } from './relief.js';
 import { streamCover } from './cover.js';
@@ -397,7 +398,7 @@ canvas.addEventListener('webglcontextrestored',()=>{
     if(now-sessionStorage.getItem('dipulihkan')<60000)return;
     sessionStorage.setItem('dipulihkan',now);
   }catch{return;}
-  history.replaceState(null,'',encodeView({...measure({pos:camera.position,tgt:controls.target}),minutes,weather:state.weather}));
+  history.replaceState(null,'',encodeView({...measure({pos:camera.position,tgt:controls.target}),minutes,weather:state.weather})+kept(location.hash));
   location.reload();
 });
 // The same filmic curve on every screen. AgX washes out the greens and the shade.
@@ -464,6 +465,10 @@ const pedestrianViews = {
   plaza: [-1413,1448,111,31,36,5],
   borobudur: [48,-1054,113,-143,38,7]
 };
+// Settings of the page around the map, see embed.js. Nothing of the interface shows yet.
+const asked = decodeOptions(location.hash);
+const hideParts = parts => { document.body.dataset.hide = parts.join(' '); };
+if (asked.hide) hideParts(asked.hide);
 const shared = decodeView(location.hash), invited = decodeChallenge(location.hash);
 if (invited) toast(invited.score ? 'Ada tantangan dari temanmu. Menyiapkan kota…' : 'Menyiapkan permainan…', 120000);
 const sharedView = v => vista(v.x,v.z,v.height,v.bearing,v.elevation,v.y,false);
@@ -1196,7 +1201,7 @@ const nightAt = h => h < 5 ? 1 : h < 6.4 ? 1 - (h - 5) / 1.4 : h < 17.6 ? 0 : h 
 const PHASES = [[4, 'Dini hari'], [5.5, 'Subuh'], [10, 'Pagi'], [15, 'Siang'], [18, 'Sore'], [24, 'Malam']];
 const phaseAt = h => PHASES.find(([e]) => h < e)[1];
 
-let minutes = shared?.minutes ?? 7 * 60 + 41, raining = false, showLabels = true, shadows = true, lastSky = -99, lastShadow = null;
+let minutes = asked.minutes ?? 7 * 60 + 41, raining = false, showLabels = true, shadows = true, lastSky = -99, lastShadow = null;
 let lastCloud = -1, lastHaze = 0;
 // Sun and moon of today above the middle of the view, each minute of the clock.
 const heaven = {stamp:'',day:'',times:[360,1080],sun:null,moon:null};
@@ -1296,7 +1301,7 @@ function viewLink(view) {
 }
 
 // ------------------------------------------------------------------ UI
-let cityAudio, updateMap;
+let cityAudio, updateMap, changeLanguage = () => {};
 function ui() {
   function syncTilt(){
     $('tilt').classList.toggle('on',tiltOn);
@@ -1599,15 +1604,17 @@ function ui() {
     if(v.minutes!==undefined)minutes=v.minutes;
     if(v.weather)document.querySelector('#weather [data-mode="'+v.weather+'"]').click();
   }
-  if(shared)openShared(shared);
+  openShared(asked);
   addEventListener('hashchange',()=>{
     const challenge=decodeChallenge(location.hash);
     if(challenge){explore.exit();accept(challenge);return;}
     if(/^#tur=/.test(location.hash)){explore.exit();openTheme();return;}
-    const v=decodeView(location.hash);
-    if(!v)return;
+    const v=decodeView(location.hash),wanted=news(location.hash);
+    if(wanted.hide)hideParts(wanted.hide);
+    if(wanted.language)changeLanguage(wanted.language);
+    openShared(wanted);
+    if(!v||!wanted.view)return;
     explore.exit();
-    openShared(v);
     move(sharedView(v));
   });
   $('home').onclick = () => move(homeView());
@@ -2072,7 +2079,7 @@ holdFleets();
 export const ready = build().finally(() => { building=false; }).then(async () => {
   ui();
   countCity();
-  await setupLanguage();
+  changeLanguage = await setupLanguage(asked.language);
   last=performance.now();
   loop(await raf(), true);
   // What the first picture can do without comes in steps, with frames in between.
