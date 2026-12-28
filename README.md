@@ -45,9 +45,48 @@ Di **Settings → Pages → Build and deployment**, pilih **GitHub Actions** seb
 
 Setiap push ke `main` menjalankan [Publish GitHub Pages](.github/workflows/pages.yml). Untuk menerbitkan ulang secara manual, buka **Actions → Publish GitHub Pages → Run workflow** dan pilih `main`.
 
-Workflow memasang dependensi dari lockfile, membangun `app.js`, dan menjalankan pengujian. Jika berhasil, GitHub Pages menerima halaman HTML, bundel, `sw.js`, `robots.txt`, `sitemap.xml`, pemberitahuan lisensi, serta folder `assets/` dan `data/`. Tautan situs tersedia di ringkasan deployment. Untuk Vercel atau Netlify, gunakan susunan berkas publik yang sama.
+Workflow memasang dependensi dari lockfile, membangun `app.js`, dan menjalankan pengujian. Jika berhasil, GitHub Pages menerima halaman HTML, bundel, `embed.js`, `sw.js`, `robots.txt`, `sitemap.xml`, pemberitahuan lisensi, serta folder `assets/` dan `data/`. Tautan situs tersedia di ringkasan deployment. Untuk Vercel atau Netlify, gunakan susunan berkas publik yang sama.
 
 Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview.jpg`. Media sosial membutuhkan alamat lengkap, jadi perbarui tag `canonical` dan `og:` di `index.html` jika alamat situs berubah. Tangkapan layar untuk README ada di `docs/` dan tidak ikut diterbitkan.
+
+## Memasang di situs lain
+
+Muat `embed.js`, lalu pakai elemen `<dijawa-map>`:
+
+```html
+<script src="https://dijawa.github.io/embed.js"></script>
+<dijawa-map place="-6.1754,106.8272" time="0741" weather="sun" ui="none"
+  style="display:block;height:720px"></dijawa-map>
+```
+
+Atau pasang dari JavaScript:
+
+```html
+<div id="peta" style="height:720px"></div>
+<script src="https://dijawa.github.io/embed.js"></script>
+<script>
+  const peta = Dijawa.mount('#peta', { ui: 'none', time: '0741' });
+  peta.addEventListener('ready', () => console.log('Peta siap'));
+</script>
+```
+
+| Atribut | Isi | Bawaan |
+| --- | --- | --- |
+| `view` | Tautan dari tombol Bagikan | Monas |
+| `place` | `lat,lon` atau `lat,lon,tinggi,arah,kemiringan` | – |
+| `time` | `0741` atau `07:41` | 07.41 |
+| `weather` | `sun`, `cloud`, `rain`, `storm`, `smog` | cuaca bawaan peta |
+| `lang` | `id`, `en` | pilihan pengunjung |
+| `ui` | `all`, `none`, atau daftar bagian yang tampil: `panel map labels tools` | `all` |
+| `interactive` | `false`: mouse, sentuhan, dan tombol Tab melewati peta | `true` |
+| `loading` | `lazy`: peta baru dimuat saat hampir terlihat | `eager` |
+| `label` | Judul untuk pembaca layar | Peta 3D DIJAWA |
+
+Atribut boleh diubah kapan saja kecuali `loading`, dan peta tidak dimuat ulang. `peta.goTo('-6.1950,106.8230')` memindahkan kamera. Event `ready` datang saat peta siap, `error` saat gagal dimuat. Browser menjeda iframe di luar layar, jadi peta yang belum terlihat baru siap setelah digulir ke sana.
+
+Latar halaman terlihat sampai gambar pertama peta muncul. Peta berjalan di dalam iframe, jadi CSS dan `id` kedua halaman tidak bercampur. Jika situs memakai Content Security Policy, izinkan `https://dijawa.github.io` di `script-src` dan `frame-src`. Logo dan tombol sumber data selalu tampil; dengan `interactive="false"` komponen menampilkan tautan kredit sendiri karena lisensi data memintanya.
+
+Contoh untuk uji lokal ada di `docs/contoh-embed.html`. Pengaturan dikirim lewat alamat iframe dan dibaca `src/embed.js`.
 
 ## Penyimpanan data peta
 

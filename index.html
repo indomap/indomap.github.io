@@ -32,17 +32,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dijawa.github.io/#situs","url":"https://dijawa.github.io/","name":"DIJAWA","alternateName":["Diorama Jawa","dijawa.github.io"],"inLanguage":"id"},{"@type":"WebApplication","@id":"https://dijawa.github.io/#aplikasi","url":"https://dijawa.github.io/","name":"DIJAWA — Diorama Interaktif Pulau Jawa","description":"Jelajahi Jakarta, Bogor, Depok, Tangerang, Bekasi, Bandung, dan Cirebon dalam peta 3D interaktif bergaya miniatur. Gratis di browser, dengan KRL, Whoosh, dan cuaca.","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Membutuhkan JavaScript dan WebGL 2","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"image":"https://dijawa.github.io/assets/preview.jpg","screenshot":"https://dijawa.github.io/assets/screens/bundaran-hi.jpg","isPartOf":{"@id":"https://dijawa.github.io/#situs"},"spatialCoverage":{"@type":"Place","name":"Jabodetabek, Indonesia"}}]}</script>
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installPrompt=e;dispatchEvent(new Event('installready'));});</script>
-<link rel="modulepreload" href="./app.js?v=2c8940aaa3">
-<link rel="modulepreload" href="./assets/modules/chunk-N3WORNAI.js">
+<link rel="modulepreload" href="./app.js?v=a247214211">
+<link rel="modulepreload" href="./assets/modules/chunk-PFVJAKNZ.js">
 <link rel="modulepreload" href="./assets/modules/chunk-MYYWMVP7.js">
 <link rel="modulepreload" href="./assets/modules/chunk-MKVNDKNT.js">
-<link rel="modulepreload" href="./assets/modules/chunk-WUJ2JIJM.js">
+<link rel="modulepreload" href="./assets/modules/chunk-23AVLHC6.js">
 <link rel="modulepreload" href="./assets/modules/chunk-Q3BQ5YWC.js">
-<link rel="modulepreload" href="./assets/modules/chunk-CUMGXEYB.js">
-<link rel="modulepreload" href="./assets/modules/chunk-5FDFBQ5K.js">
+<link rel="modulepreload" href="./assets/modules/chunk-DWYHNREE.js">
+<link rel="modulepreload" href="./assets/modules/chunk-RYXHESLS.js">
 <link rel="modulepreload" href="./assets/modules/chunk-URVQXJYB.js">
-<link rel="modulepreload" href="./assets/modules/chunk-2IGXMPQK.js">
-<link rel="modulepreload" href="./assets/modules/chunk-WQWWKP4C.js">
+<link rel="modulepreload" href="./assets/modules/chunk-DLOC4IHH.js">
+<link rel="modulepreload" href="./assets/modules/chunk-J36NCLY6.js">
 <link rel="modulepreload" href="./assets/modules/chunk-DIGJ2K55.js">
 <link rel="modulepreload" href="./assets/modules/chunk-5KTW2LNV.js">
 <link rel="modulepreload" href="./assets/modules/chunk-K7ZQH2VR.js">
@@ -474,6 +474,11 @@
   body[data-ride] .demo-pin{display:none}
   body[data-ride] :is(#placeCard,#bubble){display:none}
   body[data-photo] :is(#mapbox,#cameraTools,#ui,#labels-layer,header,#scale,#compass,#attr,#fps,#heliWatch,#cgkPanel,#cgkPanel *,#exitTransit,#releaseCamera,.demo-pin,#placeCard,#bubble){visibility:hidden}
+  /* Parts that the page around the map leaves out, see embed.js. The logo and the
+     button with the sources always stay. */
+  body[data-hide~=panel] #ui,body[data-hide~=map] #mapbox,
+  body[data-hide~=labels] :is(#labels-layer,#heliWatch,.demo-pin),
+  body[data-hide~=tools] :is(header div,#scale,#cameraTools){visibility:hidden}
   #placeCard{position:fixed;z-index:5;top:20px;left:50%;transform:translateX(-50%);width:min(350px,calc(100*var(--vw) - 24px));box-sizing:border-box;
     padding:15px 16px 16px;border-radius:20px;background:var(--panel);color:var(--text);border:1px solid var(--edge);
     box-shadow:var(--panel-shadow);font:500 calc(13px * var(--type,1))/1.4 "Segoe UI",system-ui,sans-serif}
@@ -949,7 +954,7 @@
 <body data-start="initial">
 <script>{const at=/[#&]jam=(\d\d)/.exec(location.hash);if(at&&(at[1]>18||at[1]<5))document.body.style.setProperty('--grass','#0a130b');}</script>
 <!-- view-size:start -->
-<script>(()=>{var T=.8,w=(e,n,a)=>Math.abs(e/n-1)<a,z=[.25,.3333333333333333,.5,.6666666666666666,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5,3,4,5],P=[.3,.5,2/3,.8,.9,1,1.1,1.2,4/3,1.5,1.7,2,2.4,3,4,5],S=[.5,.75,.85,1,1.15,1.25,1.5,1.75,2,2.5,3];function y({engine:e,mac:n,windows:a,dpr:s,inner:f,outer:l,screen:m,avail:p,bar:c}){let o=n?[1,2]:[1,1.25,1.5,1.75,2,2.25,2.5,3,3.5,4];if(e==="safari")return S.find(t=>w(l/f,t,.03))??1;let h=e==="firefox"?t=>Math.abs(60/s-60/t)<.8:t=>w(s,t,.012),r=(e==="firefox"?P:z).flatMap(t=>o.filter(i=>h(i*t)).map(i=>({zoom:t,scale:i})));if(!r.length)return 1;let v=t=>r.reduce((i,d)=>t(d)<t(i)?d:i);if(e==="chromium")return l?v(t=>Math.abs(Math.log(l/f/t.zoom))).zoom:1;let x=(t,i)=>r.filter(d=>i.some(b=>Math.abs(t-b*d.scale)<1.6)),g=a?(m-p)*s:0;for(let[t,i]of[[c*s,n?[15,16]:a?[17]:[12,14]],[g,[48]],[g,[40]]]){let d=t>4?x(t,i):[];if(d.length===1)return d[0].zoom}return(r.find(t=>t.zoom===1)??r.reduce((t,i)=>t.scale<i.scale?t:i)).zoom}function M(){let e=document.createElement("div");e.style.cssText="position:fixed;visibility:hidden;width:90px;height:90px;overflow:scroll;scrollbar-width:auto",document.documentElement.append(e);let n=e.offsetWidth-e.clientWidth;return e.remove(),n}function E(e){if(e)return devicePixelRatio;let n="mozInnerScreenX"in window?"firefox":/^Apple/.test(navigator.vendor)?"safari":"chromium";return y({engine:n,mac:/Mac/.test(navigator.platform),windows:e,dpr:devicePixelRatio,inner:innerWidth,outer:outerWidth,screen:screen.height,avail:screen.availHeight,bar:n==="firefox"?M():0})}function R(){let e={w:1,h:1,zoom:1,hudScale:.8};if(typeof document>"u")return Object.defineProperties(e,{w:{get:()=>globalThis.innerWidth},h:{get:()=>globalThis.innerHeight}});let n=[],a=c=>{for(let o of c)o.media&&/\d+px/.test(o.media.mediaText)&&n.push([o,o.media.mediaText]),o.cssRules&&a(o.cssRules)};for(let c of document.styleSheets)a(c.cssRules);let s=document.documentElement.style,f=/^Win/.test(navigator.platform),l=1;function m(){let c=navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<=480,o=c?1:E(f);if(e.hudScale=c?1:.8,s.setProperty("--hud-scale",e.hudScale),Object.assign(e,{zoom:o,w:innerWidth*o,h:innerHeight*o}),o!==l){document.body.style.zoom=o===1?"":1/o;for(let[h,r]of n)h.media.mediaText=r.replace(/([\d.]+)px/g,(v,x)=>(x/o).toFixed(3)+"px");l=o}for(let[h,r]of[["--vw",e.w],["--vh",e.h],["--dvh",e.h]])o===1?s.removeProperty(h):s.setProperty(h,r/100+"px")}m(),addEventListener("resize",m,{capture:!0});function p(){matchMedia("(resolution: "+devicePixelRatio+"dppx)").addEventListener("change",()=>{p(),e.zoom!==devicePixelRatio&&dispatchEvent(new Event("resize"))},{once:!0})}return f&&p(),e}var u=globalThis.dioramaView??(globalThis.dioramaView=R()),W={get w(){return u.w/u.hudScale},get h(){return u.h/u.hudScale},get zoom(){return u.zoom/u.hudScale}};})();</script>
+<script>(()=>{var T=.8,w=(e,n,a)=>Math.abs(e/n-1)<a,z=[.25,.3333333333333333,.5,.6666666666666666,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5,3,4,5],S=[.3,.5,2/3,.8,.9,1,1.1,1.2,4/3,1.5,1.7,2,2.4,3,4,5],P=[.5,.75,.85,1,1.15,1.25,1.5,1.75,2,2.5,3];function y({engine:e,mac:n,windows:a,dpr:s,inner:f,outer:l,screen:m,avail:p,bar:c}){let o=n?[1,2]:[1,1.25,1.5,1.75,2,2.25,2.5,3,3.5,4];if(e==="safari")return P.find(t=>w(l/f,t,.03))??1;let h=e==="firefox"?t=>Math.abs(60/s-60/t)<.8:t=>w(s,t,.012),r=(e==="firefox"?S:z).flatMap(t=>o.filter(i=>h(i*t)).map(i=>({zoom:t,scale:i})));if(!r.length)return 1;let v=t=>r.reduce((i,d)=>t(d)<t(i)?d:i);if(e==="chromium")return l?v(t=>Math.abs(Math.log(l/f/t.zoom))).zoom:1;let x=(t,i)=>r.filter(d=>i.some(b=>Math.abs(t-b*d.scale)<1.6)),g=a?(m-p)*s:0;for(let[t,i]of[[c*s,n?[15,16]:a?[17]:[12,14]],[g,[48]],[g,[40]]]){let d=t>4?x(t,i):[];if(d.length===1)return d[0].zoom}return(r.find(t=>t.zoom===1)??r.reduce((t,i)=>t.scale<i.scale?t:i)).zoom}function M(){let e=document.createElement("div");e.style.cssText="position:fixed;visibility:hidden;width:90px;height:90px;overflow:scroll;scrollbar-width:auto",document.documentElement.append(e);let n=e.offsetWidth-e.clientWidth;return e.remove(),n}function E(e){if(e)return devicePixelRatio;if(self!==top&&!("mozInnerScreenX"in window))return 1;let n="mozInnerScreenX"in window?"firefox":/^Apple/.test(navigator.vendor)?"safari":"chromium";return y({engine:n,mac:/Mac/.test(navigator.platform),windows:e,dpr:devicePixelRatio,inner:innerWidth,outer:outerWidth,screen:screen.height,avail:screen.availHeight,bar:n==="firefox"?M():0})}function R(){let e={w:1,h:1,zoom:1,hudScale:.8};if(typeof document>"u")return Object.defineProperties(e,{w:{get:()=>globalThis.innerWidth},h:{get:()=>globalThis.innerHeight}});let n=[],a=c=>{for(let o of c)o.media&&/\d+px/.test(o.media.mediaText)&&n.push([o,o.media.mediaText]),o.cssRules&&a(o.cssRules)};for(let c of document.styleSheets)a(c.cssRules);let s=document.documentElement.style,f=/^Win/.test(navigator.platform),l=1;function m(){let c=navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<=480,o=c?1:E(f);if(e.hudScale=c?1:.8,s.setProperty("--hud-scale",e.hudScale),Object.assign(e,{zoom:o,w:innerWidth*o,h:innerHeight*o}),o!==l){document.body.style.zoom=o===1?"":1/o;for(let[h,r]of n)h.media.mediaText=r.replace(/([\d.]+)px/g,(v,x)=>(x/o).toFixed(3)+"px");l=o}for(let[h,r]of[["--vw",e.w],["--vh",e.h],["--dvh",e.h]])o===1?s.removeProperty(h):s.setProperty(h,r/100+"px")}m(),addEventListener("resize",m,{capture:!0});function p(){matchMedia("(resolution: "+devicePixelRatio+"dppx)").addEventListener("change",()=>{p(),e.zoom!==devicePixelRatio&&dispatchEvent(new Event("resize"))},{once:!0})}return f&&p(),e}var u=globalThis.dioramaView??(globalThis.dioramaView=R()),W={get w(){return u.w/u.hudScale},get h(){return u.h/u.hudScale},get zoom(){return u.zoom/u.hudScale}};})();</script>
 <!-- view-size:end -->
 <canvas id="c"></canvas>
 <aside id="cgkPanel" aria-label="Penerbangan Soekarno-Hatta" hidden>
@@ -1653,10 +1658,11 @@
   const retry = document.getElementById('retry');
   retry.addEventListener('click', () => location.reload());
   try {
-    const app = await import('./app.js?v=2c8940aaa3');
+    const app = await import('./app.js?v=a247214211');
     await app.ready;
     document.body.dataset.enter = '';
     document.body.removeAttribute('data-start');
+    if (self !== top) parent.postMessage({dijawa: 'ready'}, '*');
     setTimeout(() => {
       document.body.removeAttribute('data-enter');
     }, 1700);
@@ -1670,7 +1676,9 @@
       ? 'WebGL tidak tersedia. Aktifkan akselerasi grafis di browser, lalu coba lagi.'
       : 'Gagal memuat diorama. Periksa koneksi internet dan coba lagi.';
     document.getElementById('startupError').hidden = false;
-    retry.focus();
+    // Never take the cursor out of a form on the page around the map.
+    if (self === top) retry.focus();
+    else parent.postMessage({dijawa: 'error'}, '*');
   }
 </script>
 </body>
