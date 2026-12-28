@@ -358,8 +358,10 @@ export function mountSites(catalog,viewport,tall,world,places,select,addRoads){
     }
     // One label per site. Labels already claimed by a neighbour stay.
     for(let i=places.length-1;i>=0;i--){
-      const [name,x,z,kind]=places[i];
-      if(!own.has(places[i])&&samePlace(s,name,x,z,kind))places.splice(i,1);
+      const p=places[i];
+      // Thousands of sites meet thousands of names. Most are far apart.
+      if(Math.abs(s.x-p[1])>220||Math.abs(s.z-p[2])>220)continue;
+      if(!own.has(p)&&samePlace(s,p[0],p[1],p[2],p[3]))places.splice(i,1);
     }
     const row=[s.name,s.x,s.z,s.kind,s.draw===terminal?0:1,s.h+3];
     own.add(row);

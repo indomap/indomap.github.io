@@ -236,9 +236,13 @@ export function navigation(data, labels, controls, state, coordinates, go) {
   }
   const own=regions.filter(r=>r.map&&r.area), beside=own.filter(r=>r.overview!=='metro');
   const lights={};
-  for(const name in maps)if(name!=='all')lights[name]=beside.some(r=>r.id===name) ? new Uint8ClampedArray(W*H) : density(name,data);
-  data.mask=null;
+  for(const name in maps)if(name!=='all')lights[name]=beside.some(r=>r.id===name) ? new Uint8ClampedArray(W*H) : new Uint8ClampedArray(W*H);
   shown=null;
+  // The lights of the first map, once its grid is here.
+  function light(first) {
+    for(const name in lights)if(!beside.some(r=>r.id===name))density(name,first,lights[name]);
+    shown=null;last='';
+  }
   // More land later on, first with the coarse grid of the whole island.
   function extend(java) {
     for(const {land} of java.regions)
@@ -354,6 +358,6 @@ export function navigation(data, labels, controls, state, coordinates, go) {
       Math.hypot(x+4975,z+440)<1300 ? 'Barat  ›  Tanjung Duren' :
       place === 'Bundaran HI' ? 'Thamrin  ›  Bundaran HI' : place;
   };
-  Object.assign(update,{extend,detail});
+  Object.assign(update,{extend,detail,light});
   return update;
 }

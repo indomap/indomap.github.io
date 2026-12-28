@@ -1,18 +1,8 @@
 // Copyright (c) 2026 0xNihilist, MIT. See THIRD_PARTY_NOTICES.txt.
 import * as THREE from 'three';
-export function masonryTextures(renderer) {
-  const U = {uWallPBR:{}, uTilePBR:{}};
-  const mkPBRFromBytes = (d, N) => {
-    const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.colorSpace = THREE.NoColorSpace;
-    t.generateMipmaps = true;
-    t.minFilter = THREE.LinearMipmapLinearFilter;
-    t.magFilter = THREE.LinearFilter;
-    t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
-    t.needsUpdate = true;
-    return t;
-  };
+import { aside } from '../aside.js';
+// Plaster and roof tiles as bytes. Runs in a worker, see aside.js.
+export function masonryBytes() {
   const mkPBR = (N, fn) => {
     const d = new Uint8Array(N * N * 4);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -23,13 +13,13 @@ export function masonryTextures(renderer) {
       d[o + 2] = Math.max(0, Math.min(255, Math.round(b * 255)));
       d[o + 3] = Math.max(0, Math.min(255, Math.round(a * 255)));
     }
-    return mkPBRFromBytes(d, N);
+    return d;
   };
   const ph = (ix, iy, p) => { const x = ((ix % p) + p) % p, y = ((iy % p) + p) % p; const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
   const pvn = (u, v, p) => { const fx = u * p, fy = v * p, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy, ux = tx * tx * (3 - 2 * tx), uy = ty * ty * (3 - 2 * ty);
     const a = ph(ix, iy, p), b = ph(ix + 1, iy, p), c = ph(ix, iy + 1, p), d = ph(ix + 1, iy + 1, p); return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy; };
   const pfbm = (u, v, p0) => pvn(u, v, p0) * 0.5 + pvn(u, v, p0 * 2) * 0.28 + pvn(u, v, p0 * 4) * 0.14 + pvn(u, v, p0 * 8) * 0.08;
-  U.uWallPBR.value = mkPBR(512, (u, v) => {
+  const wall = mkPBR(512, (u, v) => {
     const macro = pfbm(u, v, 6), trowel = pfbm(u * 2 + 0.3, v * 2 + 0.7, 14), grit = pvn(u, v, 56) * 0.62 + pvn(u, v, 112) * 0.38;
     const hJoint = Math.min(Math.abs(((v * 4) % 1) - 0.5), 0.5), vJoint = Math.min(Math.abs(((u * 2 + Math.floor(v * 4) * 0.5) % 1) - 0.5), 0.5);
     const seam = (hJoint > 0.486 || vJoint > 0.492) ? 1 : 0;
@@ -43,7 +33,7 @@ export function masonryTextures(renderer) {
     const rough = Math.min(0.98, 0.56 + 0.34 * (1 - macro) + 0.22 * (grit - 0.5) + seam * 0.14 + (1 - streak) * 0.08);
     return [meso, micro, ao, rough];
   });
-  U.uTilePBR.value = mkPBR(256, (u, v) => {
+  const tile = mkPBR(256, (u, v) => {
     const col = Math.floor(u * 10), row = Math.floor(v * 8);
     const fu = (u * 10) % 1, fv = (v * 8) % 1;
     const wave = 0.5 + 0.5 * Math.sin((fu - 0.15) * Math.PI * 2);
@@ -57,6 +47,29 @@ export function masonryTextures(renderer) {
     const rough = 0.52 + 0.34 * (1 - wave * 0.5) + (n - 0.5) * 0.2 + gapV * 0.2;
     return [meso, micro, ao, rough];
   });
+  return [wall, tile];
+}
+
+// Plain at first, so that the map does not wait for the grain of its walls.
+export function masonryTextures(renderer) {
+  const mkPBRFromBytes = (d, N) => {
+    const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.NoColorSpace;
+    t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+    t.needsUpdate = true;
+    return t;
+  };
+  const plain = [118, 128, 217, 184];
+  const U = {uWallPBR:{value:mkPBRFromBytes(new Uint8Array(plain), 1)}, uTilePBR:{value:mkPBRFromBytes(new Uint8Array(plain), 1)}};
+  aside(masonryBytes).then(all => all.forEach((bytes, i) => {
+    const slot = [U.uWallPBR, U.uTilePBR][i], old = slot.value;
+    slot.value = mkPBRFromBytes(bytes, Math.sqrt(bytes.length / 4));
+    old.dispose();
+  })).catch(error => console.warn('Tekstur dinding', error));
   return U;
 }
 export const BLD_ALBEDO_GLSL = /* glsl */`

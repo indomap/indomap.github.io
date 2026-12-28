@@ -279,6 +279,7 @@ Pilih nama kawasan di kiri atas untuk menuju GBK, Senayan, SCBD, Dukuh Atas, Gro
 - `src/models/` memuat pembuat geometri kendaraan, kereta, pejalan kaki, dan pesawat. Simulasi pejalan kaki memakai animasi tulang dan satu mesh instans untuk orang dalam bidang pandang. Batasnya 720 orang, atau 170 dalam mode Hemat.
 - `src/materials/` memuat pembuat 16 jenis pohon, bahan fasad dan atap, serta shader air dan tanah. Tekstur rumput dan tanah ada di `assets/terrain/`.
 - Tidak ada layar loading. Diorama 3D digambar sejak awal dan bagiannya muncul begitu datanya siap: rumput, jalan dan sungai, pohon, lalu gedung (`drawMap` di `src/main.js`).
+- Peta terbuka sebelum semuanya selesai. `index.html` meminta modul lebih dulu, lalu data peta pertama. Peta permukaan dan tekstur dinding dihitung di worker (`src/aside.js`). Kisi kepadatan kota, tekstur tanah, taman gedung, serta model mobil dan kereta menyusul setelah peta terbuka (`opened` dan `releaseFleets` di `src/main.js`).
 - Jalankan `npm run check:models` setelah `npm ci` untuk mendekode semua petak dan memeriksa geometri. Lihat [kredit sumber](assets/CREDITS.txt) dan [lisensi komponen](THIRD_PARTY_NOTICES.txt).
 
 ## Ukuran tampilan

@@ -136,7 +136,16 @@ test('one other tile of Cirebon keeps the copies of Jakarta and Bandung',async()
 test('one value moves the map files to another host, offline copies included',async()=>{
   const base='https://peta.example/v1/',page=stamps({base});
   assert.match(page.html,/href="https:\/\/peta\.example\/v1\/data\/jakpus\.bin\.gz"/);
-  assert.match(page.html,/href="https:\/\/peta\.example\/v1\/data\/metro\.bin\.gz"/);
+  // The script in the page asks for the rest once all modules are here.
+  const script=page.html.match(/<script>\s*(\{\s*const scripts=[\s\S]*?)<\/script>/)[1],asked=[],modules=[{},{}];
+  new Function('document',script)({
+    querySelectorAll:()=>modules,createElement:()=>({}),head:{append:link=>asked.push(link.href)},
+    querySelector:()=>({getAttribute:()=>page.html.match(/rel="preload" href="([^"]+)/)[1]})
+  });
+  modules[0].onload();
+  assert.equal(asked.length,0);
+  modules[1].onerror();
+  assert.ok(asked.includes(base+'data/metro.bin.gz')&&asked.every(url=>url.startsWith(base)));
   // Nothing in the app names the folders without dataUrl.
   for(const file of readdirSync(new URL('src',root),{recursive:true}).filter(f=>f.endsWith('.js')))
     for(const line of read('src/'+file).split('\n'))

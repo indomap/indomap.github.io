@@ -33,9 +33,21 @@ export function roadModel(id,cls,moto,slow) {
   return service[Math.floor(id/100)%service.length];
 }
 
+// The start holds back the models of cars and trains: the map can open without
+// them. releaseFleets makes them one after the other.
+let held=null;
+export function holdFleets(){held=[];}
+export async function releaseFleets(pause){
+  const steps=held??[];
+  held=null;
+  for(const step of steps){step();await pause();}
+}
+
 // Satu buffer per tipe. Hanya kendaraan di dekat kamera yang memakai bodi rinci.
 export function createFleet(parent) {
-  const models = buildVehicleGeometries(paint);
+  let models;
+  const make = () => { models = buildVehicleGeometries(paint); };
+  if(held)held.push(make);else make();
   const material = new THREE.MeshLambertMaterial({vertexColors:true});
   material.onBeforeCompile = shader => {
     shader.vertexShader = 'attribute float aPaint;\n'+shader.vertexShader.replace(
@@ -54,9 +66,10 @@ export function createFleet(parent) {
   const limit=128;
   let motion;
   return {
-    names:Object.keys(models),
+    get names() { return Object.keys(models ?? {}); },
     reset() { for(const m of meshes.values()) m.count=0; motion?.reset(); },
     draw(v,matrix) {
+      if(!models)return false;
       const id = v.type==='bus' ? buses[v.i%buses.length] : v.type;
       let mesh = meshes.get(id);
       if(!mesh){
@@ -85,7 +98,12 @@ export function createFleet(parent) {
 }
 
 export function createRailFleet(parent) {
-  const {G}=buildTrains();
+  let G;
+  const bare = new THREE.BufferGeometry();
+  const make = () => {
+    ({G}=buildTrains());
+    for(const [name,mesh] of cache)mesh.geometry=G[name];
+  };
   const material = new THREE.MeshLambertMaterial({vertexColors:true});
   const sets = [
     ['head','mid','midP','tail'],
@@ -100,11 +118,12 @@ export function createRailFleet(parent) {
     ['kaiLoco','cargoBlue','cargoRed','cargoRed']
   ];
   const cache = new Map();
+  if(held)held.push(make);else make();
   return (train,car,count) => {
     const series=sets[train%sets.length];
     const name=series[car===0 ? 0 : car===count-1 ? 3 : car===2 ? 2 : 1];
     if(!cache.has(name)){
-      const mesh = new THREE.InstancedMesh(G[name],material,256);
+      const mesh = new THREE.InstancedMesh(G?.[name]??bare,material,256);
       mesh.name='kereta';
       mesh.count=0;
       mesh.frustumCulled=false;

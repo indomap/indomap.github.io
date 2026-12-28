@@ -24,22 +24,52 @@ export function restoreGrades(tiles){
   return tiles;
 }
 
+// The first map. Its description is only the first part of the file, so it can be
+// used while the rest is on its way: the grid, `mask`, is there after `full`.
 export async function loadRegion() {
-  const [{meta,raw,offset},grades]=await Promise.all([
-    unpack(dataUrl('data/metro.bin.gz')),
-    fetch(dataUrl('data/grades.bin.gz')).then(response=>{
-      if(!response.ok)throw Error('Gagal memuat elevasi jalan regional');
-      return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
-    })
-  ]);
-  restoreGrades(grades);
-  for(const tile of meta.tiles) {
-    tile.grades=grades[tile.id];
-  }
+  const profiles=fetch(dataUrl('data/grades.bin.gz')).then(response=>{
+    if(!response.ok)throw Error('Gagal memuat elevasi jalan regional');
+    return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+  });
+  const response=await fetch(dataUrl('data/metro.bin.gz'));
+  if(!response.ok)throw Error('Gagal memuat data/metro.bin.gz');
+  const reader=response.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+  const chunks=[];
+  let size=0;
+  const read=async least=>{
+    while(size<least){
+      const {done,value}=await reader.read();
+      if(done)break;
+      chunks.push(value);size+=value.length;
+    }
+  };
+  const joint=(from,to)=>{
+    const out=new Uint8Array(to-from);
+    let at=0;
+    for(const c of chunks){
+      if(at+c.length>from&&at<to)out.set(c.subarray(Math.max(0,from-at),to-at),Math.max(0,at-from));
+      at+=c.length;
+    }
+    return out;
+  };
+  await read(4);
+  const offset=4+new DataView(joint(0,4).buffer).getUint32(0,true);
+  await read(offset);
+  if(size<offset)throw Error('Ukuran indeks Jabodetabek salah');
+  const meta=JSON.parse(new TextDecoder().decode(joint(4,offset)));
   const [w,h]=meta.grid;
-  if(raw.byteLength!==offset+2*w*h)throw Error('Ukuran indeks Jabodetabek salah');
-  meta.mask=new Uint8Array(raw,offset);
-  if(meta.planes)meta.mask=pairs(meta.mask);
+  meta.full=(async()=>{
+    await read(Infinity);
+    if(size!==offset+2*w*h)throw Error('Ukuran indeks Jabodetabek salah');
+    meta.mask=joint(offset,size);
+    chunks.length=0;
+    if(meta.planes)meta.mask=pairs(meta.mask);
+    return meta;
+  })();
+  // Whoever needs the grid hears about a failure.
+  meta.full.catch(()=>{});
+  const grades=restoreGrades(await profiles);
+  for(const tile of meta.tiles)tile.grades=grades[tile.id];
   return meta;
 }
 
