@@ -53,7 +53,7 @@ function vehicleLabels(wrap,transit,places) {
   release.onclick=stop;
   const compact=s=>s.replace(/ (Bank Syariah Indonesia|Bank Jakarta|Summarecon Mall|Headquarters|Indomaret|Mastercard|BCA|TUKU|VISA)$/,'');
   return (view,enabled,category)=>{
-    const w=size.w,h=size.h, {mode:focused,tracked}=transit.state;
+    const {w,h,hudScale}=size, {mode:focused,tracked}=transit.state;
     const flight=transit.trackedFlight?.();
     const candidates=[], placed=[];
     function offer(run,air){
@@ -66,9 +66,9 @@ function vehicleLabels(wrap,transit,places) {
       point.set(p.x,air?p.y+5+liftAt(p.x,p.z):p.y,p.z).applyMatrix4(view.previous);
       const x=Math.round((1+point.x)*w/2),y=Math.round((1-point.y)*h/2);
       if(Math.abs(point.z)>1 || x<12 || x>w-12 || y<92 || y>h-(w<=980?142:96))return;
-      const width=Math.min(w-16,302);
+      const width=Math.min(w-16,302*hudScale);
       const left=Math.max(8,Math.min(w-8-width,x-width/2));
-      if(air&&!following&&run.routeId==='air:cgk'&&left+width>w-360&&(!cgkBody.hidden||y<190))return;
+      if(air&&!following&&run.routeId==='air:cgk'&&left+width>w-360*hudScale&&(!cgkBody.hidden||y<190*hudScale))return;
       if(y<(focused?173:134) && (left<320 || left+width>w-180))return;
       candidates.push({run,x,y,left,width,air,following,score:following?-1:point.x**2+point.y**2});
     }
@@ -82,7 +82,7 @@ function vehicleLabels(wrap,transit,places) {
     }
     candidates.sort((a,b)=>a.score-b.score);
     for(const c of candidates) {
-      if(placed.some(p=>p.left<c.left+c.width+8 && c.left<p.left+p.width+8 && Math.abs(p.y-c.y)<72))continue;
+      if(placed.some(p=>p.left<c.left+c.width+8 && c.left<p.left+p.width+8 && Math.abs(p.y-c.y)<66*hudScale+6))continue;
       const {run:r,x,y,left,width,air,following}=c, i=placed.length;
       placed.push(c);
       if(!pool[i]) {
@@ -103,9 +103,10 @@ function vehicleLabels(wrap,transit,places) {
       if(slot>i)[pool[i],pool[slot]]=[pool[slot],pool[i]];
       const el=pool[i], [top,info,button]=el.children;
       el.hidden=false;
-      el.style.width=width+'px';
-      el.style.transform='translate('+left+'px,'+(y-66)+'px)';
-      el.style.setProperty('--pin',x-left+'px');
+      // Screen coordinates stay fixed while the card and its pin scale together.
+      el.style.width=width/hudScale+'px';
+      el.style.transform='translate('+left+'px,'+(y-66*hudScale)+'px) scale('+hudScale+')';
+      el.style.setProperty('--pin',(x-left)/hudScale-1+'px');
       if(el.run!==r || el.following!==following) {
         el.following=following;
         el.classList.toggle('following',following);
@@ -147,7 +148,7 @@ function vehicleLabels(wrap,transit,places) {
       release.firstElementChild.textContent=flight?flight.number:serviceName(tracked) || 'KA jarak jauh';
     }
     for(const [r,el] of places)el.hidden=placed.some(p=>Math.abs(p.left+p.width/2-r.left)<(p.width+r.width)/2+5 &&
-      r.top>p.y-71 && r.top<p.y+24);
+      r.top>p.y-66*hudScale-5 && r.top<p.y+23*hudScale+1);
   };
 }
 
@@ -172,11 +173,11 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
   let previous = null;
   function update(view, changed, enabled, events) {
     const category = filter.value;
-    const w = size.w, h = size.h;
+    const {w,h,hudScale}=size;
     const focused = transit.state.mode || transit.state.route;
     // The name of a stadium would hang in front of the show inside it.
     const shows = events ? [...events.active].filter(s=>s.kind==='laga'||s.kind==='konser') : [];
-    const key = [enabled,category,w,h,transit.state.revision,shows.map(s=>s.id)].join('/');
+    const key = [enabled,category,w,h,hudScale,transit.state.revision,shows.map(s=>s.id)].join('/');
     if (!changed && key === previous) return vehicles(view,enabled,category);
     previous = key;
     const candidates = [];
@@ -198,12 +199,13 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
         point.set(r.x,r.y * (r.stop ? 1 : view.scale)+liftAt(r.x,r.z),r.z).applyMatrix4(view.previous);
         if (Math.abs(point.z)>1 || Math.abs(point.x)>1 || Math.abs(point.y)>1) continue;
         const x = (point.x+1)*w/2, y = (1-point.y)*h/2;
-        r.width ??= Math.min(202,Math.ceil(measure.measureText(r.name).width)+30);
+        r.baseWidth ??= Math.min(202,Math.ceil(measure.measureText(r.name).width)+30);
+        r.width = r.baseWidth*hudScale;
         const half = r.width/2 + 5;
         if (x < half || x > w-half || y < 28 || y > h-15 ||
             (y < (focused ? 128 : 88) && (x-half < 315 || x+half > w-195)) ||
-            (y > h-(w<=980 ? 165 : 113) && Math.abs(x-w/2)<half+(w<=980 ? 205 : 395)) ||
-            (y > h-(w<=980 ? 295 : 205) && (x-half<180 || x+half>w-78))) continue;
+            (y > h-(w<=980 ? 165 : 113)*hudScale && Math.abs(x-w/2)<half+(w<=980 ? 205 : 395)*hudScale) ||
+            (y > h-(w<=980 ? 295 : 205)*hudScale && (x-half<180*hudScale || x+half>w-78*hudScale))) continue;
         r.left=x; r.top=y;
         r.score = r.rank*3 + point.x**2 + point.y**2;
         candidates.push(r);
@@ -213,7 +215,7 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
     const placed = [];
     const max = Math.min(36,Math.max(8,Math.floor(w*h/39000)));
     for (const r of candidates) {
-      if (placed.some(p=>Math.abs(p.left-r.left)<(p.width+r.width)/2+9 && Math.abs(p.top-r.top)<31)) continue;
+      if (placed.some(p=>Math.abs(p.left-r.left)<(p.width+r.width)/2+9 && Math.abs(p.top-r.top)<23*hudScale+8)) continue;
       placed.push(r);
       let el = shown.get(r);
       if (!el) {
@@ -230,7 +232,7 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
         shown.set(r,el);
         wrap.append(el);
       }
-      el.style.transform = 'translate(-50%,-100%) translate('+Math.round(r.left)+'px,'+Math.round(r.top)+'px)';
+      el.style.transform = 'translate(-50%,-100%) translate('+Math.round(r.left)+'px,'+Math.round(r.top)+'px) scale('+hudScale+')';
       if (placed.length >= max) break;
     }
     for (const [r,el] of shown) if (!placed.includes(r)) {

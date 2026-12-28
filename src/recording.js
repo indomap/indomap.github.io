@@ -54,6 +54,7 @@ export function labels(ctx,options){
     if(!pos)continue;
     ctx.save();
     ctx.translate(+pos[1],+pos[2]);
+    ctx.scale(view.hudScale,view.hudScale);
     ctx.font='600 '+font;
     ctx.shadowColor='#0005';
     ctx.shadowBlur=vehicle?8:4;

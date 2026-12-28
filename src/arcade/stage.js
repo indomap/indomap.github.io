@@ -121,7 +121,7 @@ export function createStage({world,explore,traffic,onEnd}){
     }
     analog.x=Math.abs(x)<.08?0:clamp(x*1.25,-1,1);
     analog.y=kind.stick==='fly'?(Math.abs(y)<.08?0:clamp(y*1.25,-1,1)):0;
-    knob.style.transform='translate('+analog.x*r.width*.3+'px,'+analog.y*r.height*.3+'px)';
+    knob.style.transform='translate('+analog.x*stick.offsetWidth*.3+'px,'+analog.y*stick.offsetHeight*.3+'px)';
   }
   stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag=e.pointerId;moved(e);};
   stick.onpointermove=e=>{if(e.pointerId===drag&&game)moved(e);};

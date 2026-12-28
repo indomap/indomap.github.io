@@ -2,10 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { frameSize, labels } from '../src/recording.js';
 import { createRecorder } from '../src/recorder.js';
+import { hudScale } from '../src/view-size.js';
 
 test('recorded labels keep the place dot, route, time, stop and speed independently',t=>{
-  const text=[],colors=[];
+  const text=[],colors=[],scales=[];
   const ctx={save(){},restore(){},translate(){},rotate(){},beginPath(){},roundRect(){},arc(){},
+    scale(x,y){scales.push([x,y]);},
     fill(){colors.push(this.fillStyle);},stroke(){},moveTo(){},lineTo(){},
     measureText:s=>({width:s.length*6}),fillText:s=>text.push(s)};
   const node=textContent=>({textContent});
@@ -23,6 +25,7 @@ test('recorded labels keep the place dot, route, time, stop and speed independen
   assert.ok(colors.includes('#3498db'));
   text.length=0;
   labels(ctx,{vehicles:true});
+  assert.deepEqual(scales,[[hudScale,hudScale],[hudScale,hudScale]]);
   assert.deepEqual(text.sort(),['TJ 8','Pasar Baru','07:41','Di Gambir','30 km/jam','Ikuti'].sort());
   assert.ok(colors.includes('#ef5372'));
 });

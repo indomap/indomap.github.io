@@ -290,7 +290,7 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
         return;
       }
       bubble.style.transform='translate(-50%,-100%) translate('+Math.round((p.x+1)*size.w/2)+'px,'+
-        Math.round((1-p.y)*size.h/2-8)+'px)';
+        Math.round((1-p.y)*size.h/2-8)+'px) scale(var(--hud-scale))';
     }
   };
 }

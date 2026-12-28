@@ -1866,6 +1866,7 @@ function drawMap(now) {
 const heliScreen=new THREE.Vector3();
 const heliButton=$('heliWatch'),heliTitle=heliButton.querySelector('span'),heliAction=heliButton.querySelector('strong');
 function helicopterLabel(active,height,lens){
+  const {hudScale}=size;
   const following=!!fly?.helicopter;
   if(!following&&(helicopter.ended||!showLabels||lens||fly||transit.state.tracked||transit.state.mode||height>3000)){
     if(!heliButton.hidden)heliButton.hidden=true;
@@ -1873,11 +1874,11 @@ function helicopterLabel(active,height,lens){
   }
   projectOn(heliScreen.copy(helicopter.position),active);
   const x=following?size.w/2:(1+heliScreen.x)*size.w/2;
-  const y=following?98:(1-heliScreen.y)*size.h/2-19-4*size.h/height;
+  const y=following?98:(1-heliScreen.y)*size.h/2-19*hudScale-4*size.h/height;
   const hidden=!following&&(Math.abs(heliScreen.z)>1||x<70||x>size.w-70||y<76||y>size.h-150);
   if(heliButton.hidden!==hidden)heliButton.hidden=hidden;
   if(hidden)return;
-  heliButton.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';
+  heliButton.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%) scale('+hudScale+')';
   const title=following?helicopter.phase:'Helikopter';
   if(heliTitle.textContent!==title)heliTitle.textContent=title;
   if(heliButton.classList.contains('following')!==following){

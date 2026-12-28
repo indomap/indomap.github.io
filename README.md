@@ -284,7 +284,7 @@ Pilih nama kawasan di kiri atas untuk menuju GBK, Senayan, SCBD, Dukuh Atas, Gro
 
 ## Ukuran tampilan
 
-Panel dan tulisan tetap berukuran sama di layar berapa pun zoom browser di komputer. `src/view-size.js` menghitung zoom itu, membaliknya, dan memberi ukuran jendela (`view.w`, `view.h`) pada kode lain. Pakai ukuran itu, bukan `innerWidth`, dan kalikan posisi pointer dengan `view.zoom`. Di CSS pakai `var(--vw)` dan `var(--dvh)`, bukan satuan `vw` dan `dvh`. Cubit zoom di ponsel tidak diubah.
+Panel dan tulisan tetap berukuran sama saat zoom browser di komputer berubah. Di desktop Windows, `src/view-size.js` juga mengimbangi skala tampilan sistem agar ukuran dalam piksel layar tetap sama seperti pada skala 100%. Antarmuka memakai skala 80% di desktop dan 100% di perangkat seluler atau layar dengan sisi pendek hingga 480 piksel CSS. Gunakan `view.w` dan `view.h` untuk ukuran jendela dan kalikan posisi pointer dengan `view.zoom`. Di CSS pakai `var(--vw)` dan `var(--dvh)`.
 
 ## Tujuan diorama
 

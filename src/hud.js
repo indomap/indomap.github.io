@@ -305,7 +305,8 @@ export function navigation(data, labels, controls, state, coordinates, go) {
   let last = '';
   const update=(camera, height) => {
     const {x,z} = controls.target, angle = controls.getAzimuthalAngle(), polar = controls.getPolarAngle();
-    const key = [state.events.revision,x,z,angle,polar,height,size.w,size.h,state.pointer,state.pointer && cursor.x,state.pointer && cursor.y].join();
+    const {hudScale}=size;
+    const key = [state.events.revision,x,z,angle,polar,height,size.w,size.h,hudScale,state.pointer,state.pointer && cursor.x,state.pointer && cursor.y].join();
     if (key === last) return;
     last = key;
     const width = height * size.w / size.h, depth = height / Math.max(.1, Math.cos(polar));
@@ -334,9 +335,9 @@ export function navigation(data, labels, controls, state, coordinates, go) {
       out.stroke();
     }
     $('needle').style.transform = 'rotate('+angle+'rad)';
-    const unit = height * 105 / size.h;
+    const unit = height * 105 * hudScale / size.h;
     const meters = [5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000].find(n => n >= unit * .66) || 200000;
-    $('bar').style.width = meters * size.h / height + 'px';
+    $('bar').style.width = meters * size.h / height / hudScale + 'px';
     $('metres').textContent = meters >= 1000 ? meters/1000+' km' : meters+' m';
     ray.setFromCamera(cursor, camera);
     const p = state.pointer && levelRay(ray.ray) || controls.target;
