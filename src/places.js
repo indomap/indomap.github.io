@@ -205,7 +205,8 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
         if (x < half || x > w-half || y < 28 || y > h-15 ||
             (y < (focused ? 128 : 88) && (x-half < 315 || x+half > w-195)) ||
             (y > h-(w<=980 ? 165 : 113)*hudScale && Math.abs(x-w/2)<half+(w<=980 ? 205 : 395)*hudScale) ||
-            (y > h-(w<=980 ? 295 : 205)*hudScale && (x-half<180*hudScale || x+half>w-78*hudScale))) continue;
+            (y > h-295*hudScale && x-half<78*hudScale) ||
+            (y > h-(w<=980 ? 295 : 205)*hudScale && x+half>w-190*hudScale)) continue;
         r.left=x; r.top=y;
         r.score = r.rank*3 + point.x**2 + point.y**2;
         candidates.push(r);

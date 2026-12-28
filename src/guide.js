@@ -28,8 +28,8 @@ export function createGuide(){
       box.style.cssText='left:'+left+'px;top:'+Math.max(12,r.top*z-h-16)+'px;--tip:'+(middle-left)+'px';
     }else{
       const middle=(r.top+r.height/2)*z,top=limit(middle-h/2,size.h-h);
-      box.dataset.side='right';
-      box.style.cssText='left:'+Math.max(12,r.left*z-w-18)+'px;top:'+top+'px;--tip:'+(middle-top)+'px';
+      box.dataset.side='left';
+      box.style.cssText='left:'+limit(r.right*z+18,size.w-w)+'px;top:'+top+'px;--tip:'+(middle-top)+'px';
     }
   }
   function show(i){
