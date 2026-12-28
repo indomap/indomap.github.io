@@ -32,13 +32,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dijawa.github.io/#situs","url":"https://dijawa.github.io/","name":"DIJAWA","alternateName":["Diorama Jawa","dijawa.github.io"],"inLanguage":"id"},{"@type":"WebApplication","@id":"https://dijawa.github.io/#aplikasi","url":"https://dijawa.github.io/","name":"DIJAWA — Diorama Interaktif Pulau Jawa","description":"Jelajahi Jakarta, Bogor, Depok, Tangerang, Bekasi, Bandung, dan Cirebon dalam peta 3D interaktif bergaya miniatur. Gratis di browser, dengan KRL, Whoosh, dan cuaca.","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Membutuhkan JavaScript dan WebGL 2","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"image":"https://dijawa.github.io/assets/preview.jpg","screenshot":"https://dijawa.github.io/assets/screens/bundaran-hi.jpg","isPartOf":{"@id":"https://dijawa.github.io/#situs"},"spatialCoverage":{"@type":"Place","name":"Jabodetabek, Indonesia"}}]}</script>
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installPrompt=e;dispatchEvent(new Event('installready'));});</script>
-<link rel="modulepreload" href="./app.js?v=a247214211">
-<link rel="modulepreload" href="./assets/modules/chunk-PFVJAKNZ.js">
+<link rel="modulepreload" href="./app.js?v=0a1c1d4d53">
+<link rel="modulepreload" href="./assets/modules/chunk-PVQAOY23.js">
 <link rel="modulepreload" href="./assets/modules/chunk-MYYWMVP7.js">
 <link rel="modulepreload" href="./assets/modules/chunk-MKVNDKNT.js">
 <link rel="modulepreload" href="./assets/modules/chunk-23AVLHC6.js">
 <link rel="modulepreload" href="./assets/modules/chunk-Q3BQ5YWC.js">
-<link rel="modulepreload" href="./assets/modules/chunk-DWYHNREE.js">
+<link rel="modulepreload" href="./assets/modules/chunk-UYPULEW3.js">
 <link rel="modulepreload" href="./assets/modules/chunk-RYXHESLS.js">
 <link rel="modulepreload" href="./assets/modules/chunk-URVQXJYB.js">
 <link rel="modulepreload" href="./assets/modules/chunk-DLOC4IHH.js">
@@ -236,12 +236,12 @@
   .sheet output{font-size:calc(15px * var(--type,1));font-weight:700;font-variant-numeric:tabular-nums}
   #stats{display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);font-size:calc(12px * var(--type,1));color:var(--muted)}
   #stats b,#stats #vehicleCount{display:block;font-size:calc(15px * var(--type,1));font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
-  #cameraTools{right:21px;display:grid;justify-items:center;padding:5px;border-radius:18px}
+  #cameraTools{left:21px;display:grid;justify-items:center;padding:5px;border-radius:18px}
   #cameraTools button{width:40px;height:38px;border-radius:13px}
   #cameraTools [aria-expanded=true]{background:var(--text);color:var(--lime)}
   :is(#plus,#minus,#left,#right){touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   #cameraTools i{width:23px;height:1px;background:var(--rule);margin:4px 0}
-  #mapbox{left:21px;--diameter:164px}
+  #mapbox{right:21px;--diameter:164px}
   .atlas{margin:auto;position:relative;width:var(--diameter);height:var(--diameter);padding:5px;border-radius:20px}
   #map{display:block;width:100%;height:100%;border-radius:15px;cursor:crosshair;touch-action:manipulation}
   .north{position:absolute;left:14px;top:12px;font:700 calc(12px * var(--type,1))/1 system-ui;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
@@ -359,9 +359,9 @@
     text-align:center;font-size:calc(14px * var(--type,1));line-height:1.5}
   #retry{margin:16px auto 0;padding:0 18px;height:42px;background:var(--lime);color:var(--deep);font-weight:700}
   @media(max-width:1240px){
-    #mapbox{--diameter:132px;left:14px}
-    #cameraTools{right:14px}
-    #ui{left:calc(50% + 40px)}
+    #mapbox{--diameter:132px;right:14px}
+    #cameraTools{left:14px}
+    #ui{left:calc(50% - 40px)}
     .timeline{width:112px}
     #body button{min-width:46px;padding:0 4px}
     #body{padding-left:8px;margin-left:0}
@@ -389,14 +389,14 @@
     :root{--bottom:max(12px,env(safe-area-inset-bottom))}
     header{left:12px;top:12px;gap:9px}header div{padding-left:8px;font-size:calc(10px * var(--type,1));max-width:calc(100*var(--vw) - 212px)}
     h1{font-size:min(calc(4.6*var(--vw)),20px)}#scale{right:12px;top:10px}#attr{top:54px;right:11px}
-    #mapbox{--diameter:102px;left:12px}
+    #mapbox{--diameter:102px;right:12px}
     #mapToggle{right:7px;bottom:7px}
-    #cameraTools{right:12px;padding:3px;border-radius:14px}
+    #cameraTools{left:12px;padding:3px;border-radius:14px}
     #cameraTools button{height:30px;width:32px;border-radius:10px}
     #cameraTools button svg{width:16px;height:16px}
     #cameraTools i{width:18px;margin:2px 0}
     #cameraTools button:focus-visible{outline-offset:-2px}
-    #mapbox.expanded{left:50%;transform:translateX(-50%)}
+    #mapbox.expanded{right:auto;left:50%;transform:translateX(-50%)}
   }
   @media(max-width:680px){
     #cameraTools,#mapbox{bottom:calc(var(--bottom) + var(--dock-space,194px))}
@@ -412,7 +412,7 @@
     #body button{font-size:calc(10.5px * var(--type,1))}#collapse{top:12px}#ui.min #collapse{top:10px}
   }
   @media(max-height:530px){
-    #mapbox.expanded{bottom:50%;left:50%;transform:translate(-50%,50%);z-index:5;--diameter:min(240px,calc(100*var(--dvh)) - 80px)}
+    #mapbox.expanded{bottom:50%;right:auto;left:50%;transform:translate(-50%,50%);z-index:5;--diameter:min(240px,calc(100*var(--dvh)) - 80px)}
     #mapbox.expanded~#ui{visibility:hidden}
     .sheet{max-height:calc(100*var(--dvh) - 123px)}
   }
@@ -428,7 +428,7 @@
     #cameraTools{display:flex}#cameraTools i{width:1px;height:20px}
   }
   #explorePanel,#ride,#pilot,#windscreen{position:fixed;z-index:5;font:600 calc(13px * var(--type,1)) "Segoe UI",system-ui,sans-serif}
-  #explorePanel{right:80px;bottom:calc(var(--bottom) + 80px);width:364px;max-height:calc(100*var(--dvh) - 180px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  #explorePanel{left:80px;bottom:calc(var(--bottom) + 80px);width:364px;max-height:calc(100*var(--dvh) - 180px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
     color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:16px 18px 18px;box-shadow:var(--panel-shadow)}
   #explorePanel>strong{font-size:calc(18px * var(--type,1));line-height:34px;letter-spacing:-.015em}
   #closeExplore{float:right;width:34px;height:34px;border-radius:10px;margin-right:-6px;color:var(--muted)}
@@ -647,7 +647,7 @@
   .tries .cold b{background:#c23a1c;color:#fff}.tries .mild b{background:#d9711a;color:#fff}.tries .warm b{background:#c79a00;color:#fff}.tries .hit b{background:#3f8f3a;color:#fff}
   .mystery.large+.tries{grid-column:1/-1;grid-template-columns:1fr 1fr}
   @media(min-width:900px){
-    body:is([data-game=rute],[data-game=harian]) #gameBar{left:18px;transform:none;width:392px;max-height:calc(100*var(--dvh) - 128px)}
+    body:is([data-game=rute],[data-game=harian]) #gameBar{left:auto;right:18px;transform:none;width:392px;max-height:calc(100*var(--dvh) - 128px)}
     body:is([data-game=rute],[data-game=harian]) #mapbox{visibility:hidden}
     body[data-game=harian] #gameExtra .mystery{grid-column:1/-1;max-height:calc(27*var(--dvh));object-fit:cover}body[data-game=harian] #gameExtra .mystery.large{max-height:none}body[data-game=harian] .tries{grid-column:1/-1;grid-template-columns:1fr 1fr}
   }
@@ -838,7 +838,7 @@
     background:var(--panel);color:var(--text);border:1px solid var(--edge);box-shadow:var(--panel-shadow);font:500 calc(14px * var(--type,1))/1.45 "Segoe UI",system-ui,sans-serif;animation:rise .3s cubic-bezier(.2,.8,.3,1)}
   #guide:not([data-side=""]){margin-left:0}
   #guide:after{content:"";position:absolute;width:14px;height:14px;background:var(--panel);transform:rotate(45deg);border-radius:3px;display:none}
-  #guide[data-side=right]:after{display:block;right:-7px;top:calc(var(--tip) - 7px)}
+  #guide[data-side=left]:after{display:block;left:-7px;top:calc(var(--tip) - 7px)}
   #guide[data-side=below]:after{display:block;bottom:-7px;left:calc(var(--tip) - 7px)}
   #guide strong{font-size:calc(17px * var(--type,1));font-weight:750;letter-spacing:-.01em}
   #guide p{margin:4px 0 0;color:var(--muted)}
@@ -883,7 +883,7 @@
     .sheet{max-height:calc(100*var(--dvh) - var(--dock-space,194px) - 32px)}
   }
   @media(max-height:530px){#explorePanel{bottom:var(--bottom);max-height:calc(100*var(--dvh) - 60px)}}
-  @media(max-width:680px){#explorePanel{right:12px;bottom:var(--bottom);width:calc(100*var(--vw) - 24px);max-height:calc(100*var(--dvh) - 110px)}}
+  @media(max-width:680px){#explorePanel{left:12px;bottom:var(--bottom);width:calc(100*var(--vw) - 24px);max-height:calc(100*var(--dvh) - 110px)}}
   #cgkPanel{position:fixed;z-index:4;right:20px;top:78px;width:min(336px,calc(100*var(--vw) - 32px));color:var(--text);
     font:500 calc(13px * var(--type,1))/1.4 "Segoe UI",system-ui,sans-serif;pointer-events:none}
   #cgkPanel button,#cgkBody{pointer-events:auto}
@@ -1658,7 +1658,7 @@
   const retry = document.getElementById('retry');
   retry.addEventListener('click', () => location.reload());
   try {
-    const app = await import('./app.js?v=a247214211');
+    const app = await import('./app.js?v=0a1c1d4d53');
     await app.ready;
     document.body.dataset.enter = '';
     document.body.removeAttribute('data-start');
