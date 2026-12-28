@@ -769,7 +769,7 @@ export function treeMaterial(atlas) {
       diffuseColor.rgb *= tint*(.82+.30*leafNoise)*(.72+.34*height)*mix(1.,.7,uWet);
     `,
     // Thin leaves let some sun through, so the far side of a crown is not black.
-    emissive: 'if (leafU >= 0.) totalEmissiveRadiance += diffuseColor.rgb*uSunCol*uSunAmt*vec3(.24,.27,.10)*uFine*(1.-uNight);'
+    emissive: 'if (leafU >= 0.) totalEmissiveRadiance += diffuseColor.rgb*uSunCol*uSunAmt*vec3(.13,.16,.05)*uFine*(1.-uNight);'
   });
   const patchTree = m.onBeforeCompile;
   m.onBeforeCompile = s => {
@@ -777,6 +777,8 @@ export function treeMaterial(atlas) {
     s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>',
       'if (leafU >= 0.) diffuseColor *= texture2D(map,vMapUv);')
       .replace('#include <normal_fragment_maps>', 'normal = normalize(vNormal);')
+      // Crowns shade each other. The mirrored sky knows nothing of that and would fill the gaps.
+      .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= 1.-.3*uFine*(1.-uNight);')
       .replace('#include <alphatest_fragment>', 'if (diffuseColor.a < .46-clamp(fwidth(leafU)*51.2,0.,.14)) discard;\nif (leafU >= 0. && uBare > 0. && distance(vWPos,eye()) < uBare*(.8+.4*leafNoise)) discard;');
   };
   return m;
@@ -930,8 +932,8 @@ void main(){
   float l = dot(col, vec3(.2126, .7152, .0722));
   col *= mix(vec3(1.045, 1.0, .935), vec3(.88, .9, .96), uNight);
   col = max(mix(vec3(l), col, mix(1.0, mix(1.26, 1.09, uNight), uAmt)), 0.0);
-  // AgX alone looks flat without the blur: a little more light and contrast.
-  col = mix(col, 1.12 * col * mix(.86, 1.10, smoothstep(.0, .45, l)), uReal * (1.0 - uNight));
+  // White roofs keep their detail in the realistic view by day.
+  col *= 1.0 - .16 * uReal * (1.0 - uNight);
   float grain = fract(52.9829 * fract(dot(gl_FragCoord.xy, vec2(.06711, .005837)))) - .5;
   gl_FragColor = vec4(col * (1.0 + grain * mix(.03, .012, uReal)), 1.0);
   #include <tonemapping_fragment>
