@@ -1,0 +1,18 @@
+{
+  "southeastsulawesi": {
+    "maligeButon": {
+      "id": "Tiap tingkat istana lebih sempit dari tingkat di bawahnya. Susunan atap memperjelas siluet rumah panggung ini. Lihat dari sisi pendek bangunan untuk menghitung empat lantai di atas tiang. Dari sisi lebar, jendela tampak berbaris mengikuti panjang masing-masing lantai hingga ke tepi atap.",
+      "en": "Each storey is narrower than the one below. Projecting roofs accentuate the stepped silhouette of this timber palace. From the narrow end, count the four storeys above the posts. Rows of windows run along each floor.",
+      "sources": [
+        "https://www.openstreetmap.org/way/189989783"
+      ]
+    },
+    "masjidKeratonButon": {
+      "id": "Tiga susun atap menaungi ruang utama. Dari sini, geser kamera ke utara menuju Keraton Malige. Sebelum meninggalkan halaman, perhatikan bentuk atap dari atas. Tiga bidang persegi yang semakin kecil mengarah ke satu titik di tengah, tempat berdirinya hiasan kecil berwarna emas.",
+      "en": "Three roof tiers cover the prayer hall. Pan north from here to find Malige Palace. Before leaving, look down at the three concentric squares of the roof and the small gold finial at the centre.",
+      "sources": [
+        "https://www.openstreetmap.org/node/3075955733"
+      ]
+    }
+  }
+}

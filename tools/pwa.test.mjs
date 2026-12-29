@@ -8,7 +8,7 @@ import vm from 'node:vm';
 import { webcrypto } from 'node:crypto';
 import { isApple, loadedFiles } from '../src/pwa.js';
 import { decodeView } from '../src/share.js';
-import { stamps } from './version-app.mjs';
+import { stamps, manifest } from './version-app.mjs';
 
 const root=new URL('../',import.meta.url),site='https://indomap.github.io/';
 const read=file=>readFileSync(new URL(file,root),'utf8');
@@ -195,6 +195,13 @@ test('a half published release is not installed',async()=>{
   await assert.rejects(sw.run('install'));
 });
 
+test('cache manifests keep identical filenames in different folders separate',()=>{
+  const entries={'regions/a/map/tiles/1.bin.gz':'abc','regions/b/map/tiles/1.bin.gz':'def'};
+  const {folders}=manifest('v1',entries);
+  assert.equal(folders['regions/a/map/tiles/']['1.bin.gz'],'abc');
+  assert.equal(folders['regions/b/map/tiles/']['1.bin.gz'],'def');
+});
+
 test('an upgrade keeps identical bytes inside a changed region and downloads the changed tile once',async()=>{
   const a='data/metro-cirebon.bin.gz',b=mapPath('assets/metro/metro-cb13134-8501.bin.gz');
   const city='city-'+b.split('/')[2];
@@ -204,7 +211,7 @@ test('an upgrade keeps identical bytes inside a changed region and downloads the
   const {maps,files}=stamps({read:path=>changed[path]??snapshot(path)});
   let requests=0;
   const next=worker(url=>{
-    if(url.startsWith(site+'assets/versions/'))return Response.json({version:maps[city],entries:files[city]});
+    if(url.startsWith(site+'assets/versions/'))return Response.json(manifest(maps[city],files[city]));
     requests++;
     return new Response('new');
   },{stores:old.stores,source:release(changed)});

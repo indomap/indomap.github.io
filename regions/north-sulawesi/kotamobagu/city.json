@@ -1,0 +1,7 @@
+{
+  "name": "Kota Kotamobagu",
+  "adm2": "Kota Kotamobagu",
+  "coverage": ["northsulawesi"],
+  "places": {"slAreaKotaKotamobagu": ["Kota Kotamobagu", 124.30643, 0.71181, 16000]},
+  "menu": [["slAreaKotaKotamobagu", "Kota Kotamobagu"]]
+}

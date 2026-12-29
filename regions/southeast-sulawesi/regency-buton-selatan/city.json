@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Buton Selatan",
+  "adm2": "Buton Selatan",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaButonSelatan": ["Kab. Buton Selatan", 122.70359, -5.59561, 65000]},
+  "menu": [["slAreaButonSelatan", "Kab. Buton Selatan"]]
+}

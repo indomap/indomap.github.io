@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Poso",
+  "adm2": "Poso",
+  "coverage": ["centralsulawesi"],
+  "places": {"slDanauPoso": ["Danau Poso", 120.6, -1.9, 42000], "slPoso": ["Poso", 120.752, -1.395, 3500]},
+  "menu": [["slDanauPoso", "Danau Poso"], ["slPoso", "Poso"]]
+}

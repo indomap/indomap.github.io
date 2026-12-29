@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kolaka",
+  "adm2": "Kolaka",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaKolaka": ["Kab. Kolaka", 121.68953, -4.09885, 65000]},
+  "menu": [["slAreaKolaka", "Kab. Kolaka"]]
+}

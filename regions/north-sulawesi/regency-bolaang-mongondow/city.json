@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bolaang Mongondow",
+  "adm2": "Bolaang Mongondow",
+  "coverage": ["northsulawesi"],
+  "places": {"slAreaBolaangMongondow": ["Kab. Bolaang Mongondow", 123.98764, 0.7212, 65000]},
+  "menu": [["slAreaBolaangMongondow", "Kab. Bolaang Mongondow"]]
+}

@@ -10,6 +10,10 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 |:---:|:---:|:---:|
 | ![Teka-teki berburu ikon dengan Monas di layar](docs/icon-hunt.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/place-objects.jpg) | ![Bundaran HI pada malam hari](docs/night.jpg) |
 
+Enam provinsi di Sulawesi bisa dibuka dari **Tentang**. Menu tempat mencakup 81 kabupaten/kota, dari Kepulauan Talaud sampai Kepulauan Selayar. Coba **Pulau Bunaken**, **Danau Poso**, **Gunung Latimojong** atau **Pulau Wangi-Wangi**. Kisi elevasi 256 m dilengkapi 14 area beresolusi 32 m.
+
+Koleksi **Sulawesi** berisi 20 miniatur dengan cerita dan petunjuk dalam bahasa Indonesia dan Inggris. Coba **Benteng Rotterdam**, **Masjid 99 Kubah**, **Tongkonan Kalimbuang**, **Benteng Otanaha**, atau **Keraton Malige**. Beberapa kompleks dipadatkan agar seluruh kawasan terlihat dari satu sudut kamera.
+
 Lima provinsi di Kalimantan bisa dibuka dari **Tentang**. Pilih ibu kota provinsi, jelajahi 56 kabupaten/kota, atau cari **IKN Nusantara**, **Bukit Raya**, **Gunung Halau Halau**, **Danau Sentarum**, **Pulau Derawan**, dan **Pulau Sebatik**. Kisi elevasi 256 m dilengkapi 12 area beresolusi 32 m. Garis pantai pulau kecil di Kepulauan Derawan dilengkapi dari ESA WorldCover 2021.
 
 Koleksi Kalimantan memuat 20 miniatur di lima provinsi. Cari **Tugu Khatulistiwa**, **Bundaran Besar Palangka Raya**, **Pasar Terapung Lok Baintan**, **Istana Garuda** atau **Baloy Tidung** lewat menu tempat. Bentuk dan ukuran model disederhanakan untuk tampilan diorama.
@@ -185,6 +189,26 @@ Contoh tampilan Monas adalah `#view=-6.1754,106.8272,0,870,20,48&time=1200&weath
 
 - Tempat atau pilihan menu baru: tambahkan ke `places` dan `menu` di `city.json` kota itu.
 - Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/area/`: `plans` dan `rows`. Untuk tampilan lintas kota, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `regions/east-java/models-surabaya.js`).
+
+### Membuat ulang data Sulawesi
+
+Gunakan dependensi dan sumber batas wilayah seperti pada bagian Sumatera. Simpan [ekstrak Sulawesi Geofabrik](https://download.geofabrik.de/asia/indonesia/sulawesi.html) di `raw/sulawesi.osm.pbf`. Siapkan ESA WorldCover, Copernicus GLO-90 dan GLO-30 untuk area detail. Mulai dengan direktori `raw/sulawesi/` kosong. Di PowerShell gunakan `$env:MAP_EXTRACT="sulawesi"` dan hapus variabel setelah selesai.
+
+```sh
+export MAP_EXTRACT=sulawesi
+node tools/build-regions.mjs
+python tools/extract_sumatra.py
+python tools/build_sumatra.py partition tiles overview
+python tools/sumatra_lakes.py
+python tools/sumatra_places.py
+python tools/sumatra_infrastructure.py
+python tools/build_java.py
+python tools/build_relief.py --island northsulawesi gorontalo centralsulawesi westsulawesi southsulawesi southeastsulawesi
+python tools/build_relief.py slKlabat slLokon slSoputan slAwu slKarangetang slBiawu slTompotika slLindu slGandangDewata slToraja slLatimojong slBawakaraeng slMekongga slBantimurung
+python tools/build_cover.py --worldcover-only northsulawesi gorontalo centralsulawesi westsulawesi southsulawesi southeastsulawesi
+unset MAP_EXTRACT
+npm test
+```
 
 ### Membuat ulang data Kalimantan
 

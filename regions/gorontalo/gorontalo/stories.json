@@ -1,0 +1,26 @@
+{
+  "gorontalo": {
+    "otanaha": {
+      "id": "Tiga benteng di kompleks ini bernama Otanaha, Otahiya, dan Ulupahu. Modelnya merapatkan jarak antarbenteng agar ketiganya terlihat sekaligus. Perhatikan celah pada masing-masing dinding batu. Dari arah danau, celah tersebut tampak seperti pintu yang terpotong dari lingkaran, dengan kedua ujung dinding mengapit jalan masuk.",
+      "en": "The three forts are Otanaha, Otahiya and Ulupahu. The miniature brings them closer together so all three fit in one view. Look for a gap in each stone enclosure. The two ends of the wall form a narrow entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/node/4234962261",
+        "https://bahasa-dev.kemendikdasmen.go.id/resource/doc/files/Arsitektur_Benteng_dan_Rumah-Kasdar-November.pdf#page=18"
+      ]
+    },
+    "dulohupa": {
+      "id": "Dua tangga menuju serambi rumah panggung. Jika dilihat dari samping, barisan tiang di bawah lantai tampak jelas. Coba berdiri di antara kaki tangga dan lihat ke arah jendela. Kedua jalur naik itu bertemu di depan deret jendela yang membentang sepanjang sisi lebar rumah.",
+      "en": "Twin stairways lead up to the veranda. A side view reveals the rows of posts under the floor. Stand between the stairways and look up at the line of windows stretching across the long facade.",
+      "sources": [
+        "https://www.openstreetmap.org/way/382601715"
+      ]
+    },
+    "baiturrahimGorontalo": {
+      "id": "Tangga lebar mengantar pengunjung ke serambi. Dua menara membingkai kubah utama saat dilihat dari depan. Geser kamera ke samping untuk melihat kedalaman ruang salat di belakang deret tiang. Dari atas tampak dua kubah kecil di ujung atap yang berseberangan dengan menara.",
+      "en": "Wide stairs rise to a colonnade. Two minarets frame the main dome when seen from the front. Turn sideways to see how far the hall extends behind its columns. Two smaller domes sit opposite the minarets.",
+      "sources": [
+        "https://www.openstreetmap.org/way/298119410"
+      ]
+    }
+  }
+}

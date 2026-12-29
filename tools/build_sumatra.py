@@ -205,6 +205,17 @@ def derawan_islands():
                 yield polygon
 
 
+def waterfront(land, region):
+    if region != "southsulawesi":
+        return land
+    # The administrative coast predates the mosque and the adjacent park.
+    # Include the perimeter paths after simplifying the mainland.
+    path = Path("regions/south-sulawesi/makassar/waterfront.geojson")
+    plots = json.loads(path.read_bytes())["features"]
+    apron = sh.union_all([meters(sh.geometry.shape(f["geometry"])) for f in plots])
+    return land.union(apron.buffer(18).simplify(3))
+
+
 def overviews():
     from build_region import grid_of
     from city_layers import features
@@ -233,7 +244,7 @@ def overviews():
         print(k, len(entries), frame.bounds)
         metro.OUT = Path("assets/metro-" + k)
         metro.overview(
-            {"areas": areas, "land": metro.rings(land.simplify(30)), "tiles": entries},
+            {"areas": areas, "land": metro.rings(waterfront(land.simplify(30), k)), "tiles": entries},
             grid_of(frame, view["cell"]),
             "metro-" + k,
         )

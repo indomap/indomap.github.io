@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bombana",
+  "adm2": "Bombana",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaBombana": ["Kab. Bombana", 121.75901, -4.63271, 65000]},
+  "menu": [["slAreaBombana", "Kab. Bombana"]]
+}

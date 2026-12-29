@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Soppeng",
+  "adm2": "Soppeng",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaSoppeng": ["Kab. Soppeng", 119.91887, -4.31862, 65000]},
+  "menu": [["slAreaSoppeng", "Kab. Soppeng"]]
+}

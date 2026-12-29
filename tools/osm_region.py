@@ -6,6 +6,8 @@ from pathlib import Path
 EXTRACT = os.environ.get("MAP_EXTRACT", "sumatra")
 if EXTRACT == "kalimantan":
     IDS = ["westkalimantan", "centralkalimantan", "southkalimantan", "eastkalimantan", "northkalimantan"]
+elif EXTRACT == "sulawesi":
+    IDS = ["northsulawesi", "gorontalo", "centralsulawesi", "westsulawesi", "southsulawesi", "southeastsulawesi"]
 elif EXTRACT == "sumatra":
     IDS = [
         "aceh",

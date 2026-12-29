@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mamuju Tengah",
+  "adm2": "Mamuju Tengah",
+  "coverage": ["westsulawesi"],
+  "places": {"slAreaMamujuTengah": ["Kab. Mamuju Tengah", 119.54055, -2.02161, 65000]},
+  "menu": [["slAreaMamujuTengah", "Kab. Mamuju Tengah"]]
+}

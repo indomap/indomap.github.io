@@ -1,9 +1,9 @@
 {
   "id": "jawa",
-  "name": "Sumatera, Kalimantan, Jawa, Madura, Bali, dan Nusa Tenggara",
-  "menu": "Sumatera, Kalimantan, Jawa, Madura, Bali, dan Nusa Tenggara",
-  "view": {"x": 360000, "z": -398000, "height": 2040000, "width": 3640000, "elevation": 80},
-  "upright": {"x": 360000, "z": -398000, "height": 3640000, "width": 2040000, "bearing": 90, "elevation": 86},
-  "map": {"width": 3860000, "x": 360000, "z": -398000},
+  "name": "Sumatera, Kalimantan, Sulawesi, Jawa, Madura, Bali, dan Nusa Tenggara",
+  "menu": "Sumatera, Kalimantan, Sulawesi, Jawa, Madura, Bali, dan Nusa Tenggara",
+  "view": {"x": 460000, "z": -398000, "height": 2170000, "width": 3860000, "elevation": 80},
+  "upright": {"x": 460000, "z": -398000, "height": 3860000, "width": 2170000, "bearing": 90, "elevation": 86},
+  "map": {"width": 4050000, "x": 460000, "z": -398000},
   "order": 1
 }

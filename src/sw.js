@@ -35,17 +35,20 @@ async function carry(name){
   const source=await caches.open(name),keys=await source.keys();
   if(!keys.length)return;
   const response=await fetch(home+'assets/versions/'+region+'.json?v='+MAPS[region],{cache:'reload'});
-  const {version,entries}=await response.json();
+  const {version,folders,entries}=await response.json();
   if(version!==MAPS[region])return;
   const target=await caches.open(region==='shared'?FILES:tilesOf(region));
   for(const request of keys){
     const url=request.url,path=url.split('?')[0].slice(url.startsWith(home)?home.length:base.length);
-    if(!entries[path])continue;
+    // An unchanged region can still have a flat manifest from an older release.
+    const start=path.lastIndexOf('/')+1;
+    const expected=folders?.[path.slice(0,start)]?.[path.slice(start)]??entries?.[path];
+    if(!expected)continue;
     const old=await source.match(request);
     if(!old)continue;
     const hash=await crypto.subtle.digest('SHA-256',await old.clone().arrayBuffer());
     const id=Array.from(new Uint8Array(hash,0,5),v=>v.toString(16).padStart(2,'0')).join('');
-    if(entries[path]===id)await target.put(request,old);
+    if(expected===id)await target.put(request,old);
   }
 }
 

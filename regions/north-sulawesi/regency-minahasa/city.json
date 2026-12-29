@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Minahasa",
+  "adm2": "Minahasa",
+  "coverage": ["northsulawesi"],
+  "places": {
+    "slGunungLokon": ["Gunung Lokon", 124.7961, 1.3568, 9500],
+    "slDanauTondano": ["Danau Tondano", 124.902, 1.228, 42000],
+    "slAreaMinahasa": ["Kab. Minahasa", 124.82257, 1.24126, 65000]
+  },
+  "menu": [["slGunungLokon", "Gunung Lokon"], ["slDanauTondano", "Danau Tondano"], ["slAreaMinahasa", "Kab. Minahasa"]]
+}

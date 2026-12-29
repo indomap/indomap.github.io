@@ -1,0 +1,7 @@
+{
+  "name": "Kota Kendari",
+  "adm2": "Kota Kendari",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slKendari": ["Kendari", 122.517, -3.99, 3500]},
+  "menu": [["slKendari", "Kendari"]]
+}

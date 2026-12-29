@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Minahasa Tenggara",
+  "adm2": "Minahasa Tenggara",
+  "coverage": ["northsulawesi"],
+  "places": {
+    "slGunungSoputan": ["Gunung Soputan", 124.737, 1.108, 9500],
+    "slAreaMinahasaTenggara": ["Kab. Minahasa Tenggara", 124.72882, 0.98161, 65000]
+  },
+  "menu": [["slGunungSoputan", "Gunung Soputan"], ["slAreaMinahasaTenggara", "Kab. Minahasa Tenggara"]]
+}

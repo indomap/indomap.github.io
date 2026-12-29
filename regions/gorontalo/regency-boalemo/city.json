@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Boalemo",
+  "adm2": "Boalemo",
+  "coverage": ["gorontalo"],
+  "places": {
+    "slHuiduBiawu": ["Huidu Biawu", 122.1154, 0.9034, 3500],
+    "slAreaBoalemo": ["Kab. Boalemo", 122.33198, 0.69777, 65000]
+  },
+  "menu": [["slHuiduBiawu", "Huidu Biawu"], ["slAreaBoalemo", "Kab. Boalemo"]]
+}

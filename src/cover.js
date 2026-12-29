@@ -9,7 +9,7 @@ export const KIND={rice:1,field:2,forest:3,garden:4,tea:5,pond:6,salt:7,mangrove
 // Separate the northern rows to keep each published directory below 3,000 files.
 export function coverPath(name){
   const [x,y]=name.split('_').map(Number);
-  return (y<6?'':x>=17?'northeast/':'north/')+name+'.bin.gz';
+  return (y<6?'':x>=83?'east/':x>=17?'northeast/':'north/')+name+'.bin.gz';
 }
 export const CELL=32, SIDE=512, SQUARE=CELL*SIDE;
 const AROUND=3, ACROSS=AROUND*SIDE;

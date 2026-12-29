@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Morowali",
+  "adm2": "Morowali",
+  "coverage": ["centralsulawesi"],
+  "places": {"slAreaMorowali": ["Kab. Morowali", 121.88265, -2.71287, 65000]},
+  "menu": [["slAreaMorowali", "Kab. Morowali"]]
+}

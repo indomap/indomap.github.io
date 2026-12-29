@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Donggala",
+  "adm2": "Donggala",
+  "coverage": ["centralsulawesi"],
+  "places": {"slAreaDonggala": ["Kab. Donggala", 119.68603, -0.04876, 65000]},
+  "menu": [["slAreaDonggala", "Kab. Donggala"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sidenreng Rappang",
+  "adm2": "Sidenreng Rappang",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaSidenrengRappang": ["Kab. Sidenreng Rappang", 120.04506, -3.80874, 65000]},
+  "menu": [["slAreaSidenrengRappang", "Kab. Sidenreng Rappang"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bone",
+  "adm2": "Bone",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaBone": ["Kab. Bone", 120.09256, -4.68229, 65000]},
+  "menu": [["slAreaBone", "Kab. Bone"]]
+}

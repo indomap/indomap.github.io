@@ -1,0 +1,7 @@
+{
+  "name": "Kota Palopo",
+  "adm2": "Kota Palopo",
+  "coverage": ["southsulawesi"],
+  "places": {"slPalopo": ["Palopo", 120.197, -2.996, 3500]},
+  "menu": [["slPalopo", "Palopo"]]
+}

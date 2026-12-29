@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Konawe",
+  "adm2": "Konawe",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaKonawe": ["Kab. Konawe", 122.01618, -3.75972, 65000]},
+  "menu": [["slAreaKonawe", "Kab. Konawe"]]
+}

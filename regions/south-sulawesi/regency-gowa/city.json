@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Gowa",
+  "adm2": "Gowa",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaGowa": ["Kab. Gowa", 119.7677, -5.33, 65000]},
+  "menu": [["slAreaGowa", "Kab. Gowa"]]
+}

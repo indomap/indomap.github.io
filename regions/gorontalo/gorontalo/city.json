@@ -1,0 +1,7 @@
+{
+  "name": "Kota Gorontalo",
+  "adm2": "Kota Gorontalo",
+  "coverage": ["gorontalo"],
+  "places": {"slGorontalo": ["Gorontalo", 123.059, 0.541, 3500], "slBentengOtanaha": ["Kawasan Otanaha", 123.00835, 0.548601, 3500]},
+  "menu": [["slGorontalo", "Gorontalo"], ["slBentengOtanaha", "Kawasan Otanaha"]]
+}

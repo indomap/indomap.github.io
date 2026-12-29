@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Parigi Moutong",
+  "adm2": "Parigi Moutong",
+  "coverage": ["centralsulawesi"],
+  "places": {"slAreaParigiMoutong": ["Kab. Parigi Moutong", 119.96094, -0.24181, 65000]},
+  "menu": [["slAreaParigiMoutong", "Kab. Parigi Moutong"]]
+}

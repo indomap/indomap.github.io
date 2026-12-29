@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Takalar",
+  "adm2": "Takalar",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaTakalar": ["Kab. Takalar", 119.53612, -5.41062, 65000]},
+  "menu": [["slAreaTakalar", "Kab. Takalar"]]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Polewali Mandar",
+  "adm2": "Polewali Mandar",
+  "coverage": ["westsulawesi"],
+  "places": {
+    "slPolewali": ["Polewali", 119.34, -3.409, 3500],
+    "slAreaPolewaliMandar": ["Kab. Polewali Mandar", 119.15521, -3.30441, 65000]
+  },
+  "menu": [["slPolewali", "Polewali"], ["slAreaPolewaliMandar", "Kab. Polewali Mandar"]]
+}

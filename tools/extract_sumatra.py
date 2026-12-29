@@ -41,6 +41,12 @@ class Extract(osmium.SimpleHandler):
 
     def way(self, way):
         tags = way.tags
+        # Many markets are mapped as a building or a plot without a separate POI.
+        if tags.get("amenity") == "marketplace":
+            points = [(p.lon, p.lat) for p in way.nodes if p.location.valid()]
+            if points:
+                lon, lat = (sum(axis) / len(axis) for axis in zip(*points))
+                self.nodes.append([lon, lat, "marketplace", tags.get("name", "")])
         height = 0
         if "building" in tags and way.is_closed():
             kind = 9

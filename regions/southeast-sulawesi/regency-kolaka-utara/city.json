@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kolaka Utara",
+  "adm2": "Kolaka Utara",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaKolakaUtara": ["Kab. Kolaka Utara", 121.08787, -3.26419, 65000]},
+  "menu": [["slAreaKolakaUtara", "Kab. Kolaka Utara"]]
+}

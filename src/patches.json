@@ -51,5 +51,19 @@
 "klTikung":{"at": [974065, 945490], "size": 20},
 "klApadRunan":{"at": [968519, 1064615], "size": 22},
 "klTangkiling":{"at": [765332, 463504], "size": 12},
-"klBatuDaya":{"at": [386748, 571440], "size": 14}
+"klBatuDaya":{"at": [386748, 571440], "size": 14},
+"slKlabat":{"at": [2013810, 843887], "size": 18},
+"slLokon":{"at": [1990435, 833249], "size": 18},
+"slSoputan":{"at": [1981249, 805746], "size": 16},
+"slAwu":{"at": [2059810, 1090955], "size": 16},
+"slKarangetang":{"at": [2055400, 990680], "size": 14},
+"slBiawu":{"at": [1691109, 783130], "size": 18},
+"slTompotika":{"at": [1800210, 607570], "size": 20},
+"slLindu":{"at": [1465513, 536360], "size": 22},
+"slGandangDewata":{"at": [1388164, 380167], "size": 24},
+"slToraja":{"at": [1443711, 348000], "size": 24},
+"slLatimojong":{"at": [1459675, 309103], "size": 28},
+"slBawakaraeng":{"at": [1450794, 95494], "size": 22},
+"slMekongga":{"at": [1595886, 281013], "size": 26},
+"slBantimurung":{"at": [1421908, 128799], "size": 16}
 }

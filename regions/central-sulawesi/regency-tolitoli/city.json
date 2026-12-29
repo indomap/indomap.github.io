@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tolitoli",
+  "adm2": "Toli-Toli",
+  "coverage": ["centralsulawesi"],
+  "places": {"slAreaToli-Toli": ["Kab. Tolitoli", 120.87416, 0.97199, 65000]},
+  "menu": [["slAreaToli-Toli", "Kab. Tolitoli"]]
+}

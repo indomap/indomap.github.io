@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Buol",
+  "adm2": "Buol",
+  "coverage": ["centralsulawesi"],
+  "places": {"slAreaBuol": ["Kab. Buol", 121.53705, 0.99476, 65000]},
+  "menu": [["slAreaBuol", "Kab. Buol"]]
+}

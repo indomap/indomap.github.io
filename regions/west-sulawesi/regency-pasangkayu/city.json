@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pasangkayu",
+  "adm2": "Mamuju Utara",
+  "coverage": ["westsulawesi"],
+  "places": {"slAreaMamujuUtara": ["Kab. Pasangkayu", 119.3898, -1.3452, 65000]},
+  "menu": [["slAreaMamujuUtara", "Kab. Pasangkayu"]]
+}

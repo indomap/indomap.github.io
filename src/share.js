@@ -19,7 +19,7 @@ export function decodeView(hash){
   const v=row.map(Number);
   if(v.length!==6||row.some(s=>!s.trim())||!v.every(Number.isFinite))return null;
   const [lat,lon,y,height,bearing,elevation]=v;
-  if(lat<-11.2||lat>6.3||lon<94.5||lon>125.5||y<-50||y>1200||height<8||height>5800000||
+  if(lat<-11.2||lat>6.3||lon<94.5||lon>127.5||y<-50||y>1200||height<8||height>5800000||
     Math.abs(bearing)>360||elevation<5||elevation>90)return null;
   const view={x:(lon-LON0)*KX,y,z:(LAT0-lat)*KY,height,bearing,elevation};
   const time=/^([01]\d|2[0-3])([0-5]\d)$/.exec(query.get('time')??'');

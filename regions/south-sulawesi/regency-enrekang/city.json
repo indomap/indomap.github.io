@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Enrekang",
+  "adm2": "Enrekang",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaEnrekang": ["Kab. Enrekang", 119.88539, -3.53388, 65000]},
+  "menu": [["slAreaEnrekang", "Kab. Enrekang"]]
+}

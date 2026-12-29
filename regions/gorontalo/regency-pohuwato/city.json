@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pohuwato",
+  "adm2": "Pohuwato",
+  "coverage": ["gorontalo"],
+  "places": {"slAreaPohuwato": ["Kab. Pohuwato", 121.65114, 0.7075, 65000]},
+  "menu": [["slAreaPohuwato", "Kab. Pohuwato"]]
+}

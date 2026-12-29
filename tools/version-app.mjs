@@ -35,11 +35,21 @@ export function stamps({read=fromDisk,base=DATA_BASE}={}){
   return {app,html,maps,files,lines:`const VERSION='${version}',APP='${app}';\nconst MAPS=${JSON.stringify(maps)},PREFIXES=${JSON.stringify(table)};\nconst DATA=${JSON.stringify(base)};`};
 }
 
+// Store the shared directory once for thousands of neighbouring tiles.
+export function manifest(version,entries){
+  const folders=Object.create(null);
+  for(const [path,hash] of Object.entries(entries)){
+    const start=path.lastIndexOf('/')+1;
+    (folders[path.slice(0,start)]??=Object.create(null))[path.slice(start)]=hash;
+  }
+  return {version,folders};
+}
+
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const page=fromDisk('index.html').toString(),worker=fromDisk('src/sw.js').toString(),{app,html,lines,files,maps}=stamps();
   mkdirSync(new URL('assets/versions/',root),{recursive:true});
   for(const [name,entries] of Object.entries(files)){
-    writeFileSync(new URL('assets/versions/'+name+'.json',root),JSON.stringify({version:maps[name],entries})+'\n');
+    writeFileSync(new URL('assets/versions/'+name+'.json',root),JSON.stringify(manifest(maps[name],entries))+'\n');
   }
   if(html.split(app).length!==3)throw Error('Alamat app.js di index.html tidak sesuai');
   if(!stamped.test(worker))throw Error('Baris versi di sw.js tidak ditemukan');

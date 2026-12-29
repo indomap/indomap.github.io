@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Gorontalo Utara",
+  "adm2": "Gorontalo Utara",
+  "coverage": ["gorontalo"],
+  "places": {"slAreaGorontaloUtara": ["Kab. Gorontalo Utara", 123.04887, 0.86495, 65000]},
+  "menu": [["slAreaGorontaloUtara", "Kab. Gorontalo Utara"]]
+}
