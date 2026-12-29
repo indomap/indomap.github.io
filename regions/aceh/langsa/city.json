@@ -1,0 +1,7 @@
+{
+  "name": "Kota Langsa",
+  "adm2": "Kota Langsa",
+  "coverage": ["aceh"],
+  "places": {"smAreaKotaLangsa": ["Langsa", 97.97649, 4.48293, 16000]},
+  "menu": [["smAreaKotaLangsa", "Langsa"]]
+}

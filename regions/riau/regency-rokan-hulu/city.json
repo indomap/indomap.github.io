@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Rokan Hulu",
+  "adm2": "Rokan Hulu",
+  "coverage": ["riau"],
+  "places": {"smAreaRokanHulu": ["Kab. Rokan Hulu", 100.46868, 0.89598, 65000]},
+  "menu": [["smAreaRokanHulu", "Kab. Rokan Hulu"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Toba Samosir",
+  "adm2": "Toba Samosir",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaTobaSamosir": ["Kab. Toba Samosir", 99.33478, 2.38586, 65000]},
+  "menu": [["smAreaTobaSamosir", "Kab. Toba Samosir"]]
+}

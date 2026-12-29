@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pelalawan",
+  "adm2": "Pelalawan",
+  "coverage": ["riau"],
+  "places": {"smAreaPelalawan": ["Kab. Pelalawan", 102.22205, 0.15728, 65000]},
+  "menu": [["smAreaPelalawan", "Kab. Pelalawan"]]
+}

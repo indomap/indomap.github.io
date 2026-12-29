@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Lahat",
+  "adm2": "Lahat",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaLahat": ["Kab. Lahat", 103.40726, -3.87486, 65000]},
+  "menu": [["smAreaLahat", "Kab. Lahat"]]
+}

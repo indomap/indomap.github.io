@@ -1,0 +1,7 @@
+{
+  "name": "Kota Palembang",
+  "adm2": "Kota Palembang",
+  "coverage": ["southsumatra"],
+  "places": {"smPalembang": ["Palembang", 104.756, -2.99, 3500], "smJembatanAmpera": ["Jembatan Ampera", 104.763, -2.991, 3500]},
+  "menu": [["smPalembang", "Palembang"], ["smJembatanAmpera", "Jembatan Ampera"]]
+}

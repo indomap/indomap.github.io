@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Aceh Tamiang",
+  "adm2": "Aceh Tamiang",
+  "coverage": ["aceh"],
+  "places": {"smAreaAcehTamiang": ["Kab. Aceh Tamiang", 97.9024, 4.20368, 65000]},
+  "menu": [["smAreaAcehTamiang", "Kab. Aceh Tamiang"]]
+}

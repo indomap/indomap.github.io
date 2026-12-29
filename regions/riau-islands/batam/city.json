@@ -1,0 +1,7 @@
+{
+  "name": "Kota Batam",
+  "adm2": "Kota Batam",
+  "coverage": ["riauislands"],
+  "places": {"smBatam": ["Batam", 104.055, 1.13, 3500], "smJembatanBarelang": ["Jembatan Barelang", 104.041, 0.984, 3500]},
+  "menu": [["smBatam", "Batam"], ["smJembatanBarelang", "Jembatan Barelang"]]
+}

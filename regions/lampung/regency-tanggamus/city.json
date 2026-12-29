@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tanggamus",
+  "adm2": "Tanggamus",
+  "coverage": ["lampung"],
+  "places": {"smAreaTanggamus": ["Kab. Tanggamus", 104.79467, -5.52221, 65000]},
+  "menu": [["smAreaTanggamus", "Kab. Tanggamus"]]
+}

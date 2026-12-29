@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Musi Rawas Utara",
+  "adm2": "Musi Rawas Utara",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaMusiRawasUtara": ["Kab. Musi Rawas Utara", 102.76339, -2.70605, 65000]},
+  "menu": [["smAreaMusiRawasUtara", "Kab. Musi Rawas Utara"]]
+}

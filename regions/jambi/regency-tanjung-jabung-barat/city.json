@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tanjung Jabung Barat",
+  "adm2": "Tanjung Jabung Barat",
+  "coverage": ["jambi"],
+  "places": {"smAreaTanjungJabungBarat": ["Kab. Tanjung Jabung Barat", 103.05988, -1.09161, 65000]},
+  "menu": [["smAreaTanjungJabungBarat", "Kab. Tanjung Jabung Barat"]]
+}

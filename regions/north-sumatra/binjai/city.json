@@ -1,0 +1,7 @@
+{
+  "name": "Kota Binjai",
+  "adm2": "Kota Binjai",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaKotaBinjai": ["Binjai", 98.48985, 3.6013, 16000]},
+  "menu": [["smAreaKotaBinjai", "Binjai"]]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Lampung Barat",
+  "adm2": "Lampung Barat",
+  "coverage": ["lampung"],
+  "places": {
+    "smGunungPesagi": ["Gunung Pesagi", 104.132, -4.927, 14000],
+    "smAreaLampungBarat": ["Kab. Lampung Barat", 104.2869, -5.07661, 65000]
+  },
+  "menu": [["smGunungPesagi", "Gunung Pesagi"], ["smAreaLampungBarat", "Kab. Lampung Barat"]]
+}

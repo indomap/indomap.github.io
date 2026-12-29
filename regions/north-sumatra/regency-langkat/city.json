@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Langkat",
+  "adm2": "Langkat",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaLangkat": ["Kab. Langkat", 98.17759, 3.76331, 65000]},
+  "menu": [["smAreaLangkat", "Kab. Langkat"]]
+}

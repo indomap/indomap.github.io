@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Serdang Bedagai",
+  "adm2": "Serdang Bedagai",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaSerdangBedagai": ["Kab. Serdang Bedagai", 99.00379, 3.3486, 65000]},
+  "menu": [["smAreaSerdangBedagai", "Kab. Serdang Bedagai"]]
+}

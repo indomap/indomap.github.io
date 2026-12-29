@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tulang Bawang Barat",
+  "adm2": "Tulang Bawang Barat",
+  "coverage": ["lampung"],
+  "places": {"smAreaTulangBawangBarat": ["Kab. Tulang Bawang Barat", 105.15951, -4.43007, 65000]},
+  "menu": [["smAreaTulangBawangBarat", "Kab. Tulang Bawang Barat"]]
+}

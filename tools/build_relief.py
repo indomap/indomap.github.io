@@ -1,7 +1,7 @@
 """Heights of the ground of all land. Run from the repo root, after the regions
 and tools/build_mountains.py.
 
-Copernicus DEM GLO-30 on a lattice of 256 m, in whole metres. Every node takes
+Copernicus DEM GLO-30 or GLO-90 on a lattice of 256 m, in whole metres. Every node takes
 the lower quarter of the surface around it, so that roofs and trees count less.
 The finer summits of data/mountains.bin.gz and the hand-made hills of src/hills.js
 stand on this ground, so it is level below them. Landmarks get a level site, and
@@ -35,7 +35,7 @@ from squeeze import pack
 
 X0, Y0, KX, KY = 106.83514670871315, -6.181184035345233, 110672.82753326274, 110540
 CELL, SIDE, WIDE = 256, 128, 4
-WEST, SOUTH, COLS, ROWS = -6, -17, 69, 21
+WEST, SOUTH, COLS, ROWS = -42, -17, 105, 62
 OX, OY = WEST*SIDE, SOUTH*SIDE
 FINE = 8
 DETAIL = 8
@@ -51,12 +51,23 @@ def read(path):
     return json.loads(raw[4:end]),raw[end:]
 
 
+def dem_key(a,b,scale=10):
+    latitude = ('S' if b<0 else 'N')+f'{abs(b):02}'
+    return f'Copernicus_DSM_COG_{scale}_{latitude}_00_E{a:03}_00_DEM'
+
+
+def dem_path(a,b):
+    # Prefer GLO-30, then use GLO-90 where available.
+    path = Path('raw',dem_key(a,b)+'.tif')
+    return path if path.exists() else Path('raw',dem_key(a,b,30)+'.tif')
+
+
 def sample(x,n):
     lon,lat = X0+x/KX,Y0+n/KY
     grid = np.zeros((len(n),len(x)),np.float32)
     for a in np.unique(np.floor(lon).astype(int)):
         for b in np.unique(np.floor(lat).astype(int)):
-            path = Path('raw',f'Copernicus_DSM_COG_10_S{-b:02}_00_E{a:03}_00_DEM.tif')
+            path = dem_path(a,b)
             if not path.exists():
                 continue
             i,j = np.where(np.floor(lon)==a)[0],np.where(np.floor(lat)==b)[0]
@@ -315,11 +326,11 @@ def terrain(areas,peaks):
     turn = Affine(CELL,0,(OX-.5)*CELL,0,CELL,(OY-.5)*CELL)
     dry = rasterize([(p,1) for p in land],shape,transform=turn,dtype='u1').astype(bool)
     for a in sorted({math.floor(X0+(OX+i*SIDE)*CELL/KX) for i in range(COLS+1)}):
-        for b in range(-12,-4):
-            key = f'Copernicus_DSM_COG_10_S{-b:02}_00_E{a:03}_00_DEM'
+        for b in range(-12,7):
+            key = dem_key(a,b)
             path = Path('raw',key+'.tif')
             box = shapely.box((a-X0)*KX,(b-Y0)*KY,(a+1-X0)*KX,(b+1-Y0)*KY)
-            if not path.exists() and any(p.intersects(box) for p in land):
+            if not dem_path(a,b).exists() and any(p.intersects(box) for p in land):
                 fetch(f'https://copernicus-dem-30m.s3.amazonaws.com/{key}/{key}.tif',path)
     grid = np.zeros(shape,np.float32)
     jobs = [(WEST+i,SOUTH+j,peaks) for j in range(ROWS) for i in range(COLS) if dry[j*SIDE:(j+1)*SIDE,i*SIDE:(i+1)*SIDE].any()]

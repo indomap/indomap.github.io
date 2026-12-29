@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Siak",
+  "adm2": "Siak",
+  "coverage": ["riau"],
+  "places": {"smIstanaSiak": ["Istana Siak", 102.048, 0.795, 3500], "smAreaSiak": ["Kab. Siak", 101.83924, 0.82273, 65000]},
+  "menu": [["smIstanaSiak", "Istana Siak"], ["smAreaSiak", "Kab. Siak"]]
+}

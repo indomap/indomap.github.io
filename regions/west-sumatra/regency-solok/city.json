@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Solok",
+  "adm2": "Solok",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaSolok": ["Kab. Solok", 100.80548, -0.92758, 65000]},
+  "menu": [["smAreaSolok", "Kab. Solok"]]
+}

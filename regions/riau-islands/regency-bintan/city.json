@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bintan",
+  "adm2": "Bintan",
+  "coverage": ["riauislands"],
+  "places": {"smAreaBintan": ["Kab. Bintan", 104.5702, 1.02, 65000]},
+  "menu": [["smAreaBintan", "Kab. Bintan"]]
+}

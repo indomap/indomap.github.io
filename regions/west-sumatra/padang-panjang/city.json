@@ -1,0 +1,7 @@
+{
+  "name": "Kota Padang Panjang",
+  "adm2": "Kota Padang Panjang",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaKotaPadangPanjang": ["Padang Panjang", 100.40364, -0.46893, 16000]},
+  "menu": [["smAreaKotaPadangPanjang", "Padang Panjang"]]
+}

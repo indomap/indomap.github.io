@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bangka",
+  "adm2": "Bangka",
+  "coverage": ["bangkabelitung"],
+  "places": {"smAreaBangka": ["Kab. Bangka", 105.93744, -1.93461, 65000]},
+  "menu": [["smAreaBangka", "Kab. Bangka"]]
+}

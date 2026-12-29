@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Seluma",
+  "adm2": "Seluma",
+  "coverage": ["bengkulu"],
+  "places": {"smAreaSeluma": ["Kab. Seluma", 102.67454, -4.08012, 65000]},
+  "menu": [["smAreaSeluma", "Kab. Seluma"]]
+}

@@ -34,11 +34,12 @@ def catalog():
     # One index per process. The build checks for duplicated IDs.
     paths = {}
     for folder in Path('regions').glob('*/*/map'):
+        descriptor = folder.parent/'area.json'
+        prefix = json.loads(descriptor.read_bytes())['id'] if descriptor.exists() else None
         for kind in ('tiles', 'small-houses'):
             for p in (folder/kind).glob('*.bin.gz'):
                 key = p.name[:-7]
-                if (folder.parent/'area.json').exists():
-                    prefix = json.loads((folder.parent/'area.json').read_bytes())['id']
+                if prefix:
                     if kind == 'tiles' and key[0].isdigit():
                         key = prefix+key
                     if kind == 'small-houses' and not key[0].isalpha():

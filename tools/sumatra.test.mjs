@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { provinces } from '../src/about.js';
+import { mapOf, regions, regionView } from '../src/regions.js';
+import { fileAt } from '../src/arcade/city.js';
+import { tileUrl } from '../src/metro.js';
+import { encodeView, decodeView } from '../src/share.js';
+
+const counts={aceh:23,northsumatra:33,westsumatra:19,riau:12,riauislands:7,jambi:11,
+  southsumatra:17,bengkulu:10,lampung:15,bangkabelitung:7};
+const areas=regions.filter(r=>counts[r.id]);
+
+test('Sumatra menu, shared views and About agree on both sides of the equator',()=>{
+  assert.equal(areas.length,10);
+  for(const area of areas){
+    assert.equal(Object.keys(area.districts).length,counts[area.id]);
+    const [x,z,h]=provinces.find(([name])=>name===area.name)[1];
+    assert.equal(mapOf(x,z,h),area.id);
+    for(const [name,lon,lat,height] of Object.values(area.places)){
+      const x=(lon-106.83514670871315)*110672.82753326274,z=(-6.181184035345233-lat)*110540;
+      assert.equal(mapOf(x,z,height),area.id,name);
+      assert.equal(fileAt({x,n:-z}),area.overview,name);
+      const view=decodeView(encodeView({x,z,y:0,height,bearing:31,elevation:41,minutes:720}));
+      assert.ok(view&&Math.hypot(view.x-x,view.z-z)<1,name);
+      const whole=regionView('jawa');
+      assert.ok(Math.abs(whole.x-x)<whole.width/2&&Math.abs(whole.z-z)<whole.height/2,name);
+    }
+  }
+});
+
+test('all 154 Sumatra municipalities own scenery and all ten provinces have settlement layers',()=>{
+  const owners=new Set();
+  for(const area of areas){
+    const raw=gunzipSync(readFileSync('data/'+area.overview+'.bin.gz'));
+    const index=JSON.parse(raw.toString('utf8',4,4+raw.readUInt32LE()));
+    assert.ok(Math.max(...index.grid.slice(0,2))<=4096);
+    assert.ok(index.tiles.some(t=>t.count>0&&t.roads>0));
+    for(const t of index.tiles){
+      const path=tileUrl(t);
+      assert.ok(path.startsWith('./regions/'),path);
+      owners.add(path.split('/')[3]);
+    }
+    for(const layer of ['city','village']){
+      const file='data/'+layer+'-'+area.id+'.bin.gz';
+      assert.ok(Object.keys(JSON.parse(gunzipSync(readFileSync(file))).tiles).length,file);
+    }
+  }
+  assert.equal(owners.size,154);
+});
+
+test('Lake Toba has open water around dry land on Samosir',()=>{
+  const raw=gunzipSync(readFileSync('data/metro-northsumatra.bin.gz'));
+  const end=4+raw.readUInt32LE(),{grid:[w,,west,south,step]}=JSON.parse(raw.toString('utf8',4,end));
+  function channel(lon,lat){
+    const i=Math.floor(((lon-106.83514670871315)*110672.82753326274-west)/step);
+    const j=Math.floor(((lat+6.181184035345233)*110540-south)/step);
+    return raw[end+2*(j*w+i)+1];
+  }
+  assert.equal(channel(98.70,2.80),0);
+  assert.equal(channel(98.62,2.83),0);
+  assert.ok(channel(98.795,2.58)>=128);
+});

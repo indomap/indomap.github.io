@@ -1,0 +1,7 @@
+{
+  "name": "Kota Sawah Lunto",
+  "adm2": "Kota Sawah Lunto",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaKotaSawahLunto": ["Sawah Lunto", 100.75575, -0.66115, 16000]},
+  "menu": [["smAreaKotaSawahLunto", "Sawah Lunto"]]
+}

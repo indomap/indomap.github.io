@@ -423,7 +423,7 @@ function syncZoom() {
   controls.maxDistance = FARTHEST * reach;
 }
 // Far enough to see Java and Madura from end to end, 1160 km high.
-const FARTHEST = 3900000;
+const FARTHEST = 5800000;
 const viewDistance = () => camera.position.distanceTo(controls.target) / reach;
 const controls = new MapControls(camera, canvas);
 // The pointer moves in real pixels, while the canvas is measured at 100% zoom.

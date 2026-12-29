@@ -42,13 +42,26 @@ export const regionView=(option,upright=false)=>{
 
 // The small map for a view of `height` metres around x and z.
 const inside=(boxes,x,n)=>boxes?.some(([w,s,e,t])=>x>w&&x<=e&&n>=s&&n<t);
+// Adjacent provinces share broad bounding boxes. Test their simplified
+// coastlines and inland borders before choosing the map or the road network.
+export function containsRegion(region,x,n){
+  if(!inside(region.area,x,n))return false;
+  return !region.boundary||region.boundary.some(ring=>{
+    let hit=false;
+    for(let i=0,j=ring.length-2;i<ring.length;j=i,i+=2){
+      const a=ring[i+1],b=ring[j+1];
+      if((a>n)!==(b>n)&&x<ring[i]+(ring[j]-ring[i])*(n-a)/(b-a))hit=!hit;
+    }
+    return hit;
+  });
+}
 // The western map runs from Ujung Kulon to Cirebon.
 const mapped=regions.filter(r=>r.area).reverse(), {width,x:middle}=regions.find(r=>r.id==='java').map, reach=middle+width/2;
 export function mapOf(x,z,height) {
   // New regions can overlap the older, broad overview rectangles.
   const province=mapped.find(r=>r.minHeight&&height>=r.minHeight&&height<=r.map.width&&inside(r.area,x,-z));
   if(province)return province.id;
-  const local=mapped.find(r=>!r.minHeight&&inside(r.area,x,-z));
+  const local=mapped.find(r=>!r.minHeight&&containsRegion(r,x,-z));
   if(!local&&z < -12000 && x<10000 && height<120000)return 'all';
   // Keep the island group visible even when its full view spans a wide strait.
   if(local?.keepIslands&&height<=Math.max(local.view.width,local.view.height))return local.id;
@@ -65,7 +78,7 @@ const option=([id,name],indent)=>`${indent}<option value="${id}">${text(name)}</
 export const menu={
   primary:()=>regions.filter(r=>r.menu).map(r=>option([r.id,r.menu],'    ')).join(''),
   groups:()=>[...groups,{title:'Gunung',options:mountains.map(m=>
-    [m.id,'Gunung '+m.name+(m.id==='ciremai'?' · dari Cirebon':'')])}].map(g=>
+    [m.id,'Gunung '+m.name+(m.id==='ciremai'?' Â· dari Cirebon':'')])}].map(g=>
     `    <optgroup label="${text(g.title)}">\n${g.options.map(o=>option(o,'      ')).join('')}    </optgroup>\n`).join('')
 };
 export const writeMenu=html=>html.replace(/( *<!-- regions: (\w+) -->\n)[\s\S]*?( *<!-- \/regions -->)/g,(_,open,part,close)=>open+menu[part]()+close);

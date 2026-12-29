@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Solok Selatan",
+  "adm2": "Solok Selatan",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaSolokSelatan": ["Kab. Solok Selatan", 101.26972, -1.36473, 65000]},
+  "menu": [["smAreaSolokSelatan", "Kab. Solok Selatan"]]
+}

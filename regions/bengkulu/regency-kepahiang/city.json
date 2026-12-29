@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kepahiang",
+  "adm2": "Kepahiang",
+  "coverage": ["bengkulu"],
+  "places": {"smAreaKepahiang": ["Kab. Kepahiang", 102.64512, -3.65038, 65000]},
+  "menu": [["smAreaKepahiang", "Kab. Kepahiang"]]
+}

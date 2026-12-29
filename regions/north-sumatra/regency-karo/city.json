@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Karo",
+  "adm2": "Karo",
+  "coverage": ["northsumatra"],
+  "places": {
+    "smGunungSinabung": ["Gunung Sinabung", 98.392, 3.17, 14000],
+    "smGunungSibayak": ["Gunung Sibayak", 98.504, 3.238, 14000],
+    "smAreaKaro": ["Kab. Karo", 98.33684, 3.09976, 65000]
+  },
+  "menu": [["smGunungSinabung", "Gunung Sinabung"], ["smGunungSibayak", "Gunung Sibayak"], ["smAreaKaro", "Kab. Karo"]]
+}

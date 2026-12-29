@@ -22,5 +22,15 @@
   {"id": "flores", "bounds": [1444045, -299347, 1788945, -235295], "counts": {"toll": 0, "rest": 0, "signals": 3, "junctions": 2, "cross": 0, "towers": 1313, "ranks": 19}, "rest": []},
   {"id": "alor", "bounds": [1832807, -243293, 2011981, -224932], "counts": {"toll": 0, "rest": 0, "signals": 0, "junctions": 0, "cross": 0, "towers": 0, "ranks": 5}, "rest": []},
   {"id": "sumba", "bounds": [1345017, -446618, 1529666, -353876], "counts": {"toll": 0, "rest": 0, "signals": 1, "junctions": 0, "cross": 0, "towers": 0, "ranks": 22}, "rest": []},
-  {"id": "timor", "bounds": [1840065, -461268, 2034410, -310505], "counts": {"toll": 0, "rest": 0, "signals": 4, "junctions": 4, "cross": 0, "towers": 1109, "ranks": 34}, "rest": []}
+  {"id": "timor", "bounds": [1840065, -461268, 2034410, -310505], "counts": {"toll": 0, "rest": 0, "signals": 4, "junctions": 4, "cross": 0, "towers": 1109, "ranks": 34}, "rest": []},
+  {"id": "aceh", "bounds": [-1285623, 1095709, -1072108, 1336049], "counts": {"toll": 8, "rest": 0, "signals": 19, "junctions": 11, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "northsumatra", "bounds": [-951158, 1006899, -802614, 1124758], "counts": {"toll": 41, "rest": 0, "signals": 83, "junctions": 68, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "westsumatra", "bounds": [-776827, 561170, -690664, 693901], "counts": {"toll": 0, "rest": 0, "signals": 18, "junctions": 17, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "riau", "bounds": [-665690, 718336, -511062, 857551], "counts": {"toll": 11, "rest": 0, "signals": 56, "junctions": 43, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "riauislands", "bounds": [-319722, 780693, -248562, 811792], "counts": {"toll": 0, "rest": 0, "signals": 58, "junctions": 48, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "jambi", "bounds": [-602161, 428970, -353712, 519684], "counts": {"toll": 2, "rest": 0, "signals": 21, "junctions": 21, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "southsumatra", "bounds": [-409649, 278638, -220682, 462881], "counts": {"toll": 9, "rest": 0, "signals": 19, "junctions": 13, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "bengkulu", "bounds": [-494525, 256972, -475486, 300639], "counts": {"toll": 2, "rest": 0, "signals": 1, "junctions": 1, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "lampung", "bounds": [-305889, 37406, -122530, 237556], "counts": {"toll": 16, "rest": 0, "signals": 5, "junctions": 4, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "bangkabelitung", "bounds": [-81887, 350492, -40353, 449776], "counts": {"toll": 0, "rest": 0, "signals": 9, "junctions": 6, "cross": 0, "towers": 0, "ranks": 0}, "rest": []}
 ]

@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Samosir",
+  "adm2": "Samosir",
+  "coverage": ["northsumatra"],
+  "places": {
+    "smPusukBuhit": ["Pusuk Buhit", 98.647, 2.613, 3500],
+    "smDanauToba": ["Danau Toba", 98.825, 2.64, 42000],
+    "smPulauSamosir": ["Pulau Samosir", 98.795, 2.58, 42000],
+    "smAreaSamosir": ["Kab. Samosir", 98.80166, 2.59398, 65000]
+  },
+  "menu": [
+    ["smPusukBuhit", "Pusuk Buhit"],
+    ["smDanauToba", "Danau Toba"],
+    ["smPulauSamosir", "Pulau Samosir"],
+    ["smAreaSamosir", "Kab. Samosir"]
+  ]
+}

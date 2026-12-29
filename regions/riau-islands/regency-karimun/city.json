@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Karimun",
+  "adm2": "Karimun",
+  "coverage": ["riauislands"],
+  "places": {"smAreaKarimun": ["Kab. Karimun", 103.42479, 0.77656, 65000]},
+  "menu": [["smAreaKarimun", "Kab. Karimun"]]
+}

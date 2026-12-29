@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Ogan Komering Ulu",
+  "adm2": "Ogan Komering Ulu",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaOganKomeringUlu": ["Kab. Ogan Komering Ulu", 104.00968, -4.11088, 65000]},
+  "menu": [["smAreaOganKomeringUlu", "Kab. Ogan Komering Ulu"]]
+}

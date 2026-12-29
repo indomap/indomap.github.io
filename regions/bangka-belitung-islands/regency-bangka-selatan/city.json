@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bangka Selatan",
+  "adm2": "Bangka Selatan",
+  "coverage": ["bangkabelitung"],
+  "places": {"smAreaBangkaSelatan": ["Kab. Bangka Selatan", 106.29386, -2.78151, 65000]},
+  "menu": [["smAreaBangkaSelatan", "Kab. Bangka Selatan"]]
+}

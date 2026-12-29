@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Lampung Utara",
+  "adm2": "Lampung Utara",
+  "coverage": ["lampung"],
+  "places": {"smAreaLampungUtara": ["Kab. Lampung Utara", 104.86194, -4.81004, 65000]},
+  "menu": [["smAreaLampungUtara", "Kab. Lampung Utara"]]
+}

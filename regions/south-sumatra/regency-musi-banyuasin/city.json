@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Musi Banyuasin",
+  "adm2": "Musi Banyuasin",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaMusiBanyuasin": ["Kab. Musi Banyuasin", 103.68494, -2.49581, 65000]},
+  "menu": [["smAreaMusiBanyuasin", "Kab. Musi Banyuasin"]]
+}

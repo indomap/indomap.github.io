@@ -1,0 +1,7 @@
+{
+  "name": "Kota Payakumbuh",
+  "adm2": "Kota Payakumbuh",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaKotaPayakumbuh": ["Payakumbuh", 100.63549, -0.22588, 16000]},
+  "menu": [["smAreaKotaPayakumbuh", "Payakumbuh"]]
+}

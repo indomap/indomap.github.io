@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mandailing Natal",
+  "adm2": "Mandailing Natal",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaMandailingNatal": ["Kab. Mandailing Natal", 99.44054, 0.78049, 65000]},
+  "menu": [["smAreaMandailingNatal", "Kab. Mandailing Natal"]]
+}

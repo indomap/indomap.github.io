@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Agam",
+  "adm2": "Agam",
+  "coverage": ["westsumatra"],
+  "places": {
+    "smGunungMarapi": ["Gunung Marapi", 100.473, -0.381, 14000],
+    "smGunungSinggalang": ["Gunung Singgalang", 100.331, -0.39, 14000],
+    "smDanauManinjau": ["Danau Maninjau", 100.2, -0.317, 42000],
+    "smAreaAgam": ["Kab. Agam", 100.1685, -0.25295, 65000]
+  },
+  "menu": [
+    ["smGunungMarapi", "Gunung Marapi"],
+    ["smGunungSinggalang", "Gunung Singgalang"],
+    ["smDanauManinjau", "Danau Maninjau"],
+    ["smAreaAgam", "Kab. Agam"]
+  ]
+}

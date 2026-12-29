@@ -129,9 +129,9 @@ test('the land around Cirebon has its own file, joins the first map and stays ou
 test('the coarse overview covers Java and agrees with every region',()=>{
   const [java,bytes]=unpack('data/java.bin.gz'),[w,h,x0,n0,step]=java.grid;
   assert.equal(w*h*2,bytes);
-  assert(w<=4096&&h<=4096&&step===560);
+  assert(w<=4096&&h<=4096&&step===848);
   // Ujung Kulon to Banyuwangi, and the south coast to the Thousand Islands.
-  assert(x0<-185000&&x0+w*step>2032000&&n0< -534000&&n0+h*step>70000);
+  assert(x0<-1310000&&x0+w*step>2032000&&n0< -534000&&n0+h*step>1340000);
   const names=readdirSync(new URL('../data',import.meta.url)).filter(f=>/^metro-/.test(f)).map(f=>f.slice(6,-7));
   names.push(...regions.filter(r=>r.mapFolder).map(r=>r.id));
   names.sort();

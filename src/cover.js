@@ -6,6 +6,8 @@ import { dataUrl } from './data-base.js';
 // ground shader paints them, so no field costs a triangle and all of them lie on
 // the slope below. Roads, water and buildings are drawn above the ground.
 export const KIND={rice:1,field:2,forest:3,garden:4,tea:5,pond:6,salt:7,mangrove:8,sand:9};
+// Separate the northern rows to keep each published directory below 3,000 files.
+export const coverPath=name=>(Number(name.split('_')[1])>=6?'north/':'')+name+'.bin.gz';
 export const CELL=32, SIDE=512, SQUARE=CELL*SIDE;
 const AROUND=3, ACROSS=AROUND*SIDE;
 
@@ -78,7 +80,7 @@ export function streamCover(changed,load=download) {
     for(let j=0;j<AROUND;j++)for(let i=0;i<AROUND;i++)names.push((cx+i)+'_'+(cy+j));
     const parts=await Promise.all(names.map(async name=>{
       if(!known.has(name))return null;
-      const part=squares.get(name)??decodeKinds(await load(dataUrl('assets/cover/'+name+'.bin.gz')));
+      const part=squares.get(name)??decodeKinds(await load(dataUrl('assets/cover/'+coverPath(name))));
       squares.delete(name);squares.set(name,part);
       return part;
     }));

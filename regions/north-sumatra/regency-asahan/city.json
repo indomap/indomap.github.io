@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Asahan",
+  "adm2": "Asahan",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaAsahan": ["Kab. Asahan", 99.62123, 2.84836, 65000]},
+  "menu": [["smAreaAsahan", "Kab. Asahan"]]
+}

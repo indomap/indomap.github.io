@@ -1,0 +1,7 @@
+{
+  "name": "Kota Lubuklinggau",
+  "adm2": "Kota Lubuklinggau",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaKotaLubuklinggau": ["Lubuklinggau", 102.87224, -3.25391, 16000]},
+  "menu": [["smAreaKotaLubuklinggau", "Lubuklinggau"]]
+}

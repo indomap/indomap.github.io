@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Batu Bara",
+  "adm2": "Batu Bara",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaBatuBara": ["Kab. Batu Bara", 99.49176, 3.22942, 65000]},
+  "menu": [["smAreaBatuBara", "Kab. Batu Bara"]]
+}

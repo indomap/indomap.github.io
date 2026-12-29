@@ -1,0 +1,7 @@
+{
+  "name": "Kota Pematang Siantar",
+  "adm2": "Kota Pematang Siantar",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaKotaPematangSiantar": ["Pematang Siantar", 99.05766, 2.95402, 16000]},
+  "menu": [["smAreaKotaPematangSiantar", "Pematang Siantar"]]
+}

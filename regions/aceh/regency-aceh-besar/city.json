@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Aceh Besar",
+  "adm2": "Aceh Besar",
+  "coverage": ["aceh"],
+  "places": {"smAreaAcehBesar": ["Kab. Aceh Besar", 95.49604, 5.35416, 65000]},
+  "menu": [["smAreaAcehBesar", "Kab. Aceh Besar"]]
+}

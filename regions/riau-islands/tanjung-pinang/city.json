@@ -1,0 +1,10 @@
+{
+  "name": "Kota Tanjung Pinang",
+  "adm2": "Kota Tanjung Pinang",
+  "coverage": ["riauislands"],
+  "places": {
+    "smTanjungpinang": ["Tanjungpinang", 104.446, 0.932, 3500],
+    "smAreaKotaTanjungPinang": ["Tanjung Pinang", 104.49448, 0.91415, 16000]
+  },
+  "menu": [["smTanjungpinang", "Tanjungpinang"], ["smAreaKotaTanjungPinang", "Tanjung Pinang"]]
+}

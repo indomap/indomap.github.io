@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pesawaran",
+  "adm2": "Pesawaran",
+  "coverage": ["lampung"],
+  "places": {"smAreaPesawaran": ["Kab. Pesawaran", 105.08117, -5.46071, 65000]},
+  "menu": [["smAreaPesawaran", "Kab. Pesawaran"]]
+}

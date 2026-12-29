@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tapanuli Selatan",
+  "adm2": "Tapanuli Selatan",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaTapanuliSelatan": ["Kab. Tapanuli Selatan", 99.2113, 1.55198, 65000]},
+  "menu": [["smAreaTapanuliSelatan", "Kab. Tapanuli Selatan"]]
+}

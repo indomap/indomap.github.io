@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Lingga",
+  "adm2": "Lingga",
+  "coverage": ["riauislands"],
+  "places": {"smAreaLingga": ["Kab. Lingga", 104.60654, -0.15374, 65000]},
+  "menu": [["smAreaLingga", "Kab. Lingga"]]
+}

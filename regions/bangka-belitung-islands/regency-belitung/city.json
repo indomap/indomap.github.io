@@ -1,0 +1,15 @@
+{
+  "name": "Kab. Belitung",
+  "adm2": "Belitung",
+  "coverage": ["bangkabelitung"],
+  "places": {
+    "smTanjungPandan": ["Tanjung Pandan", 107.635, -2.74, 3500],
+    "smPantaiTanjungTinggi": ["Pantai Tanjung Tinggi", 107.711, -2.552, 3500],
+    "smAreaBelitung": ["Kab. Belitung", 107.66599, -2.88313, 65000]
+  },
+  "menu": [
+    ["smTanjungPandan", "Tanjung Pandan"],
+    ["smPantaiTanjungTinggi", "Pantai Tanjung Tinggi"],
+    ["smAreaBelitung", "Kab. Belitung"]
+  ]
+}

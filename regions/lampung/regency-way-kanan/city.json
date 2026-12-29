@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Way Kanan",
+  "adm2": "Way Kanan",
+  "coverage": ["lampung"],
+  "places": {"smAreaWayKanan": ["Kab. Way Kanan", 104.51592, -4.57393, 65000]},
+  "menu": [["smAreaWayKanan", "Kab. Way Kanan"]]
+}

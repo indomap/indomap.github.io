@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Musi Rawas",
+  "adm2": "Musi Rawas",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaMusiRawas": ["Kab. Musi Rawas", 103.26362, -3.17614, 65000]},
+  "menu": [["smAreaMusiRawas", "Kab. Musi Rawas"]]
+}

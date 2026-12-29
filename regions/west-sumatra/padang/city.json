@@ -1,0 +1,7 @@
+{
+  "name": "Kota Padang",
+  "adm2": "Kota Padang",
+  "coverage": ["westsumatra"],
+  "places": {"smPadang": ["Padang", 100.355, -0.95, 3500]},
+  "menu": [["smPadang", "Padang"]]
+}

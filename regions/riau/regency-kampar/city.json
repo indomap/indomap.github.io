@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kampar",
+  "adm2": "Kampar",
+  "coverage": ["riau"],
+  "places": {"smAreaKampar": ["Kab. Kampar", 101.09578, 0.32025, 65000]},
+  "menu": [["smAreaKampar", "Kab. Kampar"]]
+}

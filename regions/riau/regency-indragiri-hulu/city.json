@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Indragiri Hulu",
+  "adm2": "Indragiri Hulu",
+  "coverage": ["riau"],
+  "places": {"smAreaIndragiriHulu": ["Kab. Indragiri Hulu", 102.30073, -0.49551, 65000]},
+  "menu": [["smAreaIndragiriHulu", "Kab. Indragiri Hulu"]]
+}

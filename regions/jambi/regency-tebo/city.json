@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tebo",
+  "adm2": "Tebo",
+  "coverage": ["jambi"],
+  "places": {"smAreaTebo": ["Kab. Tebo", 102.43809, -1.39509, 65000]},
+  "menu": [["smAreaTebo", "Kab. Tebo"]]
+}

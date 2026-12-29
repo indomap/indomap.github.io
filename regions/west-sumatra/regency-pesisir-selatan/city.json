@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pesisir Selatan",
+  "adm2": "Pesisir Selatan",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaPesisirSelatan": ["Kab. Pesisir Selatan", 100.92481, -1.71258, 65000]},
+  "menu": [["smAreaPesisirSelatan", "Kab. Pesisir Selatan"]]
+}

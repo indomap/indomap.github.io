@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pakpak Bharat",
+  "adm2": "Pakpak Bharat",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaPakpakBharat": ["Kab. Pakpak Bharat", 98.26831, 2.52967, 65000]},
+  "menu": [["smAreaPakpakBharat", "Kab. Pakpak Bharat"]]
+}

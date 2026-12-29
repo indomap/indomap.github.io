@@ -1,0 +1,7 @@
+{
+  "name": "Kota Tanjung Balai",
+  "adm2": "Kota Tanjung Balai",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaKotaTanjungBalai": ["Tanjung Balai", 99.79273, 2.97967, 16000]},
+  "menu": [["smAreaKotaTanjungBalai", "Tanjung Balai"]]
+}

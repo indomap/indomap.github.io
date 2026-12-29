@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bengkulu Tengah",
+  "adm2": "Bengkulu Tengah",
+  "coverage": ["bengkulu"],
+  "places": {"smAreaBengkuluTengah": ["Kab. Bengkulu Tengah", 102.39408, -3.67534, 65000]},
+  "menu": [["smAreaBengkuluTengah", "Kab. Bengkulu Tengah"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kota Tebing Tinggi",
+  "adm2": "Kota Tebing Tinggi",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaKotaTebingTinggi": ["Tebing Tinggi", 99.15573, 3.32862, 16000]},
+  "menu": [["smAreaKotaTebingTinggi", "Tebing Tinggi"]]
+}

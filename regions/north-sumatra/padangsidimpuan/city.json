@@ -1,0 +1,7 @@
+{
+  "name": "Kota Padangsidimpuan",
+  "adm2": "Kota Padangsidimpuan",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaKotaPadangsidimpuan": ["Padangsidimpuan", 99.27403, 1.38595, 16000]},
+  "menu": [["smAreaKotaPadangsidimpuan", "Padangsidimpuan"]]
+}

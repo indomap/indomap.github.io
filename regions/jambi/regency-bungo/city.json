@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bungo",
+  "adm2": "Bungo",
+  "coverage": ["jambi"],
+  "places": {"smAreaBungo": ["Kab. Bungo", 101.98871, -1.51692, 65000]},
+  "menu": [["smAreaBungo", "Kab. Bungo"]]
+}

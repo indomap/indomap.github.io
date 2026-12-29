@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Deli Serdang",
+  "adm2": "Deli Serdang",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaDeliSerdang": ["Kab. Deli Serdang", 98.71803, 3.47835, 65000]},
+  "menu": [["smAreaDeliSerdang", "Kab. Deli Serdang"]]
+}
