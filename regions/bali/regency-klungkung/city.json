@@ -1,0 +1,41 @@
+{
+  "name": "Kab. Klungkung",
+  "adm2": "Klungkung",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliSemarapura": [
+      "Semarapura",
+      115.403,
+      -8.535,
+      3600
+    ],
+    "baliNusaPenida": [
+      "Nusa Penida",
+      115.553,
+      -8.733,
+      12000
+    ],
+    "baliNusaLembongan": [
+      "Nusa Lembongan",
+      115.455,
+      -8.68,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliSemarapura",
+      "Semarapura"
+    ],
+    [
+      "baliNusaPenida",
+      "Nusa Penida"
+    ],
+    [
+      "baliNusaLembongan",
+      "Nusa Lembongan"
+    ]
+  ]
+}

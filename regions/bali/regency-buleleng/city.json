@@ -1,0 +1,31 @@
+{
+  "name": "Kab. Buleleng",
+  "adm2": "Buleleng",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliSingaraja": [
+      "Singaraja",
+      115.092,
+      -8.112,
+      3600
+    ],
+    "baliLovina": [
+      "Lovina",
+      115.025,
+      -8.162,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliSingaraja",
+      "Singaraja"
+    ],
+    [
+      "baliLovina",
+      "Lovina"
+    ]
+  ]
+}

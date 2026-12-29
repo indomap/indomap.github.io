@@ -161,7 +161,7 @@ def main(only=None):
     if not tiles:
         sys.exit('Tidak ada petak rumah kecil untuk wilayah ini')
     files = {p.name: p for p in sorted(Path('raw').glob('*/release/*/*.parquet'))}
-    if only in maps.folders():
+    if only in maps.local_sources():
         files = {p.name:p for p in Path('raw',only).glob('release/*/*.parquet')}
     with ProcessPoolExecutor(4, initializer=prepare_tiles, initargs=([t[3] for t in tiles],)) as pool:
         rows = np.vstack(list(pool.map(outlines, [files[k] for k in sorted(files)], chunksize=4)))

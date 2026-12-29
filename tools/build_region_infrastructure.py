@@ -479,7 +479,7 @@ def near(rows, others, r):
 
 def main(names):
     tiles = catalogue()
-    selected = names[0] if len(names)==1 and names[0] in maps.folders() else None
+    selected = names[0] if len(names)==1 and names[0] in maps.local_sources() else None
     found = {k:extract(k, selected) for k in QUERIES}
     points = {k:list(located(found[k])) for k in ('signals','crossing','toll','rest')}
     works = [[project(q['lon'],q['lat']) for q in w['geometry']] for w in found['works']]

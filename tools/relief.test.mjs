@@ -19,6 +19,8 @@ async function go(place,size=2000){
   update(place,size,20000);await wait();
 }
 const towns={Monas:[106.827,-6.175,0,12],Bogor:[106.8,-6.597,220,280],Bandung:[107.609,-6.921,690,730],Lembang:[107.617,-6.812,1200,1290],
+  Denpasar:[115.2168,-8.6574,15,45],Kuta:[115.17,-8.72,0,12],Kintamani:[115.325,-8.243,1300,1600],
+  Agung:[115.508,-8.343,2500,3100],Batur:[115.375,-8.242,1400,1750],NusaPenida:[115.5,-8.75,180,300],
   Malang:[112.63,-7.98,430,460],Solo:[110.82,-7.57,85,105],Dieng:[109.91,-7.21,2000,2100],Surabaya:[112.75,-7.26,0,12]};
 
 test('towns lie at their true height above the sea',async()=>{

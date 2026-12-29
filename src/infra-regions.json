@@ -15,5 +15,6 @@
   {"id": "jember", "bounds": [687683, -242232, 786074, -169285], "counts": {"toll": 5, "rest": 2, "signals": 62, "junctions": 44, "cross": 175, "towers": 1206, "ranks": 42}, "rest": [[701336.1, -179983.1, 2.9051], [712508.6, -182194.3, -3.0349]]},
   {"id": "ujungtimur", "bounds": [746241, -263447, 838914, -166491], "counts": {"toll": 0, "rest": 0, "signals": 43, "junctions": 37, "cross": 68, "towers": 926, "ranks": 45}, "rest": []},
   {"id": "karimunjawa", "bounds": [398183, 33259, 398183, 33260], "counts": {"toll": 0, "rest": 0, "signals": 0, "junctions": 0, "cross": 0, "towers": 0, "ranks": 1}, "rest": []},
-  {"id": "bawean", "bounds": [644376, 36976, 644377, 36977], "counts": {"toll": 0, "rest": 0, "signals": 0, "junctions": 0, "cross": 0, "towers": 0, "ranks": 1}, "rest": []}
+  {"id": "bawean", "bounds": [644376, 36976, 644377, 36977], "counts": {"toll": 0, "rest": 0, "signals": 0, "junctions": 0, "cross": 0, "towers": 0, "ranks": 1}, "rest": []},
+  {"id": "bali", "bounds": [840945, -291664, 972435, -209711], "counts": {"toll": 1, "rest": 0, "signals": 186, "junctions": 147, "cross": 0, "towers": 2437, "ranks": 71}, "rest": []}
 ]

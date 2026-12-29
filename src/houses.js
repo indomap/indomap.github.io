@@ -15,6 +15,8 @@ export const degrees=(x,n)=>[WEST+x/110672.82753326274,NORTH+n/110540];
 const roofs=text=>text.split(' ').map(hex=>new THREE.Color('#'+hex).toArray());
 const walls=text=>text.split(' ').map(hex=>parseInt(hex,16));
 export const looks={
+  bali:{forms:[],
+    roofs:roofs('c4bdb0 b1a69b 7d7574 474447 855239 b55a37 977253 657684'),walls:walls('f1e5ca e5c7ab d4ae82 a97354')},
   banten:{forms:[['kampung',.26],['panggung',.12]],
     roofs:roofs('b4aa98 a08d7a 857468 55483f 7c4a35 a4603f 9c7a5c 6f7a80'),walls:walls('ece5d6 d9e4d8 b99c6c f0dfc0')},
   sunda:{forms:[['julang',.2],['panggung',.14],['kampung',.16]],
@@ -33,7 +35,7 @@ export const looks={
     roofs:roofs('c0a88a b0906f 8f735c 5f4b3f 875a3e a9764f b08a66 7c7168'),walls:walls('8f5a36 a56c41 7a4a2d e6dccb')}
 };
 const within=(lon,lat,w,s,e,n)=>lon>w&&lon<e&&lat>s&&lat<n;
-const places={...Object.fromEntries(mapRegions.filter(r=>r.mapFolder&&r.houseStyle).map(r=>[r.id,r.houseStyle])),banten:'banten',sukabumi:'sunda',priangan:'sunda',bd:'sunda',jatengbarat:'jawa',semarang:'jawa',muria:'jawa',jogjasolo:'jawa',karimunjawa:'jawa',
+const places={...Object.fromEntries(mapRegions.filter(r=>r.houseStyle).map(r=>[r.id,r.houseStyle])),banten:'banten',sukabumi:'sunda',priangan:'sunda',bd:'sunda',jatengbarat:'jawa',semarang:'jawa',muria:'jawa',jogjasolo:'jawa',karimunjawa:'jawa',
   madiun:'timur',malang:'timur',surabaya:'timur',jember:'timur',ujungtimur:'timur',madura:'madura',kangean:'madura',bawean:'madura'};
 // The name of the look of a tile, or null for the towns with measured roofs.
 export function lookOf({id,bounds:[x0,n0,x1,n1]}) {
@@ -43,7 +45,7 @@ export function lookOf({id,bounds:[x0,n0,x1,n1]}) {
   if(x>76600&&x<96200&&n>-86200&&n<-74600||x>186400&&x<194800&&n>-66400&&n<-55900)return null;
   if(within(lon,lat,106.17,-6.77,106.29,-6.585))return 'baduy';
   if(within(lon,lat,112.84,-8.04,113.05,-7.85))return 'tengger';
-  if(within(lon,lat,114.2,-8.42,114.42,-8.05))return 'osing';
+  if(region!=='bali'&&within(lon,lat,114.2,-8.42,114.42,-8.05))return 'osing';
   if(region==='cb')return lat<-6.82?'sunda':'jawa';
   if(!region){
     if(x>-50000&&x<51000&&n>-46000&&n<12000)return null;
@@ -67,7 +69,7 @@ const CELL=250, TOWN=170;
 // `small` houses are those below 80 m2, see src/small-houses.js.
 export function typicalHouses(tile,name,small=false) {
   const look=looks[name],{blocks,x,y}=tile,out=[];
-  if(!look)return out;
+  if(!look?.forms.length)return out;
   const counts=new Map(),key=j=>Math.floor((x+blocks[j]/2)/CELL)*65536+Math.floor((y+blocks[j+1]/2)/CELL);
   for(let j=0;j<blocks.length;j+=6)counts.set(key(j),(counts.get(key(j))??0)+1);
   for(let j=0;j<blocks.length;j+=6){

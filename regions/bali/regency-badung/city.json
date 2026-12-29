@@ -1,0 +1,61 @@
+{
+  "name": "Kab. Badung",
+  "adm2": "Badung",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliMangupura": [
+      "Mangupura",
+      115.172,
+      -8.578,
+      3600
+    ],
+    "baliKuta": [
+      "Kuta",
+      115.172,
+      -8.723,
+      3600
+    ],
+    "baliUluwatu": [
+      "Uluwatu",
+      115.085,
+      -8.829,
+      3600
+    ],
+    "baliNusaDua": [
+      "Nusa Dua",
+      115.229,
+      -8.8,
+      3600
+    ],
+    "baliCanggu": [
+      "Canggu",
+      115.139,
+      -8.65,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliMangupura",
+      "Mangupura"
+    ],
+    [
+      "baliKuta",
+      "Kuta"
+    ],
+    [
+      "baliUluwatu",
+      "Uluwatu"
+    ],
+    [
+      "baliNusaDua",
+      "Nusa Dua"
+    ],
+    [
+      "baliCanggu",
+      "Canggu"
+    ]
+  ]
+}

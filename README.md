@@ -10,7 +10,9 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 |:---:|:---:|:---:|
 | ![Teka-teki berburu ikon dengan Monas di layar](docs/icon-hunt.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/place-objects.jpg) | ![Bundaran HI pada malam hari](docs/night.jpg) |
 
-Jelajahi Banten, Jabodetabek, Kepulauan Seribu, Sukabumi, Bandung Raya, Cirebon Raya, Priangan Timur, Jawa Tengah, Daerah Istimewa Yogyakarta, serta Jawa Timur dari Ngawi sampai Malang, Surabaya, Madura, Jember dan Banyuwangi di ujung timur dalam diorama 3D. Pulau-pulau kecil di Laut Jawa juga ada: Karimunjawa, Bawean, Masalembu, serta Sapudi, Raas dan Kangean. Klik nama kawasan di kiri atas lalu pilih **Merak sampai Ketapang** untuk melihat seluruh wilayah. Pilih **Banten** atau cari **Pelabuhan Merak** untuk melihat feri di dermaga eksekutif. Pintasan juga tersedia untuk kawasan di sepanjang KRL dan LRT, termasuk koridor menuju Rangkasbitung.
+Pilih **Bali → Seluruh Bali** untuk melihat provinsi ini, atau langsung ke Denpasar, Ubud, Kuta, Nusa Penida, dan Nusa Lembongan.
+
+Jelajahi Banten, Jabodetabek, Kepulauan Seribu, Sukabumi, Bandung Raya, Cirebon Raya, Priangan Timur, Jawa Tengah, Daerah Istimewa Yogyakarta, serta Jawa Timur dari Ngawi sampai Malang, Surabaya, Madura, Jember dan Banyuwangi di ujung timur dalam diorama 3D. Pulau-pulau kecil di Laut Jawa juga ada: Karimunjawa, Bawean, Masalembu, serta Sapudi, Raas dan Kangean. Klik nama kawasan di kiri atas lalu pilih **Merak sampai Ketapang** untuk melihat seluruh Jawa. Pilih **Banten** atau cari **Pelabuhan Merak** untuk melihat feri di dermaga eksekutif. Pintasan juga tersedia untuk kawasan di sepanjang KRL dan LRT, termasuk koridor menuju Rangkasbitung.
 
 Pilih **Gunung Bromo dan Batok · Kaldera Tengger** untuk melihat kawah Bromo, Batok dan Semeru dalam satu pandangan. Di kelompok **Bromo dan Jember**, kunjungi Pura Luhur Poten, PLTU Paiton, Stasiun Probolinggo, Stasiun Jember, Universitas Jember, Tanjung Papuma dan Nusa Barung.
 
@@ -22,7 +24,7 @@ Pilih **Madura** untuk menjelajahi empat kabupaten, lima pulau sekitar dan sebel
 
 Buka **Transport → Feri Ujung ⇄ Kamal**. Pilih keberangkatan dan tekan **Putar 30×** untuk melihat perjalanan KMP Jokotole selama sekitar satu menit. **Ikuti feri** mengikuti posisi kapal sesuai jam diorama. Jadwal mengikuti pola reguler 2026. Perubahan harian karena cuaca dan pasang surut belum tercakup. Untuk bepergian, [periksa jadwal operator](https://trip.ferizy.com/).
 
-Buka **Transport → Feri Ketapang ⇄ Gilimanuk** untuk mengikuti kapal di Selat Bali. Penyeberangan ini beroperasi 24 jam. Keberangkatan tiap 30 menit dan nama kapalnya merupakan perkiraan, dan Pulau Bali berada di luar peta.
+Buka **Transport → Feri Ketapang ⇄ Gilimanuk** untuk mengikuti kapal di Selat Bali. Penyeberangan ini beroperasi 24 jam. Keberangkatan tiap 30 menit dan nama kapalnya merupakan perkiraan.
 
 Pilih **Surabaya dan Sekitarnya** untuk melihat 21 landmark, termasuk Monumen Kapal Selam, Tunjungan Plaza, Patung Sura dan Baya, Balai Kota, Kota Lama, Jembatan Merah, House of Sampoerna, Masjid Cheng Hoo, Pakuwon Mall, Tugu Pahlawan, Hotel Majapahit, Stasiun Gubeng, Masjid Al-Akbar, Jembatan Suroboyo, Bandara Juanda dan Museum Majapahit di Trowulan.
 
@@ -218,6 +220,7 @@ Aturannya:
 - Jalan yang masih dibangun atau direncanakan tidak ikut.
 - Batas publikasi adalah 3.000 berkas per folder dan ukuran kisi maksimum 4.096 × 4.096 per tampilan.
 - Landmark kawasan ditulis di `regions/<province>/models-<id>.js`, dan landmark kota di `landmark.js` folder kotanya. `npm run build` membuat satu berkas per kawasan di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/regions.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
+- Untuk membuat ulang elevasi Bali setelah peta dibangun, jalankan `python tools/build_relief.py --island bali`. Perintah ini memakai Copernicus DEM GLO-30 dan mempertahankan elevasi Jawa di petak bersama Selat Bali. Gunakan hanya untuk pulau terpisah tanpa rel, model puncak, atau tapak khusus.
 - Landmark di lereng, seperti Gereja Ayam, memakai tanah halus dari `src/patches.json`. `python3 tools/build_relief.py gerejaAyam` membuat ulang hanya tempat itu; tanpa nama, relief seluruh pulau dibuat ulang.
 - Geometri yang jauh dari Monas digambar dari titik asal terdekat (`src/origin.js`), supaya koordinatnya tetap teliti sampai Banyuwangi. Model baru cukup memakai koordinat adegan biasa.
 

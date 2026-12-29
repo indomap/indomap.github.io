@@ -1,0 +1,31 @@
+{
+  "name": "Kab. Bangli",
+  "adm2": "Bangli",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliBangli": [
+      "Bangli",
+      115.354,
+      -8.454,
+      3600
+    ],
+    "baliKintamani": [
+      "Kintamani",
+      115.325,
+      -8.243,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliBangli",
+      "Bangli"
+    ],
+    [
+      "baliKintamani",
+      "Kintamani"
+    ]
+  ]
+}

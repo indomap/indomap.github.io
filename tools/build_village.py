@@ -337,7 +337,8 @@ def tile(job):
             if not 45 < len(near) < 420:
                 continue
             e, f = float(np.median(x[near])), float(np.median(y[near]))
-            if not any(math.hypot(p-e, q-f) < 260 for p, q in known):
+            # In Bali only show prayer halls recorded by the source data.
+            if region != 'bali' and not any(math.hypot(p-e, q-f) < 260 for p, q in known):
                 row = replace('musala', e, f, 90, 82, 170, True)
                 if row:
                     known.append((mid[0]+row[1]/10, mid[1]+row[2]/10))
@@ -448,7 +449,7 @@ def main(only=()):
 if __name__ == '__main__':
     download = sys.argv[1:2] == ['fetch']
     names = sys.argv[2:] if download else sys.argv[1:]
-    region = names[0] if len(names) == 1 and names[0] in maps.folders() else None
+    region = names[0] if len(names) == 1 and names[0] in maps.local_sources() else None
     if download and names and not region:
         sys.exit('Gunakan fetch <id peta kota> atau fetch tanpa argumen')
     if region:

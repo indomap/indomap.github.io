@@ -488,7 +488,7 @@ def main(only=()):
 if __name__ == '__main__':
     download = sys.argv[1:2] == ['fetch']
     names = sys.argv[2:] if download else sys.argv[1:]
-    region = names[0] if len(names) == 1 and names[0] in maps.folders() else None
+    region = names[0] if len(names) == 1 and names[0] in maps.local_sources() else None
     if download and names and not region:
         sys.exit('Gunakan fetch <id peta kota> atau fetch tanpa argumen')
     if region:

@@ -10,7 +10,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const FAKE={id:'uji',x:860000,n:-240000,size:5000};
+export const FAKE={id:'uji',x:860000,n:-130000,size:5000};
 const FROM={x:190650,n:-58700}, dx=FAKE.x-FROM.x, dn=FAKE.n-FROM.n;
 
 export function read(path) {
