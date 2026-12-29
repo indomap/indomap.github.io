@@ -8,16 +8,17 @@ export const cities={jakarta:'Jakarta',bogor:'Bogor',depok:'Depok',tangerang:'Ta
   bandung:'Bandung',cirebon:'Cirebon',banten:'Banten',sukabumi:'Sukabumi',priangan:'Priangan Timur',
   jatengbarat:'Tegal dan Banyumas',semarang:'Semarang dan Kedu',jogjasolo:'Yogyakarta dan Solo',muria:'Muria dan Blora',karimunjawa:'Karimunjawa',
   madiun:'Madiun dan Pacitan',surabaya:'Surabaya dan Sekitarnya',madura:'Madura',malang:'Malang dan Kediri',jember:'Bromo dan Jember',ujungtimur:'Banyuwangi dan Ijen',
-  bawean:'Bawean',kangean:'Raas dan Kangean',masalembu:'Masalembu',gunung:'Gunung'};
-// The four parts of the island that the quiz and the daily place can keep to.
+  bali:'Bali',bawean:'Bawean',kangean:'Raas dan Kangean',masalembu:'Masalembu',gunung:'Gunung'};
+// Regions that the quiz and the daily place can keep to.
 export const areas={
   jabodetabek:{name:'Jabodetabek',cities:['jakarta','bogor','depok','tangerang','tangsel','bekasi']},
   barat:{name:'Jawa Barat dan Banten',cities:['bandung','cirebon','banten','sukabumi','priangan']},
   tengah:{name:'Jawa Tengah dan DIY',cities:['jatengbarat','semarang','jogjasolo','muria','karimunjawa']},
+  bali:{name:'Bali',cities:['bali'],launch:9},
   timur:{name:'Jawa Timur dan Madura',cities:['madiun','surabaya','madura','malang','jember','ujungtimur','bawean','kangean','masalembu']}
 };
 export const islands=['karimunjawa','bawean','kangean','masalembu'];
-export const areaName=id=>areas[id]?.name??'Seluruh Jawa';
+export const areaName=id=>areas[id]?.name??'Jawa dan Bali';
 export const inArea=(places,id)=>areas[id]?places.filter(p=>areas[id].cities.includes(p.city)):places;
 
 export const hunt=[
@@ -197,7 +198,16 @@ export const hunt=[
   ['jodipan','malang','Kampung Warna-Warni Jodipan','Jembatan kaca menghubungkan deretan rumah warna-warni di dua sisi Brantas.'],
   ['rektoratUb','malang','Rektorat Universitas Brawijaya','Gedung pusat kampus beratap limasan di kawasan Ketawanggede.'],
   ['jatimPark','malang','Jawa Timur Park 1','Taman rekreasi dan belajar di Jalan Kartika, Kota Batu.'],
-  ['alunBatu','malang','Alun-Alun Batu','Bianglala dan patung apel menghiasi taman di tengah kota wisata pegunungan.']
+  ['alunBatu','malang','Alun-Alun Batu','Bianglala dan patung apel menghiasi taman di tengah kota wisata pegunungan.'],
+  ['gwkBali','bali','Garuda Wisnu Kencana','Patung raksasa Wisnu menunggang Garuda di Bukit Ungasan.'],
+  ['bajraSandhi','bali','Monumen Bajra Sandhi','Monumen berbentuk genta di tengah lapangan Renon.'],
+  ['pelabuhanGilimanuk','bali','Pelabuhan Gilimanuk','Feri dari Ketapang berlabuh di ujung barat Bali.'],
+  ['ulunBeratan','bali','Pura Ulun Danu Beratan','Meru bertingkat di tepi danau di Bedugul.'],
+  ['lovinaDolphin','bali','Patung Lumba-Lumba Lovina','Patung hewan laut di pantai utara Bali, sebelah barat Singaraja.'],
+  ['puriUbud','bali','Puri Saren Agung Ubud','Istana di seberang pasar seni di pusat Ubud.'],
+  ['besakih','bali','Pura Agung Besakih','Kompleks pura bertingkat di lereng Gunung Agung.'],
+  ['penglipuran','bali','Desa Wisata Penglipuran','Deretan gerbang rumah tradisional di sepanjang jalan desa di Bangli.'],
+  ['kerthaGosa','bali','Taman Kertha Gosa','Bale di tengah kolam di kompleks istana Klungkung.']
 ];
 
 // The quiz also uses places with a recognisable shape or setting.

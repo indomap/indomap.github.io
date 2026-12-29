@@ -16,6 +16,18 @@
       115.2625,
       -8.5069,
       3600
+    ],
+    "baliTeraseringTegallalang": [
+      "Terasering Tegallalang",
+      115.279455,
+      -8.433584,
+      1400
+    ],
+    "baliAirTerjunTegenungan": [
+      "Air Terjun Tegenungan",
+      115.290699,
+      -8.575229,
+      900
     ]
   },
   "menu": [
@@ -26,6 +38,14 @@
     [
       "baliUbud",
       "Ubud"
+    ],
+    [
+      "baliTeraseringTegallalang",
+      "Terasering Tegallalang"
+    ],
+    [
+      "baliAirTerjunTegenungan",
+      "Air Terjun Tegenungan"
     ]
   ]
 }

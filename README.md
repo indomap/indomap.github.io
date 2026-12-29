@@ -10,7 +10,7 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 |:---:|:---:|:---:|
 | ![Teka-teki berburu ikon dengan Monas di layar](docs/icon-hunt.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/place-objects.jpg) | ![Bundaran HI pada malam hari](docs/night.jpg) |
 
-Pilih **Bali → Seluruh Bali** untuk melihat provinsi ini, atau langsung ke Denpasar, Ubud, Kuta, Nusa Penida, dan Nusa Lembongan.
+Pilih **Bali → Seluruh Bali** untuk melihat provinsi ini, atau langsung ke Denpasar, Ubud, Kuta, Nusa Penida, dan Nusa Lembongan. Cari **GWK**, **Ngurah Rai**, **Besakih**, atau **Pelabuhan Benoa** untuk melihat model 3D. Bentuk dan ukuran model merupakan perkiraan. Pintasan pantai, gunung, dan air terjun mengarahkan kamera ke bentang alam di peta.
 
 Jelajahi Banten, Jabodetabek, Kepulauan Seribu, Sukabumi, Bandung Raya, Cirebon Raya, Priangan Timur, Jawa Tengah, Daerah Istimewa Yogyakarta, serta Jawa Timur dari Ngawi sampai Malang, Surabaya, Madura, Jember dan Banyuwangi di ujung timur dalam diorama 3D. Pulau-pulau kecil di Laut Jawa juga ada: Karimunjawa, Bawean, Masalembu, serta Sapudi, Raas dan Kangean. Klik nama kawasan di kiri atas lalu pilih **Merak sampai Ketapang** untuk melihat seluruh Jawa. Pilih **Banten** atau cari **Pelabuhan Merak** untuk melihat feri di dermaga eksekutif. Pintasan juga tersedia untuk kawasan di sepanjang KRL dan LRT, termasuk koridor menuju Rangkasbitung.
 

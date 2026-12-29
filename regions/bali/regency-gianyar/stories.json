@@ -1,0 +1,75 @@
+{
+  "bali": {
+    "puriLukisan": {
+      "id": "Di sebelah barat pusat Ubud, museum seni ini berada di balik deretan bangunan tepi jalan. Paviliun dan halaman di dalamnya membentuk ruang yang lebih lapang daripada pertokoan di sekitarnya. Dari sini, Pura Taman Saraswati berada sekitar 150 meter ke arah tenggara jika diukur dalam garis lurus.",
+      "en": "West of central Ubud, the museum’s pavilions open onto courtyards behind a much denser line of shops along the main road. Pura Taman Saraswati is about 150 m to the southeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.505113&mlon=115.260358#map=18/-8.505113/115.260358"
+      ]
+    },
+    "puriUbud": {
+      "id": "Di persimpangan utama Ubud, istana ini berhadapan dengan kawasan pasar seni. Di balik gerbang jalan raya, beberapa bale berdiri terpisah mengelilingi halaman dalam kompleks puri. Ke arah barat laut, jarak dari titik ini ke Pura Taman Saraswati sekitar 160 meter dalam garis lurus.",
+      "en": "Ubud Palace faces the art market near the main crossroads. Beyond the street gate, separate pavilions stand around an inner courtyard. Pura Taman Saraswati is about 160 m to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.506721&mlon=115.262707#map=18/-8.506721/115.262707"
+      ]
+    },
+    "saraswatiUbud": {
+      "id": "Kolam teratai mengapit jalan menuju gerbang pura di pusat Ubud. Dari arah selatan, susunan kolam dan jalan tengah membingkai pandangan ke bangunan di sisi utara halaman. Pada peta, Museum Puri Lukisan terletak di sebelah barat laut, dengan jarak lurus sekitar 150 meter dari sini.",
+      "en": "Lotus ponds flank the approach to this temple in central Ubud. The path between them frames the gateway when seen from the south. Museum Puri Lukisan is about 150 m to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.505856&mlon=115.261522#map=18/-8.505856/115.261522"
+      ]
+    },
+    "monkeyUbud": {
+      "id": "Di bagian selatan Ubud, rimbunnya hutan memutus deretan penginapan dan toko. Di dalam kawasan yang dikenal sebagai Monkey Forest ini, halaman pura dikelilingi pepohonan di Padangtegal. Dari sini, Puri Saren Agung Ubud berada sekitar 1,4 kilometer ke arah utara jika diukur dalam garis lurus.",
+      "en": "The forest breaks up the rows of hotels and shops south of central Ubud. This temple stands among the trees in Padangtegal. Puri Saren Agung Ubud is about 1.4 km to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.518844&mlon=115.258459#map=18/-8.518844/115.258459"
+      ]
+    },
+    "tirtaEmpul": {
+      "id": "Di Tampaksiring, pancuran berderet sepanjang tepi kolam tempat orang melakukan melukat. Di belakang deretan pancuran itu, halaman dan bangunan pura berlanjut ke arah mata air. Ke arah barat daya, jarak dari titik ini ke Candi Gunung Kawi sekitar 1,1 kilometer dalam garis lurus.",
+      "en": "At Tirta Empul in Tampaksiring, a row of spouts feeds ritual bathing pools. Temple courtyards extend behind them towards the spring. Candi Gunung Kawi is about 1.1 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.414364&mlon=115.316207#map=18/-8.414364/115.316207",
+        "https://www.indonesia.travel/id/id/travel-ideas/pilgrimage/pura-tirta-empul"
+      ]
+    },
+    "goaGajah": {
+      "id": "Pintu masuk gua di sebelah timur Ubud tampak seperti mulut terbuka pada pahatan wajah besar. Bentuk tebing dan lubang gelap di tengahnya menjadi pusat diorama ini. Pada peta, Pura Dalem Agung Padangtegal terletak di sebelah barat, dengan jarak lurus sekitar 3,2 kilometer dari sini.",
+      "en": "East of Ubud, the cave entrance resembles an open mouth in a large carved face. The dark opening anchors the scene. Pura Dalem Agung Padangtegal is about 3.2 km to the west in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.523406&mlon=115.28704#map=18/-8.523406/115.28704"
+      ]
+    },
+    "gunungKawi": {
+      "id": "Di lembah sungai kawasan Tampaksiring, bentuk candi terpahat langsung pada sisi tebing. Coba pandang dari seberang lembah untuk melihat deretan bentuk bertingkat dengan latar batu yang menyatu. Dari sini, Pura Tirta Empul berada sekitar 1,1 kilometer ke arah timur laut jika diukur dalam garis lurus.",
+      "en": "In a river valley at Tampaksiring, shrines are carved directly into the cliff. Their stepped silhouettes share a continuous stone backdrop. Pura Tirta Empul is about 1.1 km to the northeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.423051&mlon=115.312307#map=18/-8.423051/115.312307"
+      ]
+    },
+    "puraBatuan": {
+      "id": "Di jalur antara Sukawati dan Ubud, halaman Pura Desa Batuan berada di tengah kawasan permukiman. Gerbang terbelah membuka pandangan ke deretan atap gelap di belakang halaman. Ke arah barat daya, jarak dari titik ini ke Bali Zoo sekitar 1,7 kilometer dalam garis lurus.",
+      "en": "On the route between Sukawati and Ubud, a split gateway frames dark temple roofs within the residential streets of Batuan. Bali Zoo is about 1.7 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.581663&mlon=115.275974#map=18/-8.581663/115.275974"
+      ]
+    },
+    "baliZoo": {
+      "id": "Di kawasan Singapadu, gerbang kebun binatang ini menandai peralihan dari jalan desa menuju kawasan berpohon. Atap lebar di antara dua gapura menjadi penanda pintu masuk pada diorama. Pada peta, Pura Desa Batuan terletak di sebelah timur laut, dengan jarak lurus sekitar 1,7 kilometer dari sini.",
+      "en": "At Singapadu the zoo entrance leads from the village road into wooded grounds. A broad roof between two gates marks the entrance here. Pura Desa Batuan is about 1.7 km to the northeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.591269&mlon=115.264542#map=18/-8.591269/115.264542"
+      ]
+    },
+    "baliSafari": {
+      "id": "Kawasan taman satwa di Gianyar ini berada dekat jalan utama yang menyusuri pesisir timur Bali. Dua bale beratap gelap mengapit jalan masuk pada model gerbang taman. Dari sini, Pura Desa Batuan berada sekitar 7,5 kilometer ke arah barat jika diukur dalam garis lurus.",
+      "en": "This wildlife park is close to Gianyar’s coastal highway. Two dark-roofed pavilions flank the approach to the entrance in the model. Pura Desa Batuan is about 7.5 km to the west in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.580501&mlon=115.343887#map=18/-8.580501/115.343887"
+      ]
+    }
+  }
+}

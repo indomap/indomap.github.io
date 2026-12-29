@@ -1,0 +1,53 @@
+{
+  "bali": {
+    "handaraGate": {
+      "id": "Sepasang gerbang tinggi menandai jalan masuk di dataran tinggi sebelah utara Danau Beratan. Celah di tengah dua belahan batu membingkai jalan yang berlanjut ke kawasan hijau di baliknya. Ke arah barat laut, jarak dari titik ini ke Pura Ulun Danu Buyan sekitar 2,2 kilometer dalam garis lurus.",
+      "en": "North of Lake Beratan, two tall stone gate halves frame the road leading into the green grounds of Handara. Pura Ulun Danu Buyan is about 2.2 km to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.253066&mlon=115.158321#map=18/-8.253066/115.158321"
+      ]
+    },
+    "lovinaDolphin": {
+      "id": "Di pantai utara Bali, sosok lumba-lumba di atas tugu kecil menghadap kawasan perahu nelayan. Patung ini menjadi penanda Lovina, tempat banyak perahu berangkat untuk melihat lumba-lumba di laut. Pada peta, Brahmavihara-Arama terletak di sebelah barat daya, dengan jarak lurus sekitar 7,9 kilometer dari sini.",
+      "en": "A dolphin sculpture marks Lovina on Bali’s north coast, where boats set out from the beach to watch dolphins offshore. Brahmavihara-Arama is about 7.9 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.161186&mlon=115.024431#map=18/-8.161186/115.024431"
+      ]
+    },
+    "brahmaVihara": {
+      "id": "Di perbukitan Banjar, susunan teras batu dan stupa menandai kompleks wihara. Dari halaman yang tinggi, permukaan tanah berangsur turun melalui permukiman menuju pantai utara Bali. Dari sini, Patung Lumba-Lumba Lovina berada sekitar 7,9 kilometer ke arah timur laut jika diukur dalam garis lurus.",
+      "en": "Stone terraces and stupas mark this monastery in the hills of Banjar. The land slopes down through villages towards Bali’s northern shore. Patung Lumba-Lumba Lovina is about 7.9 km to the northeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.211358&mlon=114.974145#map=18/-8.211358/114.974145"
+      ]
+    },
+    "pulaki": {
+      "id": "Di Pulaki, hanya sebidang tanah sempit yang memisahkan bukit dari laut. Kompleks pura menempel pada sisi bukit dekat jalan utama yang menyusuri pesisir barat laut Bali. Ke arah selatan, jarak dari titik ini ke Pura Jagatnatha Jembrana sekitar 23,9 kilometer dalam garis lurus.",
+      "en": "Only a narrow strip separates the hills from the sea at Pulaki. The temple lies beside the road along Bali’s northwestern shore. Pura Jagatnatha Jembrana is about 23.9 km to the south in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.145622&mlon=114.680437#map=18/-8.145622/114.680437"
+      ]
+    },
+    "museumBuleleng": {
+      "id": "Di tengah Singaraja, museum ini berada di kawasan jalan yang menghubungkan bagian pesisir kota dengan perbukitan di selatan. Perhatikan perubahan pola jalan dari pusat kota menuju lereng. Pada peta, Patung Lumba-Lumba Lovina terletak di sebelah barat daya, dengan jarak lurus sekitar 9,0 kilometer dari sini.",
+      "en": "In central Singaraja, the museum lies between the old coastal district and the hills to the south. Streets become more winding uphill. Patung Lumba-Lumba Lovina is about 9.0 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.124884&mlon=115.096781#map=18/-8.124884/115.096781"
+      ]
+    },
+    "tamblingan": {
+      "id": "Di tepi Danau Tamblingan, bangunan pura menempati lahan terbuka di antara hutan dan air. Dari atas terlihat cekungan danau yang dikelilingi lereng berhutan di dataran tinggi Bali utara. Dari sini, Pura Ulun Danu Buyan berada sekitar 6,2 kilometer ke arah timur laut jika diukur dalam garis lurus.",
+      "en": "The temple stands in a clearing between forest and water on Lake Tamblingan. Wooded slopes surround the basin in Bali’s northern highlands. Pura Ulun Danu Buyan is about 6.2 km to the northeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.264172&mlon=115.091432#map=18/-8.264172/115.091432"
+      ]
+    },
+    "buyan": {
+      "id": "Di sisi timur Danau Buyan, jalur menuju pura melewati lahan pertanian dataran tinggi. Di balik punggung bukit sebelah barat terdapat Danau Tamblingan yang lebih kecil. Ke arah tenggara, jarak dari titik ini ke Gerbang Handara sekitar 2,2 kilometer dalam garis lurus.",
+      "en": "On the eastern side of Lake Buyan the approach passes highland farms. Smaller Lake Tamblingan lies beyond the ridge to the west. Gerbang Handara is about 2.2 km to the southeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.240829&mlon=115.142834#map=18/-8.240829/115.142834"
+      ]
+    }
+  }
+}

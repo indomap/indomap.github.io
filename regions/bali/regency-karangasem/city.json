@@ -16,6 +16,12 @@
       115.566,
       -8.506,
       3600
+    ],
+    "baliGunungAgung": [
+      "Gunung Agung",
+      115.503264,
+      -8.341491,
+      11500
     ]
   },
   "menu": [
@@ -26,6 +32,10 @@
     [
       "baliCandidasa",
       "Candidasa"
+    ],
+    [
+      "baliGunungAgung",
+      "Gunung Agung"
     ]
   ]
 }

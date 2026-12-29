@@ -34,6 +34,30 @@
       115.139,
       -8.65,
       3600
+    ],
+    "baliPantaiKuta": [
+      "Pantai Kuta",
+      115.1682,
+      -8.715,
+      1450
+    ],
+    "baliPantaiMelasti": [
+      "Pantai Melasti",
+      115.162935,
+      -8.848282,
+      1250
+    ],
+    "baliPantaiNusaDua": [
+      "Pantai Nusa Dua",
+      115.230215,
+      -8.788466,
+      1600
+    ],
+    "baliPantaiPandawa": [
+      "Pantai Pandawa",
+      115.185,
+      -8.845,
+      1600
     ]
   },
   "menu": [
@@ -56,6 +80,22 @@
     [
       "baliCanggu",
       "Canggu"
+    ],
+    [
+      "baliPantaiKuta",
+      "Pantai Kuta"
+    ],
+    [
+      "baliPantaiMelasti",
+      "Pantai Melasti"
+    ],
+    [
+      "baliPantaiNusaDua",
+      "Pantai Nusa Dua"
+    ],
+    [
+      "baliPantaiPandawa",
+      "Pantai Pandawa"
     ]
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "bali": {
+    "giriPutri": {
+      "id": "Di pesisir timur Nusa Penida, jalan mengikuti kaki perbukitan kapur. Pintu masuk menuju tempat persembahyangan di dalam gua berada di lereng yang menghadap laut, di atas jalur pesisir. Pada peta, Pelabuhan Sampalan terletak di sebelah barat laut, dengan jarak lurus sekitar 5,4 kilometer dari sini.",
+      "en": "On eastern Nusa Penida, the coast road skirts limestone hills. The entrance to this cave sanctuary lies above the road on the seaward slope. Pelabuhan Sampalan is about 5.4 km to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.708808&mlon=115.586064#map=18/-8.708808/115.586064"
+      ]
+    },
+    "kerthaGosa": {
+      "id": "Di pusat Semarapura, kolam mengelilingi Bale Kambang dalam kompleks peninggalan istana Klungkung. Dari atas, jalur sempit yang menghubungkan bale dan tepi kolam tampak seperti garis di tengah air. Dari sini, Monumen Puputan Klungkung berada sekitar 80 meter ke arah utara jika diukur dalam garis lurus.",
+      "en": "A pool surrounds Bale Kambang in the former palace grounds of Klungkung. A narrow walkway links the pavilion to the water’s edge. Monumen Puputan Klungkung is about 80 m to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.535571&mlon=115.403336#map=18/-8.535571/115.403336"
+      ]
+    },
+    "puputanKlungkung": {
+      "id": "Tugu di pusat Semarapura ini mengenang Puputan Klungkung. Berdiri dekat persimpangan di sebelah utara kompleks istana, menaranya menjadi patokan untuk menemukan alun-alun dan taman bersejarah di sekitarnya. Ke arah selatan, jarak dari titik ini ke Taman Kertha Gosa sekitar 80 meter dalam garis lurus.",
+      "en": "This memorial to the Puputan Klungkung stands near a junction north of the old palace grounds in the centre of Semarapura. Taman Kertha Gosa is about 80 m to the south in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.534854&mlon=115.403459#map=18/-8.534854/115.403459"
+      ]
+    },
+    "goaLawah": {
+      "id": "Di antara bukit dan pantai Klungkung, bangunan pura menghadap mulut gua yang dihuni kelelawar. Jalur pesisir di depan kompleks menghubungkan kawasan Kusamba dengan jalan menuju Padangbai. Pada peta, Pelabuhan Kusamba terletak di sebelah barat daya, dengan jarak lurus sekitar 1,8 kilometer dari sini.",
+      "en": "Between the hills and the shore, temple buildings face a cave inhabited by bats. The coastal road runs towards Padangbai. Pelabuhan Kusamba is about 1.8 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.551522&mlon=115.468969#map=18/-8.551522/115.468969"
+      ]
+    },
+    "dalemPed": {
+      "id": "Di utara Nusa Penida, Pura Dalem Ped berada dekat jalan yang menyusuri pesisir. Di seberang perairan tampak daratan Bali, sedangkan ke selatan permukaan pulau mulai menanjak. Dari sini, Pelabuhan Sampalan berada sekitar 12,8 kilometer ke arah timur jika diukur dalam garis lurus.",
+      "en": "Dalem Ped lies near the north coast road of Nusa Penida. Bali is across the water and the land climbs to the south. Pelabuhan Sampalan is about 12.8 km to the east in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.690185&mlon=115.43932#map=18/-8.690185/115.43932"
+      ]
+    },
+    "pelabuhanSampalan": {
+      "id": "Di pantai utara Nusa Penida, jalan dari permukiman Sampalan bertemu dengan dermaga feri. Kapal yang datang dari Padangbai mendekati pantai ini dari arah daratan utama Bali. Ke arah tenggara, jarak dari titik ini ke Pura Goa Giri Putri sekitar 5,4 kilometer dalam garis lurus.",
+      "en": "At Sampalan on the north coast of Nusa Penida, village streets meet the ferry landing for boats arriving from Padangbai. Pura Goa Giri Putri is about 5.4 km to the southeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.672696&mlon=115.553808#map=18/-8.672696/115.553808"
+      ]
+    },
+    "pelabuhanKusamba": {
+      "id": "Di pesisir Klungkung, jalur kapal cepat dari Kusamba menghubungkan daratan utama Bali dengan Nusa Penida. Dari pantai, sisi utara pulau tujuan membentang di seberang perairan selatan. Pada peta, Pura Goa Lawah terletak di sebelah timur laut, dengan jarak lurus sekitar 1,8 kilometer dari sini.",
+      "en": "Fast boats link the coast of Klungkung with Nusa Penida. The island’s northern shore lies across the water south of Kusamba. Pura Goa Lawah is about 1.8 km to the northeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.561702&mlon=115.45639#map=18/-8.561702/115.45639"
+      ]
+    }
+  }
+}
