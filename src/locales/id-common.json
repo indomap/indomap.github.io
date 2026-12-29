@@ -243,7 +243,6 @@
   "mode_hemat": "Mode hemat",
   "uji_kelancaran": "Uji kelancaran",
   "dari_mana_mau_mulai": "Dari mana mau mulai?",
-  "1_7_juta_lebih": "1,7 juta lebih",
   "bangunan_dari_data_peta": "bangunan dari data peta",
   "restoran_kafe_dan_kedai": "restoran, kafe, dan kedai",
   "spbu_dan_spbg": "SPBU dan SPBG",
@@ -1171,5 +1170,8 @@
   "flight_antre_landasan": "Antre landasan",
   "flight_lepas_landas": "Lepas landas",
   "flight_mengudara": "Mengudara",
-  "flight_pendekatan": "Pendekatan"
+  "flight_pendekatan": "Pendekatan",
+  "about_coverage": "Jelajahi Jawa, Madura, Bali, dan Nusa Tenggara dalam miniatur 3D interaktif. Bangunan, jalan, sungai, dan rel mengikuti data peta. Saksikan kereta, bus, kendaraan, dan orang bergerak sepanjang hari.",
+  "about_explore": "Jelajahi peta",
+  "about_buildings": "bangunan dan rumah kecil dari data peta"
 }

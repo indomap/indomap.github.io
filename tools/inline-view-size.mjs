@@ -4,6 +4,7 @@
 import { buildSync } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { mapStats, writeAbout } from './build-about.mjs';
 
 const file=new URL('../index.html',import.meta.url),html=readFileSync(new URL('../src/index.html',import.meta.url),'utf8');
 const newline=html.includes('\r\n')?'\r\n':'\n';
@@ -12,4 +13,4 @@ const code=buildSync({entryPoints:[fileURLToPath(new URL('../src/view-size.js',i
 const start='<!-- view-size:start -->',end='<!-- view-size:end -->',from=html.indexOf(start),to=html.indexOf(end);
 if(from<0||to<from)throw Error('Penanda view-size tidak ditemukan');
 const output=html.slice(0,from+start.length)+newline+'<script>'+code+'</script>'+newline+html.slice(to);
-writeFileSync(file,output);
+writeFileSync(file,writeAbout(output,mapStats(new URL('../',import.meta.url))));
