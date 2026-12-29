@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Alor",
+  "adm2": "Alor",
+  "coverage": ["alor"],
+  "places": {
+    "ntKalabahi": ["Kalabahi", 124.522, -8.216, 3600],
+    "ntTelukMutiara": ["Teluk Mutiara", 124.49, -8.25, 14000],
+    "ntPulauPantar": ["Pulau Pantar", 124.08, -8.369, 35000]
+  },
+  "menu": [["ntKalabahi", "Kalabahi"], ["ntTelukMutiara", "Teluk Mutiara"], ["ntPulauPantar", "Pulau Pantar"]]
+}

@@ -62,8 +62,10 @@ def tile(folder, name, bounds=None):
 
 
 def matching_tiles(prefix):
+    # Sumba and Sumbawa share the first five letters. Only remove stale
+    # tiles when the full region code is followed by a tile coordinate.
     return sorted(path for (kind,name),path in catalog().items()
-                  if kind=='tiles' and name.startswith(prefix))
+                  if kind=='tiles' and name.startswith(prefix) and name[len(prefix):len(prefix)+1].isdigit())
 
 
 def capital_tiles():

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Dompu",
+  "adm2": "Dompu",
+  "coverage": ["sumbawa"],
+  "places": {"ntDompu": ["Dompu", 118.462, -8.537, 3600], "ntCalabai": ["Calabai", 117.745, -8.213, 3600]},
+  "menu": [["ntDompu", "Dompu"], ["ntCalabai", "Calabai"]]
+}

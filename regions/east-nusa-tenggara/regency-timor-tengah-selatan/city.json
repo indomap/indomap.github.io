@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Timor Tengah Selatan",
+  "adm2": "Timor Tengah Selatan",
+  "coverage": ["timor"],
+  "places": {"ntSoe": ["Soe", 124.292, -9.86, 3600], "ntGunungMutis": ["Gunung Mutis", 124.2275, -9.560556, 11500]},
+  "menu": [["ntSoe", "Soe"], ["ntGunungMutis", "Gunung Mutis"]]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Lombok Timur",
+  "adm2": "Lombok Timur",
+  "coverage": ["lombok"],
+  "places": {
+    "ntSelong": ["Selong", 116.536, -8.651, 3600],
+    "ntSembalun": ["Sembalun", 116.534, -8.365, 3600],
+    "ntGunungRinjani": ["Gunung Rinjani", 116.458056, -8.411667, 13500]
+  },
+  "menu": [["ntSelong", "Selong"], ["ntSembalun", "Sembalun"], ["ntGunungRinjani", "Gunung Rinjani"]]
+}

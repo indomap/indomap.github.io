@@ -1,0 +1,30 @@
+{
+  "id": "ntt",
+  "name": "Nusa Tenggara Timur",
+  "choice": "Seluruh Nusa Tenggara Timur",
+  "option": "nttRaya",
+  "province": "east-nusa-tenggara",
+  "order": 26.5,
+  "area": [[1338000, -534000, 2032000, -208000]],
+  "minHeight": 380000,
+  "view": {
+    "x": 1685000,
+    "z": 371000,
+    "width": 770000,
+    "height": 390000,
+    "elevation": 80
+  },
+  "upright": {
+    "x": 1685000,
+    "z": 371000,
+    "width": 390000,
+    "height": 770000,
+    "bearing": 90,
+    "elevation": 85
+  },
+  "map": {
+    "x": 1685000,
+    "z": 371000,
+    "width": 770000
+  }
+}

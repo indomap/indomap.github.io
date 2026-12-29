@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Timor Tengah Utara",
+  "adm2": "Timor Tengah Utara",
+  "coverage": ["timor"],
+  "places": {"ntKefamenanu": ["Kefamenanu", 124.478, -9.446, 3600]},
+  "menu": [["ntKefamenanu", "Kefamenanu"]]
+}

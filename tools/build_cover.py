@@ -1,6 +1,10 @@
 """What grows on the land: fields, forest, plantations and ponds. Run from the
 repo root, after the regions. It leaves all tiles of the regions as they are.
 
+For a separate island group, use --island with a regional Overture land_use
+extract and the view IDs. Pass all views sharing a cover square together.
+Existing squares outside the group retain their encoded values.
+
 OpenStreetMap comes first, through the base theme of Overture Maps:
 
     python3 tools/build_cover.py ambil      into raw/tutupan/ov/
@@ -177,17 +181,33 @@ def square(job):
     return cx,cy,pack(coded.tobytes()),(share,np.bincount(out.ravel(),minlength=10))
 
 
-def lands():
+def lands(paths=None):
     rings = []
-    for path in ['data/metro.bin.gz',*sorted(str(p) for p in Path('data').glob('metro-*.bin.gz'))]:
+    for path in paths or ['data/metro.bin.gz',*sorted(str(p) for p in Path('data').glob('metro-*.bin.gz'))]:
         raw = gzip.decompress(Path(path).read_bytes())
         rings += json.loads(raw[4:4+int.from_bytes(raw[:4],'little')])['land']
     return shapely.union_all([shapely.make_valid(shapely.Polygon(np.reshape(r,(-1,2)))) for r in rings])
 
 
-def build():
-    land = lands()
-    areas, kinds = mapped()
+def build(islands=(), land_use=None):
+    if islands:
+        # Detached islands can extend the map without the original Java extracts.
+        import pyarrow.parquet as pq
+        views = {v['id']:v for v in json.loads(Path('src/regions.json').read_bytes())}
+        if not all(views[k].get('keepIslands') for k in islands):
+            raise ValueError('Expected detached island views')
+        land = lands([Path('data',views[k]['overview']+'.bin.gz') for k in islands])
+        table = pq.read_table(land_use,columns=['class','geometry'])
+        g = shapely.from_wkb(table['geometry'].to_numpy())
+        codes = [kind_of(c,{}) for c in table['class'].to_pylist()]
+        keep = np.array([c is not None for c in codes]) & np.isin(shapely.get_type_id(g),(3,6))
+        areas = shapely.transform(g[keep],lambda p:(p-[X0,Y0])*[KX,KY])
+        kinds = np.array(codes)[keep].astype(int)
+        order = np.argsort(-shapely.area(areas),kind='stable')
+        areas, kinds = areas[order], kinds[order]
+    else:
+        land = lands()
+        areas, kinds = mapped()
     tree = shapely.STRtree(areas)
     west, south, east, north = land.bounds
     jobs = []
@@ -199,19 +219,32 @@ def build():
                 here = np.sort(tree.query(box,'intersects'))
                 jobs.append(((cx,cy),shapely.intersection(land,box),shapely.intersection(shapely.make_valid(areas[here]),box) if len(here) else areas[here],kinds[here]))
     out = Path('assets/cover')
-    shutil.rmtree(out,ignore_errors=True)
-    out.mkdir()
+    if not islands:
+        shutil.rmtree(out,ignore_errors=True)
+    out.mkdir(exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         done = [r for r in pool.map(square,jobs,chunksize=4) if r[2]]
-    ox, oy = min(r[0] for r in done), min(r[1] for r in done)
     step = SIDE//WIDE
+    if islands:
+        raw = gzip.decompress(Path('data/cover.bin.gz').read_bytes())
+        end = 4+int.from_bytes(raw[:4],'little')
+        old = json.loads(raw[4:end])
+        previous = np.frombuffer(raw[end:],np.uint8).reshape(4,old['height'],old['width']).transpose(1,2,0)
+        updated = {(x,y) for x,y,_,_ in done}
+        for x,y in old['squares']:
+            if (x,y) in updated:
+                continue
+            i,j = (x-old['west']//SQUARE)*step,(y-old['south']//SQUARE)*step
+            done.append((x,y,None,(previous[j:j+step,i:i+step]/255,0)))
+    ox, oy = min(r[0] for r in done), min(r[1] for r in done)
     cols, rows = (max(r[0] for r in done)-ox+1)*step, (max(r[1] for r in done)-oy+1)*step
     shares, total, size = np.zeros((rows,cols,4),np.float32), np.zeros(10), 0
     for cx,cy,data,(share,count) in done:
-        (out/f'{cx}_{cy}.bin.gz').write_bytes(data)
+        if data is not None:
+            (out/f'{cx}_{cy}.bin.gz').write_bytes(data)
         shares[(cy-oy)*step:(cy-oy+1)*step,(cx-ox)*step:(cx-ox+1)*step] = share
         total += count
-        size += len(data)
+        size += len(data or b"")
     meta = dict(cell=CELL*WIDE,west=ox*SQUARE,south=oy*SQUARE,width=cols,height=rows,squares=sorted([r[0],r[1]] for r in done))
     head = json.dumps(meta,separators=(',',':')).encode()
     # Sixteen steps are enough, one kind after the other.
@@ -223,4 +256,9 @@ def build():
 
 
 if __name__=='__main__':
-    fetch() if 'ambil' in sys.argv else build()
+    if sys.argv[1:2]==['--island']:
+        if len(sys.argv)<4:
+            sys.exit('Usage: build_cover.py --island land_use.parquet region [region ...]')
+        build(sys.argv[3:],Path(sys.argv[2]))
+    else:
+        fetch() if 'ambil' in sys.argv else build()

@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Sikka",
+  "adm2": "Sikka",
+  "coverage": ["flores"],
+  "places": {
+    "ntMaumere": ["Maumere", 122.212, -8.621, 3600],
+    "ntGunungEgon": ["Gunung Egon", 122.454167, -8.675556, 9000],
+    "ntPantaiKoka": ["Pantai Koka", 122.01825, -8.795069, 1400]
+  },
+  "menu": [["ntMaumere", "Maumere"], ["ntGunungEgon", "Gunung Egon"], ["ntPantaiKoka", "Pantai Koka"]]
+}

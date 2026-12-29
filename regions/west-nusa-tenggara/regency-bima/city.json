@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Bima",
+  "adm2": "Bima",
+  "coverage": ["sumbawa"],
+  "places": {
+    "ntGunungTambora": ["Gunung Tambora", 118.002, -8.248, 16500],
+    "ntWoha": ["Woha", 118.651, -8.621, 3600],
+    "ntSape": ["Sape", 119.004, -8.572, 3600],
+    "ntBentengAsaKota": ["Benteng Asa Kota", 118.696571, -8.39677, 1400]
+  },
+  "menu": [
+    ["ntGunungTambora", "Gunung Tambora"],
+    ["ntWoha", "Woha"],
+    ["ntSape", "Sape"],
+    ["ntBentengAsaKota", "Benteng Asa Kota"]
+  ]
+}

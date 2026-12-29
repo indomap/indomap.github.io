@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Manggarai Timur",
+  "adm2": "Manggarai Timur",
+  "coverage": ["flores"],
+  "places": {"ntBorong": ["Borong", 120.61, -8.815, 3600]},
+  "menu": [["ntBorong", "Borong"]]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Ngada",
+  "adm2": "Ngada",
+  "coverage": ["flores"],
+  "places": {
+    "ntBajawa": ["Bajawa", 120.974, -8.79, 3600],
+    "ntGunungInerie": ["Gunung Inerie", 120.954444, -8.878056, 10000],
+    "ntRiung": ["Riung", 121.025, -8.464, 3600]
+  },
+  "menu": [["ntBajawa", "Bajawa"], ["ntGunungInerie", "Gunung Inerie"], ["ntRiung", "Riung"]]
+}

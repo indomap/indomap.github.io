@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Malaka",
+  "adm2": "Malaka",
+  "coverage": ["timor"],
+  "places": {"ntBetun": ["Betun", 124.907, -9.565, 3600]},
+  "menu": [["ntBetun", "Betun"]]
+}

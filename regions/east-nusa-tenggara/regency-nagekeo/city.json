@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Nagekeo",
+  "adm2": "Nagekeo",
+  "coverage": ["flores"],
+  "places": {"ntMbay": ["Mbay", 121.303, -8.56, 3600]},
+  "menu": [["ntMbay", "Mbay"]]
+}

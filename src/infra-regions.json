@@ -16,5 +16,11 @@
   {"id": "ujungtimur", "bounds": [746241, -263447, 838914, -166491], "counts": {"toll": 0, "rest": 0, "signals": 43, "junctions": 37, "cross": 68, "towers": 926, "ranks": 45}, "rest": []},
   {"id": "karimunjawa", "bounds": [398183, 33259, 398183, 33260], "counts": {"toll": 0, "rest": 0, "signals": 0, "junctions": 0, "cross": 0, "towers": 0, "ranks": 1}, "rest": []},
   {"id": "bawean", "bounds": [644376, 36976, 644377, 36977], "counts": {"toll": 0, "rest": 0, "signals": 0, "junctions": 0, "cross": 0, "towers": 0, "ranks": 1}, "rest": []},
-  {"id": "bali", "bounds": [840945, -291664, 972435, -209711], "counts": {"toll": 1, "rest": 0, "signals": 186, "junctions": 147, "cross": 0, "towers": 2437, "ranks": 71}, "rest": []}
+  {"id": "bali", "bounds": [840945, -291664, 972435, -209711], "counts": {"toll": 1, "rest": 0, "signals": 186, "junctions": 147, "cross": 0, "towers": 2437, "ranks": 71}, "rest": []},
+  {"id": "lombok", "bounds": [1006532, -299707, 1092986, -225252], "counts": {"toll": 0, "rest": 0, "signals": 35, "junctions": 32, "cross": 0, "towers": 851, "ranks": 76}, "rest": []},
+  {"id": "sumbawa", "bounds": [1096264, -312062, 1344635, -218703], "counts": {"toll": 0, "rest": 0, "signals": 6, "junctions": 4, "cross": 0, "towers": 1241, "ranks": 25}, "rest": []},
+  {"id": "flores", "bounds": [1444045, -299347, 1788945, -235295], "counts": {"toll": 0, "rest": 0, "signals": 3, "junctions": 2, "cross": 0, "towers": 1313, "ranks": 19}, "rest": []},
+  {"id": "alor", "bounds": [1832807, -243293, 2011981, -224932], "counts": {"toll": 0, "rest": 0, "signals": 0, "junctions": 0, "cross": 0, "towers": 0, "ranks": 5}, "rest": []},
+  {"id": "sumba", "bounds": [1345017, -446618, 1529666, -353876], "counts": {"toll": 0, "rest": 0, "signals": 1, "junctions": 0, "cross": 0, "towers": 0, "ranks": 22}, "rest": []},
+  {"id": "timor", "bounds": [1840065, -461268, 2034410, -310505], "counts": {"toll": 0, "rest": 0, "signals": 4, "junctions": 4, "cross": 0, "towers": 1109, "ranks": 34}, "rest": []}
 ]

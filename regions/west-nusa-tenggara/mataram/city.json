@@ -1,0 +1,11 @@
+{
+  "name": "Kota Mataram",
+  "adm2": "Kota Mataram",
+  "coverage": ["lombok"],
+  "places": {
+    "ntMataram": ["Mataram", 116.116, -8.583, 3600],
+    "ntPuraMeru": ["Pura Meru", 116.127304, -8.587704, 1400],
+    "ntMasjidHubbulWathan": ["Masjid Hubbul Wathan", 116.101143, -8.580598, 1400]
+  },
+  "menu": [["ntMataram", "Mataram"], ["ntPuraMeru", "Pura Meru"], ["ntMasjidHubbulWathan", "Masjid Hubbul Wathan"]]
+}

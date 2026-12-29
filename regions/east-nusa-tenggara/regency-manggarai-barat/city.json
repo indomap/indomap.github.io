@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Manggarai Barat",
+  "adm2": "Manggarai Barat",
+  "coverage": ["flores"],
+  "places": {
+    "ntLabuanBajo": ["Labuan Bajo", 119.885, -8.493, 3600],
+    "ntPulauKomodo": ["Pulau Komodo", 119.48, -8.59, 34000],
+    "ntPulauRinca": ["Pulau Rinca", 119.696, -8.705, 28000],
+    "ntPulauPadar": ["Pulau Padar", 119.563647, -8.652522, 5400]
+  },
+  "menu": [
+    ["ntLabuanBajo", "Labuan Bajo"],
+    ["ntPulauKomodo", "Pulau Komodo"],
+    ["ntPulauRinca", "Pulau Rinca"],
+    ["ntPulauPadar", "Pulau Padar"]
+  ]
+}

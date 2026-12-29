@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sumba Barat Daya",
+  "adm2": "Sumba Barat Daya",
+  "coverage": ["sumba"],
+  "places": {"ntTambolaka": ["Tambolaka", 119.234, -9.44, 3600], "ntPantaiMandorak": ["Pantai Mandorak", 118.964, -9.484, 2200]},
+  "menu": [["ntTambolaka", "Tambolaka"], ["ntPantaiMandorak", "Pantai Mandorak"]]
+}

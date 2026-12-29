@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Sumba Timur",
+  "adm2": "Sumba Timur",
+  "coverage": ["sumba"],
+  "places": {
+    "ntWaingapu": ["Waingapu", 120.264, -9.657, 3600],
+    "ntBukitWairinding": ["Bukit Wairinding", 120.117, -9.687, 3500],
+    "ntPantaiWalakiri": ["Pantai Walakiri", 120.376, -9.67, 2600],
+    "ntAirTerjunTanggedu": ["Air Terjun Tanggedu", 120.090172, -9.575138, 1400]
+  },
+  "menu": [
+    ["ntWaingapu", "Waingapu"],
+    ["ntBukitWairinding", "Bukit Wairinding"],
+    ["ntPantaiWalakiri", "Pantai Walakiri"],
+    ["ntAirTerjunTanggedu", "Air Terjun Tanggedu"]
+  ]
+}

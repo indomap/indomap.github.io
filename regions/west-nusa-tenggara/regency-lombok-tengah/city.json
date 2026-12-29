@@ -1,0 +1,23 @@
+{
+  "name": "Kab. Lombok Tengah",
+  "adm2": "Lombok Tengah",
+  "coverage": ["lombok"],
+  "places": {
+    "ntPraya": ["Praya", 116.274, -8.705, 3600],
+    "ntKutaMandalika": ["Kuta Mandalika", 116.281, -8.891, 3600],
+    "ntSirkuitMandalika": ["Sirkuit Mandalika", 116.306, -8.895, 2500],
+    "ntBandaraLombok": ["Bandara Lombok", 116.276, -8.76, 3600],
+    "ntSade": ["Sade", 116.292, -8.839, 1500],
+    "ntBukitMerese": ["Bukit Merese", 116.318947, -8.91389, 1400],
+    "ntPantaiTanjungAan": ["Pantai Tanjung Aan", 116.328819, -8.90957, 1400]
+  },
+  "menu": [
+    ["ntPraya", "Praya"],
+    ["ntKutaMandalika", "Kuta Mandalika"],
+    ["ntSirkuitMandalika", "Sirkuit Mandalika"],
+    ["ntBandaraLombok", "Bandara Lombok"],
+    ["ntSade", "Sade"],
+    ["ntBukitMerese", "Bukit Merese"],
+    ["ntPantaiTanjungAan", "Pantai Tanjung Aan"]
+  ]
+}

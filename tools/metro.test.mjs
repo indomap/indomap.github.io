@@ -129,9 +129,9 @@ test('the land around Cirebon has its own file, joins the first map and stays ou
 test('the coarse overview covers Java and agrees with every region',()=>{
   const [java,bytes]=unpack('data/java.bin.gz'),[w,h,x0,n0,step]=java.grid;
   assert.equal(w*h*2,bytes);
-  assert(w<=4096&&h<=4096&&step===512);
+  assert(w<=4096&&h<=4096&&step===560);
   // Ujung Kulon to Banyuwangi, and the south coast to the Thousand Islands.
-  assert(x0<-185000&&x0+w*step>860000&&n0< -290000&&n0+h*step>70000);
+  assert(x0<-185000&&x0+w*step>2032000&&n0< -534000&&n0+h*step>70000);
   const names=readdirSync(new URL('../data',import.meta.url)).filter(f=>/^metro-/.test(f)).map(f=>f.slice(6,-7));
   names.push(...regions.filter(r=>r.mapFolder).map(r=>r.id));
   names.sort();
@@ -148,7 +148,8 @@ test('the coarse overview covers Java and agrees with every region',()=>{
   const built=(x,n)=>raw[start+Math.floor((n-n0)/step)*w+Math.floor((x-x0)/step)];
   // Built up in the cities, empty where the map ends.
   for(const [x,n] of [[0,0],[86000,-79500],[190645,-58130]])assert(built(x,n)>60,x+' '+built(x,n));
-  assert.equal(built(620000,-160000),0);
+  // Sample open water in the Lombok Strait, away from mixed coastal cells.
+  assert.equal(built(987000,-250000),0);
 });
 
 test('a fine overview comes near its region and goes far away from it',async()=>{

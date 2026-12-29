@@ -1,0 +1,21 @@
+{
+  "name": "Kab. Lombok Utara",
+  "adm2": "Lombok Utara",
+  "coverage": ["lombok"],
+  "places": {
+    "ntSegaraAnak": ["Segara Anak", 116.414, -8.411, 7500],
+    "ntTanjung": ["Tanjung", 116.156, -8.356, 3600],
+    "ntSenaru": ["Senaru", 116.409, -8.307, 3600],
+    "ntGiliTrawangan": ["Gili Trawangan", 116.038, -8.351, 3100],
+    "ntGiliMeno": ["Gili Meno", 116.056, -8.35, 2200],
+    "ntGiliAir": ["Gili Air", 116.082, -8.358, 2200]
+  },
+  "menu": [
+    ["ntSegaraAnak", "Segara Anak"],
+    ["ntTanjung", "Tanjung"],
+    ["ntSenaru", "Senaru"],
+    ["ntGiliTrawangan", "Gili Trawangan"],
+    ["ntGiliMeno", "Gili Meno"],
+    ["ntGiliAir", "Gili Air"]
+  ]
+}

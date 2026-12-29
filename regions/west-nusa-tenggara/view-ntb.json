@@ -1,0 +1,30 @@
+{
+  "id": "ntb",
+  "name": "Nusa Tenggara Barat",
+  "choice": "Seluruh Nusa Tenggara Barat",
+  "option": "ntbRaya",
+  "province": "west-nusa-tenggara",
+  "order": 24.5,
+  "area": [[994000, -324000, 1384000, -209000]],
+  "minHeight": 150000,
+  "view": {
+    "x": 1189000,
+    "z": 265000,
+    "width": 432000,
+    "height": 152000,
+    "elevation": 80
+  },
+  "upright": {
+    "x": 1189000,
+    "z": 265000,
+    "width": 152000,
+    "height": 432000,
+    "bearing": 90,
+    "elevation": 85
+  },
+  "map": {
+    "x": 1189000,
+    "z": 265000,
+    "width": 432000
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Manggarai",
+  "adm2": "Manggarai",
+  "coverage": ["flores"],
+  "places": {"ntRuteng": ["Ruteng", 120.464, -8.611, 3600], "ntWaeRebo": ["Wae Rebo", 120.284, -8.77, 1800]},
+  "menu": [["ntRuteng", "Ruteng"], ["ntWaeRebo", "Wae Rebo"]]
+}

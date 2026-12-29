@@ -15,6 +15,8 @@ export const degrees=(x,n)=>[WEST+x/110672.82753326274,NORTH+n/110540];
 const roofs=text=>text.split(' ').map(hex=>new THREE.Color('#'+hex).toArray());
 const walls=text=>text.split(' ').map(hex=>parseInt(hex,16));
 export const looks={
+  nusa:{forms:[],
+    roofs:roofs('d3cec0 b9b5a8 858788 524d46 8d6042 ab593a aa9068 708291'),walls:walls('efe6cf d8c4a0 c79165 b8d2ce')},
   bali:{forms:[],
     roofs:roofs('c4bdb0 b1a69b 7d7574 474447 855239 b55a37 977253 657684'),walls:walls('f1e5ca e5c7ab d4ae82 a97354')},
   banten:{forms:[['kampung',.26],['panggung',.12]],

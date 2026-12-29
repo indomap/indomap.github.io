@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Flores Timur",
+  "adm2": "Flores Timur",
+  "coverage": ["flores"],
+  "places": {"ntLarantuka": ["Larantuka", 122.979, -8.343, 3600], "ntWaiwerang": ["Waiwerang", 123.149362, -8.39113, 3600]},
+  "menu": [["ntLarantuka", "Larantuka"], ["ntWaiwerang", "Waiwerang"]]
+}

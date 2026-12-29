@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sabu Raijua",
+  "adm2": "Sabu Raijua",
+  "coverage": ["timor"],
+  "places": {"ntSeba": ["Seba", 121.843, -10.49, 3600], "ntPulauRaijua": ["Pulau Raijua", 121.57, -10.62, 15500]},
+  "menu": [["ntSeba", "Seba"], ["ntPulauRaijua", "Pulau Raijua"]]
+}

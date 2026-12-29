@@ -25,7 +25,7 @@ test('the centre of Jakarta loads none of it',async()=>{
 test('known rice land, tea, salt and forest are what they are',async()=>{
   for(const [name,lon,lat,kind,least] of [['Karawang',107.42,-6.22,KIND.rice,.7],['Indramayu',108.32,-6.45,KIND.rice,.6],['Demak',110.68,-6.90,KIND.rice,.4],
     ['Ngawi',111.40,-7.42,KIND.rice,.5],['teh Malabar',107.654,-7.2789,KIND.tea,.6],['garam Pati',111.17,-6.7046,KIND.salt,.5],
-    ['Gunung Gede',106.96,-6.77,KIND.forest,.8],['tambak Demak',110.52,-6.86,[KIND.pond,KIND.mangrove],.4]]){
+    ['Mutis',124.2275,-9.560556,KIND.forest,.4],['Gunung Gede',106.96,-6.77,KIND.forest,.8],['tambak Demak',110.52,-6.86,[KIND.pond,KIND.mangrove],.4]]){
     const p=at(lon,lat);
     await go(p);
     assert.ok(share(p,kind)>=least,name+' '+share(p,kind).toFixed(2));
@@ -42,7 +42,8 @@ test('files are small, complete and in one format',()=>{
   assert.equal(raw.length-end,meta.width*meta.height*4);
   const size=files.reduce((sum,f)=>sum+statSync('assets/cover/'+f).size,statSync('data/cover.bin.gz').size);
   assert.ok(size<15e6,size+'');
-  assert.ok(statSync('data/cover.bin.gz').size<130e3);
+  // The initial grid now spans Java through Timor. Keep it under 180 kB.
+  assert.ok(statSync('data/cover.bin.gz').size<180e3);
   for(const f of files.filter((f,i)=>i%60===0)){
     const kinds=decodeKinds(gunzipSync(readFileSync('assets/cover/'+f)));
     assert.equal(kinds.length,SIDE*SIDE);

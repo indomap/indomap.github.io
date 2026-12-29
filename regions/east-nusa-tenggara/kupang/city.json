@@ -1,0 +1,7 @@
+{
+  "name": "Kota Kupang",
+  "adm2": "Kota Kupang",
+  "coverage": ["timor"],
+  "places": {"ntKupang": ["Kupang", 123.608, -10.174, 3600], "ntBandaraElTari": ["Bandara El Tari", 123.671, -10.171, 3600]},
+  "menu": [["ntKupang", "Kupang"], ["ntBandaraElTari", "Bandara El Tari"]]
+}
