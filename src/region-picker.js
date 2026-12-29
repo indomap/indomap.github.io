@@ -1,3 +1,4 @@
+import { searchPlaces } from './place-search.js';
 import { hudView, view } from './view-size.js';
 const normalize = text => text.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 
@@ -5,13 +6,17 @@ function searchKey(option,group) {
   return normalize([option.text,group,option.value,option.dataset?.alias].join(' '));
 }
 
-export function setupRegionPicker() {
+export function setupRegionPicker(places) {
   const select = document.getElementById('region');
   const trigger = document.getElementById('jump');
   const menu = document.getElementById('regionMenu');
   const input = document.getElementById('regionSearch');
   const list = document.getElementById('regionOptions');
   const empty = document.getElementById('regionEmpty');
+  const online = document.getElementById('regionOnline');
+  const credit = document.getElementById('regionCredit');
+  const results = document.createElement('div');
+  let request;
   const groups = new Map(), items = [];
   let matches = [], active = -1;
 
@@ -42,6 +47,56 @@ export function setupRegionPicker() {
     (groups.get(group) || list).append(row);
   }
 
+  list.append(results);
+  function cancel(){
+    request?.abort();
+    request=null;
+  }
+  async function search(){
+    if(request||online.hidden)return;
+    const controller=request=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),10000);
+    input.focus({preventScroll:true});
+    online.hidden=true;
+    empty.textContent='Mencari lokasi…';
+    try{
+      const found=await searchPlaces(input.value,controller.signal);
+      const rows=await places.covered(found);
+      if(request!==controller)return;
+      if(controller.signal.aborted)throw Error('Timeout');
+      if(!rows.length){
+        empty.textContent='Tidak ada hasil di wilayah peta. Coba tambahkan nama kota.';
+        return;
+      }
+      empty.hidden=true;
+      credit.hidden=false;
+      matches=rows.slice(0,8).map((place,index)=>{
+        const row=document.createElement('div');
+        row.id='online-'+index;
+        row.setAttribute('role','option');
+        row.textContent=place.name;
+        if(place.address){
+          const address=document.createElement('small');
+          address.textContent=place.address;
+          row.append(address);
+        }
+        row.onclick=()=>{toggle(false);places.go(place);};
+        row.onpointermove=e=>{if(e.pointerType==='mouse')highlight(index);};
+        results.append(row);
+        return {row};
+      });
+      highlight(0);
+    }catch{
+      if(request===controller)empty.textContent='Pencarian online gagal. Periksa koneksi dan coba lagi.';
+    }finally{
+      clearTimeout(timer);
+      if(request===controller){
+        request=null;
+        online.hidden=matches.length>0;
+      }
+    }
+  }
+  online.onclick=search;
   document.addEventListener('languagechange',()=>{
     for(const item of items){
       const group=item.option.closest('optgroup')?.label;
@@ -59,7 +114,10 @@ export function setupRegionPicker() {
     input.setAttribute('aria-activedescendant',row.id);
   }
   function filter() {
+    cancel();
     highlight(-1);
+    results.replaceChildren();
+    credit.hidden=true;
     const words = normalize(input.value).replace(/\bpik([12])\b/g,'pik $1').replace(/\bscentia\b/g,'scientia')
       .replace(/\bbeeze\b/g,'breeze').replace(/\bbossgil\b/g,'bosgil')
       .replace(/\bbandar (?:jskarta|jakarta)\b/g,'bandar djakarta').split(' ');
@@ -69,6 +127,8 @@ export function setupRegionPicker() {
     });
     for (const section of groups.values()) section.hidden = !section.querySelector('[role=option]:not([hidden])');
     empty.hidden = matches.length>0;
+    online.hidden = empty.hidden;
+    if(!empty.hidden)empty.textContent='Lokasi tidak ditemukan.';
     list.scrollTop = 0;
     if (words[0] && matches.length) highlight(0);
   }
@@ -81,6 +141,7 @@ export function setupRegionPicker() {
     menu.style.maxHeight = Math.min(470,(window.visualViewport?.height*hudView.zoom || hudView.h)-top-12)+'px';
   }
   function toggle(open,restoreFocus=true) {
+    if(!open)cancel();
     menu.hidden = !open;
     trigger.setAttribute('aria-expanded',open);
     input.setAttribute('aria-expanded',open);
@@ -104,9 +165,10 @@ export function setupRegionPicker() {
       e.preventDefault();
       e.stopPropagation();
       toggle(false);
-    } else if (e.key==='Enter' && matches[active]) {
+    } else if (e.key==='Enter' && (matches[active]||!online.hidden)) {
       e.preventDefault();
-      choose(matches[active].option);
+      if(matches[active])matches[active].row.click();
+      else search();
     } else if (matches.length && (e.key==='ArrowDown' || e.key==='ArrowUp')) {
       e.preventDefault();
       const next = e.key==='ArrowDown' ? active+1 : active<=0 ? matches.length-1 : active-1;
