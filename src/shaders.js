@@ -856,31 +856,34 @@ export function landmarkMaterial() {
 }
 
 // ------------------------------------------------------------------ foto maket
-// Depth of field, contact shade, worn edges and grading in one pass. Depth comes
-// from the city render, so every building gets the look without new geometry.
+// Tilt-shift, contact shade, worn edges and grading in one pass.
+// Photo mode keeps depth of field so its selected focus still works.
 export const FinishShader = {
   uniforms: {
     tDiffuse:{value:null}, tDepth:{value:null}, uRes:{value:new THREE.Vector2(1,1)},
     uRange:{value:new THREE.Vector2(1,2)}, uOrtho:{value:0}, uFocus:{value:1}, uView:{value:1},
-    uNight:{value:0}, uAmt:{value:1}, uBlur:{value:1}, uReal:{value:0}, uHaze:{value:new THREE.Vector2(1e6,2e6)}
+    uNight:{value:0}, uAmt:{value:1}, uBlur:{value:1}, uPhoto:{value:0}, uReal:{value:0}, uHaze:{value:new THREE.Vector2(1e6,2e6)}
   },
   vertexShader: 'varying vec2 vUv;\nvoid main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
   fragmentShader: /* glsl */`
 uniform sampler2D tDiffuse;
 uniform highp sampler2D tDepth;
 uniform vec2 uRes, uRange, uHaze;
-uniform float uOrtho, uFocus, uView, uNight, uAmt, uBlur, uReal;
+uniform float uOrtho, uFocus, uView, uNight, uAmt, uBlur, uPhoto, uReal;
 varying vec2 vUv;
 float metres(vec2 uv){
   float d = texture2D(tDepth, uv).r;
   return uOrtho > .5 ? mix(uRange.x, uRange.y, d) : uRange.x * uRange.y / (uRange.y - d * (uRange.y - uRange.x));
 }
-// Distance from the focal plane in picture heights: the same at any zoom.
-float blurAt(float z){ return smoothstep(.09, .72, abs(z - uFocus) / uView); }
+// Keep the middle 60% sharp, independent of a landmark's height or distance.
+float blurAt(vec2 uv, float z){
+  if (uPhoto > .5) return smoothstep(.09, .72, abs(z - uFocus) / uView);
+  return .65 * smoothstep(.30, .50, abs(uv.y - .5));
+}
 void main(){
-  float z = metres(vUv), focus = blurAt(z);
+  float z = metres(vUv), focus = blurAt(vUv, z);
   float scrim = smoothstep(.77, 1.0, vUv.y) * (1.0 - uReal);
-  float coc = max(focus, scrim * .8) * uAmt * (1.0 - uReal);
+  float coc = max(focus, uPhoto * scrim * .8) * uAmt * (1.0 - uReal);
   vec3 col = texture2D(tDiffuse, vUv).rgb;
   float jit = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.2832;
   if (coc > .02) {
@@ -890,8 +893,8 @@ void main(){
       float rr = sqrt((float(i) + .5) / float(TAPS)), a = float(i) * 2.39996 + jit;
       vec2 uv = vUv + vec2(cos(a), sin(a)) * rr * r / uRes;
       float zs = metres(uv);
-      // A sharp roof must not smear over the blurred street behind it.
-      float w = zs > z ? 1.0 : clamp(max(blurAt(zs) * uAmt, scrim) / coc * 1.4 - rr + .4, 0.0, 1.0);
+      // Only photo focus needs to separate a sharp roof from a blurred street.
+      float w = uPhoto < .5 || zs > z ? 1.0 : clamp(max(blurAt(uv, zs) * uAmt, scrim) / coc * 1.4 - rr + .4, 0.0, 1.0);
       vec3 c = texture2D(tDiffuse, uv).rgb;
       w /= 1.0 + dot(c, vec3(.2126, .7152, .0722)) * .15;
       acc += c * w; wsum += w;

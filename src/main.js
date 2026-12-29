@@ -1881,6 +1881,7 @@ function paintScene(active,height,lens,focus) {
   if (!lens && finish && (lit || night > .05)) {
     finish.look(real);
     finish.uniforms.uHaze.value.set(scene.fog.near,scene.fog.far);
+    finish.uniforms.uPhoto.value=photo?.active?1:0;
     renderer.setRenderTarget(finish.target);
     renderer.render(scene, active);
     // Keep distant summits in focus in the panoramas above the caldera.
