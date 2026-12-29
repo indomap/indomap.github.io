@@ -41,6 +41,11 @@ def main():
         signals = infra.signals(g, lights, [])
         toll, _ = infra.toll_gates(g, tolls, infra.sh.STRtree([]))
         print(region, len(signals), len(toll))
+        if not signals and not toll:
+            path = metro.maps.dataset("infra-" + region)
+            path.unlink(missing_ok=True)
+            metro.maps.publish(path)
+            continue
         xs, ys = zip(*(p[:2] for p in signals + toll))
         limits = [math.floor(min(xs)), math.floor(min(ys)), math.ceil(max(xs)), math.ceil(max(ys))]
         counts = {

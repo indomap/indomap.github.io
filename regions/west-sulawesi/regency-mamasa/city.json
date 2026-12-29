@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mamasa",
+  "adm2": "Mamasa",
+  "coverage": ["westsulawesi"],
+  "places": {"slAreaMamasa": ["Kab. Mamasa", 119.32334, -2.9965, 65000]},
+  "menu": [["slAreaMamasa", "Kab. Mamasa"]]
+}

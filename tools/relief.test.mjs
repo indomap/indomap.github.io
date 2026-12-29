@@ -18,7 +18,23 @@ async function go(place,size=2000){
   update(place,size,0);await wait();
   update(place,size,20000);await wait();
 }
+test('Talaud land is assigned to the same grid squares as its roads',()=>{
+  const {x,z}=at(126.68,3.996),n=-z,size=16384;
+  let parts=0;
+  squaresOf([[x,n,x+100,n,x+100,n+100,x,n+100]],size,(ring,west,south)=>{
+    parts++;
+    for(let i=0;i<ring.length;i+=2){
+      assert.ok(ring[i]>=west&&ring[i]<=west+size);
+      assert.ok(ring[i+1]>=south&&ring[i+1]<=south+size);
+    }
+  });
+  assert.ok(parts>0);
+});
+
 const towns={
+  Klabat:[125.03121,1.45304,1650,2100],Biawu:[122.1154,.9034,1100,2050],
+  Tompotika:[123.1012,-.6848,1150,1650],GandangDewata:[119.3781,-2.742,2600,3150],
+  Latimojong:[120.024245,-3.384885,3100,3550],Mekongga:[121.255,-3.639,1800,2800],
   BukitRaya:[112.68831,-.65954,2050,2400],HalauHalau:[115.62593,-2.71064,1700,2000],
   Bawang:[109.39643,.89191,1200,1550],ApadRunan:[115.58634,3.44985,1700,2300],
   Pontianak:[109.3425,-.0236,0,40],Samarinda:[117.148,-.502,0,80],

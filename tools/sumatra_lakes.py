@@ -21,6 +21,13 @@ from region_tiles import meters, parts, points
 
 # Inland windows only. Do not turn ocean, salt pans or paddy fields into lakes.
 WINDOWS = [
+    (120.46, -2.15, 120.76, -1.71),  # Poso
+    (120.00, -1.42, 120.16, -1.25),  # Lindu
+    (121.15, -2.94, 121.78, -2.37),  # Matano, Mahalona and Towuti
+    (119.81, -4.21, 120.07, -3.93),  # Tempe and Sidenreng
+    (122.88, 0.53, 123.04, 0.63),  # Limboto
+    (124.85, 1.14, 124.96, 1.31),  # Tondano
+] if EXTRACT == "sulawesi" else [
     (111.88, 0.58, 112.38, 1.09),  # Sentarum
     (116.00, -0.63, 116.77, -0.08),  # Jempang, Melintang and Semayang
     (114.94, -3.68, 115.22, -3.42),  # Riam Kanan

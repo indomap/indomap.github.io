@@ -546,7 +546,9 @@ export function squaresOf(rings,size,take) {
       if(half.length>5)for(const top of [0,1])divide(side(half,0,1,n+h,top?1:-1),x+right*h,n+top*h,h);
     }
   };
-  for(const ring of rings)divide(Array.from(ring),-2097152,-2097152,4194304);
+  // Keep the root aligned with the terrain grid from Aceh through Talaud.
+  const half=2**22;
+  for(const ring of rings)divide(Array.from(ring),-half,-half,half*2);
 }
 // Triangles of the ground in one square, finer in a patch, with walls down into the sea along its shores.
 export function landGeometry(rings,x0,n0,size,cell,home,depth,[top,bottom]) {

@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Luwu",
+  "adm2": "Luwu",
+  "coverage": ["southsulawesi"],
+  "places": {
+    "slGunungLatimojong": ["Gunung Latimojong", 120.024245, -3.384885, 9500],
+    "slAreaLuwu": ["Kab. Luwu", 120.22078, -3.34476, 65000]
+  },
+  "menu": [["slGunungLatimojong", "Gunung Latimojong"], ["slAreaLuwu", "Kab. Luwu"]]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Mamuju",
+  "adm2": "Mamuju",
+  "coverage": ["westsulawesi"],
+  "places": {
+    "slMamuju": ["Mamuju", 118.89, -2.679, 3500],
+    "slGunungGandangDewata": ["Gunung Gandang Dewata", 119.3781, -2.742, 9500]
+  },
+  "menu": [["slMamuju", "Mamuju"], ["slGunungGandangDewata", "Gunung Gandang Dewata"]]
+}

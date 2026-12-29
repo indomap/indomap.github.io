@@ -44,14 +44,14 @@ test('About opens mapped provinces, ignores unavailable ones and formats both la
   assert.equal(number.textContent,'43.669.930');
   document.documentElement.lang='en';events.languagechange();
   assert.equal(number.textContent,'43,669,930');
-  for(let i=0;i<24;i++){
+  for(let i=0;i<30;i++){
     handlers.click({target:{closest:()=>({dataset:{province:String(i)}})}});
     assert.deepEqual(view,provinces[i][1]);
   }
-  assert.equal(closed,24);
-  handlers.click({target:{closest:()=>({dataset:{province:'24'}})}});
+  assert.equal(closed,30);
+  handlers.click({target:{closest:()=>({dataset:{province:'30'}})}});
   handlers.click({target:{closest:()=>null}});
-  assert.equal(closed,24);
+  assert.equal(closed,30);
   box.closest=()=>null;handlers.click({target:box});
-  assert.equal(closed,25);
+  assert.equal(closed,31);
 });

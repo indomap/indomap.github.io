@@ -1,0 +1,25 @@
+{
+  "northsulawesi": {
+    "banHinKiong": {
+      "id": "Dua tingkat atap menaungi pintu masuk. Deretan lampion merah menggantung di depan tiang-tiangnya. Lihat dari samping untuk membandingkan lebar kedua atap dari ujung ke ujung. Di atas bubungan, dua garis berwarna emas melengkung naik, mengulang bentuk sudut atap di bawahnya.",
+      "en": "Two roof tiers shelter the entrance. Red lanterns hang in front of the columns. From the side, compare the widths of the roofs and trace the gilded tips rising above each ridge.",
+      "sources": [
+        "https://www.openstreetmap.org/way/447154054"
+      ]
+    },
+    "klabatManado": {
+      "id": "Dari atas tribun, lihat garis putih di tengah lapangan. Empat tiang lampu berdiri di luar sudut lapangan. Dari sudut gawang, dua tribun beratap tampak berhadapan di sisi panjang lapangan. Jalur berwarna merah bata di ujung lapangan membentuk lengkungan di belakang kedua gawang.",
+      "en": "Two blue stands face the halfway line. Four floodlights mark the corners of the pitch. Look behind the goals for the reddish curves of the running track and compare the canopies on either side.",
+      "sources": [
+        "https://www.openstreetmap.org/way/615288704"
+      ]
+    },
+    "bersehatiManado": {
+      "id": "Di antara kedua bangunan pasar, lorong pejalan kaki diapit kios kecil dengan peneduh merah dan kuning. Di ujung lorong ada papan nama pasar. Ikuti arah deretan atap menuju sungai, lalu lihat bagaimana jalan di dekat muara membelok mengikuti tepi air.",
+      "en": "Red and yellow awnings line the walkway between the two market halls. Start at the market sign and follow the rows of roofs towards the river where the streets curve along the bank.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1296556570"
+      ]
+    }
+  }
+}

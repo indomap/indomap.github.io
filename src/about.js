@@ -24,8 +24,13 @@ export const provinces=[
   ['Kalimantan Selatan',[885134,-302789,4200,25,48,0]],
   ['Kalimantan Timur',[1141353,-627777,4200,25,48,0]],
   ['Kalimantan Utara',[1165369,-996870,4200,25,48,0]],
-  ...['Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara',
-    'Maluku','Maluku Utara','Papua','Papua Barat','Papua Barat Daya','Papua Tengah','Papua Pegunungan','Papua Selatan'].map(name=>[name]),
+  ['Sulawesi Utara',[1992869,-847752,4200,25,48,0]],
+  ['Gorontalo',[1795540,-743070,4200,25,48,0]],
+  ['Sulawesi Tengah',[1442604,-583782,4200,25,48,0]],
+  ['Sulawesi Barat',[1334145,-387131,4200,25,48,0]],
+  ['Sulawesi Selatan',[1392027,-115203,4200,25,48,0]],
+  ['Sulawesi Tenggara',[1735555,-242213,4200,25,48,0]],
+  ...['Maluku','Maluku Utara','Papua','Papua Barat','Papua Barat Daya','Papua Tengah','Papua Pegunungan','Papua Selatan'].map(name=>[name]),
 ];
 
 export function createAbout({onOpen,go,guide}){

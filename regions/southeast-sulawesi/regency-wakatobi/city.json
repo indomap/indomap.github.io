@@ -1,0 +1,19 @@
+{
+  "name": "Kab. Wakatobi",
+  "adm2": "Wakatobi",
+  "coverage": ["southeastsulawesi"],
+  "places": {
+    "slPulauWangi-Wangi": ["Pulau Wangi-Wangi", 123.57, -5.325, 9500],
+    "slPulauKaledupa": ["Pulau Kaledupa", 123.762, -5.51, 9500],
+    "slPulauTomia": ["Pulau Tomia", 123.93, -5.75, 9500],
+    "slPulauBinongko": ["Pulau Binongko", 124.04, -5.944, 9500],
+    "slAreaWakatobi": ["Kab. Wakatobi", 123.58489, -5.31519, 65000]
+  },
+  "menu": [
+    ["slPulauWangi-Wangi", "Pulau Wangi-Wangi"],
+    ["slPulauKaledupa", "Pulau Kaledupa"],
+    ["slPulauTomia", "Pulau Tomia"],
+    ["slPulauBinongko", "Pulau Binongko"],
+    ["slAreaWakatobi", "Kab. Wakatobi"]
+  ]
+}

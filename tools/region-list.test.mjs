@@ -10,7 +10,7 @@ const file=name=>readFileSync(new URL('../'+mapPath(name),import.meta.url));
 function meta(name){const raw=gunzipSync(file('data/'+name+'.bin.gz'));return JSON.parse(raw.subarray(4,4+raw.readUInt32LE(0)));}
 
 test('index.html shows the regions of the list, once each',()=>{
-  const html=file('index.html').toString(),ids=[...html.matchAll(/<option value="(\w+)">/g)].map(m=>m[1]);
+  const html=file('index.html').toString(),ids=[...html.matchAll(/<option value="([^"]+)">/g)].map(m=>m[1]);
   assert.equal(writeMenu(html),html,'jalankan npm run build');
   assert.equal(new Set(ids).size,ids.length);
   for(const r of regions){

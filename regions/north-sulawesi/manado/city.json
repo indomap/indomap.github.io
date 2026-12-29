@@ -1,0 +1,7 @@
+{
+  "name": "Kota Manado",
+  "adm2": "Kota Manado",
+  "coverage": ["northsulawesi"],
+  "places": {"slManado": ["Manado", 124.842, 1.488, 3500], "slPulauBunaken": ["Pulau Bunaken", 124.747, 1.622, 9500]},
+  "menu": [["slManado", "Manado"], ["slPulauBunaken", "Pulau Bunaken"]]
+}

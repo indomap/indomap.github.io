@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Kepulauan Sangihe",
+  "adm2": "Kepulauan Sangihe",
+  "coverage": ["northsulawesi"],
+  "places": {
+    "slGunungAwu": ["Gunung Awu", 125.44685, 3.68814, 9500],
+    "slTahuna": ["Tahuna", 125.500764, 3.611866, 3500],
+    "slAreaKepulauanSangihe": ["Kab. Kepulauan Sangihe", 125.54657, 3.55252, 65000]
+  },
+  "menu": [["slGunungAwu", "Gunung Awu"], ["slTahuna", "Tahuna"], ["slAreaKepulauanSangihe", "Kab. Kepulauan Sangihe"]]
+}

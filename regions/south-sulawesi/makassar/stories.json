@@ -1,0 +1,35 @@
+{
+  "southsulawesi": {
+    "fortRotterdam": {
+      "id": "Dari atas, ikuti garis tembok hingga ke lima bastion. Atap merah di bagian dalam mengapit halaman tempat bendera berkibar. Mulailah dari tonjolan kecil yang menghadap laut, lalu telusuri dinding ke arah utara. Di dalam benteng, jalur antargedung membentuk lorong yang jauh lebih teratur daripada garis dinding luarnya.",
+      "en": "Trace the walls out to the five bastions. Red roofs frame a courtyard with a flagpole. Start at the seaward bastion and follow the wall north. The buildings inside form much straighter lanes than the outer walls.",
+      "sources": [
+        "https://www.openstreetmap.org/way/195837380",
+        "https://www.indonesia.travel/id/id/destination/sulawesi/south-sulawesi/makassar---fort-rotterdam"
+      ]
+    },
+    "mandalaMakassar": {
+      "id": "Lihat bagaimana tiga kaki menara menyempit ke atas. Di dekat puncaknya ada deretan balkon yang melingkari menara. Coba sejajarkan kamera dengan salah satu kaki monumen, lalu geser sedikit ke samping. Ruang terbuka di antara penyangga baru terlihat jelas dari sudut ini. Di sebelah barat berdiri Benteng Rotterdam.",
+      "en": "Three tapering supports meet near a stack of balconies below the flag. Look between the supports from a low angle. Fort Rotterdam lies west of the monument, towards the waterfront.",
+      "sources": [
+        "https://www.openstreetmap.org/way/192915977"
+      ]
+    },
+    "losariMakassar": {
+      "id": "Di anjungan ini, model layar berwarna menghadap lapangan bundar. Putar kamera ke barat untuk melihat deretan kubah di seberang air. Di seberangnya, deret jalan di pusat Makassar memanjang mengikuti garis pantai. Coba lihat anjungan dari sisi laut menjelang matahari terbenam ketika bayangan layar jatuh ke pelataran.",
+      "en": "A pair of sails stands beside the circular plaza. Turn west to see the domes across the water. Across the promenade, streets follow the shoreline. Try looking back from the water as the sails cast their shadows over the plaza.",
+      "sources": [
+        "https://www.openstreetmap.org/way/819177391"
+      ]
+    },
+    "kubahMakassar": {
+      "id": "Dari seberang Pantai Losari, kubah utama tampak menjulang di atas deretan kubah kecil. Perhatikan bagaimana tinggi pilar berubah dari tepi pelataran menuju ruang utama. Dekatkan kamera untuk melihat motif belah ketupat merah dan putih di atas pita warna kuning dan jingga pada kubah.",
+      "en": "Across from Losari Beach, rows of small domes rise towards the central dome. Look closely for red and white diamonds above the yellow and orange bands.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1418584922",
+        "https://hut.makassarkota.go.id/hut-souvenir/ikon/masjid-99-kubah",
+        "https://www.medcom.id/foto/gaya/Rb1mWw2b-potret-megahnya-masjid-99-kubah-di-makassar"
+      ]
+    }
+  }
+}

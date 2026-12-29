@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Toraja Utara",
+  "adm2": "Toraja Utara",
+  "coverage": ["southsulawesi"],
+  "places": {
+    "slRantepao": ["Rantepao", 119.899, -2.97, 3500],
+    "slAreaTorajaUtara": ["Kab. Toraja Utara", 119.84836, -2.89955, 65000]
+  },
+  "menu": [["slRantepao", "Rantepao"], ["slAreaTorajaUtara", "Kab. Toraja Utara"]]
+}

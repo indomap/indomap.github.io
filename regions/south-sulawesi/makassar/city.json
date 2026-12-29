@@ -1,0 +1,7 @@
+{
+  "name": "Kota Makassar",
+  "adm2": "Kota Makassar",
+  "coverage": ["southsulawesi"],
+  "places": {"slMakassar": ["Makassar", 119.413, -5.139, 3500]},
+  "menu": [["slMakassar", "Makassar"]]
+}

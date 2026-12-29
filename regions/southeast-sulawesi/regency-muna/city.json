@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Muna",
+  "adm2": "Muna",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaMuna": ["Kab. Muna", 122.70184, -4.91923, 65000]},
+  "menu": [["slAreaMuna", "Kab. Muna"]]
+}

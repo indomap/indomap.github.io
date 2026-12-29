@@ -42,15 +42,16 @@ test('no sand on a border between two regions and water at the mouth of a river'
 });
 
 test('the coast from Sumatra to Timor has light pieces, quick to make',()=>{
-  const root=new URL('../data/',import.meta.url),rings=[],kalimantan=[];
+  const root=new URL('../data/',import.meta.url),rings=[],kalimantan=[],sulawesi=[];
   for(const f of readdirSync(root).filter(f=>/^metro.*\.gz$/.test(f))){
     const b=gunzipSync(readFileSync(new URL(f,root)));
-    (f.endsWith('kalimantan.bin.gz')?kalimantan:rings).push(...JSON.parse(b.toString('utf8',4,4+b.readUInt32LE())).land);
+    (f.endsWith('kalimantan.bin.gz')?kalimantan:/sulawesi[.]bin|gorontalo[.]bin/.test(f)?sulawesi:rings).push(...JSON.parse(b.toString('utf8',4,4+b.readUInt32LE())).land);
   }
   // Check the new coast independently so it cannot use the other islands' budget.
   assert.ok(coastSquares(rings).squares.size<6000);
   assert.ok(coastSquares(kalimantan).squares.size<2400);
-  const coast=coastSquares([...rings,...kalimantan]),keys=[...coast.squares.keys()];
+  assert.ok(coastSquares(sulawesi).squares.size<2400);
+  const coast=coastSquares([...rings,...kalimantan,...sulawesi]),keys=[...coast.squares.keys()];
   let most=0,sandy=0,slowest=0;
   for(const key of keys.filter((_,i)=>i%6===0)){
     const start=performance.now(),made=beachGeometry(coast,key);

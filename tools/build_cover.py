@@ -233,6 +233,7 @@ def render(land, areas, kinds, islands):
     out.mkdir(exist_ok=True)
     (out/'north').mkdir(exist_ok=True)
     (out/'northeast').mkdir(exist_ok=True)
+    (out/'east').mkdir(exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         done = [r for r in pool.map(square,jobs,chunksize=4) if r[2]]
     step = SIDE//WIDE
@@ -252,7 +253,7 @@ def render(land, areas, kinds, islands):
     shares, total, size = np.zeros((rows,cols,4),np.float32), np.zeros(10), 0
     for cx,cy,data,(share,count) in done:
         if data is not None:
-            folder = out if cy<6 else out/('northeast' if cx>=17 else 'north')
+            folder = out if cy<6 else out/('east' if cx>=83 else 'northeast' if cx>=17 else 'north')
             (folder/f'{cx}_{cy}.bin.gz').write_bytes(data)
         shares[(cy-oy)*step:(cy-oy+1)*step,(cx-ox)*step:(cx-ox+1)*step] = share
         total += count

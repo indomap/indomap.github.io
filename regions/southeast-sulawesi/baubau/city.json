@@ -1,0 +1,7 @@
+{
+  "name": "Kota Baubau",
+  "adm2": "Kota Baubau",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slBaubau": ["Baubau", 122.61, -5.465, 3500]},
+  "menu": [["slBaubau", "Baubau"]]
+}

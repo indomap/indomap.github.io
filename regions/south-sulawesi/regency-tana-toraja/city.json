@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tana Toraja",
+  "adm2": "Tana Toraja",
+  "coverage": ["southsulawesi"],
+  "places": {"slMakale": ["Makale", 119.853, -3.097, 3500], "slAreaTanaToraja": ["Kab. Tana Toraja", 119.7596, -3.05331, 65000]},
+  "menu": [["slMakale", "Makale"], ["slAreaTanaToraja", "Kab. Tana Toraja"]]
+}

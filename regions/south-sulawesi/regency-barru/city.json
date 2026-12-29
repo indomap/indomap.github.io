@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Barru",
+  "adm2": "Barru",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaBarru": ["Kab. Barru", 119.67671, -4.4338, 65000]},
+  "menu": [["slAreaBarru", "Kab. Barru"]]
+}

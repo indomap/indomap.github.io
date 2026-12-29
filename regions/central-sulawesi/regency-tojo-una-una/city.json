@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Tojo Una-Una",
+  "adm2": "Tojo Una-Una",
+  "coverage": ["centralsulawesi"],
+  "places": {
+    "slPulauTogean": ["Pulau Togean", 121.955, -0.399, 9500],
+    "slAreaTojoUna-Una": ["Kab. Tojo Una-Una", 121.65139, -1.21261, 65000]
+  },
+  "menu": [["slPulauTogean", "Pulau Togean"], ["slAreaTojoUna-Una", "Kab. Tojo Una-Una"]]
+}

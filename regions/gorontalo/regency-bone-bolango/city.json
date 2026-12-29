@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bone Bolango",
+  "adm2": "Bone Bolango",
+  "coverage": ["gorontalo"],
+  "places": {"slAreaBoneBolango": ["Kab. Bone Bolango", 123.31034, 0.56007, 65000]},
+  "menu": [["slAreaBoneBolango", "Kab. Bone Bolango"]]
+}

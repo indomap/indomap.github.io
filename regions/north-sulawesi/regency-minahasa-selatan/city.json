@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Minahasa Selatan",
+  "adm2": "Minahasa Selatan",
+  "coverage": ["northsulawesi"],
+  "places": {"slAreaMinahasaSelatan": ["Kab. Minahasa Selatan", 124.43624, 1.07037, 65000]},
+  "menu": [["slAreaMinahasaSelatan", "Kab. Minahasa Selatan"]]
+}

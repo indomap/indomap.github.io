@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sigi",
+  "adm2": "Sigi",
+  "coverage": ["centralsulawesi"],
+  "places": {"slDanauLindu": ["Danau Lindu", 120.077, -1.329, 42000], "slAreaSigi": ["Kab. Sigi", 119.93021, -1.46378, 65000]},
+  "menu": [["slDanauLindu", "Danau Lindu"], ["slAreaSigi", "Kab. Sigi"]]
+}

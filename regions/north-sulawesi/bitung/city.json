@@ -1,0 +1,7 @@
+{
+  "name": "Kota Bitung",
+  "adm2": "Kota Bitung",
+  "coverage": ["northsulawesi"],
+  "places": {"slBitung": ["Bitung", 125.183, 1.445, 3500]},
+  "menu": [["slBitung", "Bitung"]]
+}

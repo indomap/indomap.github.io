@@ -1,0 +1,15 @@
+{
+  "name": "Kab. Kepulauan Siau Tagulandang Biaro",
+  "adm2": "Siau Tagulandang Biaro",
+  "coverage": ["northsulawesi"],
+  "places": {
+    "slGunungKarangetang": ["Gunung Karangetang", 125.407, 2.781, 9500],
+    "slPulauRuang": ["Pulau Ruang", 125.365, 2.3047, 9500],
+    "slAreaSiauTagulandangBiaro": ["Kab. Kepulauan Siau Tagulandang Biaro", 125.38266, 2.71992, 65000]
+  },
+  "menu": [
+    ["slGunungKarangetang", "Gunung Karangetang"],
+    ["slPulauRuang", "Pulau Ruang"],
+    ["slAreaSiauTagulandangBiaro", "Kab. Kepulauan Siau Tagulandang Biaro"]
+  ]
+}

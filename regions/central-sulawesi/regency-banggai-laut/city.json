@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Banggai Laut",
+  "adm2": "Banggai Laut",
+  "coverage": ["centralsulawesi"],
+  "places": {"slAreaBanggaiLaut": ["Kab. Banggai Laut", 123.53124, -1.60304, 65000]},
+  "menu": [["slAreaBanggaiLaut", "Kab. Banggai Laut"]]
+}

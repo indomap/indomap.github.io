@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bantaeng",
+  "adm2": "Bantaeng",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaBantaeng": ["Kab. Bantaeng", 119.987, -5.46965, 65000]},
+  "menu": [["slAreaBantaeng", "Kab. Bantaeng"]]
+}

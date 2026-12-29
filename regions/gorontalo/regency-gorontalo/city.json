@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Gorontalo",
+  "adm2": "Gorontalo",
+  "coverage": ["gorontalo"],
+  "places": {
+    "slDanauLimboto": ["Danau Limboto", 122.998, 0.572, 42000],
+    "slAreaGorontalo": ["Kab. Gorontalo", 122.71537, 0.70194, 65000]
+  },
+  "menu": [["slDanauLimboto", "Danau Limboto"], ["slAreaGorontalo", "Kab. Gorontalo"]]
+}

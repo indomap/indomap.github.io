@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kepulauan Talaud",
+  "adm2": "Kepulauan Talaud",
+  "coverage": ["northsulawesi"],
+  "places": {
+    "slMelonguane": ["Melonguane", 126.68, 3.996, 3500],
+    "slAreaKepulauanTalaud": ["Kab. Kepulauan Talaud", 126.8541, 4.26869, 65000]
+  },
+  "menu": [["slMelonguane", "Melonguane"], ["slAreaKepulauanTalaud", "Kab. Kepulauan Talaud"]]
+}

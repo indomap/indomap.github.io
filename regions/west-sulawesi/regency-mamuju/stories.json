@@ -1,0 +1,25 @@
+{
+  "westsulawesi": {
+    "manakarra": {
+      "id": "Gong Perdamaian Nusantara berada di kawasan Pantai Manakarra. Di miniatur ini, jalur melingkar mengitari gong dan jalur pohon menghadap laut. Dekati bagian tengah gong untuk melihat tonjolan bundar tempat pemukul menyentuh logam. Di belakangnya berdiri dua penyangga kayu yang dihubungkan balok merah melintang di atas gong.",
+      "en": "The Nusantara Peace Gong stands on the Manakarra waterfront. A circular path and a row of trees frame the miniature. Look for the raised centre of the gong and the red crossbar connecting the two wooden posts.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1444079787"
+      ]
+    },
+    "stadionManakarra": {
+      "id": "Bandingkan tribun beratap di satu sisi dengan tribun terbuka di seberangnya. Garis tengah membelah dua warna rumput lapangan. Arahkan kamera sejajar dengan garis samping untuk melihat posisi kedua gawang. Dari atas, sumbu panjang stadion tampak miring terhadap garis pantai di sebelah utara kota.",
+      "en": "A covered stand faces open seating across the pitch. The halfway line cuts through alternating strips of turf. Line up the two goals, then look down to see how the pitch is angled relative to the coast.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1308952308"
+      ]
+    },
+    "rayaMamuju": {
+      "id": "Dari serambi masjid, arahkan kamera ke utara. Di tepi laut ada anjungan dengan gong besar. Di antara keduanya terbentang beberapa blok permukiman Mamuju. Saat kamera menghadap kembali ke masjid, menara kembar tampak lebih tinggi daripada kubah toska di tengah bangunan utama.",
+      "en": "Look north from the mosque towards the waterfront promenade and its large gong. Residential blocks separate the two destinations. Look back to see twin minarets rising above the turquoise dome.",
+      "sources": [
+        "https://www.openstreetmap.org/way/279353243"
+      ]
+    }
+  }
+}

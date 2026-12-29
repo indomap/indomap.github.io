@@ -1,0 +1,7 @@
+{
+  "name": "Kota Parepare",
+  "adm2": "Kota Parepare",
+  "coverage": ["southsulawesi"],
+  "places": {"slParepare": ["Parepare", 119.626, -4.013, 3500]},
+  "menu": [["slParepare", "Parepare"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Maros",
+  "adm2": "Maros",
+  "coverage": ["southsulawesi"],
+  "places": {"slBantimurung": ["Bantimurung", 119.683, -5.016, 3500], "slAreaMaros": ["Kab. Maros", 119.69198, -4.9656, 65000]},
+  "menu": [["slBantimurung", "Bantimurung"], ["slAreaMaros", "Kab. Maros"]]
+}

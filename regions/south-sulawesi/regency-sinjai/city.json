@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Sinjai",
+  "adm2": "Sinjai",
+  "coverage": ["southsulawesi"],
+  "places": {
+    "slGunungBawakaraeng": ["Gunung Bawakaraeng", 119.944, -5.3173, 9500],
+    "slAreaSinjai": ["Kab. Sinjai", 120.15999, -5.20019, 65000]
+  },
+  "menu": [["slGunungBawakaraeng", "Gunung Bawakaraeng"], ["slAreaSinjai", "Kab. Sinjai"]]
+}

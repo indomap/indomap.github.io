@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Konawe Utara",
+  "adm2": "Konawe Utara",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaKonaweUtara": ["Kab. Konawe Utara", 121.96376, -3.41966, 65000]},
+  "menu": [["slAreaKonaweUtara", "Kab. Konawe Utara"]]
+}

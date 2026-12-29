@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Luwu Timur",
+  "adm2": "Luwu Timur",
+  "coverage": ["southsulawesi"],
+  "places": {
+    "slDanauMatano": ["Danau Matano", 121.35, -2.49, 42000],
+    "slDanauTowuti": ["Danau Towuti", 121.53, -2.75, 42000],
+    "slAreaLuwuTimur": ["Kab. Luwu Timur", 121.1231, -2.53203, 65000]
+  },
+  "menu": [["slDanauMatano", "Danau Matano"], ["slDanauTowuti", "Danau Towuti"], ["slAreaLuwuTimur", "Kab. Luwu Timur"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pinrang",
+  "adm2": "Pinrang",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaPinrang": ["Kab. Pinrang", 119.59044, -3.6475, 65000]},
+  "menu": [["slAreaPinrang", "Kab. Pinrang"]]
+}

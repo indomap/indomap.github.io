@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kolaka Timur",
+  "adm2": "Kolaka Timur",
+  "coverage": ["southeastsulawesi"],
+  "places": {
+    "slGunungMekongga": ["Gunung Mekongga", 121.255, -3.639, 9500],
+    "slAreaKolakaTimur": ["Kab. Kolaka Timur", 121.75308, -3.81994, 65000]
+  },
+  "menu": [["slGunungMekongga", "Gunung Mekongga"], ["slAreaKolakaTimur", "Kab. Kolaka Timur"]]
+}

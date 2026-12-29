@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Luwu Utara",
+  "adm2": "Luwu Utara",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaLuwuUtara": ["Kab. Luwu Utara", 120.13199, -2.40687, 65000]},
+  "menu": [["slAreaLuwuUtara", "Kab. Luwu Utara"]]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Banggai",
+  "adm2": "Banggai",
+  "coverage": ["centralsulawesi"],
+  "places": {
+    "slLuwuk": ["Luwuk", 122.792, -0.949, 3500],
+    "slBungkutnyoTompotika": ["Bungkutnyo Tompotika", 123.1012, -0.6848, 3500],
+    "slAreaBanggai": ["Kab. Banggai", 122.31954, -1.09142, 65000]
+  },
+  "menu": [["slLuwuk", "Luwuk"], ["slBungkutnyoTompotika", "Bungkutnyo Tompotika"], ["slAreaBanggai", "Kab. Banggai"]]
+}

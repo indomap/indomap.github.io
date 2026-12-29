@@ -39,9 +39,13 @@ function trains(t){
   return active;
 }
 
-test('every region on the mainland and Madura has its own small file, and the counts agree',()=>{
+test('mainland regions and Madura with mapped infrastructure have a small file and consistent counts',()=>{
   const land=regions.filter(r=>r.districts&&!r.isles||r.id==='bandung').map(r=>r.id);
-  for(const id of land)assert(data[id],id);
+  for(const id of land){
+    // The Sulawesi extract has no traffic_signals or toll_booth nodes in Gorontalo.
+    if(id==='gorontalo'&&!data[id])assert.equal(existsSync(file('infra-'+id)),false);
+    else assert(data[id],id);
+  }
   let bytes=0;
   for(const {id,bounds,counts,rest} of infraRegions){
     const d=data[id],[west,south,east,north]=bounds;

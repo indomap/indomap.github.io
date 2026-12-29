@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Banggai Kepulauan",
+  "adm2": "Banggai Kepulauan",
+  "coverage": ["centralsulawesi"],
+  "places": {
+    "slPulauPeleng": ["Pulau Peleng", 123.17, -1.389, 9500],
+    "slAreaBanggaiKepulauan": ["Kab. Banggai Kepulauan", 123.39003, -1.39898, 65000]
+  },
+  "menu": [["slPulauPeleng", "Pulau Peleng"], ["slAreaBanggaiKepulauan", "Kab. Banggai Kepulauan"]]
+}

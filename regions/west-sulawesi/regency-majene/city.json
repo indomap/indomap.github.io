@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Majene",
+  "adm2": "Majene",
+  "coverage": ["westsulawesi"],
+  "places": {"slMajene": ["Majene", 118.97, -3.54, 3500]},
+  "menu": [["slMajene", "Majene"]]
+}

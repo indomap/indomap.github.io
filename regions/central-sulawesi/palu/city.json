@@ -1,0 +1,7 @@
+{
+  "name": "Kota Palu",
+  "adm2": "Kota Palu",
+  "coverage": ["centralsulawesi"],
+  "places": {"slPalu": ["Palu", 119.87, -0.9, 3500]},
+  "menu": [["slPalu", "Palu"]]
+}

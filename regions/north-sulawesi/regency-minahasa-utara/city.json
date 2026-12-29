@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Minahasa Utara",
+  "adm2": "Minahasa Utara",
+  "coverage": ["northsulawesi"],
+  "places": {
+    "slGunungKlabat": ["Gunung Klabat", 125.03121, 1.45304, 9500],
+    "slAreaMinahasaUtara": ["Kab. Minahasa Utara", 125.00478, 1.5211, 65000]
+  },
+  "menu": [["slGunungKlabat", "Gunung Klabat"], ["slAreaMinahasaUtara", "Kab. Minahasa Utara"]]
+}

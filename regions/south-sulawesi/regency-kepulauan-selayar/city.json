@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kepulauan Selayar",
+  "adm2": "Kepulauan Selayar",
+  "coverage": ["southsulawesi"],
+  "places": {
+    "slPulauSelayar": ["Pulau Selayar", 120.49, -6.13, 9500],
+    "slAreaKepulauanSelayar": ["Kab. Kepulauan Selayar", 120.50027, -6.13213, 65000]
+  },
+  "menu": [["slPulauSelayar", "Pulau Selayar"], ["slAreaKepulauanSelayar", "Kab. Kepulauan Selayar"]]
+}

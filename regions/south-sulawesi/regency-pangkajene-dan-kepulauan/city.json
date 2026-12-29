@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pangkajene Dan Kepulauan",
+  "adm2": "Pangkajene Dan Kepulauan",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaPangkajeneDanKepulauan": ["Kab. Pangkajene Dan Kepulauan", 119.5885, -4.75389, 65000]},
+  "menu": [["slAreaPangkajeneDanKepulauan", "Kab. Pangkajene Dan Kepulauan"]]
+}

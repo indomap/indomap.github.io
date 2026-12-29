@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Muna Barat",
+  "adm2": "Muna Barat",
+  "coverage": ["southeastsulawesi"],
+  "places": {
+    "slPulauMuna": ["Pulau Muna", 122.61, -4.87, 9500],
+    "slAreaMunaBarat": ["Kab. Muna Barat", 122.45195, -4.81513, 65000]
+  },
+  "menu": [["slPulauMuna", "Pulau Muna"], ["slAreaMunaBarat", "Kab. Muna Barat"]]
+}

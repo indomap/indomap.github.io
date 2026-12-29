@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Jeneponto",
+  "adm2": "Jeneponto",
+  "coverage": ["southsulawesi"],
+  "places": {"slAreaJeneponto": ["Kab. Jeneponto", 119.61071, -5.54475, 65000]},
+  "menu": [["slAreaJeneponto", "Kab. Jeneponto"]]
+}

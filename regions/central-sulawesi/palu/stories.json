@@ -1,0 +1,25 @@
+{
+  "centralsulawesi": {
+    "vatulemo": {
+      "id": "Dua baris pohon memanjang di sisi lapangan. Cari tiang bendera di tepi utara dan tulisan nama lapangan di sisi seberangnya. Dua bangunan beratap merah menandai ujung barat dan timur. Cobalah melihat dari salah satu ujung itu untuk mengikuti garis panjang pepohonan hingga ke ujung lapangan lainnya.",
+      "en": "Two rows of trees run along the lawn. The flagpole faces the name sign across the field. Red roofs mark the east and west ends of this long rectangular public space.",
+      "sources": [
+        "https://www.openstreetmap.org/way/548484335"
+      ]
+    },
+    "museumSulteng": {
+      "id": "Atap serambi menonjol dari bangunan utama. Lima tiang di bagian depan membentuk pintu masuk ke museum. Jika kamera ditarik mundur, dua sayap bangunan terlihat memanjang ke kiri dan kanan dari serambi. Atap merah di belakang pintu masuk lebih rendah daripada puncak atap kayu di bagian depan.",
+      "en": "A tall porch projects from the main hall. Five columns mark the museum entrance. Pull back to see the lower red roofs stretching out on both sides of the entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1124388958"
+      ]
+    },
+    "baiturrahimPalu": {
+      "id": "Lihat dari atas untuk membandingkan kubah utama dengan dua kubah kecil di sisi depan serambi. Bergeraklah ke arah timur dari sini untuk mencari lapangan yang dibatasi dua baris pohon. Masjid dan Lapangan Vatulemo menjadi dua penanda yang mudah dicari di tengah jaringan jalan Palu.",
+      "en": "From above, compare the central dome with the two small ones over the front porch. Head east to find the long tree-lined lawn at Vatulemo, another landmark in the Palu street grid.",
+      "sources": [
+        "https://www.openstreetmap.org/way/593190779"
+      ]
+    }
+  }
+}

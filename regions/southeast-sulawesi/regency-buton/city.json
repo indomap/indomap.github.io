@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Buton",
+  "adm2": "Buton",
+  "coverage": ["southeastsulawesi"],
+  "places": {"slAreaButon": ["Kab. Buton", 122.95531, -5.36707, 65000]},
+  "menu": [["slAreaButon", "Kab. Buton"]]
+}
