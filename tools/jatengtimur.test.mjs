@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
+import { landmarkFile } from './build-regions.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -51,7 +53,7 @@ test('Central Java, DIY and East Java hold their districts, cities and mountains
 
 test('landmarks stand in their own region',async()=>{
   for(const name of names){
-    const {plans,rows,stationSites}=await import(`../src/models/wilayah/${name}.js`);
+    const {plans,rows,stationSites}=await import(pathToFileURL(landmarkFile(name)));
     for(const {id} of rows){
       const [x,z]=plans[id];
       // The waterfall on the border of Malang lies on the map of Lumajang.

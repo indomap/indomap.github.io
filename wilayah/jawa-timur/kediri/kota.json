@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Kediri",
+  "adm2": "Kota Kediri",
+  "warisan": ["malang"],
+  "tempat": {"kediri": ["Kediri", 112.009, -7.827, 2200]},
+  "menu": [["kediri", "Kediri"]]
+}

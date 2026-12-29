@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Yogyakarta",
+  "adm2": "Kota Yogyakarta",
+  "warisan": ["jogjasolo"],
+  "tempat": {"yogyakarta": ["Yogyakarta", 110.367, -7.797, 3000]},
+  "menu": [["yogyakarta", "Kota Yogyakarta"]]
+}

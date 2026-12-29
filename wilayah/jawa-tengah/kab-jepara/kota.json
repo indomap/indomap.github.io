@@ -1,0 +1,23 @@
+{
+  "nama": "Kab. Jepara",
+  "adm2": "Jepara",
+  "warisan": ["muria", "karimunjawa"],
+  "tempat": {
+    "jepara": ["Jepara", 110.668, -6.59, 2000],
+    "desaKarimunjawa": ["Desa Karimunjawa", 110.4345, -5.8785, 1700],
+    "kemujan": ["Kemujan", 110.4785, -5.806, 2600],
+    "menjanganBesar": ["Menjangan Besar", 110.4298, -5.8889, 1900],
+    "parang": ["Pulau Parang", 110.2435, -5.7455, 3600],
+    "nyamuk": ["Pulau Nyamuk", 110.1895, -5.816, 2400],
+    "genting": ["Pulau Genting", 110.6035, -5.853, 2300]
+  },
+  "menu": [
+    ["jepara", "Jepara"],
+    ["desaKarimunjawa", "Desa Karimunjawa"],
+    ["kemujan", "Kemujan"],
+    ["menjanganBesar", "Menjangan Besar"],
+    ["parang", "Pulau Parang"],
+    ["nyamuk", "Pulau Nyamuk"],
+    ["genting", "Pulau Genting"]
+  ]
+}

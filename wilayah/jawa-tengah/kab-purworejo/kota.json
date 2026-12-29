@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Purworejo",
+  "adm2": "Purworejo",
+  "warisan": ["semarang"],
+  "tempat": {"purworejo": ["Purworejo", 110.008, -7.715, 2000]},
+  "menu": [["purworejo", "Purworejo"]]
+}

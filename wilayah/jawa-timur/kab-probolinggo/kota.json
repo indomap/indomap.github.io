@@ -1,0 +1,11 @@
+{
+  "nama": "Kab. Probolinggo",
+  "adm2": "Probolinggo",
+  "warisan": ["jember"],
+  "tempat": {
+    "kraksaan": ["Kraksaan", 113.415, -7.759, 1900],
+    "paiton": ["Paiton", 113.491, -7.722, 1900],
+    "cemoroLawang": ["Cemoro Lawang", 112.953, -7.921, 3200]
+  },
+  "menu": [["kraksaan", "Kraksaan"], ["paiton", "Paiton"], ["cemoroLawang", "Cemoro Lawang"]]
+}

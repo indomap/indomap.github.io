@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rows as all } from '../src/models/wilayah/surabaya.js';
-import { plans, rows } from '../src/models/wilayah/kota/surabaya.js';
+import { rows as all } from '../wilayah/jawa-timur/_kawasan/surabaya/landmark.js';
+import { plans, rows } from '../wilayah/jawa-timur/surabaya/landmark.js';
 import { destination } from '../src/models/destinations.js';
 import { planned } from '../src/models/bumn/kit.js';
 import { outline } from '../src/models/districts.js';

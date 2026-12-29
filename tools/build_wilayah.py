@@ -1,16 +1,18 @@
-"""Build one region of src/regions.json, from its districts to the finished page.
+"""Build one area of wilayah/, from its kab/kota to the finished page.
 
     python3 -u tools/build_wilayah.py <id>
 
-The list needs `id`, `name`, `cell` and `districts`: names in raw/adm2.json, each
-with the name the app shows. A camera, small map or area that is missing is
-filled in from the land. Then this writes
+The area is wilayah/<provinsi>/_kawasan/<id>/kawasan.json with `id`, `name`, `cell`
+and `"districts": {}`. Its kab/kota are the folders whose kota.json names <id> in
+`warisan`; their `adm2` is the name in raw/adm2.json and `nama` the one the app
+shows (see tools/build-regions.mjs). A camera, small map or area that is missing
+is filled in from the land and written back to kawasan.json. Then this writes
 
     assets/metro-<id>/          tiles with roads, water, parks, buildings, places
     data/metro-<id>.bin.gz      outline, list of tiles, bridges, one-way streets, grid
     data/java.bin.gz            the overview of the whole island
 
-and runs `npm run build`. A region earlier in the list keeps its land, a later
+and runs `npm run build`. An area with a smaller `urutan` keeps its land, a later
 one fills what is left, so build them in that order. Islands of 1 km2 and more
 come along up to 25 km from the main land, or `islands` kilometres.
 
@@ -276,10 +278,22 @@ def complete(entry, land):
     entry.setdefault('map',dict(width=round(max(wide,high*142/120)*1.1,-3).__int__(),x=int(x),z=int(z)))
     if 'option' not in entry:
         entry['option'] = entry['id']+'Raya'
-        entry.setdefault('groups',[dict(title=entry['name'],options=[])])[0]['options'].insert(0,[entry['option'],entry['name']])
+
+
+def save(entry):
+    """Write what complete() found back to the kawasan.json of the area."""
+    path = next(Path('wilayah').glob(f"**/{entry['id']}/kawasan.json"))
+    own = json.loads(path.read_text('utf-8'))
+    for k,v in entry.items():
+        if k not in ('places','districts'):
+            own[k] = v
+    own.setdefault('pilihan', entry['name'])
+    path.write_text(dump(own)+'\n','utf-8')
 
 
 def main(name):
+    # src/regions.json is made from the folders in wilayah/, see tools/build-regions.mjs.
+    subprocess.run(['node','tools/build-regions.mjs'],check=True)
     regions = json.loads(LIST.read_text('utf-8'))
     at = next((i for i,r in enumerate(regions) if r['id']==name),None)
     if at is None or 'districts' not in regions[at]:
@@ -312,7 +326,7 @@ def main(name):
                  areas={label:metro.rings(adm[k].intersection(land.buffer(30)).simplify(40)) for k,label in entry['districts'].items()})
     metro.overview(index,grid,'metro-'+name)
     complete(entry,land)
-    LIST.write_text(dump(regions)+'\n','utf-8')
+    save(entry)
     build_java.main()
     subprocess.run([shutil.which('npm.cmd' if os.name=='nt' else 'npm'),'run','-s','build'],check=True)
     size = sum(f.stat().st_size for f in metro.OUT.iterdir())+Path(f'data/metro-{name}.bin.gz').stat().st_size

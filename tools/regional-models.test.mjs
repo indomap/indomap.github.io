@@ -15,6 +15,7 @@ import { fitSites, mountSites, siteCatalog } from '../src/models/sites.js';
 import { destination } from '../src/models/destinations.js';
 import { siteFiles, prefixes, regionOf } from './regions.mjs';
 import { bundle } from './build-models.mjs';
+import { landmarkFile } from './build-regions.mjs';
 import { regionFiles, regional } from './all-models.mjs';
 
 const root=new URL('../',import.meta.url),built=async id=>(await import(new URL('assets/model/'+id+'.js',root))).default(name=>shared[name]).rows;
@@ -25,7 +26,7 @@ test('the files of the models are up to date and named after their content',asyn
   assert.deepEqual(readdirSync(new URL('assets/model/',root)).sort(),regionFiles.concat(Object.keys(events).map(id=>'acara-'+id+'.js')).sort());
   for(const {id,file} of index){
     const code=readFileSync(new URL('assets/model/'+id+'.js',root),'utf8').replaceAll('\r\n','\n');
-    assert.equal(code,await bundle(fileURLToPath(new URL('src/models/wilayah/'+id+'.js',root))),'jalankan npm run build');
+    assert.equal(code,await bundle(landmarkFile(id)),'jalankan npm run build');
     assert.equal(file.split('?v=')[1],createHash('sha256').update(code).digest('hex').slice(0,10));
     assert.equal(regionOf('assets/model/'+id+'.js',prefixes()),id);
   }

@@ -9,7 +9,7 @@ import { selectTiles,streamOverviews } from '../src/metro.js';
 import { mountShips } from '../src/models/angkutan/laut.js';
 import { siteCatalog } from '../src/models/sites.js';
 import { attach } from '../src/models/regional-models.js';
-import { rows } from '../src/models/wilayah/banten.js';
+import { rows } from '../wilayah/banten/_kawasan/banten/landmark.js';
 
 const file=path=>new URL('../'+path,import.meta.url);
 function unpack(path){

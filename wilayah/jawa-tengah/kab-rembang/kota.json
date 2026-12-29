@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Rembang",
+  "adm2": "Rembang",
+  "warisan": ["muria"],
+  "tempat": {"rembang": ["Rembang", 111.343, -6.706, 1900], "kotaLasem": ["Lasem", 111.445, -6.695, 1700]},
+  "menu": [["rembang", "Rembang"], ["kotaLasem", "Lasem"]]
+}

@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Surakarta",
+  "adm2": "Kota Surakarta",
+  "warisan": ["jogjasolo"],
+  "tempat": {"solo": ["Solo", 110.822, -7.567, 3000]},
+  "menu": [["solo", "Kota Solo"]]
+}

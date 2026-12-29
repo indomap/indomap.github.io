@@ -48,7 +48,7 @@ Setelah mengubah JavaScript di `src/` atau data `data/jakpus.bin.gz`, jalankan `
 
 ### Hasil build tidak disimpan di Git
 
-Berkas yang dibuat `npm run build` ada di `.gitignore` dan dibuat ulang oleh workflow: `index.html`, `sw.js`, `app.js`, `assets/modules/`, `assets/model/*.js`, `assets/angkutan.js`, `assets/versions/`, `src/models/wilayah.json`, `src/models/acara.json`, `src/models/wilayah-shared.js`, dan `src/models/angkutan/url.json`. Jadi dua branch yang mengerjakan daerah berbeda tidak bentrok di berkas itu. Ubah halaman di `src/index.html` dan service worker di `src/sw.js`.
+Berkas yang dibuat `npm run build` ada di `.gitignore` dan dibuat ulang oleh workflow: `index.html`, `sw.js`, `app.js`, `assets/modules/`, `assets/model/*.js`, `assets/angkutan.js`, `assets/versions/`, `src/regions.json`, `src/menu.json`, `src/models/wilayah.json`, `src/models/acara.json`, `src/models/wilayah-shared.js`, dan `src/models/angkutan/url.json`. Jadi dua branch yang mengerjakan daerah berbeda tidak bentrok di berkas itu. Ubah halaman di `src/index.html` dan service worker di `src/sw.js`.
 
 Data peta (`data/`, petak di `assets/metro*/`, `assets/kecil/`, `assets/landmarks/`, relief) tetap di-commit, karena dibuat dari unduhan di `raw/` yang tidak tersedia di workflow. `src/places.json` juga tetap di-commit: build menambahkan landmark baru beserta tanggal mulai tampilnya di tantangan harian. [Check pull request](.github/workflows/check.yml) gagal jika build mengubah berkas yang dilacak Git.
 
@@ -137,23 +137,51 @@ Peta punya dua tingkat ikhtisar. `data/java.bin.gz` (0,2 MB, sel 512 m, 2.088 ×
 
 GitHub Pages memberi ETag baru untuk semua berkas pada setiap rilis, juga yang isinya tidak berubah. Karena itu peramban mengunduh ulang berkas yang dipakainya setelah tiap rilis. Skrip ukur meniru perilaku ini.
 
-### Menambah wilayah
+### Struktur per provinsi dan kota
 
-Semua wilayah ada di satu daftar, `src/regions.json`. Aplikasi, `index.html`, peta kecil, dan skrip di `tools/` membacanya. Arti tiap isian ditulis di `src/regions.js`.
+Setiap provinsi dan setiap kabupaten/kota punya folder sendiri di `wilayah/`. Dua orang yang mengerjakan dua kota berbeda mengubah dua folder berbeda, jadi tidak bentrok saat merge.
 
-1. Tambahkan wilayah di akhir daftar. `id` menjadi nama berkasnya, dan `districts` memakai nama dari `raw/adm2.json`:
+```
+wilayah/
+  jawa-timur/
+    provinsi.json                nama provinsi dan urutannya di menu
+    surabaya/                    kota: nama saja
+      kota.json
+      landmark.js                landmark khusus kota ini
+    kab-sumenep/                 kabupaten: awalan kab-
+      kota.json
+    _kawasan/madura/             kawasan: wilayah peta yang dibuat sebagai satu
+      kawasan.json               petak, kamera, peta kecil, urutan
+      landmark.js                landmark kawasan, memakai landmark.js kotanya
+  _pulau/jawa/kawasan.json       tampilan seluruh pulau
+```
 
-   ```json
-   {
-     "id": "tegal", "name": "Tegal Raya", "cell": 64,
-     "districts": {"Brebes": "Kab. Brebes", "Tegal": "Kab. Tegal", "Kota Tegal": "Kota Tegal"},
-     "groups": [{"title": "Tegal", "options": [["tegal", "Kota Tegal"]]}],
-     "places": {"tegal": ["Kota Tegal", 109.1402, -6.8694, 2600]}
-   }
-   ```
+- `kota.json`: `nama` seperti yang ditulis aplikasi (`"Kab. Sumenep"`), `adm2` nama di `raw/adm2.json` (geoBoundaries), `warisan` kawasan yang petaknya memuat kota ini, `tempat` label beserta kameranya (`[nama, bujur, lintang, tinggi]`), dan `menu` pilihannya di daftar tempat (`[id, nama]`).
+- `kawasan.json` memuat isian `src/regions.js`. `districts` dan `places` diisi dari kota-kotanya, `urutan` adalah posisinya di daftar, dan `pilihan` adalah nama pilihan kawasan itu di menu, di bawah judul `provinsi`.
+- `npm run build` menjalankan `tools/build-regions.mjs`. Skrip itu menggabungkan semua folder menjadi `src/regions.json` dan `src/menu.json` (tidak disimpan di Git), dan berhenti jika ada nama folder, tempat, atau pilihan menu yang ganda. Menu dikelompokkan per provinsi.
+- Petak dan data peta masih disimpan per kawasan (`assets/metro-<kawasan>/`, `data/*-<kawasan>.bin.gz`). Langkah berikutnya memindahkannya ke folder kota masing-masing.
 
-2. Jalankan `python3 -u tools/build_wilayah.py tegal`. Skrip mengunduh petak, lalu membuat petak rinci di `assets/metro-tegal/`, jembatan dan arah jalan, ikhtisar `data/metro-tegal.bin.gz`, ikhtisar seluruh Jawa, dan aplikasinya. Kamera, peta kecil, dan batas yang belum ditulis di daftar diisi dari bentuk daratannya; ubah bila perlu, lalu `npm run build`.
-3. Simpan semua data satu wilayah dalam satu commit, terpisah dari kode. Data yang dibuat ulang menambah riwayat Git selamanya, jadi commit setelah hasilnya final.
+### Menambah kota atau tempat
+
+- Tempat atau pilihan menu baru: tambahkan ke `tempat` dan `menu` di `kota.json` kota itu.
+- Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/kawasan/`: `plans` dan `rows`. Selama petaknya masih per kawasan, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `wilayah/jawa-timur/_kawasan/surabaya/landmark.js`).
+- Kawasan peta baru:
+
+  1. Buat `wilayah/<provinsi>/_kawasan/<id>/kawasan.json`. `id` menjadi nama berkasnya, `urutan` lebih besar dari kawasan lain, dan `"districts": {}`:
+
+     ```json
+     {"id": "tegal", "name": "Tegal Raya", "cell": 64, "urutan": 30, "districts": {}, "provinsi": "jawa-tengah"}
+     ```
+
+  2. Untuk setiap kabupaten/kota, buat `kota.json` dengan `"warisan": ["tegal"]`. Contohnya di `wilayah/jawa-tengah/tegal/kota.json`:
+
+     ```json
+     {"nama": "Kota Tegal", "adm2": "Kota Tegal", "warisan": ["tegal"],
+      "tempat": {"tegal": ["Kota Tegal", 109.1402, -6.8694, 2600]}, "menu": [["tegal", "Kota Tegal"]]}
+     ```
+
+  3. Jalankan `python3 -u tools/build_wilayah.py tegal`. Skrip mengunduh petak, lalu membuat petak rinci di `assets/metro-tegal/`, jembatan dan arah jalan, ikhtisar `data/metro-tegal.bin.gz`, ikhtisar seluruh Jawa, dan aplikasinya. Kamera, peta kecil, dan batas yang belum ditulis diisi dari bentuk daratannya, lalu disimpan ke `kawasan.json`. Ubah bila perlu, lalu jalankan `npm run build`.
+  4. Simpan semua data satu kawasan dalam satu commit, terpisah dari kode. Data yang dibuat ulang menambah riwayat Git selamanya, jadi commit setelah hasilnya final.
 
 Desa dibuat terpisah dari petaknya:
 
@@ -164,13 +192,13 @@ Desa dibuat terpisah dari petaknya:
 
 Aturannya:
 
-- Wilayah yang lebih dulu di daftar menyimpan tanahnya. Wilayah berikutnya mengisi sisanya, jadi buat sesuai urutan daftar.
+- Kawasan dengan `urutan` lebih kecil menyimpan tanahnya. Kawasan berikutnya mengisi sisanya, jadi buat sesuai urutan.
 - Pulau seluas 1 km² ke atas ikut jika jaraknya paling jauh 25 km dari daratan. Isian `islands` mengubah jarak itu, dalam km.
 - Gugusan pulau yang jauh dari Jawa memakai isian `isles`, berisi kotak bujur dan lintang. Garis pantainya diambil dari petak OpenFreeMap zoom 14, semua pulau mulai 2 hektare ikut, dan semua bangunan mulai 14 m² ikut.
 - Kota (nama yang diawali “Kota”, dan kotak di `towns`) memakai denah Overture seluas 14 m² ke atas. Di luar kota hanya bangunan 80 m² ke atas; yang lebih kecil lihat `build_kecil.py`. Skrip memakai PyArrow untuk membaca data per kelompok, menyimpan salinan di `raw/<id>/release/`, lalu memilih warna atap dari palet tetap menurut ukuran bangunan.
 - Jalan yang masih dibangun atau direncanakan tidak ikut.
 - Satu wilayah memuat paling banyak 3.000 petak dan kisi 4.096 × 4.096. Skrip berhenti jika lebih; pecah menjadi dua nama atau perbesar `cell`. `assets/metro` sudah melewati angka petak itu sebelum aturan ini; petaknya tidak dipindah, tetapi tidak boleh bertambah.
-- Landmark wilayah ditulis di `src/models/wilayah/<id>.js` dengan susunan yang sama seperti `src/models/kawasan/`: `plans` dan `rows`. `npm run build` membuatnya menjadi berkas sendiri di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/wilayah.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
+- Landmark kawasan ditulis di `wilayah/<provinsi>/_kawasan/<id>/landmark.js`, dan landmark kota di `landmark.js` folder kotanya. `npm run build` membuat satu berkas per kawasan di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/wilayah.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
 - Landmark di lereng, seperti Gereja Ayam, memakai tanah halus dari `src/patches.json`. `python3 tools/build_relief.py gerejaAyam` membuat ulang hanya tempat itu; tanpa nama, relief seluruh pulau dibuat ulang.
 - Geometri yang jauh dari Monas digambar dari titik asal terdekat (`src/origin.js`), supaya koordinatnya tetap teliti sampai Banyuwangi. Model baru cukup memakai koordinat adegan biasa.
 
@@ -390,7 +418,7 @@ Enam kawasan lain dikerjakan dengan cara yang sama, satu berkas per kawasan di `
 
 ## Bandung dan Whoosh
 
-- Kelompok **Bandung** di `src/models/wilayah/bandung.js` memuat antara lain: Gedung Sate, Masjid Raya Al Jabbar, Masjid Raya Bandung dan alun-alunnya, Gedung Merdeka, Savoy Homann, Stasiun Bandung, Trans Studio Mall dan hotelnya, GBLA, kedua aula ITB, Monumen Perjuangan, Museum Geologi, Villa Isola, Bosscha, Pusdai, Jembatan Pasupati, Sabuga, Paris Van Java, Ciwalk, BIP, 23 Paskal, Pasar Baru, Katedral Santo Petrus, Bank Indonesia, Stadion Siliwangi, Gasibu, Unpad, Telkom University, IKEA Kota Baru Parahyangan, Farmhouse Lembang, dan beberapa mal lain. Tapaknya dari OpenStreetMap, bentuknya dari foto dan citra satelit, dan sebagian besar tingginya perkiraan.
+- Kelompok **Bandung** di `wilayah/jawa-barat/_kawasan/bandung/landmark.js` memuat antara lain: Gedung Sate, Masjid Raya Al Jabbar, Masjid Raya Bandung dan alun-alunnya, Gedung Merdeka, Savoy Homann, Stasiun Bandung, Trans Studio Mall dan hotelnya, GBLA, kedua aula ITB, Monumen Perjuangan, Museum Geologi, Villa Isola, Bosscha, Pusdai, Jembatan Pasupati, Sabuga, Paris Van Java, Ciwalk, BIP, 23 Paskal, Pasar Baru, Katedral Santo Petrus, Bank Indonesia, Stadion Siliwangi, Gasibu, Unpad, Telkom University, IKEA Kota Baru Parahyangan, Farmhouse Lembang, dan beberapa mal lain. Tapaknya dari OpenStreetMap, bentuknya dari foto dan citra satelit, dan sebagian besar tingginya perkiraan.
 - Kelompok **Kereta cepat Whoosh** berisi empat stasiun: Halim, Karawang, Padalarang, dan Tegalluar. Jalurnya mengikuti OpenStreetMap sepanjang 141 km.
 - Simulasi Whoosh memperkirakan 62 perjalanan sehari dengan jarak 30 menit berdasarkan jam kereta pertama dan terakhir. Commuter Line Bandung Raya memakai 38 perjalanan dari Gapeka Desember 2026. KA 403 berangkat dari Cicalengka pukul 20.15 dan tiba di Purwakarta pukul 00.14 keesokan harinya.
 - Tanah seluruh peta mengikuti ketinggian aslinya dari Copernicus DEM GLO-30, dengan skala tegak yang sama dengan skala mendatar. Kisinya 256 m di sekitar kamera dan 1.024 m di kejauhan, jadi tebing dan lembah yang lebih sempit dari itu menjadi landai. Atap dan pohon ikut terukur satelit, sehingga setiap titik memakai seperempat terendah di sekitarnya. Tapak landmark diratakan. Tanjakan rel dibatasi 2,5% (Whoosh 3%, MRT dan LRT 4%) dengan meratakan tanah di bawahnya. Buat ulang dengan `python tools/build_relief.py`.
@@ -411,7 +439,7 @@ python3 tools/build_kereta.py
 ## Cirebon
 
 - Peta berlanjut dari Subang dan Bandung ke Sumedang, Majalengka, Indramayu, Cirebon, dan Kuningan. Kota Cirebon memakai denah Overture Maps dengan warna atap dari citra satelit, daerah lain memakai bangunan OpenStreetMap yang di desa masih jarang.
-- Kelompok **Cirebon** memuat antara lain di `src/models/wilayah/cirebon.js`: Balai Kota, Stasiun Kejaksan, Keraton Kasepuhan, Masjid Raya At-Taqwa, Gua Sunyaragi, Gedung BAT, Masjid Agung Sang Cipta Rasa, dan Bandara Kertajati dengan landasan 3.000 m. Sebagian besar tingginya perkiraan.
+- Kelompok **Cirebon** memuat antara lain di `wilayah/jawa-barat/_kawasan/cirebon/landmark.js`: Balai Kota, Stasiun Kejaksan, Keraton Kasepuhan, Masjid Raya At-Taqwa, Gua Sunyaragi, Gedung BAT, Masjid Agung Sang Cipta Rasa, dan Bandara Kertajati dengan landasan 3.000 m. Sebagian besar tingginya perkiraan.
 - Tiap kabupaten dan kota di Jawa Barat dan Banten punya sedikitnya satu landmark. Ikon yang ditambahkan terakhir: Mercusuar Cikoneng Anyer, Masjid Agung Ar-Rahman dan Alun-Alun Pandeglang, Stasiun Cimahi, Bendungan Jatiluhur, Istana Cipanas, Situs Gunung Padang, Pelabuhan Patimban, Bendungan Jatigede, Alun-Alun Sumedang, Museum Prabu Geusan Ulun, Makam Sunan Gunung Jati, Kilang Balongan, Gedung Perundingan Linggarjati, Alun-Alun Ciamis, dan Stasiun Banjar. Denahnya dari OpenStreetMap dan citra satelit, bentuknya dari foto. Tinggi yang tidak punya sumber tertulis adalah perkiraan. Bentuk tugu jam dan patung badak di Alun-Alun Pandeglang juga perkiraan, begitu pula rangka proses di Kilang Balongan.
 - Jawa Tengah dan Daerah Istimewa Yogyakarta juga lengkap: Alun-Alun Brebes, Pemalang, Kajen, Kendal, Temanggung, dan Pati, pemandian Guci Forest, Patung Jenderal Soedirman di Purbalingga, Benteng Van der Wijck, PLTU Batang, Candi Gedong Songo, Museum Kereta Api Ambarawa, Lapangan Pancasila Salatiga, Menara Air Magelang, Telaga Warna Dieng, Stasiun Kutoarjo, Bandara Adi Soemarmo, Tugu Kartasura, Museum Sangiran, Waduk Gajah Mungkur, Pantai Parangtritis, Makam Raja-Raja Imogiri, dan Pantai Baron. Pancuran 13 Guci tidak dibuat karena rusak oleh banjir Desember 2025 dan Januari 2026. Tinggi tanpa sumber tertulis dan bentuk Gapura Bawang Merah adalah perkiraan.
 - Di Jawa Timur bertambah Alun-Alun Mejayan, Nganjuk, Bojonegoro, Kota Mojokerto, dan Kota Pasuruan, Pantai Klayar, Waduk Wonorejo, Jembatan Lama Kediri, Candi Jawi, gerbang gading Taman Safari Prigen, Tumpak Sewu, Masjid Agung Tuban, Klenteng Kwan Sing Bio, Wisata Bahari Lamongan, Ringin Contong, museum di Tebuireng, Monumen Gerbong Maut, Stasiun Ketapang, dan Pelabuhan Masalembu. Gerbang gading berdiri di jalan raya; tamannya sekitar 6 km dari sana. Tumpak Sewu lebih pendek daripada aslinya karena mengikuti data ketinggian tanah. Bangunan di darat pelabuhan Masalembu adalah perkiraan, dan Stasiun Ketapang masih tampilan sebelum renovasi.

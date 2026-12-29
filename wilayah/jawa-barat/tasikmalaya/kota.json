@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Tasikmalaya",
+  "adm2": "Kota Tasikmalaya",
+  "warisan": ["priangan"],
+  "tempat": {"tasik": ["Tasikmalaya", 108.221, -7.326, 2100]},
+  "menu": [["tasik", "Tasikmalaya"]]
+}

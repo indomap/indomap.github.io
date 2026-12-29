@@ -1,0 +1,9 @@
+{
+  "id": "all",
+  "name": "Kepulauan Seribu",
+  "menu": "Jabodetabek & Kepulauan Seribu",
+  "view": {"x": -7300, "z": -19000, "height": 211000, "width": 137000, "elevation": 84},
+  "map": {"width": 117000, "x": -22300, "z": -59400},
+  "urutan": 0,
+  "provinsi": "dki-jakarta"
+}

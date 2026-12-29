@@ -1,0 +1,12 @@
+{
+  "nama": "Kab. Malang",
+  "adm2": "Malang",
+  "warisan": ["malang"],
+  "tempat": {
+    "singosari": ["Singosari", 112.668, -7.891, 1800],
+    "lawangMalang": ["Lawang", 112.698, -7.834, 1800],
+    "kepanjen": ["Kepanjen", 112.573, -8.13, 1900],
+    "sempu": ["Pulau Sempu", 112.695, -8.445, 3200]
+  },
+  "menu": [["singosari", "Singosari"], ["lawangMalang", "Lawang"], ["kepanjen", "Kepanjen"], ["sempu", "Pulau Sempu"]]
+}

@@ -13,7 +13,7 @@ when the camera is near. Jabodetabek keeps data/infrastructure.bin.gz.
 The app itself leaves out what stands on a landmark and looks up which trains
 use a crossing, so new landmarks or timetables do not need another run.
 """
-import gzip, json, math, sys, time
+import gzip, json, math, subprocess, sys, time
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -86,6 +86,8 @@ def catalogue():
     grades = json.load(gzip.open('data/grades.bin.gz'))
     flows = json.load(gzip.open('data/traffic.bin.gz'))
     rows = []
+    # Made from the folders in wilayah/, see tools/build-regions.mjs.
+    subprocess.run(['node','tools/build-regions.mjs'],check=True)
     for r in json.loads(Path('src/regions.json').read_text()):
         if not r.get('overview') or r['id']=='metro':
             continue

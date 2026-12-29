@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Lumajang",
+  "adm2": "Lumajang",
+  "warisan": ["jember"],
+  "tempat": {"lumajang": ["Lumajang", 113.223, -8.133, 2200], "klakah": ["Klakah", 113.247, -7.993, 1900]},
+  "menu": [["lumajang", "Lumajang"], ["klakah", "Klakah"]]
+}

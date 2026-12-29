@@ -13,3 +13,5 @@ __pycache__/
 /assets/angkutan.js
 /src/models/angkutan/url.json
 /src/models/wilayah-shared.js
+/src/regions.json
+/src/menu.json

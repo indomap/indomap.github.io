@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Bojonegoro",
+  "adm2": "Bojonegoro",
+  "warisan": ["surabaya"],
+  "tempat": {"bojonegoro": ["Bojonegoro", 111.882, -7.15, 2300]},
+  "menu": [["bojonegoro", "Bojonegoro"]]
+}

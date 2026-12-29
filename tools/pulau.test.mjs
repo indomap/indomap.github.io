@@ -1,5 +1,7 @@
 // Karimunjawa, Bawean, Masalembu and the islands east of Madura.
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
+import { landmarkFile } from './build-regions.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -46,7 +48,7 @@ test('the island areas leave the older regions alone and the overview reaches th
 test('landmarks stand on their own island',async()=>{
   const ids=[];
   for(const name of names.slice(0,3)){
-    const {plans,rows}=await import(`../src/models/wilayah/${name}.js`);
+    const {plans,rows}=await import(pathToFileURL(landmarkFile(name)));
     for(const {id} of rows){
       const [x,z]=plans[id];ids.push(id);
       assert.equal(mapOf(x,z,1000),name,id);

@@ -8,7 +8,7 @@
     "start": "node tools/serve.mjs",
     "ukur": "node tools/ukur.mjs",
     "check:models": "node tools/check-models.mjs",
-    "prebuild": "node tools/inline-view-size.mjs && node tools/build-models.mjs",
+    "prebuild": "node tools/build-regions.mjs && node tools/inline-view-size.mjs && node tools/build-models.mjs",
     "build": "node tools/build-app.mjs",
     "postbuild": "node tools/version-app.mjs",
     "dev": "esbuild src/main.js --bundle --format=esm --outfile=app.js --servedir=. --serve=8080",
