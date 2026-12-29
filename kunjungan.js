@@ -2,7 +2,7 @@
 // site, without advertising features, and never with the map position from the
 // address. The button in the privacy text turns them off on this device.
 export const ID='G-EDVVEDZBGN';
-const HOST='dijawa.github.io',KEY='dijawa.statistik';
+const HOST='indomap.github.io',KEY='indomap.statistik';
 
 const off=()=>{
   if(navigator.globalPrivacyControl)return true;

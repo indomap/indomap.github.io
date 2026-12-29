@@ -25,7 +25,7 @@ const arrows=['⬆️','↗️','➡️','↘️','⬇️','↙️','⬅️','�
 export const arrow=(from,to)=>arrows[Math.round((Math.atan2(to.x-from.x,from.z-to.z)*4/Math.PI+8)%8)%8];
 export function summary(day,guesses,won,area='jawa'){
   const k=wide(day,area);
-  return 'Diorama Jawa · Tantangan'+(areas[area]?' '+areaName(area):'')+' #'+day+' '+(won?guesses.length:'X')+'/'+tries+'\n'+
+  return 'INDOMAP · Tantangan'+(areas[area]?' '+areaName(area):'')+' #'+day+' '+(won?guesses.length:'X')+'/'+tries+'\n'+
     guesses.map(g=>mark(g.d,g.hit,k)+(g.hit?' Ketemu!':' '+(g.d<950?Math.max(50,Math.round(g.d/50)*50)+' m':(g.d/1000).toFixed(g.d<9500?1:0).replace('.',',')+' km')+' '+g.way)).join('\n')+'\n'+site+encodeChallenge({id:'harian',option:areas[area]?area:''});
 }
 

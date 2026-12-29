@@ -1,4 +1,4 @@
-const storageKey='dijawa.';
+const storageKey='indomap.';
 function preference(key,value){
   try{
     if(value===undefined)return localStorage.getItem(storageKey+key);

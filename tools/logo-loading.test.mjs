@@ -28,8 +28,8 @@ test('it runs from the first paint and never sticks',()=>{
   update(false,100);update(false,3400);assert.ok(logo.on);
   update(false,3500);assert.ok(!logo.on);
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-  const [,h1]=html.match(/<h1 data-loading aria-label="DIJAWA">(.*?)<\/h1>/);
-  assert.equal(h1.replace(/<[^>]+>/g,''),'DIJAWA');
-  assert.equal(h1.match(/<b>/g).length,6);
+  const [,h1]=html.match(/<h1 data-loading aria-label="INDOMAP">(.*?)<\/h1>/);
+  assert.equal(h1.replace(/<[^>]+>/g,''),'INDOMAP');
+  assert.equal(h1.match(/<b>/g).length,7);
   assert.match(html,/body:not\(\[data-start="error"\]\) h1\[data-loading\] b\{animation:/);
 });

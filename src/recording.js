@@ -137,7 +137,7 @@ export function setupRecording(canvas,sound,closeMenu){
     const start=action('film','Mulai rekam',begin,'main');
     start.disabled=!canRecord();
     const note=!canRecord()?'Browser ini belum mendukung rekaman video.':options.panels?
-      'Pilih tab DIJAWA saat diminta. Panel dan kontrol rekaman akan terlihat di video.':
+      'Pilih tab INDOMAP saat diminta. Panel dan kontrol rekaman akan terlihat di video.':
       'Hanya peta 3D dan label pilihan yang direkam. Suara mengikuti setelan kota.';
     paint('Rekam video',note,[
       choice('Resolusi',{'720':'720p','1080':'1080p'},options.quality,pick('quality')),
@@ -196,7 +196,7 @@ export function setupRecording(canvas,sound,closeMenu){
       if(error)throw error;
       if(!blob)return;
       const {seconds,width,height}=s.rec;
-      const file=new File([blob],'DIJAWA-'+Date.now()+(blob.type==='video/mp4'?'.mp4':'.webm'),{type:blob.type});
+      const file=new File([blob],'INDOMAP-'+Date.now()+(blob.type==='video/mp4'?'.mp4':'.webm'),{type:blob.type});
       result={file,url:URL.createObjectURL(file),seconds,width,height};
       preview();
     }catch(e){
@@ -215,7 +215,7 @@ export function setupRecording(canvas,sound,closeMenu){
         const surface=track.getSettings().displaySurface;
         if(surface&&surface!=='browser'){
           release(s);session=null;settings();
-          dialog.querySelector('p').textContent='Pilih tab DIJAWA, bukan seluruh layar.';
+          dialog.querySelector('p').textContent='Pilih tab INDOMAP, bukan seluruh layar.';
           return;
         }
         track.onended=()=>finish(s);

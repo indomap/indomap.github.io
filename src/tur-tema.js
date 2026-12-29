@@ -38,7 +38,7 @@ export function createThemes({places,tour,stopOf}){
     const stops=rows(theme),minutes=Math.max(1,Math.round(timeline(stopsOf(stops),1,calm(),rest).seconds/60));
     panel.paint(theme.name,stops.length+' perhentian · sekitar '+minutes+' menit',[
       button('prev','Kembali',list),
-      button('share','Bagikan',()=>shareLink(site+'#tur='+theme.id,theme.name+' · Diorama Jawa')),
+      button('share','Bagikan',()=>shareLink(site+'#tur='+theme.id,theme.name+' · INDOMAP')),
       button('play','Mulai tur',()=>play(0),'main')
     ],stops.map((p,i)=>{
       const b=document.createElement('button'),n=document.createElement('b'),name=document.createElement('span');

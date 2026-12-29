@@ -261,7 +261,7 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
     if(record)best.set(score);
     paint('Tebak tempat','Nilai kamu '+score+' dari '+rounds+(record?'. Rekor baru!':'. Rekor: '+best.value+'.')+(goal?' '+versus(score,goal,n=>n+' poin')+'.':''),[
       button('Main lagi',()=>{goal=null;known=places.length;quiz();},'main'),button('Ganti wilayah',choose),
-      button(goal&&score>goal?'Balas tantangan':'Tantang teman',()=>shareText('Aku menebak '+score+' dari '+rounds+' tempat dengan benar di Tebak Tempat · Diorama Jawa.'+(score?' Bisa kalahkan?':'')+'\n'+site+encodeChallenge({id:'quiz',score,seed,option:scope+'-'+known}))),
+      button(goal&&score>goal?'Balas tantangan':'Tantang teman',()=>shareText('Aku menebak '+score+' dari '+rounds+' tempat dengan benar di Tebak Tempat · INDOMAP.'+(score?' Bisa kalahkan?':'')+'\n'+site+encodeChallenge({id:'quiz',score,seed,option:scope+'-'+known}))),
       button('Selesai',()=>set(''))]);
   }
 
