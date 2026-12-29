@@ -110,7 +110,7 @@ test('drivers brake progressively, queue behind a leader and pull aside for emer
 });
 
 test('angkot pulls over, opens the door, exchanges passengers and continues',()=>{
-  const p=lanes([link(0,400,3)])[1],v=vehicle(p,'angkot',4);
+  const p=lanes([link(0,400,3)])[1],v=vehicle(p,'minibus',4);
   const space=new TrafficSpace();
   let doors=0,people=0,stopped=0;
   const cast={box(){doors++;},person(){people++;},light(){}};

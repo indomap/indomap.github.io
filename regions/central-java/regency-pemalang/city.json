@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pemalang",
+  "adm2": "Pemalang",
+  "coverage": ["jatengbarat"],
+  "places": {"pemalang": ["Pemalang", 109.382, -6.891, 1800]},
+  "menu": [["pemalang", "Pemalang"]]
+}

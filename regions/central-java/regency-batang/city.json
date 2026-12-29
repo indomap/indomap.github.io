@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Batang",
+  "adm2": "Batang",
+  "coverage": ["semarang"],
+  "places": {"batang": ["Batang", 109.73, -6.908, 1900]},
+  "menu": [["batang", "Batang"]]
+}

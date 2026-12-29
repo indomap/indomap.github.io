@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Purworejo",
+  "adm2": "Purworejo",
+  "coverage": ["semarang"],
+  "places": {"purworejo": ["Purworejo", 110.008, -7.715, 2000]},
+  "menu": [["purworejo", "Purworejo"]]
+}

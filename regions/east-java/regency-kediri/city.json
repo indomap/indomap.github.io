@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kediri",
+  "adm2": "Kediri",
+  "coverage": ["malang"],
+  "places": {"pare": ["Pare", 112.195, -7.764, 1900]},
+  "menu": [["pare", "Pare"]]
+}

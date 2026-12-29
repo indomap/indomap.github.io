@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { grow, mass, rect, vec, walls, wordmark } from './bumn/kit.js';
+import { grow, mass, rect, vec, walls, wordmark } from './state-companies/kit.js';
 import { footprints } from './district-plans.js';
 import { gable, hip } from './roofs.js';
 
@@ -504,7 +504,7 @@ function ris(k,p){
   sign(k,f,'RIS HOSPITAL',7.6,2,'#d4262e',13.4,-3);k.frame(...at(f,8,13.6),f.yaw)(0xd4262e,0,5.6,0,7,1.2,.2);sign(k,f,'EMERGENCY',5.6,.9,'#ffffff',13.9,8);
 }
 
-// Rows as in bumn/index.js, with the kind of each place.
+// Rows as in state-companies/index.js, with the kind of each place.
 export const bsdLandmarks=[
   {id:'sml',name:'Sinar Mas Land Plaza · BSD',kind:'office',h:27.5,draw:sinarmas,view:{zoom:150,bearing:70,pitch:32}},
   {id:'unilever',name:'Grha Unilever · Green Office Park BSD',kind:'office',h:25,pad:16,draw:unilever,view:{zoom:165,bearing:33,pitch:30}},

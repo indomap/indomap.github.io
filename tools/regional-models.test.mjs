@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as THREE from 'three';
-import {regionEvents} from '../src/daerah.js';
-import events from '../src/models/acara.json' with {type:'json'};
+import {regionEvents} from '../src/regional-events.js';
+import events from '../src/models/events.json' with {type:'json'};
 import {eventScene} from '../src/models/event-scenes.js';
 import {cityPresets} from '../src/city-life.js';
-import index from '../src/models/wilayah.json' with { type: 'json' };
-import { shared } from '../src/models/wilayah-shared.js';
+import index from '../src/models/regions.json' with { type: 'json' };
+import { shared } from '../src/models/regions-shared.js';
 import { attach, bringLandmark, landmarksOf, regionalStops } from '../src/models/regional-models.js';
 import { fitSites, mountSites, siteCatalog } from '../src/models/sites.js';
 import { destination } from '../src/models/destinations.js';
@@ -23,7 +23,7 @@ const count=index.flatMap(r=>r.landmarks).length;
 
 test('the files of the models are up to date and named after their content',async()=>{
   assert.deepEqual(index.map(r=>r.id+'.js').sort(),regionFiles);
-  assert.deepEqual(readdirSync(new URL('assets/model/',root)).sort(),regionFiles.concat(Object.keys(events).map(id=>'acara-'+id+'.js')).sort());
+  assert.deepEqual(readdirSync(new URL('assets/model/',root)).sort(),regionFiles.concat(Object.keys(events).map(id=>'events-'+id+'.js')).sort());
   for(const {id,file} of index){
     const code=readFileSync(new URL('assets/model/'+id+'.js',root),'utf8').replaceAll('\r\n','\n');
     assert.equal(code,await bundle(landmarkFile(id)),'jalankan npm run build');
@@ -125,7 +125,7 @@ test('regional events have searchable, versioned scenes and run in both detail m
     if(site.scene===null)continue;
     const scene=site.scene??id,file=new URL(events[scene],root);
     const code=readFileSync(file,'utf8').replaceAll('\r\n','\n');
-    assert.equal(code,await bundle(fileURLToPath(new URL('src/models/acara/'+scene+'.js',root))));
+    assert.equal(code,await bundle(fileURLToPath(new URL('src/models/events/'+scene+'.js',root))));
     assert.equal(file.searchParams.get('v'),createHash('sha256').update(code).digest('hex').slice(0,10));
     const module=(await import(file)).default(name=>shared[name]);
     const live={...site},model=eventScene(live,module);
@@ -146,7 +146,7 @@ test('regional events have searchable, versioned scenes and run in both detail m
   }
 });
 test('only confirmed holiday evenings start automatically',()=>{
-  const active=(year,date,h)=>regionEvents.filter(e=>e.season?.({year,date,lebaran:null},h)).map(e=>e.id);
+  const active=(year,date,h)=>regionEvents.filter(e=>e.season?.({year,date,eid:null},h)).map(e=>e.id);
   assert.deepEqual(active(2027,'05-20',19),['waisak']);
   assert.deepEqual(active(2027,'05-20',10),[]);
   assert.deepEqual(active(2028,'05-20',19),[]);

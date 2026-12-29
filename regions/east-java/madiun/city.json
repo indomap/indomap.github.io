@@ -1,0 +1,7 @@
+{
+  "name": "Kota Madiun",
+  "adm2": "Kota Madiun",
+  "coverage": ["madiun"],
+  "places": {"madiun": ["Madiun", 111.523, -7.629, 2300]},
+  "menu": [["madiun", "Madiun"]]
+}

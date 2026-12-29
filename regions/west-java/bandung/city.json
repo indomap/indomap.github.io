@@ -1,0 +1,7 @@
+{
+  "name": "Kota Bandung",
+  "adm2": "Kota Bandung",
+  "coverage": ["bandung"],
+  "places": {"bandung": ["Kota Bandung", 107.6071, -6.9216, 1500]},
+  "menu": [["bandung", "Kota Bandung"]]
+}

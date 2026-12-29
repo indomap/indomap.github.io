@@ -143,7 +143,7 @@ export const TOTAL_BAT_CLIPS  = FULL_CLIP_COUNT + UPPER_CLIP_COUNT; // 20 == 20 
 /* 18 Distinct Jakarta Population Profiles (packed into aMeta.z, 14/16 WebGL2 attrib slots unchanged!) */
 export const PROFILE_OFFICE       = 0;
 export const PROFILE_EXECUTIVE    = 1;
-export const PROFILE_OJOL         = 2;
+export const DELIVERY_PROFILE         = 2;
 export const PROFILE_PKL          = 3;
 export const PROFILE_SATPAM       = 4;
 export const PROFILE_COURIER      = 5;
@@ -163,7 +163,7 @@ export const PROFILE_MUSICIAN     = 17;
 export const JAKARTA_PROFILES = Object.freeze([
   { id: 0,  key: 'office',       label: 'Office Worker',       baseArch: 1, scaleX: 1.00, scaleY: 1.01, scaleZ: 0.98, speedMul: 1.02, prop: 'briefcase',  colors: ['#f3f4f6', '#dbeafe', '#e2e8f0', '#7c4a2d', '#1e3a5f', '#4b5563'] },
   { id: 1,  key: 'executive',    label: 'Executive',           baseArch: 1, scaleX: 1.04, scaleY: 1.05, scaleZ: 1.04, speedMul: 1.00, prop: 'briefcase',  colors: ['#182234', '#262b33', '#1f2937', '#2c2520'] },
-  { id: 2,  key: 'ojol',         label: 'Ojol Driver',         baseArch: 7, scaleX: 1.02, scaleY: 1.00, scaleZ: 1.02, speedMul: 1.14, prop: 'gofood_bag', colors: ['#00aa13', '#009e3d', '#0b7a2c'] },
+  { id: 2,  key: 'rideHailing',         label: 'Ojol Driver',         baseArch: 7, scaleX: 1.02, scaleY: 1.00, scaleZ: 1.02, speedMul: 1.14, prop: 'gofood_bag', colors: ['#00aa13', '#009e3d', '#0b7a2c'] },
   { id: 3,  key: 'pkl',          label: 'PKL Vendor',          baseArch: 7, scaleX: 1.02, scaleY: 0.98, scaleZ: 1.04, speedMul: 0.92, prop: 'tray',       colors: ['#b91c1c', '#d97706', '#1d4ed8', '#374151', '#0f766e'] },
   { id: 4,  key: 'satpam',       label: 'Satpam Security',     baseArch: 8, scaleX: 1.06, scaleY: 1.04, scaleZ: 1.06, speedMul: 0.95, prop: 'none',       colors: ['#f1efe6', '#e6dfc8', '#d7e3f4'] },
   { id: 5,  key: 'courier',      label: 'Courier',             baseArch: 7, scaleX: 1.00, scaleY: 1.00, scaleZ: 1.00, speedMul: 1.16, prop: 'parcel',     colors: ['#ea580c', '#dc2626', '#1d4ed8', '#f59e0b'] },
@@ -193,7 +193,7 @@ export function resolveJakartaProfile(seed, baseArch, overrideProfileId = -1) {
   if (baseArch === 1) return h < 0.22 ? JAKARTA_PROFILES[PROFILE_EXECUTIVE] : JAKARTA_PROFILES[PROFILE_OFFICE];
   if (baseArch === 2) return JAKARTA_PROFILES[PROFILE_STUDENT];
   if (baseArch === 5) return h < 0.20 ? JAKARTA_PROFILES[PROFILE_CYCLIST] : JAKARTA_PROFILES[PROFILE_JOGGER];
-  if (baseArch === 7) return h < 0.44 ? JAKARTA_PROFILES[PROFILE_OJOL] : (h < 0.74 ? JAKARTA_PROFILES[PROFILE_PKL] : JAKARTA_PROFILES[PROFILE_COURIER]);
+  if (baseArch === 7) return h < 0.44 ? JAKARTA_PROFILES[DELIVERY_PROFILE] : (h < 0.74 ? JAKARTA_PROFILES[PROFILE_PKL] : JAKARTA_PROFILES[PROFILE_COURIER]);
   if (baseArch === 8) {
     if (h < 0.30) return JAKARTA_PROFILES[PROFILE_SATPAM];
     if (h < 0.62) return JAKARTA_PROFILES[PROFILE_WAITER];
@@ -211,7 +211,7 @@ export function resolveJakartaProfile(seed, baseArch, overrideProfileId = -1) {
   /* ARCH_COMMUTER (0): rich urban Jakarta commuter mix */
   if (h < 0.34) return JAKARTA_PROFILES[PROFILE_OFFICE];
   if (h < 0.46) return JAKARTA_PROFILES[PROFILE_EXECUTIVE];
-  if (h < 0.56) return JAKARTA_PROFILES[PROFILE_OJOL];
+  if (h < 0.56) return JAKARTA_PROFILES[DELIVERY_PROFILE];
   if (h < 0.64) return JAKARTA_PROFILES[PROFILE_COURIER];
   if (h < 0.72) return JAKARTA_PROFILES[PROFILE_STUDENT];
   if (h < 0.80) return JAKARTA_PROFILES[PROFILE_TOURIST];
@@ -835,7 +835,7 @@ export function generateContinuousHumanTraits(seed, arch = 0, styleId = 0, cellI
   const u3 = deterministicSeedHash(seed, 31337);
   const u4 = deterministicSeedHash(seed, 54121);
 
-  const isUniform = styleId === PROFILE_OJOL || styleId === PROFILE_SATPAM || styleId === PROFILE_WAITER
+  const isUniform = styleId === DELIVERY_PROFILE || styleId === PROFILE_SATPAM || styleId === PROFILE_WAITER
     || styleId === PROFILE_STUDENT || styleId === PROFILE_CONSTRUCTION || styleId === PROFILE_PARKING || styleId === PROFILE_CLEANER;
 
   let ageBand = 2; // adult
@@ -870,7 +870,7 @@ export function generateContinuousHumanTraits(seed, arch = 0, styleId = 0, cellI
   else if (!isUniform) patternId = (isFriday && u4 < 0.34) ? 1 : (u4 < 0.16 ? 1 : u4 < 0.36 ? 7 : u4 < 0.54 ? 2 : u4 < 0.68 ? 3 : u4 < 0.80 ? 4 : 0);
 
   let headgearId = u1 < 0.48 ? 0 : 1; // short hair vs 3D flowing long hair/ponytail
-  if (styleId === PROFILE_OJOL || styleId === PROFILE_CYCLIST) headgearId = 5;
+  if (styleId === DELIVERY_PROFILE || styleId === PROFILE_CYCLIST) headgearId = 5;
   else if (styleId === PROFILE_CONSTRUCTION) headgearId = 6;
   else if (styleId === PROFILE_SATPAM || styleId === PROFILE_WAITER || styleId === PROFILE_COURIER || styleId === PROFILE_PARKING) headgearId = 4;
   else if (styleId === PROFILE_JOGGER) headgearId = u2 < .35 ? 4 : u2 < .5 ? 1 : 0;

@@ -21,9 +21,9 @@ export const airports={
   yia:{name:'YIA',note:'Landasan 11',city:'Yogyakarta',...strip(runways.yia)}
 };
 export const skies={
-  cerah:{name:'Pagi cerah',note:'Angin tenang',icon:'sun',wind:1.5,gust:.5,scene:{weather:'sun',time:8*60}},
-  malam:{name:'Malam',note:'Ikuti lampu',icon:'moon',wind:3,gust:1,scene:{weather:'sun',time:20*60}},
-  hujan:{name:'Hujan berangin',note:'Angin samping',icon:'rain',wind:6.5,gust:2.4,scene:{weather:'rain',time:15*60}}
+  sunny:{name:'Pagi cerah',note:'Angin tenang',icon:'sun',wind:1.5,gust:.5,scene:{weather:'sun',time:8*60}},
+  night:{name:'Malam',note:'Ikuti lampu',icon:'moon',wind:3,gust:1,scene:{weather:'sun',time:20*60}},
+  rainy:{name:'Hujan berangin',note:'Angin samping',icon:'rain',wind:6.5,gust:2.4,scene:{weather:'rain',time:15*60}}
 };
 export const start=(random=Math.random)=>({u:-8400,v:(random()<.5?-1:1)*(180+random()*140),h:glide(-8400)+(random()-.5)*70,
   turn:0,bank:0,climb:-72*slope,speed:72,down:false});
@@ -61,7 +61,7 @@ export function landingScore({rings,all,sink,v,u,stopped}){
 const touch=sink=>sink<1.3?'Mulus sekali':sink<2.3?'Mulus':sink<3.4?'Agak keras':'Keras';
 
 export function createPilot({stage,world,sound,aspect,dice=Math.random}){
-  let sky='cerah',port='cgk',plane=null,hoops=null;
+  let sky='sunny',port='cgk',plane=null,hoops=null;
   const gates=Array.from({length:12},(_,i)=>-7700+i*500);
   function build(){
     // A made-up airline, as not every landing goes well.

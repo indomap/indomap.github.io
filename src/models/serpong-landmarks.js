@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { grow, mass, rect, vec, walls, wordmark } from './bumn/kit.js';
+import { grow, mass, rect, vec, walls, wordmark } from './state-companies/kit.js';
 import { at, glaze, layers, local, shrub, side, sign, soft, trees } from './bsd-landmarks.js';
 import { footprints } from './district-plans.js';
 import { gable, hip } from './roofs.js';
@@ -680,7 +680,7 @@ function cathedral(k,p){
 }
 
 const bsd='Tangerang Selatan dan BSD',tng='Tangerang';
-// Rows as in bumn/index.js, with the kind and menu group of each place.
+// Rows as in state-companies/index.js, with the kind and menu group of each place.
 export const serpongLandmarks=[
   {id:'alsut',group:tng,name:'Mall @ Alam Sutera',kind:'mall',h:34,draw:alamSutera,view:{zoom:430,bearing:28,pitch:38}},
   {id:'jpoMall',group:tng,name:'Jakarta Premium Outlets',kind:'mall',h:24,draw:outlets,view:{zoom:260,bearing:20,pitch:42}},

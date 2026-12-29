@@ -67,5 +67,5 @@ export function fakeRegion(dir,root='.') {
 
 if(process.argv[1]===fileURLToPath(import.meta.url)) {
   const {tiles}=fakeRegion(process.argv[2]);
-  console.log('wilayah tiruan',tiles.length,'petak');
+  console.log('wilayah tiruan',tiles.length,'tiles');
 }

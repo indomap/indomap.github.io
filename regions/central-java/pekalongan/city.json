@@ -1,0 +1,7 @@
+{
+  "name": "Kota Pekalongan",
+  "adm2": "Kota Pekalongan",
+  "coverage": ["jatengbarat"],
+  "places": {"pekalongan": ["Pekalongan", 109.675, -6.889, 2300]},
+  "menu": [["pekalongan", "Pekalongan"]]
+}

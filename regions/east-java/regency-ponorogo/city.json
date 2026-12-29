@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Ponorogo",
+  "adm2": "Ponorogo",
+  "coverage": ["madiun"],
+  "places": {"ponorogo": ["Ponorogo", 111.462, -7.871, 2200]},
+  "menu": [["ponorogo", "Ponorogo"]]
+}

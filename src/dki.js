@@ -5,13 +5,13 @@ import { loadTile, loadVenues, streamDistricts } from './metro.js';
 import { addFlyovers, joinDecks, regionalDeck } from './flyovers.js';
 import { addIcons } from './models/regional-icons.js';
 import { fitSites } from './models/sites.js';
-import { kotaOf, kotaTile, mountKota } from './kota.js';
-import { desaOf, desaTile, mountDesa } from './desa.js';
-import { chance, codeAt, lookOf, looks, plotFinder, typicalHouses } from './rumah.js';
-import { houseLayer, houseRows } from './models/rumah.js';
-import { annexes, gardenPlan, saltWorks } from './models/desa.js';
-import { smallBlocks, smallOf } from './kecil.js';
-import { addMouths } from './pantai.js';
+import { urbanDataFor, urbanTile, mountUrbanLayer } from './city.js';
+import { villageDataFor, villageTile, mountVillageLayer } from './village.js';
+import { chance, codeAt, lookOf, looks, plotFinder, typicalHouses } from './houses.js';
+import { houseLayer, houseRows } from './models/houses.js';
+import { annexes, gardenPlan, saltWorks } from './models/village.js';
+import { smallBlocks, smallOf } from './small-houses.js';
+import { addMouths } from './coast.js';
 import { landmarksOf } from './models/regional-models.js';
 import { addShore } from './models/ancol.js';
 import { addVenues } from './models/venues.js';
@@ -228,11 +228,11 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     }
     addVenues(tile,slot,viewport,tall,sites);
     const inIcon=addIcons(tile,slot,viewport,tall);
-    const city=kotaTile(tile.kota,{id:slot.entry.id,bounds:tile.bounds},sites);
-    const desa=desaTile(tile.desa,{id:slot.entry.id,bounds:tile.bounds},sites),look=a?null:lookOf({id:slot.entry.id,bounds:tile.bounds});
-    const lots=city||desa?(...lot)=>inLot(...lot)||city?.lots(...lot)||desa?.lots(...lot):inLot;
+    const city=urbanTile(tile.urbanData,{id:slot.entry.id,bounds:tile.bounds},sites);
+    const villageData=villageTile(tile.villageData,{id:slot.entry.id,bounds:tile.bounds},sites),look=a?null:lookOf({id:slot.entry.id,bounds:tile.bounds});
+    const lots=city||villageData?(...lot)=>inLot(...lot)||city?.lots(...lot)||villageData?.lots(...lot):inLot;
     const inSite=fitSites(tile,sites,inside,lots);
-    // Houses below 80 m2, see src/kecil.js, and the places they cover.
+    // Houses below 80 m2, see src/small-houses.js, and the places they cover.
     let small=null,huts=null;
     const hutKey=(e,n)=>Math.floor(e/4)*1048576+Math.floor(n/4),inHut=(e,n)=>!!huts?.has(hutKey(e,n));
     const closeBy=view=>slot.tier===1&&view.height<(view.eco?1800:4000);
@@ -277,12 +277,12 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     const land=landWithin(region.land,tile.bounds,inside);
     const removeRoads=traffic.addRoads(slot.entry.id,roads,decks);
     const removePlaces=tile.places && addPlaces(tile.places);
-    const removeKota=mountKota(city,viewport,world,addPlaces);
+    const removeUrbanLayer=mountUrbanLayer(city,viewport,world,addPlaces);
     const removeWalks=tile.walks && addWalks(tile.walks);
     const removeMouths=addMouths(slot.entry.id,tile.bounds,tile.water);
-    const removeDesa=mountDesa(desa,look??undefined,viewport,world,addWalks);
+    const removeVillageLayer=mountVillageLayer(villageData,look??undefined,viewport,world,addWalks);
     let gone=false;
-    const detach=()=>{removeRoads();removePlaces?.();removeKota();removeWalks?.();removeDesa();removeMouths();gone=true;};
+    const detach=()=>{removeRoads();removePlaces?.();removeUrbanLayer();removeWalks?.();removeVillageLayer();removeMouths();gone=true;};
     const [x0,y0,x1,y1]=tile.bounds;
     const forestBox=new THREE.Box3(new THREE.Vector3(x0,0,-y1),new THREE.Vector3(x1,32,-y0)).expandByScalar(40);
     const treeKinds=mats.variants[Math.abs(Math.floor(x/1000)+Math.floor(y/1000))%4];
@@ -341,7 +341,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
       },{level:view=>slot.tier===1&&view.height<(view.eco?700:1700)&&covers(tile.bounds)?1:0,update:(group,view)=>group.userData.update(view)});
     }
     if(!count&&!look)return detach;
-    // The form of the houses in this region, see src/rumah.js.
+    // The form of the houses in this region, see src/houses.js.
     const typical=look?typicalHouses(tile,look):[];
     let homes;
     const settle=()=>homes??=(()=>{
@@ -452,9 +452,9 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     return detach;
   },async(entry,signal)=>{
     // The landmarks come first: they decide which buildings of the tile stay.
-    const [tile,kota,desa]=await Promise.all([loadTile(entry,signal),kotaOf(entry),desaOf(entry),loadVenues(entry),landmarksOf(entry,sites)]);
-    tile.kota=kota;
-    tile.desa=desa;
+    const [tile,urbanData,villageData]=await Promise.all([loadTile(entry,signal),urbanDataFor(entry),villageDataFor(entry),loadVenues(entry),landmarksOf(entry,sites)]);
+    tile.urbanData=urbanData;
+    tile.villageData=villageData;
     return tile;
   });
 }

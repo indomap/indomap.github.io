@@ -119,7 +119,7 @@ test('street shortcuts work together, rain gear clears and a demo slows nearby l
   render(.55);
   assert.ok(activity.slowdown(12,10)<.5);
   assert.equal(activity.slowdown(1000,2000),1);
-  for(const key of ['mikro','angkot','busSingle','motoOjol'])assert.ok(traffic.has(key),key);
+  for(const key of ['mikro','minibus','busSingle','motoDelivery'])assert.ok(traffic.has(key),key);
   const gear=world.children.find(m=>m.geometry?.type==='ConeGeometry');
   assert.ok(gear.count>0);
   events.active.clear();

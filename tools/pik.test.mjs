@@ -7,7 +7,7 @@ import { landmarks, pikGroup } from '../src/models/pik.js';
 import { siteCatalog, fitSites } from '../src/models/sites.js';
 import { destination } from '../src/models/destinations.js';
 import { footprints } from '../src/models/district-plans.js';
-import { grow, vec, within, worldRing } from '../src/models/bumn/kit.js';
+import { grow, vec, within, worldRing } from '../src/models/state-companies/kit.js';
 import { roofOf } from '../src/dki.js';
 
 const {sites,jumps}=siteCatalog({stops:{}});

@@ -5,7 +5,7 @@ import { bsdLandmarks } from '../src/models/bsd-landmarks.js';
 import { siteCatalog } from '../src/models/sites.js';
 import { destination } from '../src/models/destinations.js';
 import { footprints } from '../src/models/district-plans.js';
-import { grow, vec, within, worldRing } from '../src/models/bumn/kit.js';
+import { grow, vec, within, worldRing } from '../src/models/state-companies/kit.js';
 
 const {sites,jumps}=siteCatalog({stops:{}}),group='Tangerang Selatan dan BSD';
 

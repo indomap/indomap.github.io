@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kuningan",
+  "adm2": "Kuningan",
+  "coverage": ["cirebon"],
+  "places": {"kuningan": ["Kab. Kuningan", 108.4824, -6.977, 1700]},
+  "menu": [["kuningan", "Kuningan"]]
+}

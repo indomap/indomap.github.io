@@ -1,0 +1,47 @@
+{
+  "malang": {
+    "bns": {
+      "id": "Di Batu Night Spectacular, suasana taman berubah ketika matahari tenggelam. Lampion Garden mengajak pengunjung menyusuri deretan lentera warna-warni. Dari atas, penumpang sepeda udara bisa mengamati kerlap-kerlip taman. Bagi yang mencari tantangan, ada pula roller coaster dan rumah hantu di kawasan wisata malam ini.",
+      "en": "Batu Night Spectacular comes alive at dusk. Visitors can stroll through Lampion Garden, take in the lights from an elevated bicycle ride or try the roller coaster.",
+      "sources": [
+        "https://www.jtp.id/bns/",
+        "https://jtp.id/bns/atraksi/65/sepeda-udara/index.html"
+      ]
+    },
+    "jatimPark3": {
+      "id": "Di Dino Park, Jawa Timur Park 3, kereta Jelajah 5 Zaman membawa pengunjung dari zaman Perm hingga zaman es. Di tengah perjalanan, narator memperkenalkan hewan yang pernah menghuni bumi. Setelah turun, pengunjung bisa berjalan di antara replika dinosaurus yang bergerak dan bersuara di kawasan The Rimba.",
+      "en": "At Dino Park in Jawa Timur Park 3, the Jelajah 5 Zaman train takes visitors from the Permian to the Ice Age. A narrated journey introduces prehistoric animals. In The Rimba, visitors walk among moving, roaring dinosaur replicas.",
+      "sources": [
+        "https://jtp.id/jatimpark3/dinopark/"
+      ]
+    },
+    "jatimPark2": {
+      "id": "Di Jawa Timur Park 2, Kota Batu, pengunjung bisa menjelajahi berbagai habitat satwa dalam satu kawasan. Batu Secret Zoo menempati lahan seluas 14 hektare. Koleksinya membawa pengunjung dari hutan tropis Asia ke gurun Afrika hingga perairan Samudra Pasifik. Kebun binatang ini juga menjadi tempat konservasi satwa.",
+      "en": "At Jawa Timur Park 2 in Batu, the 14-hectare Batu Secret Zoo brings together animals from Asian rainforests, African deserts and the Pacific Ocean. The zoo also works on wildlife conservation.",
+      "sources": [
+        "https://www.jtp.id/batusecretzoo/"
+      ]
+    },
+    "jatimPark": {
+      "id": "Jawa Timur Park 1 di Kota Batu membuka jalan bagi banyaknya taman wisata di kota ini. Grup pengelolanya berdiri pada 2001 dan sejak awal memadukan permainan dengan pelajaran, dari miniatur candi sampai peragaan gunung api. Kolam renangnya berlatar patung besar tokoh Singhasari: Ken Dedes, Ken Arok, dan Mpu Gandring.",
+      "en": "Jatim Park 1 led the way for Batu's many theme parks. Its operator, founded in 2001, mixes rides with learning, and its pool is overlooked by giant figures from the Singhasari legend.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Jatim_Park"
+      ]
+    },
+    "alunBatu": {
+      "id": "Alun-Alun Batu adalah taman kota yang ramai dengan kincir, lampion, dan bangunan berbentuk buah. Apel menjadi ciri kota sejuk ini, dan jenis manalagi serta anna tumbuh di kebun sekitarnya. Batu berpisah dari Kabupaten Malang dan menjadi kota sendiri pada 2001. Penjual ketan dan susu hangat selalu menunggu di tepi lapangan.",
+      "en": "Batu's square is a lively park with a Ferris wheel, lanterns and fruit-shaped buildings. Apples are the pride of this cool hill town, which became a city of its own in 2001.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Kota_Batu"
+      ]
+    },
+    "museumAngkut": {
+      "id": "Museum Angkut memamerkan lebih dari 300 kendaraan dari berbagai negara dan zaman, dari sepeda kuno sampai pesawat. Letaknya di lereng Gunung Panderman, Kota Batu, di lahan sekitar 3,8 hektare. Kendaraannya ditata di latar kota-kota dunia dan kawasan Batavia lama, jadi pengunjung seperti berjalan melewati lokasi film.",
+      "en": "Museum Angkut in Batu shows more than 300 vehicles from many countries and ages, set in streets styled after world cities and old Batavia.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Museum_Angkut"
+      ]
+    }
+  }
+}

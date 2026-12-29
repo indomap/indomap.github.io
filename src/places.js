@@ -176,7 +176,7 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
     const {w,h,hudScale}=size;
     const focused = transit.state.mode || transit.state.route;
     // The name of a stadium would hang in front of the show inside it.
-    const shows = events ? [...events.active].filter(s=>s.kind==='laga'||s.kind==='konser') : [];
+    const shows = events ? [...events.active].filter(s=>s.kind==='matchDay'||s.kind==='concert') : [];
     const key = [enabled,category,w,h,hudScale,transit.state.revision,shows.map(s=>s.id)].join('/');
     if (!changed && key === previous) return vehicles(view,enabled,category);
     previous = key;

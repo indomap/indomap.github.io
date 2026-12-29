@@ -61,7 +61,7 @@ const local={
   warkop:['Warkop','#284c77','#ffffff',0xcfd9dd,0x284c77,'warung'],
   kopi:['Kedai Kopi','#4d3527','#f8ead2',0xe4dccd,0x684937,'coffee']
 };
-// The same kitchens as they look in one region, see dining-daerah.js.
+// The same kitchens as they look in one region, see regional-dining.js.
 const regional={
   hik:['Angkringan','#f3e6cb','#7a2f1c',cream,0xe0872c,'hik'],
   wartegal:['Warung Tegal','#1c7f58','#ffe95c',0xbfe0c4,0x1c7f58,'wartegal'],

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Indramayu",
+  "adm2": "Indramayu",
+  "coverage": ["cirebon"],
+  "places": {"indramayu": ["Kab. Indramayu", 108.326, -6.327, 1700]},
+  "menu": [["indramayu", "Indramayu"]]
+}

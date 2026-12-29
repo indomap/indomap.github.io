@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Temanggung",
+  "adm2": "Temanggung",
+  "coverage": ["semarang"],
+  "places": {"temanggung": ["Temanggung", 110.175, -7.316, 1800]},
+  "menu": [["temanggung", "Temanggung"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tulungagung",
+  "adm2": "Tulungagung",
+  "coverage": ["madiun"],
+  "places": {"tulungagung": ["Tulungagung", 111.904, -8.065, 2100]},
+  "menu": [["tulungagung", "Tulungagung"]]
+}

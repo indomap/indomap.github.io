@@ -1,0 +1,16 @@
+{
+  "id": "bawean",
+  "name": "Bawean",
+  "cell": 16,
+  "isles": [[112.5, -5.9, 112.82, -5.68]],
+  "option": "baweanRaya",
+  "towns": [[634637, 34248, 657499, 51442]],
+  "overview": "metro-bawean",
+  "area": [[634000, 34000, 658000, 52000]],
+  "view": {"x": 646100, "z": -42800, "height": 20000, "width": 26000, "elevation": 78},
+  "map": {"width": 25000, "x": 646100, "z": -42800},
+  "order": 21,
+  "districts": {},
+  "choice": "Bawean",
+  "province": "east-java"
+}

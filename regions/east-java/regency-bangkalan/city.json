@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bangkalan",
+  "adm2": "Bangkalan",
+  "coverage": ["madura"],
+  "places": {"bangkalan": ["Bangkalan", 112.745, -7.025, 2100]},
+  "menu": [["bangkalan", "Bangkalan"]]
+}

@@ -425,7 +425,7 @@ function monuments(site){
 const hull=new THREE.LatheGeometry([[0,-13.1],[.5,-12.7],[.95,-11.8],[1.3,-10],[1.4,-8],[1.4,5],[1.2,8],[.75,11],[.25,13]].map(p=>new THREE.Vector2(...p)),24).rotateX(pi/2);
 const flat=g=>g.rotateX(pi/2);
 const wing=flat(plate([[-14,-.4],[-4,-1.35],[4,-1.35],[14,-.4],[14,1],[4,1.4],[-4,1.4],[-14,1]],.34));
-const stabil=flat(plate([[-4.4,0],[-.4,-1],[.4,-1],[4.4,0],[4.4,1.1],[-4.4,1.1]],.2));
+const stabilizer=flat(plate([[-4.4,0],[-.4,-1],[.4,-1],[4.4,0],[4.4,1.1],[-4.4,1.1]],.2));
 const fin=plate([[-8.4,.9],[-10.6,2],[-12.5,5.5],[-13.9,5.5],[-13.1,.4]],.3).rotateY(pi/2);
 const nacelle=new THREE.LatheGeometry([[0,-2.7],[.35,-2.3],[.6,-1.6],[.62,1],[.2,3]].map(p=>new THREE.Vector2(...p)),14).rotateX(pi/2);
 function plane(site){
@@ -450,7 +450,7 @@ function plane(site){
     k.shape(wing,paint,0,y+1.65,.2,1,1,1);
     k.box(paint,0,y+1.3,.2,2,.7,3.6);
     k.shape(fin,blue,0,y,0,1,1,1);
-    k.shape(stabil,paint,0,y+5.55,12.6,1,1,1);
+    k.shape(stabilizer,paint,0,y+5.55,12.6,1,1,1);
     k.box(0x26343c,0,y+.75,-11,1.5,.45,.9);
     const f=k.frame(0,-9,pi);
     k.box(0xd8d0bf,0,1.5,-9.3,8,2,.6);

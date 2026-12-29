@@ -1,7 +1,0 @@
-{
-  "nama": "Kota Serang",
-  "adm2": "Kota Serang",
-  "warisan": ["banten"],
-  "tempat": {"serang": ["Kota Serang", 106.15, -6.118, 2050], "bantenLama": ["Banten Lama", 106.155, -6.035, 1300]},
-  "menu": [["serang", "Kota Serang"], ["bantenLama", "Banten Lama"]]
-}

@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Situbondo",
+  "adm2": "Situbondo",
+  "coverage": ["ujungtimur"],
+  "places": {
+    "situbondo": ["Situbondo", 114.009, -7.706, 2200],
+    "besuki": ["Besuki", 113.69, -7.735, 1800],
+    "asembagus": ["Asembagus", 114.222, -7.752, 1800]
+  },
+  "menu": [["situbondo", "Situbondo"], ["besuki", "Besuki"], ["asembagus", "Asembagus"]]
+}

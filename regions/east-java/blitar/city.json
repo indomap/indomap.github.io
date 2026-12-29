@@ -1,0 +1,7 @@
+{
+  "name": "Kota Blitar",
+  "adm2": "Kota Blitar",
+  "coverage": ["malang"],
+  "places": {"blitar": ["Blitar", 112.166, -8.098, 2100]},
+  "menu": [["blitar", "Blitar"]]
+}

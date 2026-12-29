@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pacitan",
+  "adm2": "Pacitan",
+  "coverage": ["madiun"],
+  "places": {"pacitan": ["Pacitan", 111.099, -8.194, 2200]},
+  "menu": [["pacitan", "Pacitan"]]
+}

@@ -1,11 +1,11 @@
-// Make one file of landmark models for every area in wilayah/: the landmark.js
-// of wilayah/<provinsi>/_kawasan/<id>/, with the modules of its kota.
+// Make one file of landmark models for every area in regions/: the landmark.js
+// of regions/<provinsi>/_areas/<id>/, with the modules of its kota.
 //
 //   assets/model/<region>.js        the models, loaded near the region
-//   src/models/wilayah.json         their names and places, part of app.js
-//   src/models/wilayah-shared.js    what the models borrow from app.js
-//   assets/model/acara-<name>.js    the events of src/models/acara/, loaded when opened
-//   src/models/acara.json           their addresses, part of app.js
+//   src/models/regions.json         their names and places, part of app.js
+//   src/models/regions-shared.js    what the models borrow from app.js
+//   assets/model/events-<name>.js    the events of src/models/events/, loaded when opened
+//   src/models/events.json           their addresses, part of app.js
 //
 // The models use three.js and the building kit of the app. A second copy would be
 // large and could not share materials, so an import from outside the folder becomes
@@ -15,15 +15,15 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { landmarkFiles, wilayahModules } from './build-regions.mjs';
+import { landmarkFiles, regionModules } from './build-regions.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url)),models=join(root,'src/models');
-const events=join(models,'acara'),index=join(models,'wilayah.json');
+const events=join(models,'events'),index=join(models,'regions.json');
 const write=(path,text)=>{if(!existsSync(path)||readFileSync(path,'utf8')!==text)writeFileSync(path,text);};
 
 // 'three', or the path of a module as seen from src/models.
 const nameOf=(path,from)=>path.startsWith('.')?relative(models,join(dirname(from),path)).replaceAll('\\','/'):path;
-const outside=name=>name!=='../arcade/rute.js'&&!/^(acara|angkutan)\/|^\.\.\/\.\.\/wilayah\//.test(name);
+const outside=name=>name!=='../arcade/route.js'&&!/^(events|transport)\/|^\.\.\/\.\.\/regions\//.test(name);
 
 export function borrowed(files) {
   const used=new Map();
@@ -63,25 +63,25 @@ export async function bundle(file) {
 async function main() {
   const areas=landmarkFiles(),files=areas.map(([,file])=>file),out=join(root,'assets/model');
   const scenes=readdirSync(events).filter(f=>f.endsWith('.js')).sort();
-  const transport=join(models,'angkutan');
+  const transport=join(models,'transport');
   const extra=readdirSync(transport).filter(f=>f.endsWith('.js')).map(f=>join(transport,f));
   const code=await bundle(join(transport,'index.js'));
-  write(join(root,'assets/angkutan.js'),code);
-  write(join(transport,'url.json'),JSON.stringify('./assets/angkutan.js?v='+createHash('sha256').update(code).digest('hex').slice(0,10))+'\n');
-  write(join(models,'wilayah-shared.js'),sharedCode(borrowed([...files,...extra,join(models,'../arcade/rute.js'),...wilayahModules(),...scenes.map(f=>join(events,f))])));
+  write(join(root,'assets/transport.js'),code);
+  write(join(transport,'url.json'),JSON.stringify('./assets/transport.js?v='+createHash('sha256').update(code).digest('hex').slice(0,10))+'\n');
+  write(join(models,'regions-shared.js'),sharedCode(borrowed([...files,...extra,join(models,'../arcade/route.js'),...regionModules(),...scenes.map(f=>join(events,f))])));
   if(!existsSync(index))writeFileSync(index,'[]\n');
   mkdirSync(out,{recursive:true});
   // What starts with an underscore is only a part of the others.
   const addresses={},kept=new Set();
   for(const f of scenes.filter(f=>!f.startsWith('_'))){
-    const code=await bundle(join(events,f)),name='acara-'+f;
+    const code=await bundle(join(events,f)),name='events-'+f;
     write(join(out,name),code);
     kept.add(name);
     addresses[f.slice(0,-3)]=`./assets/model/${name}?v=${createHash('sha256').update(code).digest('hex').slice(0,10)}`;
   }
-  write(join(models,'acara.json'),JSON.stringify(addresses,null,1)+'\n');
+  write(join(models,'events.json'),JSON.stringify(addresses,null,1)+'\n');
   const {regions}=await import('../src/regions.js');
-  const {outline}=await import('../src/models/districts.js'),{planned}=await import('../src/models/bumn/kit.js');
+  const {outline}=await import('../src/models/districts.js'),{planned}=await import('../src/models/state-companies/kit.js');
   const table=[];
   for(const [id,file] of areas){
     const code=await bundle(file);
@@ -101,7 +101,7 @@ async function main() {
   for(const f of readdirSync(out))if(!kept.has(f)&&!table.some(r=>r.id+'.js'===f))rmSync(join(out,f));
   // New places go to the end of the register, and take part in the daily place
   // from the day after tomorrow, when every visitor has them.
-  const {hunt,extras}=await import('../src/landmark-list.js'),{today}=await import('../src/arcade/harian.js');
+  const {hunt,extras}=await import('../src/landmark-list.js'),{today}=await import('../src/arcade/daily.js');
   const list=join(root,'src/places.json'),known=JSON.parse(readFileSync(list,'utf8')),ids=new Set(known.map(([id])=>id));
   const fresh=[...new Set([...hunt,...extras].map(([id])=>id).concat(table.flatMap(r=>r.landmarks.map(l=>l.id))))].filter(id=>!ids.has(id)).map(id=>[id,today()+2]);
   if(fresh.length)write(list,'[\n'+[...known,...fresh].map(r=>JSON.stringify(r)).join(',\n')+'\n]\n');

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Cilacap",
+  "adm2": "Cilacap",
+  "coverage": ["jatengbarat"],
+  "places": {"cilacap": ["Cilacap", 109.012, -7.727, 2300]},
+  "menu": [["cilacap", "Cilacap"]]
+}

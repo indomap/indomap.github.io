@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Gunungkidul",
+  "adm2": "Gunung Kidul",
+  "coverage": ["jogjasolo"],
+  "places": {"wonosari": ["Wonosari", 110.6, -7.965, 1900]},
+  "menu": [["wonosari", "Wonosari"]]
+}

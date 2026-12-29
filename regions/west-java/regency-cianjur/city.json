@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Cianjur",
+  "adm2": "Cianjur",
+  "coverage": ["bandung"],
+  "places": {
+    "cipanas": ["Cipanas · Puncak", 107.041, -6.7333, 1700],
+    "cianjur": ["Kab. Cianjur", 107.1396, -6.8206, 1700]
+  },
+  "menu": [["cipanas", "Cipanas · Puncak"], ["cianjur", "Cianjur"]]
+}

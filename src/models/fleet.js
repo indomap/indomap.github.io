@@ -22,10 +22,10 @@ export const familyCars=new Set(cars.map(([type])=>type));
 export function roadModel(id,cls,moto,slow) {
   const n=id%100;
   if(slow)return n<28?'andong':'becak';
-  if(moto)return n<44?'moto':n<61?'motoOjol':n<75?'motoMaxi':n<86?'motoPillion':
+  if(moto)return n<44?'moto':n<61?'motoDelivery':n<75?'motoMaxi':n<86?'motoPillion':
     n<95?'bebek':n<98?'motoCargo':'motoSport';
   if(cls>=3 && id%17===1)return id%10?'bajaj':'bajajOrg';
-  if(cls>=2 && id%29===3)return id%2?'angkot':'mikro';
+  if(cls>=2 && id%29===3)return id%2?'minibus':'mikro';
   if(cls>=2 && n>=83 && id%11===0)return ['boxvan','ambulance','patwal','truckFire','truckSampah'][Math.floor(id/11)%5];
   if(cls<=1 && id%9===4)return freight[Math.floor(id/9)%freight.length];
   let rest=n;

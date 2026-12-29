@@ -29,7 +29,7 @@ test('both human meshes keep articulated limbs and shoes on the ground in bind p
 });
 
 test('uniforms use the profile palette in linear color space', () => {
-  for (const profile of [human.PROFILE_STUDENT, human.PROFILE_OJOL, human.PROFILE_SATPAM]) {
+  for (const profile of [human.PROFILE_STUDENT, human.DELIVERY_PROFILE, human.PROFILE_SATPAM]) {
     const person = human.generateContinuousHumanTraits(93, 0, profile);
     const palette = human.JAKARTA_PROFILES[profile].colors;
     const expected = new THREE.Color(palette[person.seed24 % palette.length]);

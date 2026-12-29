@@ -1,0 +1,27 @@
+{
+  "gunung": {
+    "gunung-bromo": {
+      "id": "Bromo setinggi 2.614 meter tumbuh di dalam kaldera Tengger yang luas, dikelilingi lautan pasir sekitar sepuluh kilometer persegi. Orang Tengger di lerengnya setiap tahun merayakan Yadnya Kasada dan melabuh hasil bumi ke kawah sebagai persembahan. Di sebelahnya berdiri Batok, kerucut beralur yang sering dikira Bromo dalam foto.",
+      "en": "Bromo, 2,614 metres high, rises inside the wide Tengger caldera with its sea of sand. Every year the Tenggerese bring offerings to the crater at Yadnya Kasada. The ribbed cone beside it is Batok.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Gunung_Bromo"
+      ]
+    }
+  },
+  "jember": {
+    "poten": {
+      "id": "Pura Luhur Poten adalah tempat ibadah umat Hindu Tengger di tengah lautan pasir Gunung Bromo. Bangunan yang tampak sekarang berdiri pada tahun 2000 dan menjadi satu-satunya bangunan di hamparan pasir itu. Setiap Yadnya Kasada, warga berdoa di pura sebelum membawa hasil bumi ke kawah. Pengunjung diminta tenang dan menghormati upacara.",
+      "en": "Pura Luhur Poten serves the Hindu Tenggerese on Bromo's sea of sand. Built in 2000, it is the only building there. People pray here at Yadnya Kasada before taking offerings to the crater.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Pura_Luhur_Poten"
+      ]
+    },
+    "pltuPaiton": {
+      "id": "Paiton adalah salah satu kompleks pembangkit listrik terbesar di Indonesia, di pesisir Probolinggo. Beberapa pembangkit milik negara dan swasta berdiri berdampingan, dan bagian milik negara saja berkapasitas 800 megawatt. Listriknya masuk ke jaringan 500 kilovolt Jawa dan Bali. Pada malam hari lampunya menjadi pemandangan terkenal bagi pengendara jalur pantura.",
+      "en": "Paiton on the Probolinggo coast is one of Indonesia's largest power complexes, with state and private plants side by side. The state-run part alone supplies 800 megawatts to Java and Bali.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Unit_Pembangkitan_Paiton"
+      ]
+    }
+  }
+}

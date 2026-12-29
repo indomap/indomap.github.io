@@ -1,0 +1,7 @@
+{
+  "id": "city",
+  "name": "DKI Jakarta",
+  "map": {"width": 45000, "x": -640, "z": 4900},
+  "order": 4,
+  "province": "special-capital-region-of-jakarta"
+}

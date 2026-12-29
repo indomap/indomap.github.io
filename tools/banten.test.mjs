@@ -6,10 +6,10 @@ import { Box3,Frustum,Matrix4,PerspectiveCamera,Vector3 } from 'three';
 import { mapOf } from '../src/regions.js';
 import { monasView } from '../src/jakpus.js';
 import { selectTiles,streamOverviews } from '../src/metro.js';
-import { mountShips } from '../src/models/angkutan/laut.js';
+import { mountShips } from '../src/models/transport/sea.js';
 import { siteCatalog } from '../src/models/sites.js';
 import { attach } from '../src/models/regional-models.js';
-import { rows } from '../wilayah/banten/_kawasan/banten/landmark.js';
+import { rows } from '../regions/banten/_areas/banten/landmark.js';
 
 const file=path=>new URL('../'+path,import.meta.url);
 function unpack(path){

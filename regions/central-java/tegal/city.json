@@ -1,0 +1,7 @@
+{
+  "name": "Kota Tegal",
+  "adm2": "Kota Tegal",
+  "coverage": ["jatengbarat"],
+  "places": {"tegal": ["Tegal", 109.14, -6.866, 2300]},
+  "menu": [["tegal", "Tegal"]]
+}

@@ -7,10 +7,10 @@ import { direction, question, shuffled, raised } from '../src/games.js';
 import { validProps, shapes, types, limit } from '../src/props.js';
 import { siteCatalog } from '../src/models/sites.js';
 import { icons } from '../src/models/regional-icons.js';
-import { badges, createCollection, levelOf } from '../src/koleksi.js';
+import { badges, createCollection, levelOf } from '../src/collection.js';
 import { decodeChallenge, encodeChallenge, seeded } from '../src/challenge.js';
 import { venueViews } from '../src/models/venues.js';
-import regional from '../src/models/wilayah.json' with { type: 'json' };
+import regional from '../src/models/regions.json' with { type: 'json' };
 import register from '../src/places.json' with { type: 'json' };
 
 const catalog=siteCatalog({stops:{},routes:[]});
@@ -97,7 +97,7 @@ test('a landmark joins the collection when the map rests on it',()=>{
   rest(places[1]);rest(monas,{},.5);
   assert.deepEqual(news.map(r=>r[0]),[places[1].id]);
   for(const id of Object.keys(cities)){const p=places.find(p=>p.city===id);if(p)rest(p);}
-  assert.ok(medals.includes('keliling')&&medals.includes('jawa')&&!medals.includes('malam'));
+  assert.ok(medals.includes('keliling')&&medals.includes('jawa')&&!medals.includes('night'));
   for(const p of places)rest(p,{night:true,rain:true},3);
   assert.equal(c.total,places.length);
   assert.deepEqual(new Set(medals),new Set(badges.map(b=>b.id)));
@@ -150,7 +150,7 @@ test('every landmark of every region takes part, and each part of the island has
 });
 
 test('a level or badge that was won stays when more places arrive',()=>{
-  const data={'jabodetabek.koleksi.v1':Object.fromEntries(all.slice(0,first).map(p=>[p.id,1]))};
+  const data={'jabodetabek.collection.v1':Object.fromEntries(all.slice(0,first).map(p=>[p.id,1]))};
   const store=(k,v)=>({get value(){return data[k]??v;},set(x){data[k]=x;}});
   const c=createCollection({places:[...all,...peaks],old:all.slice(0,first),store});
   assert.equal(c.city('bandung').level[0],'Emas');

@@ -223,7 +223,7 @@ export function createTransit(world,view,data) {
   }
   data.routes.forEach(equip);
 
-  // Lines of src/models/angkutan/, once they are here. Returns the new labels.
+  // Lines of src/models/transport/, once they are here. Returns the new labels.
   function extend(extra) {
     const stops=addRoutes(data,extra),{routes}=extra;
     routes.forEach(equip);

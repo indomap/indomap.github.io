@@ -5,7 +5,7 @@ import {cityLife,cityPresets} from './city-life.js';
 import { junctions } from './junctions.js';
 import { footprint } from './traffic-space.js';
 import { respond } from './incidents.js';
-import { restCrowd, fullLot } from './lebaran.js';
+import { restCrowd, fullLot } from './eid.js';
 import { restLots } from './infra-regions.js';
 import { boardingPresets, doors, exchange, platformSide } from './boarding.js';
 import { entrances } from './models/districts.js';
@@ -15,8 +15,8 @@ const pi=Math.PI,ease=THREE.MathUtils.smoothstep;
 const feeders=[
   ['mikro','Mikrotrans JakLingko',734.59,12268.09,1.1877],
   ['busSingle','Bus pengumpan',-6337.42,45668.46,5.4279],
-  ['angkot','Angkot mengetem',-571.31,22257.87,-1.9376],
-  ['motoOjol','Ojol · Jemput dan antar',49830.3,3687.5,-.1883]
+  ['minibus','Angkot mengetem',-571.31,22257.87,-1.9376],
+  ['motoDelivery','Ojol · Jemput dan antar',49830.3,3687.5,-.1883]
 ].map(([type,name,x,z,angle])=>({type,name,x,z,angle,c:Math.cos(angle),s:Math.sin(angle)}));
 
 // Both stairs run parallel to traffic. The deck joins their inner ends.
@@ -83,16 +83,16 @@ function body({x,z,c,s},type,u,v,speed){
 }
 
 function localService(site,actors,t){
-  const {x,z,angle,type}=site,bus=type==='busSingle',ojol=type==='motoOjol';
+  const {x,z,angle,type}=site,bus=type==='busSingle',rideHailing=type==='motoDelivery';
   const a=frame(actors,x,1.22,z,angle);
   const cycle=t%32;
-  if(ojol){
+  if(rideHailing){
     // One continuous trip, including the two kerbside stops.
     const trip=ease(cycle,11,19);
     const u=-9-72*(1-Math.min(cycle/7,1))**2+18*trip+72*ease(cycle,23,32);
     const v=-5.38+2.05*(Math.sin(pi*trip)**2+ease(Math.abs(u),9,32));
     const aboard=cycle>=10&&cycle<21;
-    a.vehicle(aboard?'motoPillion':'motoOjol',u,0,v,0,0x18aa44,
+    a.vehicle(aboard?'motoPillion':'motoDelivery',u,0,v,0,0x18aa44,
       cycle>4&&cycle<11||cycle>16&&cycle<23,cycle<7||cycle>16&&cycle<19?-1:0);
     if(cycle<10)a.person(820,-9.45,0,-7.65+2.27*ease(cycle,7,10),-pi/2,cycle>7?cycle-7:null,UPPER_PHONE);
     if(cycle>=21&&cycle<26)a.person(820,8.55,0,-5.38-3*ease(cycle,21,26),pi/2,cycle-21);
@@ -101,7 +101,7 @@ function localService(site,actors,t){
   const u=cycle<10?-84*(1-cycle/10)**2:84*ease(cycle,20,32);
   const v=-4.3-1.94*(1-ease(Math.abs(u),0,24));
   const stop=cycle>=10&&cycle<=20;
-  a.vehicle(type,u,0,v,0,bus?0xe7882d:type==='angkot'?0x50b870:0x2789cf,
+  a.vehicle(type,u,0,v,0,bus?0xe7882d:type==='minibus'?0x50b870:0x2789cf,
     cycle>6&&cycle<20,cycle<10?-1:cycle>19&&cycle<24?1:0);
   const platform=frame(actors,x,1.22,z,angle);
   platform.box(0,-.05,-9.7,0,15,.12,3.1,0xaaa9a3);
@@ -127,7 +127,7 @@ function visitors(cast,view,time,hour,level,peds){
     if((hour<5||hour>22)&&!hospital&&!hotel)continue;
     const a=frame(cast,x,park?.49:.41,z,angle);
     if(!park && level && w>=9){
-      const type=hospital?'ambulance':hotel?'taxi':kind==='campus'?'motoOjol':'mpv';
+      const type=hospital?'ambulance':hotel?'taxi':kind==='campus'?'motoDelivery':'mpv';
       a.vehicle(type,0,0,10,0,hospital?0xffffff:hotel?0x58addb:kind==='campus'?0x17a650:0x8d969f,true);
     }
     if(!peds||view.height>260)continue;
@@ -154,9 +154,9 @@ export function streetActivity(world,data,network,jumps){
   boardingPresets(jumps);
   const jump=(id,name,view)=>jumps.set(id,{group:'Aktivitas jalan',name,view});
   for(const f of localRoutes){
-    const id='pickup-'+f.type,ojol=f.type==='motoOjol';
-    jump(id,f.name+' \u00b7 Simulasi',[f.x-6*f.s,f.z-6*f.c,ojol?32:25,f.angle*180/pi+(ojol?12:194),ojol?38:46,2]);
-    jumps.get(id).onVisit=()=>{f.start=time-(ojol?4:7);};
+    const id='pickup-'+f.type,rideHailing=f.type==='motoDelivery';
+    jump(id,f.name+' \u00b7 Simulasi',[f.x-6*f.s,f.z-6*f.c,rideHailing?32:25,f.angle*180/pi+(rideHailing?12:194),rideHailing?38:46,2]);
+    jumps.get(id).onVisit=()=>{f.start=time-(rideHailing?4:7);};
   }
   jump('leisure','Bangku taman dan olahraga · Monas',[-944,-640,21,35,32,2]);
   jump('zebra','Zebra cross · Polisi dan antrean',[-657.4,11587.9,58,41,40,2]);
@@ -187,7 +187,7 @@ export function streetActivity(world,data,network,jumps){
     for(const draw of extras)draw(cast,view,time,level,target,fleet,seconds/3600);
     // Performers, stalls and the small weekend shows leave when an event takes their place.
     city.update(view,cast,time,seconds/3600,day,level,preview,
-      (x,z)=>(events?[...events.active]:[]).some(s=>['demo','laga','konser'].includes(s.kind)&&Math.abs((x-s.x)*s.c-(z-s.z)*s.s)<s.w&&Math.abs((x-s.x)*s.s+(z-s.z)*s.c)<s.d));
+      (x,z)=>(events?[...events.active]:[]).some(s=>['demo','matchDay','concert'].includes(s.kind)&&Math.abs((x-s.x)*s.c-(z-s.z)*s.s)<s.w&&Math.abs((x-s.x)*s.s+(z-s.z)*s.c)<s.d));
     intersections.begin(view,cast,time,seconds,level,peds,day,vehicles,following);
     if(view.height>600)return;
     visitors(cast,view,time,seconds/3600,level,peds);
@@ -201,12 +201,12 @@ export function streetActivity(world,data,network,jumps){
       for(const [type,x,z,turn] of s.model.fleet)
         a.vehicle(type,x,0,z,turn,type==='motoSport'?0x29394a:0xffffff,false,0,type==='patwal'?1.83:type==='ambulance'?2.55:0);
     }
-    for(const s of events?.active??[])if(s.kind==='mudik'&&level&&view.height<330&&view.visible(s.x,2,s.z,55,false))
+    for(const s of events?.active??[])if(s.kind==='homecoming'&&level&&view.height<330&&view.visible(s.x,2,s.z,55,false))
       restCrowd(frame(cast,s.x,1.14,s.z,s.angle),time);
     // Vehicles that belong to a scene, and the rest areas along the way.
     for(const s of events?.active??[])if(s.model?.queue&&level&&view.height<(view.eco?300:480)&&view.visible(s.x,2,s.z,s.w,false))
       s.model.queue(frame(cast,s.x,s.point.y,s.z,s.angle),time);
-    if(level&&view.height<(view.eco?240:360)&&[...events?.active??[]].some(s=>['mudik','satuarah','arusbalik'].includes(s.id)))for(const [x,n,a] of restLots)
+    if(level&&view.height<(view.eco?240:360)&&[...events?.active??[]].some(s=>['homecoming','one-way','arusbalik'].includes(s.id)))for(const [x,n,a] of restLots)
       if(Math.abs(x-target.x)+Math.abs(n+target.z)<view.height*5+160&&view.visible(x,2,-n,44,false))fullLot(frame(cast,x,1.14,-n,a),time,Math.abs(Math.round(x+n)));
     for(const f of localRoutes){
       if(following||!level||!view.visible(f.x,2,f.z,94,false)||areas.some(s=>s.kind==='incident'&&Math.hypot(f.x-s.x,f.z-s.z)<85))continue;

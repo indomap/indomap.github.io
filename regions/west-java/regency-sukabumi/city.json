@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Sukabumi",
+  "adm2": "Sukabumi",
+  "coverage": ["sukabumi"],
+  "places": {
+    "palabuhanratu": ["Palabuhanratu", 106.55, -6.985, 2200],
+    "ciletuh": ["Geopark Ciletuh", 106.47, -7.18, 5000],
+    "ujungGenteng": ["Ujung Genteng", 106.4, -7.36, 2500]
+  },
+  "menu": [["palabuhanratu", "Palabuhanratu"], ["ciletuh", "Geopark Ciletuh"], ["ujungGenteng", "Ujung Genteng"]]
+}

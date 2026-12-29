@@ -1,0 +1,7 @@
+{
+  "name": "Kota Tasikmalaya",
+  "adm2": "Kota Tasikmalaya",
+  "coverage": ["priangan"],
+  "places": {"tasik": ["Tasikmalaya", 108.221, -7.326, 2100]},
+  "menu": [["tasik", "Tasikmalaya"]]
+}

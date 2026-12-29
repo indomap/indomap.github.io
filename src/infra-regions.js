@@ -1,6 +1,6 @@
 // Toll gates, rest areas, traffic lights, crossings, power lines and carriage
 // ranks of the regions beyond Jabodetabek, one file per region in data/, made by
-// tools/build_infra_wilayah.py. A file loads when the camera comes close and
+// tools/build_region_infrastructure.py. A file loads when the camera comes close and
 // goes when it is far away.
 import * as THREE from 'three';
 import { mapBounds, Viewport } from './viewport.js';

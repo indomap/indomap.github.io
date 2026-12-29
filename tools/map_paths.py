@@ -6,15 +6,15 @@ from pathlib import Path
 
 @cache
 def folders():
-    return {json.loads(p.read_text('utf8'))['id']: p.parent/'peta'
-            for p in Path('wilayah').glob('*/*/kawasan.json')
-            if (p.parent/'kota.json').is_file()}
+    return {json.loads(p.read_text('utf8'))['id']: p.parent/'map'
+            for p in Path('regions').glob('*/*/area.json')
+            if (p.parent/'city.json').is_file()}
 
 
 def dataset(name):
     kind, _, region = name.partition('-')
     if region in folders():
-        return folders()[region]/(('ikhtisar' if kind == 'metro' else kind)+'.bin.gz')
+        return folders()[region]/(('overview' if kind == 'metro' else kind)+'.bin.gz')
     return Path('data', name+'.bin.gz')
 
 
@@ -32,15 +32,15 @@ def datasets(kind):
 def tile(folder, name):
     region = folder.removeprefix('metro-')
     if region in folders() and folder.startswith('metro-'):
-        return folders()[region]/'petak'/(name.removeprefix(region)+'.bin.gz')
+        return folders()[region]/'tiles'/(name.removeprefix(region)+'.bin.gz')
     return Path('assets', folder, 'metro-'+name+'.bin.gz')
 
 
 def small(name):
     region, _, cell = name.partition('-')
     if region in folders():
-        return folders()[region]/'kecil'/(cell+'.bin.gz')
-    return Path('assets/kecil', name+'.bin.gz')
+        return folders()[region]/'small-houses'/(cell+'.bin.gz')
+    return Path('assets/small-houses', name+'.bin.gz')
 
 def source_area(region):
     """Bound optional downloads to the selected city's tiles, including edges."""

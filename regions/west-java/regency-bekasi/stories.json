@@ -1,0 +1,32 @@
+{
+  "bekasi": {
+    "grandWisata": {
+      "id": "Jembatan ini menjadi gerbang Grand Wisata, kota mandiri yang dikembangkan Sinar Mas Land di sisi timur Jakarta. Kawasan itu bisa dicapai dari dua jalan tol sekaligus, yaitu Jakarta–Cikampek dan JORR 2, sehingga jembatannya sering terlihat oleh pengguna tol. Di dalam kawasan ada perumahan, pertokoan, taman air, dan pusat belanja.",
+      "en": "This bridge is the gateway to Grand Wisata, a township developed by Sinar Mas Land east of Jakarta. The area can be reached from two toll roads, Jakarta–Cikampek and JORR 2.",
+      "sources": [
+        "https://finance.detik.com/properti/d-5472873/grand-wisata-kota-mandiri-terlengkap-di-kawasan-bekasi"
+      ]
+    },
+    "wibawa": {
+      "id": "Stadion di Cikarang Timur ini selesai pada 2014, dibangun pemerintah Kabupaten Bekasi untuk pekan olahraga Jawa Barat. Dua tahun kemudian stadion ini ikut dipakai dalam Pekan Olahraga Nasional 2016. Tribunnya memuat sekitar 25.000 orang. Letaknya di antara kawasan industri terbesar di timur Jakarta, tempat banyak pekerja menjadi pendukung setia.",
+      "en": "The government of Bekasi Regency finished this stadium in 2014 for the West Java games, and it also served the national games of 2016. About 25,000 people can sit here, close to the big industrial estates east of Jakarta.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Stadion_Wibawa_Mukti"
+      ]
+    },
+    "goWet": {
+      "id": "Go! Wet adalah taman air di dalam kawasan Grand Wisata, Bekasi. Tempat ini dibuka untuk umum pada 9 Februari 2015 di lahan seluas 7,5 hektare. Wahananya antara lain seluncuran berputar dan sungai arus yang di beberapa bagian berjeram. Pengembangnya Sinar Mas Land, perusahaan yang juga membangun kawasan perumahan di sekelilingnya.",
+      "en": "Go! Wet is a water park inside Grand Wisata, Bekasi. It opened to the public on 9 February 2015 on 7.5 hectares, with twisting slides and a lazy river that has rapids.",
+      "sources": [
+        "https://swa.co.id/read/98568/gowet-water-park-grand-wisata-siap-beroperasi-untuk-umum"
+      ]
+    },
+    "president": {
+      "id": "President University berada di tengah kawasan industri Jababeka, Cikarang. Asalnya sebuah sekolah tinggi teknik yang dibuka pada 2001. Karena bertetangga dengan ratusan pabrik, mahasiswanya mudah melihat dunia kerja dari dekat. Mahasiswa dari luar negeri juga belajar di sini, dan bahasa Inggris dipakai sehari-hari di ruang kuliah.",
+      "en": "President University lies in the middle of the Jababeka industrial estate in Cikarang. It grew from an engineering college that opened in 2001. With so many factories as neighbours, its students see working life up close.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Universitas_Presiden"
+      ]
+    }
+  }
+}

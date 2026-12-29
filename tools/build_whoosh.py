@@ -6,7 +6,7 @@ Fetches raw/bandung/whoosh.json from Overpass as needed.
 There is no public feed with all departures. The trains below leave every half
 hour between the first and last published ones, 62 a day. One in four calls at
 Karawang.
-See build_kereta.py for the conventional lines.
+See build_trains.py for the conventional lines.
 """
 import gzip, json, math
 from pathlib import Path

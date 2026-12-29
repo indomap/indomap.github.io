@@ -1,0 +1,7 @@
+{
+  "name": "Kota Probolinggo",
+  "adm2": "Kota Probolinggo",
+  "coverage": ["jember"],
+  "places": {"probolinggo": ["Probolinggo", 113.215, -7.747, 2200]},
+  "menu": [["probolinggo", "Probolinggo"]]
+}

@@ -16,7 +16,7 @@ const read=name=>gunzipSync(readFileSync(new URL('../data/'+name+'.bin.gz',impor
 const json=name=>JSON.parse(read(name));
 export const spots={
   dpr:[-3100,3440,290],thamrin:[-1340,1950,290],pancoran:[980,6860,290],menteng:[-200,1800,290],monas:[-600,-300,290],
-  senen:[1100,1500,200],kota:[-2400,-5600,220]
+  senen:[1100,1500,200],urbanData:[-2400,-5600,220]
 };
 let shared;
 function city(){

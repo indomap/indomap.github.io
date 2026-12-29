@@ -1,0 +1,7 @@
+{
+  "name": "Kota Magelang",
+  "adm2": "Kota Magelang",
+  "coverage": ["semarang"],
+  "places": {"kotaMagelang": ["Magelang", 110.218, -7.478, 2300]},
+  "menu": [["kotaMagelang", "Kota Magelang"]]
+}

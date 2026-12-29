@@ -102,8 +102,8 @@ test('links of a region go when the region goes',()=>{
 test('an ojol looks for a passenger, picks them up, delivers them and starts again',()=>{
   const ring=lanes([link([0,0,1500,0],'.',3),link([1500,0,1500,900],'.',3),link([1500,900,0,900],'.',3),link([0,900,0,0],'.',3)]);
   connect(ring);
-  for(const type of ['motoOjol','taxi']){
-    const p=ring.find(q=>q.moto===(type==='motoOjol')&&q.dir>0);
+  for(const type of ['motoDelivery','taxi']){
+    const p=ring.find(q=>q.moto===(type==='motoDelivery')&&q.dir>0);
     const v=vehicle(p,type,30),tasks=[],stops=new Set();
     ride(v,new TrafficSpace(),420,()=>{
       if(tasks.at(-1)!==v.trip.task)tasks.push(v.trip.task);

@@ -218,7 +218,7 @@ def build():
     far = np.rint(shares*15).astype(np.uint8)*17
     raw = len(head).to_bytes(4,'little')+head+far.transpose(2,0,1).tobytes()
     Path('data/cover.bin.gz').write_bytes(pack(raw))
-    print(len(done),'petak',size,'byte, ikhtisar',Path('data/cover.bin.gz').stat().st_size)
+    print(len(done),'tiles',size,'byte, ikhtisar',Path('data/cover.bin.gz').stat().st_size)
     print({NAMES[k]:round(v*CELL**2/1e6) for k,v in enumerate(total) if k},'km2')
 
 

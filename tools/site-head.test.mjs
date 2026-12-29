@@ -48,7 +48,7 @@ test('every button carries a picture',()=>{
   const page=read('index.html').replace(/<script[\s\S]*?<\/script>/g,'');
   for(const [all,set,inside] of page.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g))
     assert.ok(/data-icon=/.test(set)||inside.includes('<svg')||own.test(set),all);
-  for(const file of ['games.js','arcade/index.js','arcade/harian.js','arcade/rute.js'])
+  for(const file of ['games.js','arcade/index.js','arcade/daily.js','arcade/route.js'])
     for(const [,text] of read('src/'+file).matchAll(/\bbutton\((?:[^'(),]*\?)?'([^']+)'/g))assert.ok(wordIcon(text),file+' '+text);
   for(const file of ['games.js','tour.js','pwa.js','dialog.js'])
     for(const [,text] of read('src/'+file).matchAll(/\b(?:yes|no):'([^']+)'/g))assert.ok(wordIcon(text),file+' '+text);

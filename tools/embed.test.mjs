@@ -47,7 +47,7 @@ test('the map reads what the element writes',()=>{
   assert.deepEqual([view.height,view.bearing,view.elevation],[monasView.height,monasView.bearing,monasView.elevation]);
   assert.deepEqual(decodeOptions(hash({})),{hide:[]});
   assert.equal(decodeOptions(hash({ui:'none'})).hide.length,4);
-  const shared='https://indomap.github.io/#lihat=-6.2,106.8,0,500,10,40&jam=0915&cuaca=smog';
+  const shared='https://indomap.github.io/#view=-6.2,106.8,0,500,10,40&time=0915&weather=smog';
   assert.equal(decodeView(hash({view:shared})).height,500);
   assert.deepEqual(decodeOptions(hash({view:shared,time:'1000'})),{minutes:600,weather:'smog',hide:[]});
 });
@@ -56,14 +56,14 @@ test('values that make no sense are left out on both sides',()=>{
   const {Indomap}=page();
   for(const wrong of [{place:'0,0'},{place:'-6.2'},{place:'a,b'},{place:'-6.2,106.8,500,0,2'},{view:'https://x.example/'},{time:'2560'},{time:'9:00'},{weather:'snow'},{lang:'fr'},{ui:'knobs'}])
     assert.equal(hashOf(Indomap.address(wrong)),'#ui=all',JSON.stringify(wrong));
-  assert.deepEqual(decodeOptions('#ui=knobs&bahasa=fr&jam=9999&cuaca=snow'),{});
+  assert.deepEqual(decodeOptions('#ui=knobs&language=fr&time=9999&weather=snow'),{});
 });
 
 test('an update only touches what is new, and a reload keeps the settings',()=>{
-  const hash='#lihat=-6.2,106.8,0,500,10,40&jam=0915&bahasa=en&ui=none&ubah=ui&n=3';
+  const hash='#view=-6.2,106.8,0,500,10,40&time=0915&language=en&ui=none&changed=ui&n=3';
   assert.deepEqual(news(hash),{hide:['panel','map','labels','tools'],view:false});
-  assert.equal(news('#lihat=-6.2,106.8,0,500,10,40&jam=0915').view,true);
-  assert.equal(kept(hash),'&ui=none&bahasa=en');
+  assert.equal(news('#view=-6.2,106.8,0,500,10,40&time=0915').view,true);
+  assert.equal(kept(hash),'&ui=none&language=en');
 });
 
 test('the element listens to its own frame alone and never reloads it',async()=>{
@@ -71,7 +71,7 @@ test('the element listens to its own frame alone and never reloads it',async()=>
   map.setAttribute('time','0741');
   map.isConnected=true;map.connectedCallback();await settle();
   const frame=map.shadowRoot.children.find(node=>node.src);
-  assert.equal(frame.src,home+'#jam=0741&ui=all');
+  assert.equal(frame.src,home+'#time=0741&ui=all');
   say({indomap:'ready'},{});
   say({indomap:'ready'},frame.contentWindow,'https://jahat.example');
   assert.deepEqual(events,[]);

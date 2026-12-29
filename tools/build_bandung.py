@@ -199,7 +199,7 @@ def main():
                 codes[name] = text
     save('traffic',codes)
     metro.overview(index)
-    print('petak',len(made),'bangunan',sum(t['count'] for t in made),'bukit',[(m[0],m[1]) for m in mounds])
+    print('tiles',len(made),'bangunan',sum(t['count'] for t in made),'bukit',[(m[0],m[1]) for m in mounds])
 
 
 if __name__=='__main__':

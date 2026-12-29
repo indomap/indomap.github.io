@@ -1,0 +1,11 @@
+{
+  "name": "Kota Bekasi",
+  "adm2": "Kota Bekasi",
+  "coverage": ["metro"],
+  "places": {"bekasi": ["Kota Bekasi", 106.998743, -6.236214, 1750]},
+  "menu": [
+    ["bekasi", "Kota Bekasi"],
+    ["patriot", "Stadion Patriot Candrabhaga"],
+    ["pyramid", "Piramida Terbalik Summarecon"]
+  ]
+}

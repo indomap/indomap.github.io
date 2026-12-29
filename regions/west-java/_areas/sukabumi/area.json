@@ -1,0 +1,14 @@
+{
+  "id": "sukabumi",
+  "name": "Sukabumi",
+  "cell": 48,
+  "overview": "metro-sukabumi",
+  "area": [[-33000, -68000, 16000, -59000], [-49000, -94000, 26000, -68000], [-52000, -140000, 17000, -94000]],
+  "view": {"x": -13000, "z": 99000, "height": 92000, "width": 88000, "elevation": 78},
+  "map": {"width": 104000, "x": -13000, "z": 99000},
+  "option": "sukabumiRaya",
+  "order": 8,
+  "districts": {},
+  "choice": "Sukabumi",
+  "province": "west-java"
+}

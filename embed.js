@@ -26,14 +26,14 @@
     const take=(name,key,value)=>{if(value===null)wrong.push(name);else found[key]=value;};
     if(options.view){
       const link=new URLSearchParams(String(options.view).split('#').pop());
-      const row=link.get('lihat');
-      take('view','lihat',row&&row.split(',').length===6&&row.split(',').every(s=>Number.isFinite(number(s)))?row:null);
-      for(const key of ['jam','cuaca'])if(link.get(key))found[key]=link.get(key);
+      const row=link.get('view');
+      take('view','view',row&&row.split(',').length===6&&row.split(',').every(s=>Number.isFinite(number(s)))?row:null);
+      for(const key of ['time','weather'])if(link.get(key))found[key]=link.get(key);
     }
-    if(options.place)take('place','lihat',place(options.place));
-    if(options.time)take('time','jam',/^([01]\d|2[0-3]):?([0-5]\d)$/.test(options.time)?options.time.replace(':',''):null);
-    if(options.weather)take('weather','cuaca',SKIES.includes(options.weather)?options.weather:null);
-    if(options.lang)take('lang','bahasa',/^(id|en)\b/i.exec(options.lang)?.[1].toLowerCase()??null);
+    if(options.place)take('place','view',place(options.place));
+    if(options.time)take('time','time',/^([01]\d|2[0-3]):?([0-5]\d)$/.test(options.time)?options.time.replace(':',''):null);
+    if(options.weather)take('weather','weather',SKIES.includes(options.weather)?options.weather:null);
+    if(options.lang)take('lang','language',/^(id|en)\b/i.exec(options.lang)?.[1].toLowerCase()??null);
     const ui=(options.ui??'all').trim().split(/[\s,]+/).filter(Boolean);
     const all=!ui.length||ui.includes('all'),none=ui.includes('none');
     if(!all&&!none&&!ui.every(part=>PARTS.includes(part)))wrong.push('ui');
@@ -94,7 +94,7 @@
       if(!row)throw RangeError('indo-map: tempat tidak dikenal: '+target);
       this.removeAttribute('view');
       this.setAttribute('place',target);
-      delete this.#sent.lihat;
+      delete this.#sent.view;
     }
     #read(){
       const {found,wrong}=read(Object.fromEntries(LIVE.map(name=>[name,this.getAttribute(name)])));
@@ -124,14 +124,14 @@
       }else if(!still){this.#credit?.remove();this.#credit=null;}
     }
     // The map picks up a new address without loading again. It holds all values,
-    // for a reload of the frame, and `ubah` names the ones that are new.
+    // for a reload of the frame, and `changed` names the ones that are new.
     #send(){
       if(!this.#ready||!this.#frame)return;
       const now=this.#read(),changed=Object.keys(now).filter(key=>now[key]!==this.#sent[key]);
       this.#sent=now;
       if(!changed.length)return;
       // replace() adds nothing to the history of the page around the map.
-      this.#frame.contentWindow.location.replace(HOME+hash({...now,ubah:changed.join('.'),n:++this.#turn}));
+      this.#frame.contentWindow.location.replace(HOME+hash({...now,changed:changed.join('.'),n:++this.#turn}));
     }
   }
   if(!customElements.get('indo-map'))customElements.define('indo-map',IndoMapElement);

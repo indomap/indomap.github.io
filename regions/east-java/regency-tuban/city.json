@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tuban",
+  "adm2": "Tuban",
+  "coverage": ["surabaya"],
+  "places": {"tuban": ["Tuban", 112.066, -6.895, 2400]},
+  "menu": [["tuban", "Tuban"]]
+}

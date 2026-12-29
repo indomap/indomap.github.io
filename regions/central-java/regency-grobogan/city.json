@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Grobogan",
+  "adm2": "Grobogan",
+  "coverage": ["muria"],
+  "places": {"purwodadi": ["Purwodadi", 110.915, -7.085, 2000]},
+  "menu": [["purwodadi", "Purwodadi"]]
+}

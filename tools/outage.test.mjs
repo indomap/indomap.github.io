@@ -14,7 +14,7 @@ test('seven feeders fail and return one by one, the rest of the city keeps its l
   const times=[...seen].map(feederTimes);
   assert.equal(new Set(times.map(t=>t[1])).size,7);
   assert.ok(times.every(([off,on])=>off>=OFF&&off<ON&&on>=ON&&on+10<ROUND));
-  const site=eventSites.find(s=>s.id==='padam');
+  const site=eventSites.find(s=>s.id==='blackout');
   assert.equal(feeder(site.x,site.z),0);
   // Shaders read the same value.
   assert.equal(G.uOutage,outage);
@@ -37,7 +37,7 @@ test('the bang comes first, then the generator, then the cheers',()=>{
 });
 
 test('the crew repairs the transformer while the neighbours wait outside',()=>{
-  const site={...eventSites.find(s=>s.id==='padam'),elapsed:0},scene=eventScene(site),crowd=scene.group.getObjectByName('Pejalan kaki');
+  const site={...eventSites.find(s=>s.id==='blackout'),elapsed:0},scene=eventScene(site),crowd=scene.group.getObjectByName('Pejalan kaki');
   const m=new THREE.Matrix4(),p=new THREE.Vector3();
   const look=t=>{
     site.elapsed=t;scene.update(t);

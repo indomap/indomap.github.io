@@ -1,0 +1,8 @@
+{
+  "id": "java",
+  "name": "Merak sampai Ketapang",
+  "menu": "Merak sampai Ketapang",
+  "view": {"x": 334000, "z": 79000, "height": 390000, "width": 1120000, "elevation": 80},
+  "map": {"width": 1100000, "x": 334000, "z": 79000},
+  "order": 2
+}

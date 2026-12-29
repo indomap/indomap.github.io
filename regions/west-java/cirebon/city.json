@@ -1,0 +1,7 @@
+{
+  "name": "Kota Cirebon",
+  "adm2": "Kota Cirebon",
+  "coverage": ["cirebon"],
+  "places": {"cirebon": ["Kota Cirebon", 108.562, -6.714, 2000]},
+  "menu": [["cirebon", "Kota Cirebon"]]
+}

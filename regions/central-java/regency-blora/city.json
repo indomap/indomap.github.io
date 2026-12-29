@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Blora",
+  "adm2": "Blora",
+  "coverage": ["muria"],
+  "places": {"blora": ["Blora", 111.417, -6.968, 1900], "cepu": ["Cepu", 111.588, -7.145, 1900]},
+  "menu": [["blora", "Blora"], ["cepu", "Cepu"]]
+}

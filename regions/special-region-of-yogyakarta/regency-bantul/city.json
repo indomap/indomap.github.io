@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bantul",
+  "adm2": "Bantul",
+  "coverage": ["jogjasolo"],
+  "places": {"parangtritis": ["Pantai Parangtritis", 110.33, -8.022, 1700]},
+  "menu": [["parangtritis", "Pantai Parangtritis"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pasuruan",
+  "adm2": "Pasuruan",
+  "coverage": ["surabaya", "malang"],
+  "places": {"bangil": ["Bangil", 112.782, -7.6, 1800], "pandaan": ["Pandaan", 112.686, -7.652, 1800]},
+  "menu": [["bangil", "Bangil"], ["pandaan", "Pandaan"]]
+}

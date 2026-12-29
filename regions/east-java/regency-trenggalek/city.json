@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Trenggalek",
+  "adm2": "Trenggalek",
+  "coverage": ["madiun"],
+  "places": {"trenggalek": ["Trenggalek", 111.709, -8.052, 1900]},
+  "menu": [["trenggalek", "Trenggalek"]]
+}

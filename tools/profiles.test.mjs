@@ -14,7 +14,7 @@ test('every scheduled KA and Whoosh path respects its 300 m ruling gradient',asy
   while(update.busy())await new Promise(resolve=>setTimeout(resolve,2));
   const local=patches.filter(p=>['cirahong','sutami'].includes(p.id));
   const data=prepareNetwork(JSON.parse(read('data/transit.bin.gz')));
-  addRoutes(data,JSON.parse(readFileSync('src/models/angkutan/kereta.json')));
+  addRoutes(data,JSON.parse(readFileSync('src/models/transport/trains.json')));
   const tiles=new Map();
   function node(x,n){
     const a=Math.floor(x/128),b=Math.floor(n/128),id=a+'_'+b;

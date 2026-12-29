@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Garut",
+  "adm2": "Garut",
+  "coverage": ["priangan"],
+  "places": {"garut": ["Garut", 107.9, -7.216, 1650]},
+  "menu": [["garut", "Garut"]]
+}

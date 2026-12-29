@@ -133,7 +133,7 @@ test('the coarse overview covers Java and agrees with every region',()=>{
   // Ujung Kulon to Banyuwangi, and the south coast to the Thousand Islands.
   assert(x0<-185000&&x0+w*step>860000&&n0< -290000&&n0+h*step>70000);
   const names=readdirSync(new URL('../data',import.meta.url)).filter(f=>/^metro-/.test(f)).map(f=>f.slice(6,-7));
-  names.push(...regions.filter(r=>r.peta).map(r=>r.id));
+  names.push(...regions.filter(r=>r.mapFolder).map(r=>r.id));
   names.sort();
   restoreOutlines(java);
   assert.deepEqual(java.regions.map(r=>r.id),names);

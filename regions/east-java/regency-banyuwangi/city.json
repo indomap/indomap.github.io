@@ -1,0 +1,27 @@
+{
+  "name": "Kab. Banyuwangi",
+  "adm2": "Banyuwangi",
+  "coverage": ["ujungtimur"],
+  "places": {
+    "banyuwangi": ["Banyuwangi", 114.369, -8.211, 2600],
+    "ketapang": ["Ketapang", 114.4, -8.143, 1900],
+    "genteng": ["Genteng", 114.15, -8.367, 1900],
+    "rogojampi": ["Rogojampi", 114.293, -8.307, 1900],
+    "muncar": ["Muncar", 114.334, -8.434, 1900],
+    "kalibaru": ["Kalibaru", 113.988, -8.291, 1800],
+    "pesanggaran": ["Pesanggaran", 114.093, -8.552, 1900],
+    "pancer": ["Pulau Merah", 114.027, -8.603, 2400],
+    "alasPurwo": ["Alas Purwo", 114.37, -8.66, 14000]
+  },
+  "menu": [
+    ["banyuwangi", "Banyuwangi"],
+    ["ketapang", "Ketapang"],
+    ["genteng", "Genteng"],
+    ["rogojampi", "Rogojampi"],
+    ["muncar", "Muncar"],
+    ["kalibaru", "Kalibaru"],
+    ["pesanggaran", "Pesanggaran"],
+    ["pancer", "Pulau Merah"],
+    ["alasPurwo", "Alas Purwo"]
+  ]
+}

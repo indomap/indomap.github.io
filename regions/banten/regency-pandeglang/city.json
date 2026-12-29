@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Pandeglang",
+  "adm2": "Pandeglang",
+  "coverage": ["banten"],
+  "places": {
+    "pandeglang": ["Kab. Pandeglang", 106.106, -6.309, 1900],
+    "panaitan": ["Pulau Panaitan", 105.204, -6.59, 18000]
+  },
+  "menu": [["pandeglang", "Pandeglang"], ["panaitan", "Pulau Panaitan"]]
+}

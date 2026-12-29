@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Magetan",
+  "adm2": "Magetan",
+  "coverage": ["madiun"],
+  "places": {"magetan": ["Magetan", 111.326, -7.654, 1900]},
+  "menu": [["magetan", "Magetan"]]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Kota Tangerang Selatan",
+  "adm2": "Kota Tangerang Selatan",
+  "coverage": ["metro"],
+  "places": {"serpong": ["Serpong", 106.665584, -6.320153, 1400], "sudimara": ["Sudimara", 106.712647, -6.296844, 1250]},
+  "menu": [
+    ["paradiseWalk", "Paradise Walk Serpong"],
+    ["dreamland", "Paradise Dreamland"],
+    ["serpong", "Tangerang Selatan · Serpong"],
+    ["sudimara", "Sudimara"]
+  ]
+}

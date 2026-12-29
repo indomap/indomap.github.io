@@ -1,6 +1,6 @@
 // The list of regions: names, areas, grids, camera, small maps, menu and labels.
 // The app, index.html and the scripts in tools/ all read regions.json, which
-// `npm run build` makes from the folders in wilayah/ (tools/build-regions.mjs),
+// `npm run build` makes from the folders in regions/ (tools/build-regions.mjs),
 // together with menu.json, the headings and choices of the menu by province.
 //
 //   id        also the name of the files: assets/metro-<id>/, data/metro-<id>.bin.gz
@@ -10,7 +10,7 @@
 //   overview  file in data/ with its outline, tiles and grid of `cell` metres
 //   tiles     first letters of its tiles, when they lie in assets/metro
 //   area      boxes of west, south, east, north where its small map shows
-//   isles     or: boxes in degrees around far islands, see build_wilayah.py
+//   isles     or: boxes in degrees around far islands, see build_region.py
 //   districts names in raw/adm2.json, and how the app writes them
 //   view      camera: centre x and z, and the metres that must fit on screen
 //   upright   another camera for a tall screen
@@ -57,9 +57,9 @@ export function mapOf(x,z,height) {
 const text=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const option=([id,name],indent)=>`${indent}<option value="${id}">${text(name)}</option>\n`;
 export const menu={
-  utama:()=>regions.filter(r=>r.menu).map(r=>option([r.id,r.menu],'    ')).join(''),
-  kelompok:()=>[...groups,{title:'Gunung',options:mountains.map(m=>
+  primary:()=>regions.filter(r=>r.menu).map(r=>option([r.id,r.menu],'    ')).join(''),
+  groups:()=>[...groups,{title:'Gunung',options:mountains.map(m=>
     [m.id,'Gunung '+m.name+(m.id==='ciremai'?' · dari Cirebon':'')])}].map(g=>
     `    <optgroup label="${text(g.title)}">\n${g.options.map(o=>option(o,'      ')).join('')}    </optgroup>\n`).join('')
 };
-export const writeMenu=html=>html.replace(/( *<!-- wilayah: (\w+) -->\n)[\s\S]*?( *<!-- \/wilayah -->)/g,(_,open,part,close)=>open+menu[part]()+close);
+export const writeMenu=html=>html.replace(/( *<!-- regions: (\w+) -->\n)[\s\S]*?( *<!-- \/regions -->)/g,(_,open,part,close)=>open+menu[part]()+close);

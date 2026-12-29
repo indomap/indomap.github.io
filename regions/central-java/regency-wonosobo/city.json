@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Wonosobo",
+  "adm2": "Wonosobo",
+  "coverage": ["semarang"],
+  "places": {"wonosobo": ["Wonosobo", 109.902, -7.36, 1900]},
+  "menu": [["wonosobo", "Wonosobo"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Wonogiri",
+  "adm2": "Wonogiri",
+  "coverage": ["jogjasolo"],
+  "places": {"wonogiri": ["Wonogiri", 110.925, -7.815, 1900]},
+  "menu": [["wonogiri", "Wonogiri"]]
+}

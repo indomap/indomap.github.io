@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pangandaran",
+  "adm2": "Pangandaran",
+  "coverage": ["priangan"],
+  "places": {"pangandaran": ["Pangandaran", 108.654, -7.699, 2700]},
+  "menu": [["pangandaran", "Pangandaran"]]
+}

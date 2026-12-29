@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kebumen",
+  "adm2": "Kebumen",
+  "coverage": ["semarang"],
+  "places": {"kebumen": ["Kebumen", 109.665, -7.672, 2000]},
+  "menu": [["kebumen", "Kebumen"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sumedang",
+  "adm2": "Sumedang",
+  "coverage": ["cirebon"],
+  "places": {"sumedang": ["Kab. Sumedang", 107.9227, -6.8578, 1700]},
+  "menu": [["sumedang", "Sumedang"]]
+}

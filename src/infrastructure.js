@@ -95,7 +95,7 @@ export function lotIndex(rows){
   })??false;
 }
 
-// Markets of the other regions that move, see kota.js.
+// Markets of the other regions that move, see city.js.
 export const lively=new Set();
 
 function mountLife(data,world,view,jumps){
