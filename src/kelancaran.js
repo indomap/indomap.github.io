@@ -41,7 +41,7 @@ export function browserName(agent) {
 }
 const count=v=>v<10?v.toFixed(1).replace('.',','):String(Math.round(v));
 export function report({device,browser,graphics,screen,saving,rows}) {
-  return ['Uji kelancaran Diorama Jawa','Perangkat: '+device,'Browser: '+browser,'Grafis: '+graphics,'Layar: '+screen,
+  return ['Uji kelancaran INDOMAP','Perangkat: '+device,'Browser: '+browser,'Grafis: '+graphics,'Layar: '+screen,
     'Mode hemat: '+(saving?'nyala (paling tinggi 30 fps)':'mati'),
     ...rows.map(r=>r.name+': rata-rata '+count(r.average)+' fps, terendah '+count(r.lowest)+' fps'+(r.late?' (belum termuat penuh)':''))].join('\n');
 }

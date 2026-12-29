@@ -3,7 +3,7 @@
 export const playable=['ojol','masinis','whoosh','busway','pilot','angkot','heli','rute','mudik','harian','quiz'];
 // These games begin where the map is. Ojol also rides in towns further east.
 export const placed=['ojol','heli'];
-export const site='https://dijawa.github.io/';
+export const site='https://indomap.github.io/';
 
 export function encodeChallenge({id,score=0,option,seed,from}){
   const parts=['main='+id];

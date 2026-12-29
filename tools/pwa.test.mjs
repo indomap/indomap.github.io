@@ -7,7 +7,7 @@ import { isApple, loadedFiles } from '../src/pwa.js';
 import { decodeView } from '../src/share.js';
 import { stamps } from './version-app.mjs';
 
-const root=new URL('../',import.meta.url),site='https://dijawa.github.io/';
+const root=new URL('../',import.meta.url),site='https://indomap.github.io/';
 const read=file=>readFileSync(new URL(file,root),'utf8');
 const size=file=>{
   const b=readFileSync(new URL(file,root));
@@ -51,7 +51,7 @@ test('only iPhones and iPads get the written instructions',()=>{
   assert.ok(isApple({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X)',maxTouchPoints:5}));
   assert.ok(!isApple({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X)',maxTouchPoints:0}));
   assert.ok(!isApple({userAgent:'Mozilla/5.0 (Linux; Android 15)',maxTouchPoints:5}));
-  assert.deepEqual(loadedFiles([{name:site+'a'},{name:site+'a'},{name:'https://dijawa.github.io.example/b'}],site),[site+'a']);
+  assert.deepEqual(loadedFiles([{name:site+'a'},{name:site+'a'},{name:'https://indomap.github.io.example/b'}],site),[site+'a']);
 });
 
 // The worker runs here with small stand-ins for the browser.
@@ -86,9 +86,9 @@ test('the worker prefers the network and falls back to its copies',async()=>{
     if(net==='slow')return new Promise(()=>{});
     return new Response(url===site?'<script src="'+app+'">':net+' '+url);
   });
-  sw.stores.set('dijawa-shell-old',new Map());sw.stores.set('other-app',new Map());
+  sw.stores.set('indomap-shell-old',new Map());sw.stores.set('other-app',new Map());
   await sw.run('install');await sw.run('activate');
-  assert.ok(!sw.stores.has('dijawa-shell-old')&&sw.stores.has('other-app'));
+  assert.ok(!sw.stores.has('indomap-shell-old')&&sw.stores.has('other-app'));
   assert.match(await(await sw.get('data/live.json')).text(),/^online/);
   net='newer';
   assert.match(await(await sw.get('data/live.json')).text(),/^newer/);
@@ -106,7 +106,7 @@ test('the worker prefers the network and falls back to its copies',async()=>{
   for(let i=0;i<610;i++)await sw.get('assets/metro/metro-'+i+'.bin.gz');
   net='offline';
   assert.ok(await sw.get('data/c.bin.gz'));
-  const tiles=[...sw.stores].filter(([name])=>name.startsWith('dijawa-peta-'));
+  const tiles=[...sw.stores].filter(([name])=>name.startsWith('indomap-peta-'));
   assert.equal(tiles.reduce((n,[,map])=>n+map.size,0),600);
   assert.ok(![...sw.stores.values()].some(map=>map.has('https://example.com/x')));
 });
@@ -160,7 +160,7 @@ test('one value moves the map files to another host, offline copies included',as
   const ask=url=>sw.run('fetch',{request:{url,method:'GET',mode:'cors',headers:new Headers()}}),tile=base+'assets/metro/metro-cb1.bin.gz';
   await ask(tile);
   await sw.run('message',{data:{keep:[base+'data/metro.bin.gz','https://lain.example/c']}});
-  assert.ok([...sw.stores].find(([name])=>name.startsWith('dijawa-peta-cirebon-'))[1].has(tile));
+  assert.ok([...sw.stores].find(([name])=>name.startsWith('indomap-peta-cirebon-'))[1].has(tile));
   online=false;
   assert.equal(await(await ask(tile)).text(),'isi '+tile);
   assert.equal(await(await ask(base+'data/metro.bin.gz')).text(),'isi '+base+'data/metro.bin.gz');

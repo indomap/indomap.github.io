@@ -428,5 +428,5 @@ test('a shared result shows the way but not the name of the place',()=>{
   assert.equal(arrow({x:0,z:0},{x:9,z:9}),'↘️');
   assert.equal(mark(700,false),'🟨');
   const text=summary(3,[{d:6200,hit:false,way:'↗️',text:''},{d:40,hit:true,way:'⬆️',text:''}],true);
-  assert.equal(text,'Diorama Jawa · Tantangan #3 2/5\n🟥 6,2 km ↗️\n🟩 Ketemu!\nhttps://dijawa.github.io/#main=harian');
+  assert.equal(text,'INDOMAP · Tantangan #3 2/5\n🟥 6,2 km ↗️\n🟩 Ketemu!\nhttps://indomap.github.io/#main=harian');
 });

@@ -117,7 +117,7 @@ export function createArcade(world){
     const list=rows.map(([a,b])=>make('div','score',make('span','',a),make('b','',b)));
     paint(current.title,lines.filter(Boolean).join(' · '),[
       button('Main lagi',begin,'main'),...(invite?[button('Main bebas',free)]:current.options?[button('Ganti pilihan',intro)]:[]),
-      button(goal&&score>goal?'Balas tantangan':'Tantang teman',()=>shareText('Aku dapat '+current.format(score)+' '+starText(stars)+' di '+current.title+' · Diorama Jawa.'+(score>0?' Bisa kalahkan?':'')+'\n'+link)),button('Selesai',close)
+      button(goal&&score>goal?'Balas tantangan':'Tantang teman',()=>shareText('Aku dapat '+current.format(score)+' '+starText(stars)+' di '+current.title+' · INDOMAP.'+(score>0?' Bisa kalahkan?':'')+'\n'+link)),button('Selesai',close)
     ],[top,...list]);
     count(total,score);
   }

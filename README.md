@@ -1,10 +1,10 @@
-# Diorama Jawa
+# INDOMAP
 
-**[Buka diorama](https://dijawa.github.io/)**
+**[Buka diorama](https://indomap.github.io/)**
 
 Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan. Kamera mengikuti preferensi pengurangan gerakan perangkat. Atur suara di **Setelan → Suara kota**. Gunakan **Peta → Label lokasi** untuk menyaring lokasi dan **Transport** untuk memilih kereta, bus, pesawat, atau kapal.
 
-[![Bundaran HI dan gedung-gedung di sekitarnya dalam diorama](docs/bundaran-hi.jpg)](https://dijawa.github.io/)
+[![Bundaran HI dan gedung-gedung di sekitarnya dalam diorama](docs/bundaran-hi.jpg)](https://indomap.github.io/)
 
 | Berburu ikon | Taruh benda | Malam hari |
 |:---:|:---:|:---:|
@@ -35,7 +35,7 @@ Buka **Transport → Kapal ke Karimunjawa dan Bawean** untuk mengikuti KMP Sigin
 Peta memakai data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), lewat [Overture](https://overturemaps.org/), [OpenFreeMap](https://openfreemap.org/) dan [geoBoundaries](https://www.geoboundaries.org/) (gbOpen IDN ADM1, sumber OpenStreetMap/Wambacher). Batas kota dan kabupaten luar DKI diadaptasi dari [geoBoundaries gbOpen IDN ADM2](https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/) tahun 2020, sumber BPS, World Food Programme dan OCHA ROAP ([CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)). Tekstur tanah memakai ambientCG, lihat [kredit aset](assets/CREDITS.txt).
 
 ## Menjalankan
-Jalankan `npm start` dan buka [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Jalan, rel, dan perairan di sekitar Monas langsung tampil sebagai peta vektor di HTML. Setelah lapisan 3D pertama siap, peta dapat digeser sambil menunggu detail lain. Huruf logo DIJAWA bergelombang selama isi peta di layar masih dimuat, juga saat berpindah tempat.
+Jalankan `npm start` dan buka [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Jalan, rel, dan perairan di sekitar Monas langsung tampil sebagai peta vektor di HTML. Setelah lapisan 3D pertama siap, peta dapat digeser sambil menunggu detail lain. Huruf logo INDOMAP bergelombang selama isi peta di layar masih dimuat, juga saat berpindah tempat.
 
 Setelah mengubah JavaScript di `src/` atau data `data/jakpus.bin.gz`, jalankan `npm run build`. Perintah ini memperbarui peta awal di `index.html` dari data dan pengaturan kamera yang sama dengan diorama, lalu membangun `app.js`. Setelah itu alamat `app.js` di `index.html` diberi versi dari isi berkasnya, supaya browser tidak memakai bundel lama dari cache.
 
@@ -51,21 +51,21 @@ Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview
 
 ## Memasang di situs lain
 
-Muat `embed.js`, lalu pakai elemen `<dijawa-map>`:
+Muat `embed.js`, lalu pakai elemen `<indo-map>`:
 
 ```html
-<script src="https://dijawa.github.io/embed.js"></script>
-<dijawa-map place="-6.1754,106.8272" time="0741" weather="sun" ui="none"
-  style="display:block;height:720px"></dijawa-map>
+<script src="https://indomap.github.io/embed.js"></script>
+<indo-map place="-6.1754,106.8272" time="0741" weather="sun" ui="none"
+  style="display:block;height:720px"></indo-map>
 ```
 
 Atau pasang dari JavaScript:
 
 ```html
 <div id="peta" style="height:720px"></div>
-<script src="https://dijawa.github.io/embed.js"></script>
+<script src="https://indomap.github.io/embed.js"></script>
 <script>
-  const peta = Dijawa.mount('#peta', { ui: 'none', time: '0741' });
+  const peta = Indomap.mount('#peta', { ui: 'none', time: '0741' });
   peta.addEventListener('ready', () => console.log('Peta siap'));
 </script>
 ```
@@ -80,11 +80,13 @@ Atau pasang dari JavaScript:
 | `ui` | `all`, `none`, atau daftar bagian yang tampil: `panel map labels tools` | `all` |
 | `interactive` | `false`: mouse, sentuhan, dan tombol Tab melewati peta | `true` |
 | `loading` | `lazy`: peta baru dimuat saat hampir terlihat | `eager` |
-| `label` | Judul untuk pembaca layar | Peta 3D DIJAWA |
+| `label` | Judul untuk pembaca layar | Peta 3D INDOMAP |
 
 Atribut boleh diubah kapan saja kecuali `loading`, dan peta tidak dimuat ulang. `peta.goTo('-6.1950,106.8230')` memindahkan kamera. Event `ready` datang saat peta siap, `error` saat gagal dimuat. Browser menjeda iframe di luar layar, jadi peta yang belum terlihat baru siap setelah digulir ke sana.
 
-Latar halaman terlihat sampai gambar pertama peta muncul. Peta berjalan di dalam iframe, jadi CSS dan `id` kedua halaman tidak bercampur. Jika situs memakai Content Security Policy, izinkan `https://dijawa.github.io` di `script-src` dan `frame-src`. Logo dan tombol sumber data selalu tampil; dengan `interactive="false"` komponen menampilkan tautan kredit sendiri karena lisensi data memintanya.
+Latar halaman terlihat sampai gambar pertama peta muncul. Peta berjalan di dalam iframe, jadi CSS dan `id` kedua halaman tidak bercampur. Jika situs memakai Content Security Policy, izinkan `https://indomap.github.io` di `script-src` dan `frame-src`. Logo dan tombol sumber data selalu tampil; dengan `interactive="false"` komponen menampilkan tautan kredit sendiri karena lisensi data memintanya.
+
+Nama lama `<dijawa-map>` dan `Dijawa.mount()` dari masa DIJAWA masih dikenali, tetapi alamat skrip harus diganti ke `https://indomap.github.io/embed.js`.
 
 Contoh untuk uji lokal ada di `docs/contoh-embed.html`. Pengaturan dikirim lewat alamat iframe dan dibaca `src/embed.js`.
 
@@ -167,7 +169,7 @@ Ujung timur Jawa bisa dicoba sebelum petanya ada. `node tools/fake-region.mjs FO
 - Tag `google-site-verification` di `index.html` dipakai Google Search Console. Jangan dihapus selama situs terdaftar.
 - Situs bisa dipasang sebagai aplikasi lewat **Jelajah → Pasang aplikasi**. Nama, ikon, tangkapan layar, dan pintasannya ada di `assets/icons/site.webmanifest`.
 - `sw.js` membuat kawasan yang pernah dibuka tetap bisa dilihat tanpa internet. Jaringan selalu didahulukan, sehingga rilis baru langsung tampil; salinan dipakai jika jaringan putus atau tidak menjawab dalam lima detik. Petak peta dibatasi 600 berkas.
-- `kunjungan.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `dijawa.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
+- `kunjungan.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `indomap.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
 - `npm run build` mengisi baris versi di `sw.js`. Commit berkas itu bersama `app.js` dan `index.html`, dan jalankan build lagi setelah mengubah `data/` atau `assets/`.
 
 ## Kontrol

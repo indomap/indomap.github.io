@@ -34,28 +34,28 @@ function page(){
     document:{currentScript:{src:home+'embed.js'},createElement:()=>Object.assign(new Node(),{contentWindow:{location:{replace:url=>moves.push(url)}}})}};
   runInNewContext(read('embed.js'),context);
   const say=(data,source,origin=new URL(home).origin)=>{for(const f of [...heard])f({data,source,origin});};
-  return {Dijawa:window.Dijawa,Map:made,heard,events,warnings,moves,say};
+  return {Indomap:window.Indomap,Map:made,heard,events,warnings,moves,say};
 }
 const settle=()=>new Promise(done=>setTimeout(done));
 const hashOf=url=>new URL(url).hash;
 
 test('the map reads what the element writes',()=>{
-  const {Dijawa}=page(),hash=options=>hashOf(Dijawa.address(options));
+  const {Indomap}=page(),hash=options=>hashOf(Indomap.address(options));
   const all=hash({place:'-6.195,106.823',time:'20:30',weather:'rain',lang:'en-GB',ui:'labels, panel'});
   assert.deepEqual(decodeOptions(all),{minutes:1230,weather:'rain',language:'en',hide:['map','tools']});
   const view=decodeView(all);
   assert.deepEqual([view.height,view.bearing,view.elevation],[monasView.height,monasView.bearing,monasView.elevation]);
   assert.deepEqual(decodeOptions(hash({})),{hide:[]});
   assert.equal(decodeOptions(hash({ui:'none'})).hide.length,4);
-  const shared='https://dijawa.github.io/#lihat=-6.2,106.8,0,500,10,40&jam=0915&cuaca=smog';
+  const shared='https://indomap.github.io/#lihat=-6.2,106.8,0,500,10,40&jam=0915&cuaca=smog';
   assert.equal(decodeView(hash({view:shared})).height,500);
   assert.deepEqual(decodeOptions(hash({view:shared,time:'1000'})),{minutes:600,weather:'smog',hide:[]});
 });
 
 test('values that make no sense are left out on both sides',()=>{
-  const {Dijawa}=page();
+  const {Indomap}=page();
   for(const wrong of [{place:'0,0'},{place:'-6.2'},{place:'a,b'},{place:'-6.2,106.8,500,0,2'},{view:'https://x.example/'},{time:'2560'},{time:'9:00'},{weather:'snow'},{lang:'fr'},{ui:'knobs'}])
-    assert.equal(hashOf(Dijawa.address(wrong)),'#ui=all',JSON.stringify(wrong));
+    assert.equal(hashOf(Indomap.address(wrong)),'#ui=all',JSON.stringify(wrong));
   assert.deepEqual(decodeOptions('#ui=knobs&bahasa=fr&jam=9999&cuaca=snow'),{});
 });
 
@@ -72,13 +72,13 @@ test('the element listens to its own frame alone and never reloads it',async()=>
   map.isConnected=true;map.connectedCallback();await settle();
   const frame=map.shadowRoot.children.find(node=>node.src);
   assert.equal(frame.src,home+'#jam=0741&ui=all');
-  say({dijawa:'ready'},{});
-  say({dijawa:'ready'},frame.contentWindow,'https://jahat.example');
+  say({indomap:'ready'},{});
+  say({indomap:'ready'},frame.contentWindow,'https://jahat.example');
   assert.deepEqual(events,[]);
   // Changes before the map is ready wait for it.
   map.setAttribute('ui','none');await settle();
   assert.equal(moves.length,0);
-  say({dijawa:'ready'},frame.contentWindow);
+  say({indomap:'ready'},frame.contentWindow);
   assert.deepEqual(events,['ready']);
   assert.deepEqual(news(hashOf(moves[0])),{hide:['panel','map','labels','tools'],view:false});
   map.goTo('-6.195,106.823');await settle();
@@ -101,7 +101,7 @@ test('the site publishes embed.js and the page answers the element',()=>{
   assert.match(read('.github/workflows/pages.yml'),/cp index\.html[^\n]* embed\.js /);
   assert.match(read('tools/regions.mjs'),/'embed\.js'/);
   const html=read('index.html');
-  for(const state of ['ready','error'])assert(html.includes(`parent.postMessage({dijawa: '${state}'}`));
+  for(const state of ['ready','error'])assert(html.includes(`parent.postMessage({indomap: '${state}'}`));
   for(const part of ['panel','map','labels','tools'])assert(html.includes(`body[data-hide~=${part}]`));
   // The sources of the map data stay within reach.
   assert.doesNotMatch(html,/data-hide[^{]*#attr/);

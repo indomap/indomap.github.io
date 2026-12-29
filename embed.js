@@ -1,10 +1,10 @@
-// <dijawa-map>: the map inside another website. Load this file with a plain
+// <indo-map>: the map inside another website. Load this file with a plain
 // <script>, see "Memasang di situs lain" in README.md. The map runs in a frame of
 // its own, so neither page can touch the styles, ids or address of the other.
 // It isn't part of the bundle: this file is served as it stands here.
 (()=>{
-  if(window.Dijawa)return;
-  const HOME=new URL('./',document.currentScript?.src||'https://dijawa.github.io/').href;
+  if(window.Indomap)return;
+  const HOME=new URL('./',document.currentScript?.src||'https://indomap.github.io/').href;
   const SKIES=['sun','cloud','rain','storm','smog'],PARTS=['panel','map','labels','tools'];
   // What the map shows by itself: height in metres, compass angle and tilt.
   const USUAL=[840,48,35];
@@ -47,16 +47,16 @@
     iframe{display:block;width:100%;height:100%;border:0;background:none;color-scheme:normal}
     p{position:absolute;right:6px;bottom:6px;margin:0;padding:2px 7px;border-radius:6px;background:#102322b3;color:#fff;font:11px/1.5 system-ui,sans-serif}
     a{color:inherit}`;
-  const CREDIT='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://dijawa.github.io/" target="_blank" rel="noopener">DIJAWA</a>';
+  const CREDIT='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://indomap.github.io/" target="_blank" rel="noopener">INDOMAP</a>';
   const LIVE=['view','place','time','weather','lang','ui'];
 
-  class DijawaMap extends HTMLElement{
+  class IndoMapElement extends HTMLElement{
     static observedAttributes=[...LIVE,'interactive','label'];
     #frame=null;#credit=null;#sent={};#ready=false;#turn=0;#due=false;
     #hear=event=>{
       // Any frame can send a message, so only listen to the map in here.
       if(!this.#frame||event.source!==this.#frame.contentWindow||event.origin!==new URL(HOME).origin)return;
-      const state=event.data?.dijawa;
+      const state=event.data?.indomap;
       if(state==='ready'){
         this.#ready=true;
         this.#send();
@@ -91,14 +91,14 @@
     // Flies to 'lat,lon' or 'lat,lon,height,bearing,elevation', also when it was the last place.
     goTo(target){
       const row=place(target);
-      if(!row)throw RangeError('dijawa-map: tempat tidak dikenal: '+target);
+      if(!row)throw RangeError('indo-map: tempat tidak dikenal: '+target);
       this.removeAttribute('view');
       this.setAttribute('place',target);
       delete this.#sent.lihat;
     }
     #read(){
       const {found,wrong}=read(Object.fromEntries(LIVE.map(name=>[name,this.getAttribute(name)])));
-      for(const name of wrong)console.warn(`dijawa-map: nilai ${name}="${this.getAttribute(name)}" tidak dikenal`);
+      for(const name of wrong)console.warn(`indo-map: nilai ${name}="${this.getAttribute(name)}" tidak dikenal`);
       return found;
     }
     #open(){
@@ -112,7 +112,7 @@
     }
     #dress(){
       const still=this.getAttribute('interactive')==='false';
-      this.#frame.title=this.getAttribute('label')||'Peta 3D DIJAWA';
+      this.#frame.title=this.getAttribute('label')||'Peta 3D INDOMAP';
       // Takes the frame out of the way of the mouse, touch and the Tab key.
       this.#frame.inert=still;
       this.#frame.style.pointerEvents=still?'none':'';
@@ -134,14 +134,14 @@
       this.#frame.contentWindow.location.replace(HOME+hash({...now,ubah:changed.join('.'),n:++this.#turn}));
     }
   }
-  if(!customElements.get('dijawa-map'))customElements.define('dijawa-map',DijawaMap);
+  if(!customElements.get('indo-map'))customElements.define('indo-map',IndoMapElement);
 
-  window.Dijawa={
-    // Fills `target`, an element or a selector, and returns the <dijawa-map>.
+  window.Indomap={
+    // Fills `target`, an element or a selector, and returns the <indo-map>.
     mount(target,options={}){
       const box=typeof target==='string'?document.querySelector(target):target;
-      if(!box)throw Error('Dijawa.mount: elemen tujuan tidak ditemukan');
-      const map=document.createElement('dijawa-map');
+      if(!box)throw Error('Indomap.mount: elemen tujuan tidak ditemukan');
+      const map=document.createElement('indo-map');
       for(const [name,value] of Object.entries(options))if(value!=null)map.setAttribute(name,value);
       box.replaceChildren();
       // A box without a height of its own gets the usual one of the map.
@@ -151,4 +151,7 @@
     },
     address:options=>HOME+hash(read(options).found)
   };
+  // Pages written for the old name DIJAWA keep working.
+  if(!customElements.get('dijawa-map'))customElements.define('dijawa-map',class extends IndoMapElement{});
+  window.Dijawa=window.Indomap;
 })();

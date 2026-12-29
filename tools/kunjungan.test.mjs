@@ -19,24 +19,24 @@ globalThis.localStorage??={};
 test('statistics run only on the published site, without the map position or ads',()=>{
   const local=page('localhost');start(local.window);
   assert.equal(local.scripts.length,0);
-  const live=page('dijawa.github.io','#lihat=-6.1,106.8');start(live.window);
+  const live=page('indomap.github.io','#lihat=-6.1,106.8');start(live.window);
   assert.equal(live.scripts.length,1);
   const [consent,,config]=live.calls();
   assert.equal(consent[2].ad_storage,'denied');
   assert.equal(config[1],ID);
-  assert.equal(config[2].page_location,'https://dijawa.github.io/?utm_source=wa');
+  assert.equal(config[2].page_location,'https://indomap.github.io/?utm_source=wa');
   assert.equal(config[2].allow_google_signals,false);
 });
 
 test('the button stops and restarts them, and the choice is kept',()=>{
-  const p=page('dijawa.github.io');start(p.window);
+  const p=page('indomap.github.io');start(p.window);
   const click=()=>p.listeners.click({isTrusted:true,target:node({id:'playHunt'})}),count=()=>p.calls().length;
   const first=count();click();
   assert.deepEqual(p.calls().at(-1),['event','select_content',{content_type:'permainan',content_id:'berburu_ikon'}]);
   p.button.onclick();click();
   assert.equal(count(),first+1);
   assert.equal(p.window['ga-disable-'+ID],true);
-  const later=page('dijawa.github.io');start(later.window);
+  const later=page('indomap.github.io');start(later.window);
   assert.equal(later.scripts.length,0);
   later.button.onclick();
   assert.equal(later.scripts.length,1);

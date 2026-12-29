@@ -1,4 +1,4 @@
-// What <dijawa-map> of embed.js asks for in the address, see README.md. Anyone can
+// What <indo-map> of embed.js asks for in the address, see README.md. Anyone can
 // edit an address, so unknown values are ignored.
 const PARTS=['panel','map','labels','tools'],skies=['sun','cloud','rain','storm','smog'];
 

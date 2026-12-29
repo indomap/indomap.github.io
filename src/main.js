@@ -1555,14 +1555,14 @@ function ui() {
     sound:cityAudio.effect,view:()=>lastView,blocked:()=>!!explore.mode||games.mode==='quiz',
     go:t=>move(placeView(t)),
     save:t=>explore.add(t.name,placeView(t)),
-    share:t=>shareLink(viewLink(placeView(t)),t.name+' · Diorama Jawa')
+    share:t=>shareLink(viewLink(placeView(t)),t.name+' · INDOMAP')
   });
   // Places near the middle of the map join the collection.
   if(window.self===window.top)setInterval(()=>{
     if(document.hidden||explore.mode||photo.active)return;
     games.look({x:controls.target.x,z:controls.target.z,height:lastView?.height??1e9,time:performance.now(),night:G.uNight.value>.6,rain:!!rain?.visible,aspect:camera.aspect});
   },500);
-  $('shareView').onclick=()=>shareLink(viewLink({pos:camera.position,tgt:controls.target}),'Diorama Jawa');
+  $('shareView').onclick=()=>shareLink(viewLink({pos:camera.position,tgt:controls.target}),'INDOMAP');
   const guide=createGuide();
   let asking=null,askAgain=0;
   wantToday=()=>{
