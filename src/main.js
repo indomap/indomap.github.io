@@ -1553,6 +1553,14 @@ function ui() {
   interact=createInteraction({canvas,world,tall,viewport,mats,transit,traffic,photo,games,props,places:spots,
     pedestrians:updatePedestrians,labels:updateLabels,buildings:()=>D.buildings,
     sound:cityAudio.effect,view:()=>lastView,blocked:()=>!!explore.mode||games.mode==='quiz',
+    zoom:{
+      enabled:()=>controls.enabled&&controls.enableZoom&&controls.enablePan,
+      distance:viewDistance,minimum:()=>controls.minDistance/reach,
+      move(point,distance){
+        move(viewOf(point,distance));
+        fly.duration=.3;
+      }
+    },
     go:t=>move(placeView(t)),
     save:t=>explore.add(t.name,placeView(t)),
     share:t=>shareLink(viewLink(placeView(t)),t.name+' · INDOMAP')
@@ -1714,7 +1722,6 @@ function ui() {
   updateMap = navigation({ ...region, roads:D.roads, inPoly }, areasForHud, controls, state,
     p => (LAT0 - p.z / KY).toFixed(5) + '°  ' + (LON0 + p.x / KX).toFixed(5) + '°',
     p => flyTo(p, Math.min(2400, viewDistance())));
-  canvas.addEventListener('dblclick', () => {if(!explore.mode&&!photo.active&&!interact.recent&&games.mode!=='quiz'&&games.mode!=='build'&&games.mode!=='tour')$('home').onclick();});
 }
 
 // ------------------------------------------------------------------ loop
@@ -1974,7 +1981,7 @@ function loop(now, first=false) {
       fly.t1.add(delta);
       fly.p1.add(delta);
     }
-    fly.t = Math.min(1, fly.t + dt / 1.6); const k = fly.t * fly.t * (3 - 2 * fly.t);
+    fly.t = Math.min(1, fly.t + dt / (fly.duration??1.6)); const k = fly.t * fly.t * (3 - 2 * fly.t);
     controls.target.lerpVectors(fly.t0, fly.t1, k); camera.position.lerpVectors(fly.p0, fly.p1, k);
     if (fly.t >= 1 && !fly.aircraft && !fly.ferry && (fly.helicopter?helicopter.ended:!fly.follow||fly.elapsed>=16)) fly = null;
   }

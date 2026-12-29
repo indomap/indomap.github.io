@@ -58,8 +58,16 @@ export function pickMover(meshes,project,px,py,scale,minimum,limit){
   return best;
 }
 
+// Keep the requested distance across rapid taps, even mid-animation.
+export function tapZoom(previous,x,y,time,type,distance,minimum){
+  const repeat=previous&&previous.type===type&&time-previous.time<=400&&
+    Math.hypot(x-previous.x,y-previous.y)<=(type==='touch'?24:8);
+  const target=repeat?Math.max(minimum,Math.min(distance,previous.target??distance)/2):null;
+  return {x,y,time,type,target};
+}
+
 export function createInteraction({canvas,world,tall,viewport,mats,buildings,transit,traffic,pedestrians,labels,sound,view,
-  blocked,photo,games,props,places,go,save,share}){
+  blocked,photo,games,props,places,go,save,share,zoom}){
   const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),point=new THREE.Vector3();
   const birds=createBirds(world);
   const card=$('placeCard'),bubble=$('bubble');
@@ -69,7 +77,7 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
   glow.visible=glow.frustumCulled=false;
   glow.renderOrder=5;
   tall.add(glow);
-  let stories=null,coreAt,current=null,talk=null,down=null,pointers=0,hitAt=-Infinity,elapsed=0;
+  let stories=null,coreAt,current=null,talk=null,down=null,pointers=0,previous=null,elapsed=0;
 
   const picks=()=>viewport.layers.filter(l=>l.object&&l.pick);
   function outline(pick){
@@ -178,10 +186,18 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
     if(kind.sound)sound(kind.sound);
   }
 
-  function tap(px,py){
+  function tap(px,py,distance){
     const {active,height}=view();
     const w=size.w,h=size.h;
     ray.setFromCamera(mouse.set(px/w*2-1,1-py/h*2),active);
+    if(distance!=null){
+      const ground=levelRay(ray.ray);
+      if(ground){
+        close();
+        zoom.move(ground,distance);
+      }
+      return;
+    }
     const solid=[],trees=[];
     for(const o of tall.children)if(o!==glow&&o.visible)(o.material===mats.tree?trees:solid).push(o);
     for(const l of picks())if(l.parent!==tall)solid.push(l.object);
@@ -254,21 +270,28 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
 
   canvas.addEventListener('pointerdown',e=>{
     pointers++;
-    down=pointers===1?{x:e.clientX*size.zoom,y:e.clientY*size.zoom,t:e.timeStamp}:null;
+    down=pointers===1&&e.button===0?{x:e.clientX*size.zoom,y:e.clientY*size.zoom,t:e.timeStamp,type:e.pointerType}:null;
+    if(!down)previous=null;
   });
+  canvas.addEventListener('pointercancel',()=>{down=previous=null;});
+  canvas.addEventListener('wheel',()=>{previous=null;},{passive:true});
   for(const type of ['pointerup','pointercancel'])addEventListener(type,()=>{pointers=Math.max(0,pointers-1);});
   // A click also unlocks audio. A drag or a pinch is not a tap.
   canvas.addEventListener('click',e=>{
     const start=down;
     down=null;
-    if(!start||blocked()||Math.hypot(e.clientX*size.zoom-start.x,e.clientY*size.zoom-start.y)>8||e.timeStamp-start.t>600)return;
-    if(tap(e.clientX*size.zoom,e.clientY*size.zoom))hitAt=performance.now();
+    const x=e.clientX*size.zoom,y=e.clientY*size.zoom;
+    if(!start||blocked()||Math.hypot(x-start.x,y-start.y)>8||e.timeStamp-start.t>600){
+      previous=null;
+      return;
+    }
+    previous=zoom.enabled()&&!photo.active&&!props.editing&&games.mode!=='build'&&games.mode!=='tour'
+      ?tapZoom(previous,x,y,e.timeStamp,start.type,zoom.distance(),zoom.minimum()):null;
+    tap(x,y,previous?.target);
   });
 
   return {
     close,
-    // A second quick tap on an object must not send the camera home.
-    get recent(){return performance.now()-hitAt<700;},
     show(r){
       if(games.spot(r)&&games.mode==='daily')return;
       const found=footprint(r.x,r.z);
