@@ -163,8 +163,77 @@ function roofs(k,code){
 }
 
 
+// The first edge follows the ridge. Put the sheltered walkway on the airside.
+const metal={red:0xa44737,white:0xd5dbda,blue:0x3b77aa,brown:0x76574a};
+const gable=new THREE.Shape();
+gable.moveTo(-.5,0);
+gable.lineTo(0,1);
+gable.lineTo(.5,0);
+gable.closePath();
+const pitched=new THREE.ExtrudeGeometry(gable,{depth:1,bevelEnabled:false})
+  .translate(0,0,-.5).rotateY(Math.PI/2);
+
+// Nangapinoh's orange entrance gable, shallow wing roofs and glazed cab.
+const cab=new THREE.CylinderGeometry(.5,.45,1,8);
+function pinoh(k,kind,x,z,angle){
+  const box=k.frame(x,z,angle),orange=0xe15c25;
+  if(kind==='tower'){
+    box(0xdddacb,0,5.5,0,4,11,4);
+    for(const [y,w,h,paint] of [[11,7,.55,orange],[12.6,6.2,2.7,0x386684],[14.1,7.3,.5,orange]])
+      k.shape(cab,paint,x,y,z,w,h,w,angle);
+    box(white,0,15.4,0,.15,2.3,.15);
+    return;
+  }
+  box(0xe4e1d9,0,3,0,18,6,16);
+  for(const side of [-1,1]){
+    box(0x35566a,0,2.3,side*8,16,3,.2);
+    box(white,0,3.8,side*9.4,21,.24,3);
+    for(const u of [-8,-5,5,8])box(white,u,1.9,side*10.5,.2,3.8,.2);
+    box(orange,side*2.6,3.2,-8.25,.65,6.4,.7);
+    for(let i=0;i<12;i++)box(white,side*(3+i*.58),6+i*.07,0,.62,.32,18);
+  }
+  k.shape(pitched,orange,x,6,z,18,2.6,6.4,angle+Math.PI/2);
+  box(0x304e5e,0,3,-8.25,4.55,6,.25);
+  box(white,0,5.3,-8.43,4.6,.36,.14);
+}
+
+
+function pavilion(k,[kind,p,color],field){
+  const [a,b,u,v,e,f]=p,x=(a+e)/2,z=(b+f)/2;
+  const w=Math.hypot(u-a,v-b),d=Math.hypot(e-u,f-v);
+  const angle=Math.atan2(b-v,u-a),box=k.frame(x,z,angle);
+  if(field.id==='WIOG')return pinoh(k,kind,x,z,angle);
+  const small=kind==='hut',h=small?3.4:w>45?7.6:5.2;
+  const rise=Math.min(d*.25,small?2:4);
+  const [sx,sz,ex,ez]=field.strips[0][0];
+  const front=Math.sign(((sx+ex)/2-x)*Math.sin(angle)+((sz+ez)/2-z)*Math.cos(angle))||1;
+  box(small?0xceae82:0xe8e2ce,0,h/2,0,w,h,d);
+  k.shape(pitched,metal[color],x,h,z,w+1.6,rise,d+1.8,angle);
+  box(white,0,h+rise,0,w+1.7,.2,.3);
+  const depth=small?1.4:3.2;
+  box(0xb5b7ab,0,.33,front*(d+depth)/2,w,.66,depth);
+  box(metal[color],0,h*.84,front*(d+depth)/2,w+.4,.32,depth+.4);
+  for(const side of [-1,1]){
+    box(0x355c67,0,h*.53,side*d/2,w*.92,h*.39,.24);
+    box(white,0,h-.1,side*(d/2+.7),w+1.6,.36,.25);
+  }
+  if(!k.detail)return;
+  const n=Math.max(2,Math.ceil(w/4));
+  for(let i=0;i<=n;i++){
+    const dx=w*.93*(i/n-.5);
+    box(white,dx,h*.42,front*(d/2+depth-.2),.25,h*.84,.25);
+    box(white,dx,h*.53,front*(d/2+.15),.23,h*.42,.32);
+  }
+  box(0x274751,0,h*.39,front*(d/2+.2),Math.min(w*.25,5),h*.66,.28);
+  if(!small)box(0x26828b,0,h*.78,front*(d/2+depth+.15),w*.64,.65,.18);
+}
+
+
 function draw(k,field){
-  for(const a of field.areas)area(k,a);
+  for(const a of field.areas){
+    if(['pavilion','hut','tower'].includes(a[0]))pavilion(k,a,field);
+    else area(k,a);
+  }
   roofs(k,field.code);
   for(const [p,w,bridge] of field.paths)segments(p,(x,z,a,length)=>{
     const box=k.frame(x,z,a);

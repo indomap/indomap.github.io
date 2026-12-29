@@ -62,3 +62,33 @@ test('all airfield meshes have finite vertices, valid views and clear runway cen
     }
   }
 });
+
+test('surveyed terminals and shelters leave the runway clear and taxiways reach it',()=>{
+  const plans=JSON.parse(readFileSync(new URL('./airfield-plans.json',import.meta.url),'utf8'));
+  const byId=new Map(layouts.map(f=>[f.id,f]));
+  for(const [id,plan] of Object.entries(plans)){
+    const field=byId.get(id);
+    assert.ok(field,id);
+    for(const [[x,z,u,v],width] of field.strips){
+      const length=Math.hypot(u-x,v-z);
+      const across=(a,b)=>((a-x)*(v-z)-(b-z)*(u-x))/length;
+      for(const [kind,p] of field.areas){
+        if(!['pavilion','tower','hut'].includes(kind))continue;
+        const distances=[];
+        for(let i=0;i<p.length;i+=2)distances.push(across(p[i],p[i+1]));
+        assert.ok(Math.min(...distances)>width/2||Math.max(...distances)<-width/2,id);
+      }
+      for(const [p] of plan.paths??[]){
+        assert.ok(Math.min(Math.abs(across(p[0],p[1])),Math.abs(across(p.at(-2),p.at(-1))))<1,id);
+      }
+    }
+  }
+  const npo=byId.get('WIOG');
+  assert.ok(npo.areas.some(([kind])=>kind==='tower'));
+  assert.ok(npo.areas.some(([kind])=>kind==='pavilion'));
+  for(const [id,len,width] of [['WIOG',1300,30],['WILW',900,25],['WAJD',1640,30]]){
+    const [[x,z,u,v],w]=byId.get(id).strips[0];
+    assert.equal(w,width,id);
+    assert.ok(Math.abs(Math.hypot(x-u,z-v)-len)<2,id);
+  }
+});

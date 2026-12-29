@@ -87,15 +87,20 @@ def audit(airports, result):
                 field = fields[key]
                 source = {
                     "osm": "OSM",
+                    "survey": "perkiraan citra",
                     "heading": "perkiraan nomor",
                     "boundary": "perkiraan batas",
                     "endpoints": "OurAirports",
                 }[field["source"]]
-                kinds = {k for k, _ in field["areas"]}
+                kinds = {area[0] for area in field["areas"]}
                 if code == "SRG":
                     terminal = "model lama"
                 elif "terminal" in kinds:
                     terminal = "denah OSM"
+                elif "pavilion" in kinds:
+                    terminal = "perkiraan citra"
+                elif "hut" in kinds:
+                    terminal = "bangunan tepi"
                 elif "hall" in kinds:
                     terminal = "perkiraan"
             table.writerow(
@@ -112,6 +117,7 @@ def audit(airports, result):
 
 
 def main():
+    plans = json.loads(Path(__file__).with_name("airfield-plans.json").read_text())
     airports = {
         a["ident"]: a
         for a in rows("airports")
@@ -355,6 +361,47 @@ def main():
                 dx, dz = half * math.sin(angle), -half * math.cos(angle)
                 source = "heading"
                 strip([(x - dx, z - dz), (x + dx, z + dz)], {})
+        plan = plans.get(key, {})
+        if not strips and "runway" in plan:
+            x1, z1, x2, z2, w, soft = plan["runway"]
+            source = "survey"
+            strips.append([[x1, z1, x2, z2], w, [], soft, 0])
+        if "dimensions" in plan and len(strips) == 1:
+            length, w = plan["dimensions"]
+            x1, z1, x2, z2 = strips[0][0]
+            factor = length / (2 * math.hypot(x2 - x1, z2 - z1))
+            strips[0][0] = [
+                round((a + b) / 2 + side * (b - a) * factor, 1)
+                for side in (-1, 1)
+                for a, b in ((x1, x2), (z1, z2))
+            ]
+            strips[0][1] = w
+        # At Aru the mapped centreline ends at the taxiway junction.
+        if "extend" in plan and len(strips) == 1:
+            line = strips[0][0]
+            end = plan["extend"]
+            if math.dist(line[:2], line[2:]) < 1000 and math.dist(
+                line[2:], end
+            ) < math.dist(line[:2], end):
+                line[2:] = end
+                source = "survey"
+        if "apron" in plan and not aprons:
+            areas.append(["apron", plan["apron"]])
+        if not paths:
+            paths.extend(plan.get("paths", []))
+        if not any(kind in ("terminal", "hall") for kind, _ in areas):
+            for kind, u, v, w, d, degrees, color in plan.get("buildings", []):
+                angle = math.radians(degrees)
+                c, s = math.cos(angle), math.sin(angle)
+                polygon = [
+                    round(n, 1)
+                    for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+                    for n in (
+                        u + (c * i * w - s * j * d) / 2,
+                        v + (s * i * w + c * j * d) / 2,
+                    )
+                ]
+                areas.append([kind, polygon, color])
         if not strips:
             missing.append([key, code, a["name"], a["scheduled_service"]])
             continue
