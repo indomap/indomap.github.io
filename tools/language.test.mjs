@@ -32,6 +32,8 @@ test('every catalogue entry, onboarding step and game clue has a translation',()
   }
   for(const [,heading] of page.matchAll(/<h[23][^>]*>([^<]+)<\/h[23]>/g))translated(heading);
   assert.equal(translate('Alun-Alun Situbondo',true),'Alun-Alun Situbondo');
+  for(const name of ['Ke’te Kesu’','Masjid Al-Alam Kendari','Monumen Cinta Sejati Habibie dan Ainun'])
+    assert.equal(translate('Koleksi baru: '+name),'New discovery: '+name);
   assert.equal(translate('Koleksi baru: Jam Gadang · Sumatera Barat 1 dari 4'),'New discovery: Jam Gadang · Sumatera Barat 1 of 4');
 });
 

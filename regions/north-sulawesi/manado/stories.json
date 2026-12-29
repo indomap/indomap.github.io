@@ -20,6 +20,44 @@
       "sources": [
         "https://www.openstreetmap.org/way/1296556570"
       ]
+    },
+    "yesusManado": {
+      "id": "Monumen Yesus Memberkati berada di Kota Manado, Sulawesi Utara. Sosok berjubah condong ke depan di bukit Winangun. Dari depan, kedua tangan membentang lebar di atas permukiman. Putar kamera ke arah samping agar kemiringan tubuh terlihat jelas. Lipatan jubah mengikuti arah badan sampai bertemu dengan penyangga di bawahnya.",
+      "en": "Monumen Yesus Memberkati is in Kota Manado, Sulawesi Utara. A robed figure leans forward over Manado. Move to the side to see the angle between the robe and its stepped base.",
+      "sources": [
+        "https://www.openstreetmap.org/node/986319563",
+        "https://rri.co.id/manado/features/666857/monumen-yesus-memberkati-simbol-keagungan-dan-pesona-kota-manado"
+      ]
+    },
+    "sentrumManado": {
+      "id": "Gereja Sentrum Manado berada di Kota Manado, Sulawesi Utara. Aula beratap pelana dan menara dekat pusat Manado. Bangunan gereja memanjang hampir sejajar dengan garis timur dan barat. Jendela tinggi tersusun di sisi ruang ibadah. Coba lihat dari ujung jalan untuk membandingkan lebar pintu depan dengan panjang aula.",
+      "en": "Gereja Sentrum Manado is in Kota Manado, Sulawesi Utara. A long gabled hall sits behind a square bell tower. Look along the side wall for the series of tall window openings.",
+      "sources": [
+        "https://www.openstreetmap.org/way/446034955",
+        "https://repositori.kemendikdasmen.go.id/14225/1/ALBUM%20BENDA%20CAGAR%20BUDAYA.pdf#page=49"
+      ]
+    },
+    "katedralManado": {
+      "id": "Katedral Hati Tersuci Maria berada di Kota Manado, Sulawesi Utara. Dua puncak runcing di atas jendela tinggi sebuah katedral Manado. Cari pintu utama di antara dua menara dan ikuti garis atap sampai ke ujung bangunan. Dari sisi samping terlihat deretan jendela sempit yang diselingi pilar sepanjang ruang ibadah.",
+      "en": "Katedral Hati Tersuci Maria is in Kota Manado, Sulawesi Utara. A pair of pointed towers frames the church entrance. The central roof continues behind them along a row of tall windows.",
+      "sources": [
+        "https://www.openstreetmap.org/way/446052464",
+        "https://faktasulut.com/gereja-terbesar-manado-dan-tempat-ramai/"
+      ]
+    },
+    "museumSulut": {
+      "id": "Museum Negeri Sulawesi Utara berada di Kota Manado, Sulawesi Utara. Galeri panjang dan tangga besar di pusat Manado. Perhatikan anak tangga di tengah halaman yang mengantar ke serambi. Bagian di bawah galeri tampak teduh oleh lantai di atasnya. Kedua ujung bangunan mengapit pintu yang menghadap ke halaman.",
+      "en": "Museum Negeri Sulawesi Utara is in Kota Manado, Sulawesi Utara. A broad staircase leads to the gallery above a shaded ground floor. The central entrance projects into the courtyard between two lower wings.",
+      "sources": [
+        "https://www.openstreetmap.org/way/424006220"
+      ]
+    },
+    "soekarnoManado": {
+      "id": "Jembatan Ir. Soekarno Manado berada di Kota Manado, Sulawesi Utara. Dua menara kabel di muara dekat Pasar Bersehati. Dari ujung jalan terlihat kaki penyangga miring bertemu di atas jalur kendaraan. Kabel turun ke kedua arah dari tiap menara. Di luar bentang tengah, deretan pilar pendek meneruskan jalan ke darat.",
+      "en": "Jembatan Ir. Soekarno Manado is in Kota Manado, Sulawesi Utara. Two sets of cables fan out over the waterfront near Bersehati Market. Look down the road to see the inclined legs meet above it.",
+      "sources": [
+        "https://www.openstreetmap.org/way/158577605"
+      ]
     }
   }
 }

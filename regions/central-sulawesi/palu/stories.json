@@ -20,6 +20,36 @@
       "sources": [
         "https://www.openstreetmap.org/way/593190779"
       ]
+    },
+    "lalove": {
+      "id": "Jembatan Lalove berada di Kota Palu, Sulawesi Tengah. Tiang kuning berpasangan di atas Sungai Palu. Di tiap tepi bentang utama ada dua pasang tiang yang menyerupai batang bambu. Perhatikan perbedaan tinggi ujungnya. Jika dilihat dari arah hulu, kabel tampak menyebar di atas permukaan jalan.",
+      "en": "Jembatan Lalove is in Kota Palu, Sulawesi Tengah. Paired yellow uprights mark the banks of the Palu River. Fine cables radiate towards the middle of the crossing and the approaches.",
+      "sources": [
+        "https://www.openstreetmap.org/way/841169792",
+        "https://commons.wikimedia.org/wiki/File%3A%22Jembatan_lalove_palu.jpg%22.jpg"
+      ]
+    },
+    "nosarara": {
+      "id": "Monumen Nosarara Nosabatutu berada di Kota Palu, Sulawesi Tengah. Bangunan bertingkat dan gong di perbukitan timur Palu. Dari bangunan utama, pandangan terbuka ke arah teluk dan permukiman di lembah. Tiga tingkat bangunan ditandai garis mendatar. Di halaman, sebuah gong bundar digantung di antara dua tiang pendek.",
+      "en": "Monumen Nosarara Nosabatutu is in Kota Palu, Sulawesi Tengah. A bronze gong stands beside a three-storey monument on the hills east of Palu. Look west towards the bay from the upper level.",
+      "sources": [
+        "https://www.openstreetmap.org/node/3367645766",
+        "https://mantikulore.palukota.go.id/4189/"
+      ]
+    },
+    "gubernurSulteng": {
+      "id": "Kantor Gubernur Sulawesi Tengah berada di Kota Palu, Sulawesi Tengah. Sayap gedung simetris di utara pusat Kota Palu. Cari bagian tengah yang menjorok ke halaman di antara dua deret jendela. Naikkan kamera untuk melihat susunan atap. Dua sayap di setiap sisi menyambung dengan ruang utama melalui bagian yang lebih rendah.",
+      "en": "Kantor Gubernur Sulawesi Tengah is in Kota Palu, Sulawesi Tengah. Two office wings frame the entrance to the provincial offices. From above, the central portico reaches towards the forecourt.",
+      "sources": [
+        "https://www.openstreetmap.org/way/598320442"
+      ]
+    },
+    "museumGuma": {
+      "id": "Museum Senjata Tradisional Guma berada di Kota Palu, Sulawesi Tengah. Galeri kecil senjata tradisional di Palu. Bangunan kecil ini mudah terlewat di antara rumah di sekitarnya. Dekati sisi depan untuk melihat tangga pendek dan tiang serambi. Dari ujung jalan tampak garis bubungan yang memanjang ke belakang.",
+      "en": "Museum Senjata Tradisional Guma is in Kota Palu, Sulawesi Tengah. A compact gallery has a low veranda below a steep gable. Look for the short staircase and the contrasting trim at the door.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1124805425"
+      ]
     }
   }
 }

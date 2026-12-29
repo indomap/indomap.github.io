@@ -95,7 +95,7 @@ test('Lake Toba has open water around dry land on Samosir',()=>{
   assert.ok(channel(98.795,2.58)>=128);
 });
 
-for(const [island,count,minimum] of [['sumatra',10,45],['kalimantan',5,57]])test(island+' landmark bundles render both levels of detail with finite geometry',async()=>{
+for(const [island,count,minimum] of [['sumatra',10,45],['kalimantan',5,57],['sulawesi',6,68]])test(island+' landmark bundles render both levels of detail with finite geometry',async()=>{
   const {shared}=await import('../src/models/regions-shared.js');
   const {builder}=await import('../src/models/venues.js');
   const {kit}=await import('../src/models/destinations.js');

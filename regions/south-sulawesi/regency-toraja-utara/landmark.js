@@ -1,3 +1,4 @@
+import * as S from '../../sulawesi-architecture.js';
 import { wood, white, red, gold } from '../../province-kit.js';
 
 export const sites=[
@@ -17,5 +18,10 @@ export const sites=[
           if(k.detail)k.beam(wood,[0,y+.27,i],[s*4.2,y-2.73,i],.33);
         }
       }
-    }}
+    }},
+  S.site("keteKesu","Ke’te Kesu’",119.910263,-2.996644,0.07,75,51,17,118,k=>{
+    k.box(0xb6a17a,0,.08,0,74,.16,17);
+    for(let i=0;i<6;i++)S.tongkonan(k,(i-2.5)*11.4,-14,1,i%3?S.teak:0x884333);
+    for(let i=0;i<12;i++)S.tongkonan(k,(i-5.5)*5.8,12,.56,S.wood);
+  },43)
 ];
