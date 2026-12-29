@@ -59,18 +59,25 @@ test('every button carries a picture',()=>{
     for(const [,text] of read('src/'+file).matchAll(/\b(?:yes|no):'([^']+)'/g))assert.ok(wordIcon(text),file+' '+text);
 });
 
-test('the about popup has a picture and a view for every city',async()=>{
-  const {cityViews}=await import('../src/about.js');
+test('the about popup lists all provinces and only mapped provinces can open',async()=>{
+  const {provinces}=await import('../src/about.js');
   const html=read('index.html').split('<dialog id="about"')[1].split('</dialog>')[0];
-  const cities=[...html.matchAll(/data-city="(\w+)"/g)].map(m=>m[1]);
-  assert.deepEqual(cities,Object.keys(cityViews));
+  assert.equal(provinces.length,38);
+  assert.equal(new Set(provinces.map(([name])=>name)).size,38);
+  const active=provinces.flatMap(([,view],i)=>view?[String(i)]:[]);
+  assert.equal(active.length,9);
+  assert.deepEqual([...html.matchAll(/data-province="(\d+)"/g)].map(m=>m[1]),active);
+  assert.equal([...html.matchAll(/<small>Coming soon<\/small>/g)].length,29);
+  for(const [,view] of provinces)if(view)assert.ok(view.length===6&&view.every(Number.isFinite));
   for(const [,file] of html.matchAll(/(?:src|href)="((?!https:)[^"]+)"/g))assert.ok(existsSync(new URL(file,root)),file);
   for(const [tag] of html.matchAll(/<img[^>]+>/g))assert.match(tag,/loading="lazy"/);
   // The map itself has no credit line, so the popup must name every source.
   for(const source of ['openstreetmap.org/copyright','overturemaps.org','openfreemap.org','geoboundaries.org'])assert.ok(html.includes(source),source);
-  // The README lists the same counts.
-  const readme=read('README.md');
-  for(const n of ['7.903','1.159'])assert.ok(html.includes(n)&&readme.includes(n),n);
+  const {mapStats}=await import('./build-about.mjs');
+  const stats=mapStats(root);
+  assert.deepEqual([...html.matchAll(/data-count="(\d+)"/g)].map(m=>Number(m[1])),Object.values(stats));
+  assert.ok(stats.buildings>40_000_000&&stats.dining>70_000&&stats.fuel>4_000);
+  assert.doesNotMatch(html,/about:provinces|data-stat=/);
 });
 
 test('nothing stands between the visitor and the map',()=>{

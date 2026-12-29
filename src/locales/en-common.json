@@ -243,7 +243,6 @@
   "mode_hemat": "Power saver",
   "uji_kelancaran": "Test performance",
   "dari_mana_mau_mulai": "Where would you like to start?",
-  "1_7_juta_lebih": "Over 1.7 million",
   "bangunan_dari_data_peta": "mapped buildings",
   "restoran_kafe_dan_kedai": "restaurants, cafés and food stalls",
   "spbu_dan_spbg": "fuel stations",
@@ -1171,5 +1170,8 @@
   "flight_antre_landasan": "Holding short",
   "flight_lepas_landas": "Takeoff",
   "flight_mengudara": "Climbing",
-  "flight_pendekatan": "Approach"
+  "flight_pendekatan": "Approach",
+  "about_coverage": "Explore Java, Madura, Bali and Nusa Tenggara in an interactive 3D miniature. Buildings, roads, rivers and railways follow map data. Watch trains, buses, vehicles and pedestrians throughout the day.",
+  "about_explore": "Explore map",
+  "about_buildings": "mapped buildings and small houses"
 }
