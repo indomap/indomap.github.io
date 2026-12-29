@@ -1,3 +1,4 @@
+import { addAirfields } from './national-airfields.js';
 import { airfields } from './java-airfields.js';
 ﻿import { inUse, patchOf } from '../relief.js';
 import { groupJumps } from './menu-groups.js';
@@ -235,6 +236,7 @@ export function siteCatalog(network){
     const bearing=angle*180/Math.PI+(id==='abangRail'?0:25)+(side<0?180:0);
     jump(id,style==='lrt'?'Stasiun LRT '+name:site.name,'transit',x,-n,143,bearing,pitch,style==='lrt'?14:5);
   }
+  addAirfields(add,jumps);
   groupJumps(jumps,sites);
   return {sites,jumps};
 }

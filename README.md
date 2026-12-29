@@ -607,6 +607,8 @@ Model adalah interpretasi diorama. Detail fasad, atap, wahana, kebun, terminal d
 
 ### Pelabuhan, bandara dan kehidupan sehari-hari
 
+Cari nama bandara atau kode IATA di menu tempat. Lihat [cakupan landasan dan terminal per bandara](docs/bandara.csv) serta [sumber data dan cara memperbarui model](docs/bandara.md).
+
 Saat diorama siap, helikopter melintas sekali di atas Monas, mengikuti koridor Thamrin, lalu mendarat sekitar detik ke-83 di helipad yang ditambahkan pada atap gedung di sebelah barat Bundaran HI. Tekan **Ikuti** di atas helikopter untuk mengikutinya. Tekan **Lepas**, tekan Esc, atau geser peta untuk melepas kamera. Helikopter tetap terparkir setelah rotor berhenti.
 
 Cari **Helikopter** untuk mengulang perjalanan dari Monas atau **Helipad** untuk langsung mengikuti pendekatan akhir. Animasi ini mengikuti waktu tampilan, terpisah dari jam simulasi dan data penerbangan CGK. Helipad dan rute merupakan bagian dari diorama.
