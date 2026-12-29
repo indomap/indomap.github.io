@@ -20,6 +20,27 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=3.299078&mlon=117.620305#map=18/3.299078/117.620305"
       ]
+    },
+    "datuAdil": {
+      "id": "Stadion Datu Adil berada di Kota Tarakan, Kalimantan Utara. Tribun di kedua sisi panjang lapangan Tarakan. Dari udara terlihat lintasan yang melengkung di belakang kedua gawang. Di sisi panjang lapangan tampak dua bidang atap pendek. Cari pompa angguk di jalan yang terletak di sebelah timur stadion.",
+      "en": "Stadion Datu Adil is in Kota Tarakan, Kalimantan Utara. Two stands flank a running track on Tarakan Island. Look east from the grandstand to find the pumpjack monument beside the road.",
+      "sources": [
+        "https://www.openstreetmap.org/way/575828141"
+      ]
+    },
+    "pompaTarakan": {
+      "id": "Tugu Pompa Minyak berada di Kota Tarakan, Kalimantan Utara. Lengan pompa angguk di timur stadion Tarakan. Di atas alas pendek, dua pasang kaki baja bertemu pada poros. Lengan panjang bertumpu di situ. Salah satu ujungnya melengkung ke bawah, sementara di ujung lain ada batang penghubung ke roda penggerak.",
+      "en": "Tugu Pompa Minyak is in Kota Tarakan, Kalimantan Utara. A pumpjack stands east of the stadium on Tarakan Island. The long beam pivots on a steel frame between the curved head and the counterweight.",
+      "sources": [
+        "https://www.openstreetmap.org/node/14053283394"
+      ]
+    },
+    "toaPekKong": {
+      "id": "Kelenteng Toa Pek Kong Tarakan berada di Kota Tarakan, Kalimantan Utara. Atap merah mungil di tengah permukiman Pulau Tarakan. Di depan pintu terdapat lampion merah yang menggantung di antara tiang. Jika dilihat dari sudut rendah, ujung bubungan keemasan tampak sedikit melengkung. Dua bidang atap menaungi ruang utama dan terasnya.",
+      "en": "Kelenteng Toa Pek Kong Tarakan is in Kota Tarakan, Kalimantan Utara. A compact shrine on Tarakan Island has red pillars and golden roof ridges. Look up between the pillars for lanterns and two overlapping rooflines.",
+      "sources": [
+        "https://www.openstreetmap.org/way/522767625"
+      ]
     }
   }
 }

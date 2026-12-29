@@ -1,0 +1,19 @@
+{
+  "centralkalimantan": {
+    "istanaKuning": {
+      "id": "Istana Kuning berada di Kabupaten Kotawaringin Barat, Kalimantan Tengah. Istana kayu berwarna cokelat di Pangkalan Bun. Warna kayu alami tampak jelas dari sisi serambi. Di belakang tangga ada ruang utama dengan bubungan lebih tinggi. Susuri kedua sisinya untuk melihat sambungan antarbagian rumah panggung.",
+      "en": "Istana Kuning is in Kabupaten Kotawaringin Barat, Kalimantan Tengah. A brown timber palace in Pangkalan Bun has several connected raised halls. From the side, look for the seams between the different halls and their verandas.",
+      "sources": [
+        "https://www.openstreetmap.org/way/444064963",
+        "https://mmc.kotawaringinbaratkab.go.id/berita/istana-kuning"
+      ]
+    },
+    "mangkubumi": {
+      "id": "Istana Mangkubumi berada di Kabupaten Kotawaringin Barat, Kalimantan Tengah. Pintu berbingkai emas di rumah panggung kecil Pangkalan Bun. Bandingkan ukuran kediaman ini dengan istana yang lebih besar di sebelah barat laut. Tangga mengarah ke serambi depan dengan aksen merah dan hijau pada bingkai pintu di tengahnya.",
+      "en": "Istana Mangkubumi is in Kabupaten Kotawaringin Barat, Kalimantan Tengah. Look for a gold-framed entrance on a small timber residence in Pangkalan Bun. Compare its compact footprint with the palace to the northwest.",
+      "sources": [
+        "https://www.openstreetmap.org/way/520949431"
+      ]
+    }
+  }
+}

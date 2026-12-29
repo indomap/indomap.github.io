@@ -20,6 +20,45 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-0.047627&mlon=109.341325#map=18/-0.047627/109.341325"
       ]
+    },
+    "kadriah": {
+      "id": "Keraton Kadriah berada di Kota Pontianak, Kalimantan Barat. Gerbang kuning mengantar ke istana kayu di timur Sungai Kapuas. Dari gerbang, ikuti deretan tiang sampai ke serambi. Kedua sayap di sampingnya lebih rendah daripada bagian tengah. Warna kuning menghubungkan pintu halaman dengan dinding istana dan pagar serambi.",
+      "en": "Keraton Kadriah is in Kota Pontianak, Kalimantan Barat. Look for a yellow gate and a timber palace east of the Kapuas. Trace the line from the gate to the porch, then compare the two lower wings.",
+      "sources": [
+        "https://www.openstreetmap.org/way/573207642",
+        "https://repositori.kemendikdasmen.go.id/29649/2/PENDATAAN%20PENINGGALAN%20SEJARAH%20KERATON%20KADRIAH%20PONTIANAK.pdf#page=28"
+      ]
+    },
+    "jamiPontianak": {
+      "id": "Masjid Jami Sultan Syarif Abdurrahman berada di Kota Pontianak, Kalimantan Barat. Empat susun atap mengecil di tepian Kapuas. Tingkat paling bawah melebar melindungi serambi. Di atasnya ada tiga bidang atap yang dipisahkan celah pendek. Geser kamera ke darat untuk mencari keraton di ujung kawasan permukiman ini.",
+      "en": "Masjid Jami Sultan Syarif Abdurrahman is in Kota Pontianak, Kalimantan Barat. Four narrowing roofs rise above the Kapuas riverbank. From the river, follow the tiers up to the narrow finial.",
+      "sources": [
+        "https://www.openstreetmap.org/way/573209286",
+        "https://repositori.kemendikdasmen.go.id/29649/2/PENDATAAN%20PENINGGALAN%20SEJARAH%20KERATON%20KADRIAH%20PONTIANAK.pdf#page=28"
+      ]
+    },
+    "radakng": {
+      "id": "Rumah Radakng berada di Kota Pontianak, Kalimantan Barat. Enam tiang berhias enggang berjajar di depan rumah panjang. Amati jarak antartiang di sepanjang beranda, lalu hitung burung yang bertengger di depannya. Garis panjang bubungan mengikuti deretan penyangga kayu di bawah lantai dan pola berulang pada pagar.",
+      "en": "Rumah Radakng is in Kota Pontianak, Kalimantan Barat. Six hornbill posts stand in front of a long red roof. Count the posts, then look for the repeating patterns on the railing behind them.",
+      "sources": [
+        "https://www.openstreetmap.org/way/368736268",
+        "https://e-journal.iainptk.ac.id/index.php/al-adad/article/download/6806/1723#page=12"
+      ]
+    },
+    "yosefPontianak": {
+      "id": "Katedral Santo Yosef Pontianak berada di Kota Pontianak, Kalimantan Barat. Kubah gelap dan menara jam mengapit fasad biru muda. Dari samping tampak lorong panjang yang bertemu sayap melintang di bawah kubah besar. Dekati menara depan untuk menemukan jam mungil dan salib di atas garis atap.",
+      "en": "Katedral Santo Yosef Pontianak is in Kota Pontianak, Kalimantan Barat. Look for a dark dome and twin clock towers above a pale blue facade. Zoom in on the clock faces and the cross above the central dome.",
+      "sources": [
+        "https://www.openstreetmap.org/way/821358457",
+        "https://jurnal2.isi-dps.ac.id/index.php/bhumidevi/article/download/3562/1239#page=2"
+      ]
+    },
+    "museumKalbar": {
+      "id": "Museum Provinsi Kalimantan Barat berada di Kota Pontianak, Kalimantan Barat. Galeri memanjang di sisi tenggara rumah betang Pontianak. Dari atas terlihat dua ujung bangunan yang sama panjang. Bagian tengah maju ke halaman sebagai penanda pintu masuk. Perhatikan hubungan antara bubungan utama dan atap kecil di kedua ujung.",
+      "en": "Museum Provinsi Kalimantan Barat is in Kota Pontianak, Kalimantan Barat. A long gallery southeast of the Pontianak longhouse has a raised central entrance. The long flanking roofs meet a shorter ridge over the entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/way/187017313"
+      ]
     }
   }
 }

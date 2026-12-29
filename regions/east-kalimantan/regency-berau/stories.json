@@ -1,0 +1,19 @@
+{
+  "eastkalimantan": {
+    "batiwakkal": {
+      "id": "Museum Batiwakkal berada di Kabupaten Berau, Kalimantan Timur. Istana Gunung Tabur di seberang pusat Tanjung Redeb. Serambi depan menghubungkan ruang utama dengan dua bagian yang lebih rendah. Gunakan pandangan dari atas untuk melihat bentuk bangunan. Ikuti sungai ke arah timur untuk menemukan kawasan istana lain di Sambaliung.",
+      "en": "Museum Batiwakkal is in Kabupaten Berau, Kalimantan Timur. A palace in Gunung Tabur faces the river across from Tanjung Redeb. Follow the river east towards the other royal residence at Sambaliung.",
+      "sources": [
+        "https://www.openstreetmap.org/way/632544260",
+        "https://repositori.kemendikdasmen.go.id/26873/1/Katalog%20museum%20NAsional%20Jilid%202.pdf#page=335"
+      ]
+    },
+    "sambaliung": {
+      "id": "Keraton Sambaliung berada di Kabupaten Berau, Kalimantan Timur. Istana bertingkat berlis hijau di tepi Sungai Kelay. Dua lantai istana terlihat dari susunan jendelanya. Garis hijau memisahkan masing-masing lantai dari teritis di atasnya. Di bagian depan ada serambi yang menjorok ke arah halaman dan tangga di tengah.",
+      "en": "Keraton Sambaliung is in Kabupaten Berau, Kalimantan Timur. Green trim outlines two levels of a yellow palace in Sambaliung. Two levels of windows overlook a porch that projects towards the courtyard.",
+      "sources": [
+        "https://www.openstreetmap.org/node/5972402614"
+      ]
+    }
+  }
+}

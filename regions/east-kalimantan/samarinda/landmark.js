@@ -1,3 +1,4 @@
+import * as K from '../../borneo-kit.js';
 import { arcade,cupola,minaret,gold,white,green } from '../../kalimantan.js';
 
 function islamicCenter(k){
@@ -20,5 +21,20 @@ function islamicCenter(k){
 }
 export const sites=[
   {id:'islamicCenterSamarinda',name:'Islamic Center Samarinda',alias:['Masjid Baitul Muttaqien'],lon:117.119784,lat:-.502458,angle:-.34,h:100,zoom:305,draw:islamicCenter,
-    outline:[[-77,-101,-58,-101,-58,-74,77,-74,77,74,-77,74]]}
+    outline:[[-77,-101,-58,-101,-58,-74,77,-74,77,74,-77,74]]},
+  K.site("segiri","Stadion Segiri",117.149275,-0.493046,-1.55,207,151,26,319,k=>{
+    K.stadium(k,205,149,26,0xe87229,.82,true);
+  },49),
+  K.site("darussalamSmd","Masjid Raya Darussalam Samarinda",117.147507,-0.503284,-0.34,82,46,42,126,k=>{
+    K.arcade(k,73,39,13,K.green);
+    K.cupola(k,0,0,14,29,15,K.green);
+    for(const s of K.sides){
+      K.cupola(k,s*23,0,14,16,8,K.green);
+      K.minaret(k,s*37,19,42,K.green,5);
+    }
+  },30),
+  K.site("pemungTawai","Lamin Pemung Tawai",117.229928,-0.37746,1.54,42,27,17,65,k=>{
+    K.lamin(k,39,18,K.iron,0);
+    for(const s of K.sides)K.hornbill(k,s*19,15,0,s);
+  },30)
 ];

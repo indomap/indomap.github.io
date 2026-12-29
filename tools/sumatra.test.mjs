@@ -95,13 +95,13 @@ test('Lake Toba has open water around dry land on Samosir',()=>{
   assert.ok(channel(98.795,2.58)>=128);
 });
 
-test('Sumatra landmark bundles render both levels of detail with finite geometry',async()=>{
+for(const [island,count,minimum] of [['sumatra',10,45],['kalimantan',5,57]])test(island+' landmark bundles render both levels of detail with finite geometry',async()=>{
   const {shared}=await import('../src/models/regions-shared.js');
   const {builder}=await import('../src/models/venues.js');
   const {kit}=await import('../src/models/destinations.js');
   const ids=new Set();
-  assert.equal(collections.sumatra.cities.length,10);
-  for(const province of collections.sumatra.cities){
+  assert.equal(collections[island].cities.length,count);
+  for(const province of collections[island].cities){
     const {default:start}=await import('../assets/model/'+province+'.js');
     for(const row of start(key=>shared[key]).rows){
       assert.ok(!ids.has(row.id),row.id);
@@ -117,5 +117,5 @@ test('Sumatra landmark bundles render both levels of detail with finite geometry
       }
     }
   }
-  assert.ok(ids.size>=45);
+  assert.ok(ids.size>=minimum);
 });

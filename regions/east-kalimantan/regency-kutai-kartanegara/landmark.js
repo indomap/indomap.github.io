@@ -1,3 +1,4 @@
+import * as K from '../../borneo-kit.js';
 import { white,slate,gold,poles } from '../../kalimantan.js';
 
 function mulawarman(k){
@@ -19,5 +20,10 @@ function mulawarman(k){
 }
 export const sites=[
   {id:'museumMulawarman',name:'Museum Mulawarman',alias:['Kutai Kartanegara','Tenggarong'],lon:116.990094,lat:-.413269,h:18,zoom:145,draw:mulawarman,
-    outline:[[-46,-24,46,-24,46,22,-46,22]]}
+    outline:[[-46,-24,46,-24,46,22,-46,22]]},
+  K.site("tuahHimba","Museum Kayu Tuah Himba",116.970887,-0.40565,-0.64,20,20,13,33,k=>{
+    K.stilt(k,0,0,19,16,5,K.wood,K.iron);
+    K.tier(k,0,6,7,10,12,6,K.iron,K.gold);
+    K.stairs(k,0,10,4,2,7);
+  },30)
 ];
