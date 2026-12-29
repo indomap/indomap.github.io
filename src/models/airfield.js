@@ -9,12 +9,14 @@ const flare=new THREE.CylinderGeometry(.5,.24,1,16);
 const vault=new THREE.CylinderGeometry(.5,.5,1,18,1,false,Math.PI/2,Math.PI).rotateX(Math.PI/2);
 
 const markings={
+  1:['010','110','010','010','111'],3:['111','001','111','001','111'],
+  8:['111','101','111','101','111'],9:['111','101','111','001','111'],C:['111','100','100','100','111'],
   0:['111','101','101','101','111'],2:['111','001','111','100','111'],
   4:['101','101','111','001','001'],5:['111','100','111','001','111'],
   6:['111','100','111','101','111'],7:['111','001','010','010','010'],
   L:['100','100','100','100','111'],R:['110','101','110','101','101']
 };
-function threshold(box,label,half,dir){
+export function threshold(box,label,half,dir){
   for(const [i,char] of [...label].entries()){
     for(const [r,line] of markings[char].entries()){
       for(let c=0;c<3;c++)if(line[c]==='1'){
