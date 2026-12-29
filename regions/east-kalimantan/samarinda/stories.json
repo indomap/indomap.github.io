@@ -6,6 +6,28 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-0.502458&mlon=117.119784#map=18/-0.502458/117.119784"
       ]
+    },
+    "segiri": {
+      "id": "Stadion Segiri berada di Kota Samarinda, Kalimantan Timur. Tribun jingga mengelilingi lapangan di tengah Samarinda. Dua bentang atap menaungi bagian panjang tribun. Dari arah belakang gawang tampak deretan kursi yang melengkung dan garis putih di tengahnya. Putar kamera ke selatan untuk menemukan alur Mahakam.",
+      "en": "Stadion Segiri is in Kota Samarinda, Kalimantan Timur. Orange seating wraps around a pitch in central Samarinda. The open ends give a clear view of the curved rows behind the goals.",
+      "sources": [
+        "https://www.openstreetmap.org/way/612263835"
+      ]
+    },
+    "darussalamSmd": {
+      "id": "Masjid Raya Darussalam Samarinda berada di Kota Samarinda, Kalimantan Timur. Deretan kubah hijau di dekat pasar tepi Mahakam. Kubah terbesar berada di tengah aula. Dua kubah yang lebih rendah meneruskan garis atap ke kiri dan kanan. Dari sungai tampak sepasang menara ramping di sudut depan bangunan.",
+      "en": "Masjid Raya Darussalam Samarinda is in Kota Samarinda, Kalimantan Timur. A group of green domes rises by the markets on the Mahakam riverfront. The central dome is flanked by two smaller ones and a pair of slender towers.",
+      "sources": [
+        "https://www.openstreetmap.org/way/169280825"
+      ]
+    },
+    "pemungTawai": {
+      "id": "Lamin Pemung Tawai berada di Kota Samarinda, Kalimantan Timur. Pagar bermotif warna-warni di Desa Budaya Pampang. Dari depan terlihat bidang hitam dengan garis keemasan yang berulang di sepanjang pagar. Tiang di bawah lantai mengikuti jarak yang teratur. Di atasnya, kedua ujung bubungan memanjang melewati tepi atap.",
+      "en": "Lamin Pemung Tawai is in Kota Samarinda, Kalimantan Timur. A patterned railing marks the longhouse in Pampang village near Samarinda. Follow the gold lines on the balcony to the hornbills at each end of the roof.",
+      "sources": [
+        "https://www.openstreetmap.org/way/361649835",
+        "https://badanbahasa.kemendikdasmen.go.id/resource/doc/files/Jelajah_Arsitektur_Lamin_Dayak_Kenyah-Agustin-Final_0.pdf#page=23"
+      ]
     }
   }
 }

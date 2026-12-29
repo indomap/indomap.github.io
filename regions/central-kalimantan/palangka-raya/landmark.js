@@ -1,3 +1,4 @@
+import * as K from '../../borneo-kit.js';
 import { longhouse,arcade,cupola,minaret,green, circle,cone,globe,white,gold,red,slate,poles } from '../../kalimantan.js';
 
 function bundaran(k){
@@ -47,5 +48,24 @@ export const sites=[
       minaret(k,36*s,32,45,green,6.4);
       for(const t of [-1,1])cupola(k,23*s,23*t,15,12,6,gold);
     }
-  },outline:[[-40,-39,40,-39,40,39,-40,39]]}
+  },outline:[[-40,-39,40,-39,40,39,-40,39]]},
+  K.site("isenMulang","Istana Isen Mulang",113.918617,-2.206182,-1.04,44,36,17,68,k=>{
+    K.hall(k,0,0,39,21,0,6,K.white,null,11);
+    for(const s of K.sides)K.hall(k,14*s,0,13,29,0,6,K.white,K.iron,4);
+    K.tier(k,0,0,7,20,32,10,K.iron,K.gold);
+    for(const s of K.sides)k.box(K.white,s*6,3.5,14,1,7,1);
+  },30),
+  K.site("balanga","Museum Balanga",113.901239,-2.195792,1.91,71,48,17,109,k=>{
+    K.lamin(k,64,23,K.iron,0);
+    K.tier(k,0,13,9,18,13,8,K.iron,K.gold);
+    K.stairs(k,0,17,9,3,9);
+  },30),
+  K.site("nurulIslam","Masjid Raya Nurul Islam",113.935722,-2.209991,1.07,52,49,33,84,k=>{
+    K.arcade(k,43,40,10,K.green);
+    K.cupola(k,0,-3,11,22,11,K.green);
+    for(const s of K.sides)K.minaret(k,s*22,20,33,K.green,5);
+  },30),
+  K.site("betangEkaTingang","Betang Eka Tingang Nganderang",113.919505,-2.207169,-1.04,38,20,16,59,k=>{
+    K.lamin(k,35,16,K.iron,0);
+  },30)
 ];

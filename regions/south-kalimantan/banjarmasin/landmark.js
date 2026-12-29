@@ -1,3 +1,4 @@
+import * as K from '../../borneo-kit.js';
 import { arcade,cupola,minaret,roof,white,wood,slate,gold } from '../../kalimantan.js';
 
 function sabilal(k){
@@ -48,5 +49,32 @@ export const sites=[
     k.box(gold,0,6.7,11.3,18,.35,.3);
     k.text('WASAKA',0,6,11.6,6);
     for(let j=0;j<5;j++)k.box(wood,0,.15*(j+1),14-j*.5,4,.3*(j+1),.6);
-  },outline:[[-11,-13,11,-13,11,14,-11,14]]}
+  },outline:[[-11,-13,11,-13,11,14,-11,14]]},
+  K.site("suriansyah","Masjid Sultan Suriansyah",114.57619,-3.294356,-0.26,39,34,27,66,k=>{
+    K.tajug(k,34,32,4,K.green,K.iron);
+    K.stilt(k,-17,0,7,8,4,K.green,K.iron,1);
+    K.cupola(k,0,0,22,3,1,K.gold);
+  },30),
+  K.site("bekantan","Patung Bekantan",114.594493,-3.321808,-1.4,10,9,9,23,k=>{
+    const fur=0xa6572d,skin=0xdf946a;
+    K.circle(k,K.slate,.5,8,1);
+    k.shape(K.globe,fur,0,3.5,0,4.2,5.7,3.9);
+    k.shape(K.globe,0xe7c6a1,0,3.3,.85,3.7,4.8,3);
+    k.shape(K.globe,fur,0,6.5,.4,3.1,3.3,3);
+    k.shape(K.globe,skin,0,6.5,1.5,2.3,2.4,1.6);
+    k.shape(K.globe,skin,0,6.15,2.35,1,1.6,1.1);
+    for(const s of K.sides){
+      k.shape(K.globe,K.ink,s*.49,6.93,2.2,.28,.27,.23);
+      k.shape(K.globe,fur,s*1.8,2,1,1.5,2.1,3.4);
+      K.circle(k,K.iron,1.2,1,.4,s*1.4,2.7);
+      k.beam(fur,[s*1.25,5,.4],[s*2.5,3.9,1],.55);
+      const end=[s*1.8,s>0?6.7:2.6,2.1];
+      k.beam(0xdbc1ad,[s*2.5,3.9,1],end,.42);
+      k.shape(K.globe,K.iron,...end,.77,1,.7);
+    }
+    k.beam(fur,[0,1.6,0],[-3,1,-2],.3);
+  },17),
+  K.site("poAnKiong","Kelenteng Po An Kiong",114.592841,-3.325826,1.2,23,19,14,35,k=>{
+    K.shrine(k,20,16);
+  },30)
 ];

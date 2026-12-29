@@ -1,3 +1,4 @@
+import * as K from '../../borneo-kit.js';
 import { globe,cone,wood,red,green,gold,white } from '../../kalimantan.js';
 
 // Jukung sit in staggered groups, leaving a lane through the market.
@@ -33,5 +34,14 @@ function market(k){
 }
 export const sites=[
   {id:'jukungLokBaintan',name:'Pasar Terapung Lok Baintan',alias:['Pasar Apung','Sungai Martapura'],kind:'market',lon:114.692023,lat:-3.296334,angle:-.58,h:3,zoom:62,pitch:34,draw:market,
-    outline:[[-26,-10,26,-10,26,10,-26,10]]}
+    outline:[[-26,-10,26,-10,26,10,-26,10]]},
+  K.site("karomah","Masjid Agung Al-Karomah",114.84855,-3.404951,-0.33,102,88,55,157,k=>{
+    K.arcade(k,82,65,15,0xeacb91);
+    K.onion(k,0,0,16,30,0x388591);
+    for(const s of K.sides){
+      K.onion(k,s*26,0,16,19,K.green);
+      for(const t of K.sides)K.onion(k,s*32,t*25,16,11,0x406994);
+    }
+    K.minaret(k,46,35,55,K.gold,7);
+  },30)
 ];

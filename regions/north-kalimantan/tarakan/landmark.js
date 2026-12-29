@@ -1,3 +1,4 @@
+import * as K from '../../borneo-kit.js';
 import { slate,red, roof,white,wood,gold,green,circle } from '../../kalimantan.js';
 
 function baloy(k){
@@ -52,5 +53,20 @@ export const sites=[
     for(const s of [-1,1])k.box(white,s*5,4,11,1,8,1);
     k.text('TARAKAN',0,7,10.2,8);
     for(let j=0;j<4;j++)k.box(white,0,.16*(j+1),14-j,9,.32*(j+1),1);
-  },outline:[[-17,-13,17,-13,17,9,7,9,7,14,-7,14,-7,9,-17,9]]}
+  },outline:[[-17,-13,17,-13,17,9,7,9,7,14,-7,14,-7,9,-17,9]]},
+  K.site("datuAdil","Stadion Datu Adil",117.608587,3.309337,-1.27,199,129,17,306,k=>{
+    K.stadium(k,197,128,17,K.blue,.57,true);
+  },51),
+  K.site("pompaTarakan","Tugu Pompa Minyak",117.60967,3.308674,0.35,15,7,10,25,k=>{
+    k.box(K.slate,0,.35,0,13,.7,5);
+    for(const s of K.sides)for(const t of K.sides)k.beam(K.ink,[s*2,.6,t*1.5],[0,7,t*.55],.18);
+    k.beam(K.red,[-5,6,0],[5,8,0],.45);
+    k.beam(K.red,[5,8,0],[5.7,5,0],.68);
+    k.beam(K.ink,[5.7,5,0],[5.7,.5,0],.09);
+    k.shape(K.globe,K.ink,-4,2,0,3,3,1.4);
+    k.beam(K.slate,[-5,6,0],[-4,2,0],.2);
+  },18),
+  K.site("toaPekKong","Kelenteng Toa Pek Kong Tarakan",117.602137,3.305624,0.66,20,11,14,36,k=>{
+    K.shrine(k,19,11);
+  },30)
 ];

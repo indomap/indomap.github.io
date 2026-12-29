@@ -29,6 +29,36 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-2.230718&mlon=113.89022#map=18/-2.230718/113.89022"
       ]
+    },
+    "isenMulang": {
+      "id": "Istana Isen Mulang berada di Kota Palangka Raya, Kalimantan Tengah. Tiga gugus atap di dekat Bundaran Besar. Bangunan putih ini terletak di sisi utara bundaran. Coba lihat dari halaman depan, lalu dari atas. Dua atap samping tampak lebih rendah daripada atap yang menaungi bagian tengah.",
+      "en": "Istana Isen Mulang is in Kota Palangka Raya, Kalimantan Tengah. Three roof sections crown a white residence near the main roundabout in Palangka Raya. The two low side roofs frame a taller central pavilion.",
+      "sources": [
+        "https://www.openstreetmap.org/way/568426341",
+        "https://finance.detik.com/foto-bisnis/d-3564254/mengintip-istana-isen-mulang-rancangan-sukarno"
+      ]
+    },
+    "balanga": {
+      "id": "Museum Balanga berada di Kota Palangka Raya, Kalimantan Tengah. Galeri budaya Dayak dengan bubungan panjang di Palangka Raya. Deretan tiang membentuk selasar panjang di depan ruang pamer. Cari bidang bermotif di bagian tengah dan dua ujung bubungan yang mencuat. Di sekitarnya ada sejumlah bangunan terpisah dalam satu halaman.",
+      "en": "Museum Balanga is in Kota Palangka Raya, Kalimantan Tengah. An elongated roof and patterned entrance mark a Dayak museum in Palangka Raya. Look at the gap between the raised floor and the ground beneath it.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1522300180",
+        "https://repositori.kemendikdasmen.go.id/14122/1/Direktori%20museum%20museum%20di%20indonesia.pdf#page=74"
+      ]
+    },
+    "nurulIslam": {
+      "id": "Masjid Raya Nurul Islam berada di Kota Palangka Raya, Kalimantan Tengah. Kubah hijau di antara sepasang menara putih Palangka Raya. Perhatikan deret kolom di serambi depan. Dua menara di ujungnya menandai sudut bangunan. Dari arah samping terlihat kubah utama bertumpu pada cincin pendek sedikit di belakang pintu masuk.",
+      "en": "Masjid Raya Nurul Islam is in Kota Palangka Raya, Kalimantan Tengah. A green dome is framed by two white towers east of the Palangka Raya roundabout. The drum of the dome sits just behind the front colonnade.",
+      "sources": [
+        "https://www.openstreetmap.org/way/577013500"
+      ]
+    },
+    "betangEkaTingang": {
+      "id": "Betang Eka Tingang Nganderang berada di Kota Palangka Raya, Kalimantan Tengah. Rumah panjang dekat kompleks istana di pusat Palangka Raya. Coba lihat dari ketinggian mata untuk menemukan bagian terbuka di bawah lantai. Tangga berada di tengah deretan tiang. Dari seberang halaman tampak garis bubungan yang sedikit mencuat pada kedua ujung.",
+      "en": "Betang Eka Tingang Nganderang is in Kota Palangka Raya, Kalimantan Tengah. Find a short longhouse with a patterned railing near the governor’s residence. At eye level, the two tips of the ridge project beyond the walls.",
+      "sources": [
+        "https://www.openstreetmap.org/way/568426352"
+      ]
     }
   }
 }

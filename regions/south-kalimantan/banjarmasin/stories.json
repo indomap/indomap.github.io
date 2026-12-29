@@ -20,6 +20,27 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-3.303851&mlon=114.609086#map=18/-3.303851/114.609086"
       ]
+    },
+    "suriansyah": {
+      "id": "Masjid Sultan Suriansyah berada di Kota Banjarmasin, Kalimantan Selatan. Atap tumpang dan serambi kayu di Kuin Utara. Amati peralihan dari atap lebar di atas serambi ke puncak yang ramping. Di salah satu sisi ada bagian kecil yang menonjol dengan atapnya sendiri. Alur sungai berbelok di dekat halaman masjid.",
+      "en": "Masjid Sultan Suriansyah is in Kota Banjarmasin, Kalimantan Selatan. Look for stacked timber roofs and a riverside veranda in Kuin Utara. Look for a small extension with its own roof on one side of the hall.",
+      "sources": [
+        "https://www.openstreetmap.org/way/219183238"
+      ]
+    },
+    "bekantan": {
+      "id": "Patung Bekantan berada di Kota Banjarmasin, Kalimantan Selatan. Hidung panjang dan tangan terangkat di siring Martapura. Ikuti tepian sungai sampai terlihat sosok duduk di atas alas batu. Perutnya bulat, bulu di sekitar wajah lebih terang dan hidungnya menonjol. Dari samping tampak ekor menjulur di belakang badannya.",
+      "en": "Patung Bekantan is in Kota Banjarmasin, Kalimantan Selatan. A long-nosed monkey raises a hand on the Martapura riverfront. In profile you can see the curved nose, pale belly and long tail.",
+      "sources": [
+        "https://www.openstreetmap.org/node/6612716223"
+      ]
+    },
+    "poAnKiong": {
+      "id": "Kelenteng Po An Kiong berada di Kota Banjarmasin, Kalimantan Selatan. Pilar merah dan bubungan berujung naik di Banjarmasin. Di sisi depan, tiang merah membingkai jalan ke pintu utama. Ikuti garis emas yang membentang di sepanjang atap. Kedua ujungnya menanjak di atas teritis yang menaungi tempat masuk.",
+      "en": "Kelenteng Po An Kiong is in Kota Banjarmasin, Kalimantan Selatan. Red columns and upturned roof tips mark a small temple near the Martapura. Two red lanterns hang just inside the outer columns.",
+      "sources": [
+        "https://www.openstreetmap.org/way/578962855"
+      ]
     }
   }
 }
