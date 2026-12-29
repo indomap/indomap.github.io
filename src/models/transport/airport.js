@@ -24,8 +24,8 @@ export const airports=[
     ['IW','AT72','Surabaya'],['IU','A320','Jakarta'],['IW','AT72','Lombok']]}
 ].map((a,i)=>({...a,...fields[a.id],index:i}));
 
-const APPROACH=9000, CLIMB=9500, FAST=68, TAXI=9, WHEELS=.78, slope=Math.tan(Math.PI/60);
-const base={AT72:11,A320:12.6,B737:15.6,A330:22};
+const APPROACH=9000, CLIMB=9500, TAXI=9, WHEELS=.78, slope=Math.tan(Math.PI/60);
+const base={STOL:6,AT72:11,A320:12.6,B737:15.6,A330:22};
 
 export function movements(a) {
   const rows=[];
@@ -47,7 +47,11 @@ export class Line {
   // Straight on beyond both ends.
   at(s){
     const {p,d}=this;
-    let i=1;while(i<d.length-1&&d[i]<s)i++;
+    let i=1,hi=d.length-1;
+    while(i<hi){
+      const mid=(i+hi)>>1;
+      if(d[mid]<s)i=mid+1;else hi=mid;
+    }
     const f=(s-d[i-1])/(d[i]-d[i-1]);
     return [p[i-1][0]+(p[i][0]-p[i-1][0])*f,p[i-1][1]+(p[i][1]-p[i-1][1])*f];
   }
@@ -68,30 +72,35 @@ export function along(list,t) {
 }
 
 // Both ways of one stand, counted from the touchdown and from the push back.
-const courses=new Map();
+const courses=new Map(),shortCourses=new Map();
 export const wheelbase=type=>base[type]??14;
-export function course(a,stand) {
-  if(courses.has(stand))return courses.get(stand);
+export function course(a,stand,type) {
+  const short=type==='STOL',cache=short?shortCourses:courses;
+  if(cache.has(stand))return cache.get(stand);
+  const fast=short?32:68;
   const c=Math.cos(a.angle),n=-Math.sin(a.angle),end=side=>[a.x+side*c*a.length/2,a.z+side*n*a.length/2];
-  const from=end(a.land),dir=[-a.land*c,-a.land*n],go=(p,f)=>[p[0]+dir[0]*f,p[1]+dir[1]*f],down=go(from,320);
+  const from=end(a.land),dir=[-a.land*c,-a.land*n],go=(p,f)=>[p[0]+dir[0]*f,p[1]+dir[1]*f],down=go(from,Math.min(320,a.length*.16));
   const way=pairs(stand.in),arrive=new Line([go(down,-APPROACH),down,...way]);
   const roll=Math.hypot(way[0][0]-down[0],way[0][1]-down[1]),taxi=arrive.length-APPROACH-roll;
   const push=new Line(pairs(stand.push)),lane=pairs(stand.out),last=lane.at(-1),out=[-a.leave*c,-a.leave*n];
   const depart=new Line([...lane,[last[0]+out[0]*14000,last[1]+out[1]*14000]]),line=new Line(lane).length;
-  const course={arrive,push,depart,line,down,last,
-    landing:legs([[APPROACH,FAST,FAST,'Pendekatan'],[roll,FAST,TAXI,'Mendarat'],[taxi-60,TAXI,TAXI,'Menuju apron'],[60,TAXI,1.2,'Masuk parkir']],-APPROACH/FAST),
-    leaving:legs([[0,0,0,'Pushback',Math.round(push.length/1.6)],[0,0,0,'Bersiap jalan',40],[60,1.2,TAXI,'Menuju landasan'],[line-110,TAXI,TAXI,'Menuju landasan'],
-      [50,TAXI,1.5,'Menuju landasan'],[0,0,0,'Antre landasan',12],[1500,0,FAST+8,'Lepas landas'],[CLIMB,FAST+8,FAST+8,'Mengudara']])};
+  const [ex,ez]=end(-a.leave);
+  const takeoff=Math.min(short?320:1500,Math.hypot(ex-last[0],ez-last[1])*.82);
+  const parking=Math.min(60,taxi*.5),turn=Math.min(50,line*.4),taxiOut=Math.min(60,line*.45);
+  const course={takeoff,arrive,push,depart,line,down,last,
+    landing:legs([[APPROACH,fast,fast,'Pendekatan'],[roll,fast,TAXI,'Mendarat'],[taxi-parking,TAXI,TAXI,'Menuju apron'],[parking,TAXI,1.2,'Masuk parkir']],-APPROACH/fast),
+    leaving:legs([[0,0,0,'Pushback',Math.round(push.length/1.6)],[0,0,0,'Bersiap jalan',40],[taxiOut,1.2,TAXI,'Menuju landasan'],[line-taxiOut-turn,TAXI,TAXI,'Menuju landasan'],
+      [turn,TAXI,1.5,'Menuju landasan'],[0,0,0,'Antre landasan',12],[takeoff,0,fast+8,'Lepas landas'],[CLIMB,fast+8,fast+8,'Mengudara']])};
   course.arrived=course.landing.at(-1).t+course.landing.at(-1).time;
   course.gone=course.leaving.at(-1).t+course.leaving.at(-1).time;
-  courses.set(stand,course);
+  cache.set(stand,course);
   return course;
 }
 
 // Where an aircraft is at a minute of the day, or null while it is elsewhere.
 // `ground` gives the height above sea level, y counts from the ground below.
 export function aircraftPose(row,minutes,ground=heightAt) {
-  const {airport:a,stand,type}=row,c=course(a,stand),wheel=wheelbase(type);
+  const {airport:a,stand,type}=row,c=course(a,stand,type),wheel=wheelbase(type);
   const t=(minutes-row.land)*60,off=(minutes-row.leave)*60;
   if(t<c.landing[0].t||off>c.gone)return null;
   let nose,tail,height=0,pitch=0,state;
@@ -118,11 +127,12 @@ export function aircraftPose(row,minutes,ground=heightAt) {
   }
   const x=(nose[0]+tail[0])/2,z=(nose[1]+tail[1])/2,strip=off<0?c.down:c.last;
   // In the air the height counts from the runway, whatever lies below.
-  const y=WHEELS+(height>0?Math.max(0,height+ground(...strip)-ground(x,z)):0);
+  // Keep visual clearance on steep slopes during the runway transitions.
+  const y=WHEELS+(height>0?Math.max(Math.min(180,height*.4),height+ground(...strip)-ground(x,z)):0);
   return {x,y,z,yaw:Math.atan2(tail[0]-nose[0],tail[1]-nose[1]),pitch,height,speed:state.speed*3.6,phase:state.phase};
 }
 // The first and the last minute with something to see.
-export const spanOf=row=>{const c=course(row.airport,row.stand);return [row.land+c.landing[0].t/60,row.leave+c.gone/60];};
+export const spanOf=row=>{const c=course(row.airport,row.stand,row.type);return [row.land+c.landing[0].t/60,row.leave+c.gone/60];};
 // Landings and take-offs in the order of the day.
 export const board=a=>movements(a).flatMap(row=>[{row,arrival:true,time:row.land},{row,arrival:false,time:row.leave}]).sort((p,q)=>p.time-q.time);
 
@@ -132,6 +142,11 @@ const blade=new THREE.BoxGeometry(.23,1.9,.07).translate(0,1,0);
 const paint=new THREE.MeshStandardMaterial({color:0x24343e});
 const templates=new Map();
 export function shell(type,code) {
+  if(type==='STOL'){
+    const plane=shell('AT72',code);
+    plane.scale.setScalar(.57);
+    return plane;
+  }
   const key=type+code;
   if(!templates.has(key)){
     const meshes=[],rotors=[],gear=builder(0,0);
@@ -174,8 +189,10 @@ export function regionalLabel(row,p,departing){
     time:[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':')};
 }
 
-// Java city pairs are handled end to end by flights.js.
-export const localMovement=row=>!['Jakarta','Surabaya','Banyuwangi'].includes(row.other);
+// Suppress local arrivals where the board already has an end-to-end flight.
+const juandaRoutes=new Set(['Balikpapan','Banjarmasin','Makassar','Denpasar','Lombok']);
+export const localMovement=row=>row.airport.id!=='kertajati'&&!['Jakarta','Surabaya','Banyuwangi'].includes(row.other)&&
+  !(row.airport.id==='juanda'&&juandaRoutes.has(row.other));
 
 export function mountAirports(viewport,world,markers=[],follow) {
   const parts=airports.map(a=>{

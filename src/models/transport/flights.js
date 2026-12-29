@@ -1,4 +1,5 @@
 import { airfields } from '../java-airfields.js';
+import { domesticFields, domesticLinks } from './domestic.js';
 import { builder } from '../venues.js';
 import { ll } from '../../jakpus.js';
 import * as THREE from 'three';
@@ -28,7 +29,8 @@ export const fields=[
   field('halim','HLP','Halim Perdanakusuma',6228,9426,.429,2991,-530,-326,940,4),
   ...airports.map(a=>({...a,iata:regional[a.id]})),
   ...airfields.map(a=>field(a.id,a.iata,a.name,a.x,a.z,a.angle,a.length,a.gate,a.apron,a.exit,a.count)),
-  field('dhoho','DHX','Dhoho Kediri',564834,173996,-.9535,3294,1180,385,1460,2)
+  field('dhoho','DHX','Dhoho Kediri',564834,173996,-.9535,3294,1180,385,1460,2),
+  ...domesticFields
 ];
 const byCode=Object.fromEntries(fields.map(a=>[a.iata,a]));
 
@@ -51,7 +53,8 @@ export const links=[
   ['HLP','SUB','CA PIALA ANY BA',50,'ID QG'],['HLP','JOG','CA PIALA',85,'QG KS','AT72'],
   ['HLP','MLG',east,110,'ID'],['HLP','JBB',east,180,'KS','AT72'],
   ['SRG','SUB','BA',110,'IW','AT72'],['SUB','BWX','',110,'IW','AT72'],
-  ['HLP','BDO','',60,'SIM','AT72'],['BDO','SUB','PIALA ANY BA',130,'QG','AT72']
+  ['HLP','BDO','',60,'SIM','AT72'],['BDO','SUB','PIALA ANY BA',130,'QG','AT72'],
+  ...domesticLinks
 ];
 const add=([x,z],[u,v],d)=>[x+u*d,z+v*d];
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -61,16 +64,17 @@ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 
 // Extend the centreline at each end. Add a downwind leg when the route
 // doubles back, then round the corners and parameterise by distance.
-function extension(p,dir,next){
-  const end=add(p,dir,14000),toward=unit(end,next),right=[-dir[1],dir[0]];
+function extension(p,dir,next,scale){
+  const end=add(p,dir,14000*scale),toward=unit(end,next),right=[-dir[1],dir[0]];
   if(dot(dir,toward)>-.5)return [end];
   const side=dot(right,toward)>0?1:-1;
-  return [end,add(end,right,side*16500),add(add(end,right,side*16500),dir,-18000)];
+  return [end,add(end,right,side*16500*scale),add(add(end,right,side*16500*scale),dir,-18000*scale)];
 }
 function corridor(a,b,via,type){
-  const start=a.depart.at(a.line+11000+wheelbase(type)/2),end=b.arrive.at(-wheelbase(type)/2);
+  const start=a.depart.at(a.line+a.takeoff+9500+wheelbase(type)/2),end=b.arrive.at(-wheelbase(type)/2);
   const from=unit(a.last,start),to=unit(b.down,end);
-  const pts=[start,...extension(start,from,via[0]??end),...via,...extension(end,to,via.at(-1)??start).reverse(),end];
+  const scale=type==='STOL'?Math.min(1,Math.max(.15,distance(start,end)/125000)):1;
+  const pts=[start,...extension(start,from,via[0]??end,scale),...via,...extension(end,to,via.at(-1)??start,scale).reverse(),end];
   const path=[start];
   for(let i=1;i<pts.length-1;i++){
     const p=pts[i],before=pts[i-1],after=pts[i+1];
@@ -90,6 +94,7 @@ function corridor(a,b,via,type){
 const profiles={
   A320:{limit:39100,speed:230,climb:15,descent:20},
   B737:{limit:41000,speed:234,climb:16,descent:20},
+  STOL:{limit:20000,speed:95,climb:18,descent:20},
   AT72:{limit:25000,speed:141,climb:21,descent:23}
 };
 const levels={
@@ -101,18 +106,23 @@ const levels={
 const feet=.3048;
 const paths=new Map();
 function trajectory(origin,destination,via,type){
-  const a=course(origin.airport,origin.stand),b=course(destination.airport,destination.stand);
+  const a=course(origin.airport,origin.stand,type),b=course(destination.airport,destination.stand,type);
   const key=[origin.airport.id,origin.airport.stands.indexOf(origin.stand),destination.airport.id,destination.airport.stands.indexOf(destination.stand),type].join('/');
   if(paths.has(key))return paths.get(key);
   const line=corridor(a,b,via,type),d=line.length,profile=profiles[type];
   const from=origin.airport.iata,to=destination.airport.iata;
-  const level=levels[from+to]?.[0]??levels[to+from][1];
+  const nominal=type==='STOL'?Math.max(65,Math.min(190,Math.round(d/1200))):d<350000?230:d<650000?290:d<1300000?350:370;
+  const level=levels[from+to]?.[0]??levels[to+from]?.[1]??(nominal-(origin.airport.x>destination.airport.x?10:0));
   const altitude=Math.min(level*100,profile.limit)*feet;
   const speed=Math.min(profile.speed,110+d/2000);
   const climb=Math.min(d*.36,altitude*profile.climb),descent=Math.min(d*.41,altitude*profile.descent);
-  const stages=legs([[climb,76,speed,'Menanjak'],[d-climb-descent,speed,speed,'Jelajah'],[descent,speed,68,'Turun']]);
+  const stages=legs([[climb,a.leaving.at(-1).v1,speed,'Menanjak'],[d-climb-descent,speed,speed,'Jelajah'],[descent,speed,b.landing[0].v0,'Turun']]);
   const duration=stages[2].t+stages[2].time;
-  const track={a,b,line,stages,duration,altitude};
+  // Cover both ground movements and the whole corridor before sampling poses.
+  const bounds=new THREE.Box2();
+  for(const [x,z] of line.p)bounds.expandByPoint(new THREE.Vector2(x,z));
+  bounds.expandByScalar(24000+15000);
+  const track={a,b,line,stages,duration,altitude,bounds};
   paths.set(key,track);
   return track;
 }
@@ -127,8 +137,7 @@ function timetable(){
     if(!occupied.has(stand))occupied.set(stand,[]);
     occupied.get(stand).push([start,end]);
   }
-  // The regional apron also serves flights outside Java. Leave their
-  // existing gates and runway times free in the combined simulation.
+  // Reserve gates and runway times for remaining local movements first.
   for(const field of fields)if(field.flights){
     for(const row of movements(field).filter(localMovement)){
       const c=course(field,row.stand);
@@ -136,40 +145,53 @@ function timetable(){
       runways.get(field).push(row.leave+c.leaving.at(-1).t/60);
     }
   }
-  for(const [index,[west,east,route,interval,operators,model]] of links.entries()){
+  const requests=[];
+  for(const [index,[west,east,route,interval,operators,model,plan,source,category]] of links.entries()){
     const airlines=operators.split(' ');
     for(const reverse of [false,true]){
       const from=byCode[reverse?east:west],to=byCode[reverse?west:east];
       // WARA to WIII example 8296047 runs offshore, unlike the outward leg.
       const fixesAlong=reverse&&west==='CGK'&&east==='MLG'?'IMU KIDET MADIN CUCUT LASEM':route;
-      const via=fixesAlong.split(' ').filter(Boolean).map(id=>{
-        const [x,n]=ll(...fixes[id]);return [x,-n];
-      });
+      const points=Array.isArray(route)?route.map(([,lon,lat])=>[lon,lat]):fixesAlong.split(' ').filter(Boolean).map(id=>fixes[id]);
+      // Near-airport beacons are inside the simulated runway transitions.
+      const via=points.map(point=>{
+        const [x,n]=ll(...point);return [x,-n];
+      }).filter((p,i,all)=>!Array.isArray(route)||([from,to].every(a=>distance(p,[a.x,a.z])>30000)&&
+        (!i||distance(p,all[i-1])>1000)));
       if(reverse)via.reverse();
       const first=305+(index*13+(reverse?17:0))%interval;
       for(let t=first,k=0;t<=1260;t+=interval,k++){
-        const code=airlines[k%airlines.length],type=model??(code==='GA'||code==='JT'?'B737':'A320');
+        // Vary the operator across the three guaranteed slots as well.
+        const period=Math.round(300/interval);
+        const code=airlines[(k+Math.floor(k/period))%airlines.length],type=model??(code==='GA'||code==='JT'?'B737':'A320');
         const number=code+' '+(1000+index*100+2*k+Number(reverse));
-        slots: for(let leave=t;leave<t+18;leave++){
-          for(const s of from.stands){
-            if(!free(s,leave-4,leave+3))continue;
-            const origin={airport:from,stand:s,type,leave,land:leave-30};
-            const a=course(from,s),rotation=leave+a.leaving.at(-1).t/60;
-            if(!available(from,rotation))continue;
-            for(const gate of to.stands){
-              const destination={airport:to,stand:gate,type};
-              const track=trajectory(origin,destination,via,type);
-              const climbAt=leave+a.gone/60,finalAt=climbAt+track.duration/60;
-              const land=finalAt-track.b.landing[0].t/60,park=land+track.b.arrived/60;
-              const end=park+5;
-              if(end>=1440||!available(to,land)||!free(gate,park-2,end))continue;
-              Object.assign(destination,{land,leave:end+1});
-              reserve(from,s,rotation,leave-4,leave+3);
-              reserve(to,gate,land,park-2,end);
-              trips.push({key:'java-'+number,number,code,type,from,to,origin,destination,track,leave,climbAt,finalAt,land,park,end});
-              break slots;
-            }
-          }
+        // Give each direction a morning, midday and afternoon slot before
+        // filling the remaining gaps on busy runways with extra services.
+        const priority=k%period===0&&k<3*period;
+        requests.push({priority,t,from,to,via,code,type,number,plan,source,category,estimated:!!source&&!via.length});
+      }
+    }
+  }
+  requests.sort((a,b)=>b.priority-a.priority||a.t-b.t);
+  for(const {priority,t,from,to,via,code,type,number,plan,source,category,estimated} of requests){
+    slots: for(let leave=t;leave<Math.min(1310,t+(priority?240:18));leave++){
+      for(const s of from.stands){
+        if(!free(s,leave-4,leave+3))continue;
+        const origin={airport:from,stand:s,type,leave,land:leave-30};
+        const a=course(from,s,type),rotation=leave+a.leaving.at(-1).t/60;
+        if(!available(from,rotation))continue;
+        for(const gate of to.stands){
+          const destination={airport:to,stand:gate,type};
+          const track=trajectory(origin,destination,via,type);
+          const climbAt=leave+a.gone/60,finalAt=climbAt+track.duration/60;
+          const land=finalAt-track.b.landing[0].t/60,park=land+track.b.arrived/60;
+          const end=park+5;
+          if(end>=1440||!available(to,land)||!free(gate,park-2,end))continue;
+          Object.assign(destination,{land,leave:end+1});
+          reserve(from,s,rotation,leave-4,leave+3);
+          reserve(to,gate,land,park-2,end);
+          trips.push({key:(plan||source?'id-':'java-')+number,plan,number,source,category,estimated,code,type,from,to,origin,destination,track,leave,climbAt,finalAt,land,park,end});
+          break slots;
         }
       }
     }
@@ -200,12 +222,14 @@ export function flightPose(row,minutes,ground=heightAt){
   const rise=ground(...a.last)+997.5,finish=ground(...b.down)+9000*Math.tan(Math.PI/60);
   const up=Math.min(1,s/stages[0].way),down=Math.min(1,(line.length-s)/stages[2].way);
   const level=altitude-(altitude-rise)*(1-up)**1.35-(altitude-finish)*(1-down)**1.35;
-  const terrain=ground(x,z),height=Math.max(0,level-terrain);
+  // Use the same clearance at the cruise joins as the runway profile.
+  const terrain=ground(x,z),height=Math.max(180,level-terrain);
   const pitch=.13*(1-up)-.045*(1-down)+.09*Math.max(0,1-(line.length-s)/7000);
   const ahead=unit(line.at(s+120),line.at(s+620)),behind=unit(line.at(s-620),line.at(s-120));
   const bank=THREE.MathUtils.clamp((ahead[0]*behind[1]-ahead[1]*behind[0])*speed*speed/6100,-.42,.42);
   return {x,z,y:height+.78,height,altitudeFt:Math.round((height+terrain)/feet),yaw:Math.atan2(-dx,-dz),pitch,bank,speed:speed*3.6,phase};
 }
+export const aircraftName=type=>type==='STOL'?'Perintis':type==='AT72'?'ATR 72':type;
 export const clock=t=>[Math.floor(Math.round(t)/60),Math.round(t)%60].map(n=>String(n).padStart(2,'0')).join(':');
 // Draw the same centreline and apron used by the extra flight paths.
 // Short slabs follow the height field, also on the slopes around Bandung.
@@ -252,8 +276,10 @@ export function mountFlights(view,world,markers,follow){
   const fleet=new Map(),rows=flights();
   return (minutes,target)=>{
     for(const row of rows){
-      const p=flightPose(row,minutes);
       let plane=fleet.get(row);
+      const {min,max}=row.track.bounds;
+      const near=target.x>=min.x&&target.x<=max.x&&target.z>=min.y&&target.z<=max.y;
+      const p=near&&flightPose(row,minutes);
       if(!p||Math.abs(p.x-target.x)>24000||Math.abs(p.z-target.z)>24000){
         if(plane){
           world.remove(plane);plane.children.forEach(m=>m.dispose());fleet.delete(row);
@@ -263,7 +289,7 @@ export function mountFlights(view,world,markers,follow){
       if(!plane){
         plane=shell(row.type,['KS','SIM'].includes(row.code)?'XX':row.code);
         plane.userData.label={id:row.key,number:row.number,routeId:'air:'+row.from.id,toId:'air:'+row.to.id,
-          summary:row.from.iata+' \u2192 '+row.to.iata+' '+(row.type==='AT72'?'ATR 72':row.type),color:'#77d9ff',time:'ETA '+clock(row.park),
+          summary:row.from.iata+' \u2192 '+row.to.iata+' '+aircraftName(row.type),color:'#77d9ff',time:'ETA '+clock(row.park),
           follow:()=>follow(null,t=>flightPose(row,t),row.end,row)};
         fleet.set(row,plane);world.add(plane);
       }
