@@ -1,0 +1,25 @@
+{
+  "riauislands": {
+    "barelang": {
+      "id": "Jembatan Barelang I berada di Kota Batam, Kepulauan Riau. Dua pilar meruncing dengan kipas kabel di selatan Batam. Dari samping, ikuti kabel yang menyebar dari bagian atas pilar menuju kedua sisi geladak. Ruang lebar di antara dua pilar utama memberi jalan bagi kapal yang melintas di bawahnya.",
+      "en": "Jembatan Barelang I is in Kota Batam, Kepulauan Riau. Twin tapered pylons carry fans of cables south of Batam. Follow the cables from the pylons down to the edges of the deck.",
+      "sources": [
+        "https://www.openstreetmap.org/way/608905683"
+      ]
+    },
+    "dutaMaitreya": {
+      "id": "Maha Vihara Duta Maitreya berada di Kota Batam, Kepulauan Riau. Aula besar dengan serambi merah dan patung keemasan di Batam. Di bagian tengah, tangga lebar mengarah ke barisan tiang yang membentang sepanjang muka bangunan. Lihat dari sudut rendah untuk membandingkan tinggi patung di pelataran dengan tiga tingkat bangunan utama.",
+      "en": "Maha Vihara Duta Maitreya is in Kota Batam, Kepulauan Riau. A broad hall with red columns and golden figures in Batam. Broad stairs lead past the courtyard figures to a long colonnade.",
+      "sources": [
+        "https://www.openstreetmap.org/node/6865933721"
+      ]
+    },
+    "agungBatam": {
+      "id": "Masjid Agung Batam berada di Kota Batam, Kepulauan Riau. Atap limas besar di dekat dataran pusat Batam. Menara berdiri di samping bangunan utama. Dari atas, bidang segitiga pada tiap sisi bertemu di satu puncak. Perhatikan garis mendatar yang membagi permukaan atap menjadi beberapa tingkatan.",
+      "en": "Masjid Agung Batam is in Kota Batam, Kepulauan Riau. A broad pyramidal roof beside the central square in Batam. A separate minaret stands beside the angular roof. Horizontal edges divide the tiers.",
+      "sources": [
+        "https://www.openstreetmap.org/way/72087324"
+      ]
+    }
+  }
+}

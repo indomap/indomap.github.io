@@ -7,7 +7,7 @@ import { mapOf, regions, regionView } from '../src/regions.js';
 import { fileAt } from '../src/arcade/city.js';
 import { tileUrl } from '../src/metro.js';
 import { encodeView, decodeView } from '../src/share.js';
-import { hunt, inArea, registered, resolveLandmarks, ordered } from '../src/landmark-list.js';
+import { areas as collections, hunt, inArea, registered, resolveLandmarks, ordered } from '../src/landmark-list.js';
 import { siteCatalog } from '../src/models/sites.js';
 
 const counts={aceh:23,northsumatra:33,westsumatra:19,riau:12,riauislands:7,jambi:11,
@@ -17,12 +17,12 @@ const counts={aceh:23,northsumatra:33,westsumatra:19,riau:12,riauislands:7,jambi
   maluku:11,northmaluku:10,papua:9,westpapua:7,southwestpapua:6,centralpapua:8,highlandpapua:8,southpapua:4};
 const areas=regions.filter(r=>counts[r.id]);
 
-for(const island of ['kalimantan','sulawesi','malukupapua'])test(island+' has a playable collection with model views and clues in every province',()=>{
+for(const island of ['sumatra','kalimantan','sulawesi','malukupapua'])test(island+' has a playable collection with model views and clues in every province',()=>{
   const catalog=siteCatalog({stops:{},routes:[]});
   const collection=inArea(ordered(resolveLandmarks(registered(),catalog)),island);
   const targets=inArea(resolveLandmarks(hunt,catalog),island);
   assert.ok(new Set(collection.map(p=>p.id)).size>=20);
-  for(const {id} of areas.filter(r=>island==='malukupapua'?/papua$|maluku$/.test(r.id):r.id.endsWith(island)||(island==='sulawesi'&&r.id==='gorontalo'))){
+  for(const {id} of areas.filter(r=>collections[island].cities.includes(r.id))){
     assert.ok(targets.some(p=>p.city===id&&p.clue),id);
   }
   for(const {id,city,view:[x,z,height]} of collection){
@@ -93,4 +93,29 @@ test('Lake Toba has open water around dry land on Samosir',()=>{
   assert.equal(channel(98.70,2.80),0);
   assert.equal(channel(98.62,2.83),0);
   assert.ok(channel(98.795,2.58)>=128);
+});
+
+test('Sumatra landmark bundles render both levels of detail with finite geometry',async()=>{
+  const {shared}=await import('../src/models/regions-shared.js');
+  const {builder}=await import('../src/models/venues.js');
+  const {kit}=await import('../src/models/destinations.js');
+  const ids=new Set();
+  assert.equal(collections.sumatra.cities.length,10);
+  for(const province of collections.sumatra.cities){
+    const {default:start}=await import('../assets/model/'+province+'.js');
+    for(const row of start(key=>shared[key]).rows){
+      assert.ok(!ids.has(row.id),row.id);
+      ids.add(row.id);
+      for(const detail of [false,true]){
+        const m=builder(0,0);
+        row.draw(kit(m,detail));
+        const geo=m.finish().children[0].geometry;
+        const vertices=geo.getAttribute('position');
+        assert.ok(vertices.count>0&&vertices.array.every(Number.isFinite),row.id);
+        assert.ok(geo.index.array.every(i=>i<vertices.count),row.id);
+        geo.dispose();
+      }
+    }
+  }
+  assert.ok(ids.size>=45);
 });

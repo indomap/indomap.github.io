@@ -1,0 +1,32 @@
+{
+  "northsumatra": {
+    "maimun": {
+      "id": "Istana Maimun berada di Kota Medan, Sumatera Utara. Istana kuning dengan serambi dan dua sayap di Medan. Bagian tengah menjorok ke arah tangga utama. Bandingkan puncak atapnya dengan dua kubah yang lebih kecil di kiri dan kanan. Deretan tiang membentuk irama sepanjang fasad istana.",
+      "en": "Istana Maimun is in Kota Medan, Sumatera Utara. A yellow palace with a projecting porch and twin wings in Medan. The entrance projects beyond the wings. Compare the central dome with the two smaller ones.",
+      "sources": [
+        "https://www.openstreetmap.org/way/289494045"
+      ]
+    },
+    "tjongFie": {
+      "id": "Rumah Tjong A Fie berada di Kota Medan, Sumatera Utara. Dua lantai dengan jendela hijau menghadap halaman di Kesawan. Rumah ini terdiri dari beberapa bagian yang membentuk halaman dalam. Lihat dari atas untuk menemukan ruang di antara dua atap utama, kemudian ikuti garis jendela di lantai atas.",
+      "en": "Rumah Tjong A Fie is in Kota Medan, Sumatera Utara. Two floors of green shutters overlook a courtyard in Kesawan. An inner courtyard separates the two main roofs. Look for the upstairs shutters.",
+      "sources": [
+        "https://www.openstreetmap.org/way/288727156"
+      ]
+    },
+    "tirtanadi": {
+      "id": "Menara Air Tirtanadi berada di Kota Medan, Sumatera Utara. Tangki bundar di atas rangka baja bersilang. Lihat dari bawah untuk mengikuti susunan penopang dari kaki menara hingga tangki. Garis mendatar membagi rangka menjadi beberapa bagian. Atap kerucut menutup tangki yang berwarna lebih terang.",
+      "en": "Menara Air Tirtanadi is in Kota Medan, Sumatera Utara. A round tank carried by a tall lattice of steel braces. Horizontal bands divide the steel framework below the tank and its conical cap.",
+      "sources": [
+        "https://www.openstreetmap.org/way/289693004"
+      ]
+    },
+    "mashunMedan": {
+      "id": "Masjid Raya Al-Mashun berada di Kota Medan, Sumatera Utara. Kubah hitam di atas dinding segi delapan di Medan. Empat kubah kecil mengapit kubah utama yang jauh lebih besar. Cari menara yang berdiri terpisah dari ruang salat, lalu putar kamera untuk melihat hubungan keempat sudut bangunan.",
+      "en": "Masjid Raya Al-Mashun is in Kota Medan, Sumatera Utara. Black domes crown an octagonal prayer hall in Medan. Four smaller domes frame the central dome. A separate minaret stands beside the prayer hall.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Great_Mosque_of_Medan"
+      ]
+    }
+  }
+}

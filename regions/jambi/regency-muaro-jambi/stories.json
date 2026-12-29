@@ -1,0 +1,25 @@
+{
+  "jambi": {
+    "gumpung": {
+      "id": "Candi Gumpung berada di Kabupaten Muaro Jambi, Jambi. Dinding bata merah mengelilingi ruang terbuka di kompleks Muaro Jambi. Naikkan kamera untuk melihat perbedaan antara pelataran bawah dan dinding di atasnya. Tangga hanya mengisi sebagian kecil sisi depan. Warna bata membantu membedakan sisa susunan dinding dari permukaan tanah.",
+      "en": "Candi Gumpung is in Kabupaten Muaro Jambi, Jambi. A hollow centre framed by red brick walls in Muaro Jambi. A narrow stair climbs to a raised platform with a recessed centre.",
+      "sources": [
+        "https://www.openstreetmap.org/way/778190923"
+      ]
+    },
+    "tinggiMuaro": {
+      "id": "Candi Tinggi berada di Kabupaten Muaro Jambi, Jambi. Teras bata bertingkat dengan tangga menuju puncak datar. Pada tiap tingkat, dinding mundur sedikit dari tepi lapisan di bawahnya. Lihat dari samping untuk mengikuti kemiringan tangga, lalu dari atas untuk menemukan bangunan kecil di keempat sudut pelataran.",
+      "en": "Candi Tinggi is in Kabupaten Muaro Jambi, Jambi. Stepped brick terraces and stairs lead up to a flat summit. Each terrace steps back from the one below. Smaller structures occupy the corners.",
+      "sources": [
+        "https://www.openstreetmap.org/way/778190929"
+      ]
+    },
+    "kedatonMuaro": {
+      "id": "Candi Kedaton berada di Kabupaten Muaro Jambi, Jambi. Pelataran bata lebar dengan beberapa bangunan kecil di Muaro Jambi. Perhatikan deretan bata di kedua sisi pelataran. Bangunan kecil di bagian atas memberi gambaran skala alasnya. Coba bandingkan susunan bangunan di sini dengan dua candi lain di sebelah timur.",
+      "en": "Candi Kedaton is in Kabupaten Muaro Jambi, Jambi. A broad brick platform surrounded by smaller ruins in Muaro Jambi. Look for smaller brick structures on the platform and compare them with the temples to the east.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1265114305"
+      ]
+    }
+  }
+}

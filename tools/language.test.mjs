@@ -32,6 +32,7 @@ test('every catalogue entry, onboarding step and game clue has a translation',()
   }
   for(const [,heading] of page.matchAll(/<h[23][^>]*>([^<]+)<\/h[23]>/g))translated(heading);
   assert.equal(translate('Alun-Alun Situbondo',true),'Alun-Alun Situbondo');
+  assert.equal(translate('Koleksi baru: Jam Gadang · Sumatera Barat 1 dari 4'),'New discovery: Jam Gadang · Sumatera Barat 1 of 4');
 });
 
 test('six menu buttons group transport modes and keep sound in settings',()=>{

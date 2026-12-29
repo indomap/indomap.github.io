@@ -1,0 +1,25 @@
+{
+  "riau": {
+    "annurRiau": {
+      "id": "Masjid Agung An-Nur berada di Kota Pekanbaru, Riau. Lima kubah hijau dan empat menara menghadap kolam. Dari arah kolam, perhatikan susunan kubah kecil di sekeliling kubah utama. Keempat menara menandai batas ruang salat. Dua baris pohon mengikuti tepi air menuju tangga depan masjid.",
+      "en": "Masjid Agung An-Nur is in Kota Pekanbaru, Riau. Five green domes and four towers face a long pool. Two rows of trees flank the pool leading towards the main entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/way/465323008"
+      ]
+    },
+    "soemanHs": {
+      "id": "Perpustakaan Soeman HS berada di Kota Pekanbaru, Riau. Atap buku terbuka menaungi deretan jendela kaca di Pekanbaru. Lihat dari sisi pendek bangunan untuk mengetahui cara lapisan atap melengkung ke atas. Bidang kaca di bawahnya terbagi oleh garis mendatar yang memperlihatkan jumlah lantai di dalam perpustakaan.",
+      "en": "Perpustakaan Soeman HS is in Kota Pekanbaru, Riau. A roof shaped like an open book shades the glass walls in Pekanbaru. View the roof edge on to see the layered curves above the glass floors.",
+      "sources": [
+        "https://www.openstreetmap.org/way/318103012"
+      ]
+    },
+    "idrusTintin": {
+      "id": "Anjung Seni Idrus Tintin berada di Kota Pekanbaru, Riau. Gedung pertunjukan dengan serambi bertingkat dan atap Melayu. Coba hitung susunan atap yang semakin kecil ke arah puncak. Di depan gedung, tangga mengarah ke deretan tiang yang menyangga serambi. Kedua sayap memanjang di samping bagian tengah.",
+      "en": "Anjung Seni Idrus Tintin is in Kota Pekanbaru, Riau. A performing arts hall with stepped verandas and Malay roof forms. Look for the receding roofs and the line of columns above the broad stairs.",
+      "sources": [
+        "https://www.openstreetmap.org/way/290157956"
+      ]
+    }
+  }
+}

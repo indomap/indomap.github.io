@@ -33,5 +33,5 @@ test('the same name twice stops the build',()=>{
 });
 
 test('the landmarks of every area are found',()=>{
-  assert.equal(landmarkFiles().length,39);
+  assert.equal(landmarkFiles().length,49);
 });
