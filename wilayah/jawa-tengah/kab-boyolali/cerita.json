@@ -1,0 +1,20 @@
+{
+  "gunung": {
+    "gunung-merapi": {
+      "id": "Merapi adalah salah satu gunung api paling aktif di Indonesia, dan rata-rata bererupsi setiap dua sampai lima tahun. Sesudah letusan besar 2010 puncaknya tercatat 2.930 meter. Meskipun berbahaya, lerengnya subur dan dihuni banyak desa. Gunung, Tugu, keraton, dan laut selatan dipercaya berada dalam satu garis yang menjaga keseimbangan Yogyakarta.",
+      "en": "Merapi is one of Indonesia's most active volcanoes, erupting every two to five years on average. After the great eruption of 2010 its summit stood at 2,930 metres, yet villages still farm its fertile slopes.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Gunung_Merapi"
+      ]
+    }
+  },
+  "jogjasolo": {
+    "adiSoemarmo": {
+      "id": "Lapangan terbang ini dibangun pada 1940 sebagai landasan darurat Belanda, dengan nama Panasan. Sejak 25 Juli 1977 namanya Adi Soemarmo, diambil dari seorang perintis angkatan udara. Letaknya di Boyolali, sekitar 14 kilometer dari Solo. Bandara ini juga dipakai untuk memberangkatkan jamaah haji dari Jawa Tengah dan Yogyakarta.",
+      "en": "The airfield was built in 1940 as a Dutch emergency strip called Panasan. Since 25 July 1977 it has borne the name of an air force pioneer. It lies in Boyolali, about 14 kilometres from Solo, and many pilgrims fly to Mecca from here.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Bandar_Udara_Adi_Soemarmo"
+      ]
+    }
+  }
+}

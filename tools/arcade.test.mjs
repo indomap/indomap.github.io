@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { landmarkFile } from './build-regions.mjs';
 import assert from 'node:assert/strict';
@@ -252,8 +253,8 @@ test('a bus driver honks at intruders, waits for people and stops at each shelte
 
 test('the runways of the pilot are those of the models',async()=>{
   for(const [id,file,name] of [['yia','jogjasolo','yiaRunway'],['juanda','surabaya','juandaRunway']]){
-    const code=readFileSync(landmarkFile(file),'utf8');
-    const [x,z,angle,length,,,[ring]]=JSON.parse(code.match(new RegExp(name+':(\\[.*\\]\\]\\]),'))[1].replace(/([[,]-?)\./g,'$10.'));
+    const {plans}=await import(pathToFileURL(landmarkFile(file)));
+    const [x,z,angle,length,,,[ring]]=plans[name];
     const a=(ring[0]+ring[4])/2,b=(ring[1]+ring[5])/2,c=Math.cos(angle),s=Math.sin(angle),port=airports[id];
     const far=[a+length/2,b],[px,pz]=port.point(port.to,0);
     assert.ok(Math.hypot(x+c*far[0]+s*far[1]-px,z-s*far[0]+c*far[1]-pz)<3,id);

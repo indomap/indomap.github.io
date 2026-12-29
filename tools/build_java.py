@@ -13,6 +13,7 @@ import gzip
 import json
 import struct
 from pathlib import Path
+import map_paths as maps
 import numpy as np
 from PIL import Image, ImageDraw
 from squeeze import pack
@@ -48,7 +49,7 @@ def main():
     width, height, west, south, cell = GRID
     total, cells = np.zeros((height*width,2)), np.zeros(height*width)
     regions = []
-    for path in [Path('data/metro.bin.gz'),*sorted(Path('data').glob('metro-*.bin.gz'))]:
+    for name, path in maps.datasets('metro'):
         meta, mask = read(path)
         w, h, x0, y0, step = meta['grid']
         inside = Image.new('1',(w,h))
@@ -60,13 +61,12 @@ def main():
         for c in range(2):
             total[:,c] += np.bincount(spot,mask[rows,cols,c].astype(float)*step*step,height*width)
         cells += np.bincount(spot,minlength=height*width)*step*step
-        if path.stem!='metro.bin':
-            name = path.name[:-7]
+        if name!='metro':
             # Store metre offsets from the previous vertex, keeping the exact seam.
             rings = [packed_ring(ring) for ring in meta['land']]
             regions.append(dict(id=name[6:],landPacked=rings,count=sum(t['count'] for t in meta['tiles']),
                                 roads=sum(t['roads'] for t in meta['tiles'])))
-            if Path('assets',name).is_dir():
+            if name[6:] in maps.folders() or Path('assets',name).is_dir():
                 regions[-1]['folder'] = name
     # Average over the land only, or the coast would fade into the sea.
     out = np.zeros((height*width,2),np.uint8)

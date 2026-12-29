@@ -8,8 +8,10 @@ import { districtTrees } from '../src/dki.js';
 import { addShore } from '../src/models/ancol.js';
 import { Viewport } from '../src/viewport.js';
 
+import { mapPath } from '../src/data-base.js';
+import { regions } from '../src/regions.js';
 function unpack(file) {
-  const buf=gunzipSync(readFileSync(new URL('../'+file,import.meta.url)));
+  const buf=gunzipSync(readFileSync(new URL('../'+mapPath(file),import.meta.url)));
   const end=4+buf.readUInt32LE(0);
   return [JSON.parse(buf.toString('utf8',4,end)),buf.length-end];
 }
@@ -131,6 +133,8 @@ test('the coarse overview covers Java and agrees with every region',()=>{
   // Ujung Kulon to Banyuwangi, and the south coast to the Thousand Islands.
   assert(x0<-185000&&x0+w*step>860000&&n0< -290000&&n0+h*step>70000);
   const names=readdirSync(new URL('../data',import.meta.url)).filter(f=>/^metro-/.test(f)).map(f=>f.slice(6,-7));
+  names.push(...regions.filter(r=>r.peta).map(r=>r.id));
+  names.sort();
   restoreOutlines(java);
   assert.deepEqual(java.regions.map(r=>r.id),names);
   for(const part of java.regions){

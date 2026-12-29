@@ -15,3 +15,6 @@ __pycache__/
 /src/models/wilayah-shared.js
 /src/regions.json
 /src/menu.json
+/src/cerita/*.json
+/src/locales/id.json
+/src/locales/en.json

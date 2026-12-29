@@ -159,29 +159,40 @@ wilayah/
 - `kota.json`: `nama` seperti yang ditulis aplikasi (`"Kab. Sumenep"`), `adm2` nama di `raw/adm2.json` (geoBoundaries), `warisan` kawasan yang petaknya memuat kota ini, `tempat` label beserta kameranya (`[nama, bujur, lintang, tinggi]`), dan `menu` pilihannya di daftar tempat (`[id, nama]`).
 - `kawasan.json` memuat isian `src/regions.js`. `districts` dan `places` diisi dari kota-kotanya, `urutan` adalah posisinya di daftar, dan `pilihan` adalah nama pilihan kawasan itu di menu, di bawah judul `provinsi`.
 - `npm run build` menjalankan `tools/build-regions.mjs`. Skrip itu menggabungkan semua folder menjadi `src/regions.json` dan `src/menu.json` (tidak disimpan di Git), dan berhenti jika ada nama folder, tempat, atau pilihan menu yang ganda. Menu dikelompokkan per provinsi.
-- Petak dan data peta masih disimpan per kawasan (`assets/metro-<kawasan>/`, `data/*-<kawasan>.bin.gz`). Langkah berikutnya memindahkannya ke folder kota masing-masing.
+- Peta lama tetap di `assets/metro-<kawasan>/` dan `data/*-<kawasan>.bin.gz`. Untuk kota baru, taruh `kawasan.json` di samping `kota.json`. Aplikasi, cache offline, server lokal dan Pages memakai `peta/` di folder yang sama. Hanya berkas biner peta yang diterbitkan dari `wilayah/`.
+- Cerita ada di `cerita.json` kota, dikelompokkan berdasarkan ID kawasan lalu ID landmark. Teks antarmuka lokal memakai kunci yang sama di `locales/id.json` dan `locales/en.json` kota. Teks umum ada di `src/locales/id-umum.json` dan `src/locales/en-umum.json`. Build memeriksa duplikasi dan menyusun kembali katalog bahasa serta potongan cerita yang dimuat saat diperlukan.
+- Model kota yang berbagi kawasan lama dapat memakai fungsi `plans` dan `rows` dengan parameter bersama dari kawasan. Lihat `wilayah/jawa-timur/kab-sampang/landmark.js`. Untuk kota dengan beberapa kawasan, gunakan `landmark-<id>.js` untuk bagian tambahan.
 
 ### Menambah kota atau tempat
 
 - Tempat atau pilihan menu baru: tambahkan ke `tempat` dan `menu` di `kota.json` kota itu.
 - Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/kawasan/`: `plans` dan `rows`. Selama petaknya masih per kawasan, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `wilayah/jawa-timur/_kawasan/surabaya/landmark.js`).
-- Kawasan peta baru:
+### Membuat peta kota dari nol
 
-  1. Buat `wilayah/<provinsi>/_kawasan/<id>/kawasan.json`. `id` menjadi nama berkasnya, `urutan` lebih besar dari kawasan lain, dan `"districts": {}`:
+Gunakan Node.js 22 dan lingkungan Python untuk pembuat peta. Jalankan `npm ci` dan `npm run build` dahulu. Di Windows gunakan Python dengan mode UTF-8. Contoh berikut untuk wilayah yang belum dicakup peta lama, di dalam kisi Jawa.
 
-     ```json
-     {"id": "tegal", "name": "Tegal Raya", "cell": 64, "urutan": 30, "districts": {}, "provinsi": "jawa-tengah"}
-     ```
+1. Buat `wilayah/<provinsi>/<kota>/kota.json` berisi `nama`, `adm2` persis seperti `shapeName` geoBoundaries, serta `tempat` dan `menu` bila ada. Nama folder kabupaten diawali `kab-`. Untuk kota baru `warisan` boleh kosong. Pertahankan ID lama bila sebagian daerah masih di kawasan lain.
+2. Di folder yang sama buat `kawasan.json`. Pilih ID unik berupa huruf kecil tanpa angka atau tanda hubung karena ID ini juga awalan petak. Contoh minimal untuk daerah baru adalah `{"id":"contoh","name":"Contoh","cell":64,"urutan":30,"rumah":"jawa"}`. Pilih corak rumah yang tersedia di `src/rumah.js`. Untuk pulau terpencil, ikuti contoh `wilayah/jawa-timur/kab-sumenep/kawasan.json` dengan `isles`.
+3. Ganti `contoh` dengan ID tadi dan jalankan dari akar repo.
 
-  2. Untuk setiap kabupaten/kota, buat `kota.json` dengan `"warisan": ["tegal"]`. Contohnya di `wilayah/jawa-tengah/tegal/kota.json`:
+   ```sh
+   python -m pip install shapely numpy pyarrow requests mercantile mapbox-vector-tile pillow scipy zopfli
+   python -u tools/build_wilayah.py contoh
+   python tools/build_kota.py fetch contoh
+   python tools/build_kota.py contoh
+   python tools/build_desa.py fetch contoh
+   python tools/build_desa.py contoh
+   python tools/build_kecil.py contoh
+   python tools/build_infra_wilayah.py contoh
+   npm test
+   python tools/test_city_tiles.py
+   node tools/site-size.mjs
+   ```
 
-     ```json
-     {"nama": "Kota Tegal", "adm2": "Kota Tegal", "warisan": ["tegal"],
-      "tempat": {"tegal": ["Kota Tegal", 109.1402, -6.8694, 2600]}, "menu": [["tegal", "Kota Tegal"]]}
-     ```
+4. Periksa kamera, label dan peta kecil. Simpan `kawasan.json`, `peta/ikhtisar.bin.gz`, `peta/petak/<x>-<y>.bin.gz`, `peta/kota.bin.gz`, `peta/desa.bin.gz`, `peta/kecil/` dan `peta/infra.bin.gz` bila ada infrastruktur. Periksa pula perubahan pada ikhtisar pulau `data/java.bin.gz` dan daftar `src/infra-regions.json`. Unduhan di `raw/` tidak masuk Git. Perintah `fetch` tanpa ID memakai cakupan lama seluruh Jawa.
+5. Untuk kota berdampingan, daftarkan keduanya sebelum membangun petak. Jalankan ulang pembuat peta untuk kedua sisi bila batas berubah. Pemilik petak z14 ditentukan dari titik tengahnya. Titik tengah di laut memakai daratan terdekat dan ID mengurutkan hasil seri. Peta lama mendapat prioritas. Bandingkan jumlah petak dan bangunan, lihat sambungan jalan lewat `#lihat=`, dan periksa respons jaringan sebelum mengganti kawasan lama.
 
-  3. Jalankan `python3 -u tools/build_wilayah.py tegal`. Skrip mengunduh petak, lalu membuat petak rinci di `assets/metro-tegal/`, jembatan dan arah jalan, ikhtisar `data/metro-tegal.bin.gz`, ikhtisar seluruh Jawa, dan aplikasinya. Kamera, peta kecil, dan batas yang belum ditulis diisi dari bentuk daratannya, lalu disimpan ke `kawasan.json`. Ubah bila perlu, lalu jalankan `npm run build`.
-  4. Simpan semua data satu kawasan dalam satu commit, terpisah dari kode. Data yang dibuat ulang menambah riwayat Git selamanya, jadi commit setelah hasilnya final.
+Pilot Masalembu hanya mencakup gugusan tersebut. Daratan Sumenep dan Kangean tetap memakai peta kawasan lama. Satu folder kota saat ini menampung satu ikhtisar lokal. Jangan menimpa ikhtisar pulau saat memperbarui daratan.
 
 Desa dibuat terpisah dari petaknya:
 
@@ -215,7 +226,7 @@ Ujung timur Jawa bisa dicoba sebelum petanya ada. `node tools/fake-region.mjs FO
 
 ## Kontrol
 
-- **Cerita tempat** ada di `src/cerita/<wilayah>.json`: teks Indonesia 40–80 kata, teks Inggris, dan tautan sumber. Berkas wilayah baru dimuat saat kartu tempat dibuka. Tahun dan angka hanya ditulis bila ada di sumbernya, dan `tools/cerita.test.mjs` menolak cerita tanpa sumber atau yang terlalu panjang. **Bacakan** memakai suara bawaan perangkat dan tersembunyi bila suara untuk bahasa itu tidak ada.
+- **Cerita tempat** ada di `wilayah/<provinsi>/<kota>/cerita.json` dan digabung saat build menjadi `src/cerita/<wilayah>.json`: teks Indonesia 40–80 kata, teks Inggris, dan tautan sumber. Berkas wilayah baru dimuat saat kartu tempat dibuka. Tahun dan angka hanya ditulis bila ada di sumbernya, dan `tools/cerita.test.mjs` menolak cerita tanpa sumber atau yang terlalu panjang. **Bacakan** memakai suara bawaan perangkat dan tersembunyi bila suara untuk bahasa itu tidak ada.
 - **Jelajah → Tur bertema** berisi enam perjalanan dengan 6–12 perhentian, diatur di `src/tema.js`. Tautan seperti `#tur=candi` langsung membuka tur itu.
 - Tombol perbesar, perkecil, dan putar bergerak halus. Ketuk untuk satu langkah, atau tahan untuk terus bergerak. Gerakannya diatur di `src/glide.js`.
 - **Acara** menyediakan demo ricuh fiktif di pelataran selatan Monas, jalan di depan Plaza Indonesia pada Bundaran HI, dan depan gerbang DPR/MPR sampai Gatot Subroto. Ratusan orang mendorong barikade dan kawat berduri, dengan ban terbakar, gas air mata, lemparan botol, dan mobil komando. Di seberangnya berjaga polisi bertameng, truk pasukan, kendaraan taktis, meriam air, mobil dan motor patroli, serta ambulans. Jalan yang dipakai massa ditutup untuk kendaraan dan bus. Yel-yel, tepuk tangan, peluit, dan sirene terdengar saat kamera berada di dekatnya. Mode hemat menampilkan sekitar 60% orangnya. Susunan tiap lokasi ada di `src/models/demo.js`. Pilih **Lihat** untuk mengaktifkan acara sekaligus memusatkan kamera. Gunakan sakelar untuk menyalakan beberapa acara atau mematikannya satu per satu.

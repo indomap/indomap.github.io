@@ -92,7 +92,7 @@ self.addEventListener('fetch',event=>{
   url.hash='';
   if(request.method!=='GET'||request.headers.has('range')||!wanted(url))return;
   event.respondWith((async()=>{
-    if(url.href===app||/\/(assets|data)\/.*\.(gz|js|webp)$/.test(url.pathname)){
+    if(url.href===app||/\/(assets|data|wilayah)\/.*\.(gz|js|webp)$/.test(url.pathname)){
       const hit=await saved(url,false);
       if(hit)return hit;
     }

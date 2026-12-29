@@ -31,6 +31,7 @@ jobs:
           mkdir _site
           cp index.html 404.html kunjungan.js embed.js app.js sw.js robots.txt sitemap.xml v1-canvas.html THIRD_PARTY_NOTICES.txt _site/
           cp -R assets data _site/
+          find wilayah -path 'wilayah/*/*/peta/*.bin.gz' -type f -exec cp --parents {} _site/ +
           # Only the build scripts read this one.
           rm _site/data/dki.bin.gz
       - name: Check the size of the site

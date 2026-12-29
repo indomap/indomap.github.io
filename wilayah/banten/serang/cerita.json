@@ -1,0 +1,25 @@
+{
+  "banten": {
+    "masjidBanten": {
+      "id": "Masjid Agung Banten dibangun pada masa Kesultanan Banten, sekitar 1556. Atapnya bersusun lima seperti pagoda, dan menaranya setinggi 24 meter mirip mercusuar. Dulu kota di sekelilingnya merupakan pelabuhan dagang yang ramai. Kini Banten Lama tinggal reruntuhan, tetapi masjidnya tetap hidup dan didatangi banyak peziarah.",
+      "en": "The Great Mosque of Banten was built around 1556 in the days of the Banten sultanate. It has a five-tiered roof and a 24-metre minaret that looks like a lighthouse. The old trading city around it is in ruins, but the mosque is full of life.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Masjid_Agung_Banten"
+      ]
+    },
+    "speelwijk": {
+      "id": "Benteng ini dibangun Belanda secara bertahap antara 1681 dan 1731 untuk mengawasi perdagangan di Banten. Namanya diambil dari Gubernur Jenderal Cornelis Speelman. Sebagian batunya konon berasal dari puing Keraton Surosowan. Sekarang tinggal dinding tebal, menara jaga, dan lorong gelap di atas rumput, dekat muara yang dulu ramai kapal.",
+      "en": "The Dutch built this fort in stages between 1681 and 1731 to watch over trade in Banten and named it after Governor-General Speelman. Thick walls, a watchtower and dark passages remain on the grass.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Benteng_Speelwijk"
+      ]
+    },
+    "surosowan": {
+      "id": "Surosowan adalah keraton para sultan Banten, yang mulai dibangun sekitar 1526 pada masa Maulana Hasanuddin. Keraton ini rusak pada 1680, lalu dihancurkan lagi pada 1808 dalam pertikaian dengan pemerintah Belanda. Kini yang tersisa hanya tembok lebar, bekas lantai, dan kolam pemandian. Pengunjung bisa membayangkan kemegahannya dari garis fondasinya.",
+      "en": "Surosowan was the palace of the sultans of Banten, begun around 1526. It was damaged in 1680 and destroyed in 1808 in a conflict with the Dutch government. Broad walls, floors and bathing pools remain.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Keraton_Surosowan"
+      ]
+    }
+  }
+}

@@ -5,6 +5,7 @@
 // others keep the plain hipped roof, in the same colours. Colours come from
 // photographs of the villages, and which house has which form is an estimate.
 import * as THREE from 'three';
+import mapRegions from './regions.json' with {type:'json'};
 
 const WEST=106.83514670871315,NORTH=-6.181184035345233;
 export const degrees=(x,n)=>[WEST+x/110672.82753326274,NORTH+n/110540];
@@ -32,8 +33,8 @@ export const looks={
     roofs:roofs('c0a88a b0906f 8f735c 5f4b3f 875a3e a9764f b08a66 7c7168'),walls:walls('8f5a36 a56c41 7a4a2d e6dccb')}
 };
 const within=(lon,lat,w,s,e,n)=>lon>w&&lon<e&&lat>s&&lat<n;
-const places={banten:'banten',sukabumi:'sunda',priangan:'sunda',bd:'sunda',jatengbarat:'jawa',semarang:'jawa',muria:'jawa',jogjasolo:'jawa',karimunjawa:'jawa',
-  madiun:'timur',malang:'timur',surabaya:'timur',jember:'timur',ujungtimur:'timur',madura:'madura',kangean:'madura',masalembu:'madura',bawean:'madura'};
+const places={...Object.fromEntries(mapRegions.filter(r=>r.peta&&r.rumah).map(r=>[r.id,r.rumah])),banten:'banten',sukabumi:'sunda',priangan:'sunda',bd:'sunda',jatengbarat:'jawa',semarang:'jawa',muria:'jawa',jogjasolo:'jawa',karimunjawa:'jawa',
+  madiun:'timur',malang:'timur',surabaya:'timur',jember:'timur',ujungtimur:'timur',madura:'madura',kangean:'madura',bawean:'madura'};
 // The name of the look of a tile, or null for the towns with measured roofs.
 export function lookOf({id,bounds:[x0,n0,x1,n1]}) {
   const x=(x0+x1)/2,n=(n0+n1)/2,[lon,lat]=degrees(x,n),region=/^[a-z]*/.exec(id)[0];

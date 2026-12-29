@@ -6,6 +6,7 @@ import struct
 import time
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 from pathlib import Path
+from map_paths import dataset
 import mercantile
 import requests
 import shapely as sh
@@ -94,11 +95,17 @@ def download(jobs):
                 print("Downloaded", i, "/", len(jobs), flush=True)
 
 
+def tile_path(name):
+    if OUT.name == 'petak':
+        return OUT/(name.lstrip('abcdefghijklmnopqrstuvwxyz')+'.bin.gz')
+    return OUT/f'metro-{name}.bin.gz'
+
+
 def pack(name, item, blocks):
     meta = json.dumps(item, separators=(",", ":")).encode()
     meta += b" " * (len(meta) % 2)
     raw = struct.pack("<I", len(meta)) + meta + blocks
-    (OUT/f"metro-{name}.bin.gz").write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
+    tile_path(name).write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
     return dict(id=name, bounds=item["bounds"], count=item["count"],
                 roads=sum(c<7 for c, _ in item["roads"]))
 
@@ -170,7 +177,7 @@ def overview(index, grid=GRID, name="metro"):
             if cls<=4 or cls==7:
                 draw.line(coords,fill=[255,247,238,208,160,0,0,223][cls],width=2 if cls<2 else 1)
     for entry in index["tiles"]:
-        raw = gzip.decompress((OUT/("metro-"+entry["id"]+".bin.gz")).read_bytes())
+        raw = gzip.decompress(tile_path(entry["id"]).read_bytes())
         end = 4 + struct.unpack_from("<I",raw)[0]
         tile = json.loads(raw[4:end])
         if tile.get("island"):
@@ -194,7 +201,7 @@ def overview(index, grid=GRID, name="metro"):
     index["grid"] = [width,height,x0,y0,cell]
     meta = json.dumps(index,separators=(",",":")).encode()
     blob = struct.pack("<I",len(meta))+meta+mask.tobytes()
-    Path(f"data/{name}.bin.gz").write_bytes(gzip.compress(blob,compresslevel=6,mtime=0))
+    dataset(name).write_bytes(gzip.compress(blob,compresslevel=6,mtime=0))
 
 if __name__ == "__main__":
     CACHE.mkdir(exist_ok=True)

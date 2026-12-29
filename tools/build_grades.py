@@ -8,13 +8,13 @@ from pathlib import Path
 
 import shapely as sh
 from mapbox_vector_tile.decoder import TileData
-from build_metro import coverage, tile_list, CACHE, OUT
+from build_metro import coverage, tile_list, CACHE, tile_path
 from region_tiles import min_length, parts, points, routes
 from squeeze import pack_grades
 
 
 def roads(name):
-    raw = gzip.decompress((OUT / f"metro-{name}.bin.gz").read_bytes())
+    raw = gzip.decompress(tile_path(name).read_bytes())
     return json.loads(raw[4:4+int.from_bytes(raw[:4], "little")])["roads"]
 
 

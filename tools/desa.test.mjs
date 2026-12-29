@@ -15,9 +15,11 @@ import { forms, houseLayer, houseParts, houseRows } from '../src/models/rumah.js
 import { chance, codeAt, lookOf, looks, plotFinder, typicalHouses } from '../src/rumah.js';
 import { release } from '../src/viewport.js';
 
-const root=new URL('../',import.meta.url),bytes=file=>gunzipSync(readFileSync(new URL(file,root))),json=file=>JSON.parse(bytes(file));
+import { mapPath } from '../src/data-base.js';
+import maps from '../src/regions.json' with {type:'json'};
+const root=new URL('../',import.meta.url),bytes=file=>gunzipSync(readFileSync(new URL(mapPath(file),root))),json=file=>JSON.parse(bytes(file));
 const meta=file=>{const b=bytes(file),end=4+b.readUInt32LE();return {...JSON.parse(b.toString('utf8',4,end)),raw:b,end};};
-const files=readdirSync(new URL('data/',root)).filter(f=>f.startsWith('desa-')),data=Object.fromEntries(files.map(f=>[f.slice(5,-7),json('data/'+f)]));
+const files=readdirSync(new URL('data/',root)).filter(f=>f.startsWith('desa-')).concat(maps.filter(r=>r.peta).map(r=>'desa-'+r.id+'.bin.gz')),data=Object.fromEntries(files.map(f=>[f.slice(5,-7),json('data/'+f)]));
 const {sites}=siteCatalog(prepareNetwork(json('data/transit.bin.gz')));
 await regional(sites);
 const folderOf=region=>['bandung','jabodetabek','cirebon'].includes(region)?'metro':'metro-'+region;
@@ -41,7 +43,7 @@ const count=o=>{let n=0;o.traverse(m=>{if(m.geometry)n+=(m.geometry.index??m.geo
 test('the village files are small, in their region and hold every kind of place',()=>{
   let total=0;
   const seen=Object.fromEntries(KINDS.map(k=>[k,0])),walks=Object.fromEntries(WALKS.map(k=>[k,0]));
-  for(const f of files)total+=readFileSync(new URL('data/'+f,root)).length;
+  for(const f of files)total+=readFileSync(new URL(mapPath('data/'+f),root)).length;
   assert.ok(total<5e6,'bytes '+total);
   for(const [region,file] of Object.entries(data))for(const [id,packed] of Object.entries(file.tiles)){
     const entry=entryOf(region,id);
