@@ -1,3 +1,15 @@
 node_modules/
 raw/
 __pycache__/
+# Made by `npm run build` from src/; the Pages workflow builds them again.
+/index.html
+/sw.js
+/app.js
+/assets/modules/
+/assets/model/*.js
+/assets/versions/
+/src/models/wilayah.json
+/src/models/acara.json
+/assets/angkutan.js
+/src/models/angkutan/url.json
+/src/models/wilayah-shared.js

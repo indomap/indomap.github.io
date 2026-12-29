@@ -2,7 +2,7 @@
   "name": "indomap",
   "private": true,
   "version": "2.0.0",
-  "description": "Diorama 3D Jabodetabek dan Kepulauan Seribu",
+  "description": "INDOMAP — diorama 3D interaktif Pulau Jawa",
   "type": "module",
   "scripts": {
     "start": "node tools/serve.mjs",
@@ -11,7 +11,10 @@
     "prebuild": "node tools/inline-view-size.mjs && node tools/build-models.mjs",
     "build": "node tools/build-app.mjs",
     "postbuild": "node tools/version-app.mjs",
-    "dev": "esbuild src/main.js --bundle --format=esm --outfile=app.js --servedir=. --serve=8080"
+    "dev": "esbuild src/main.js --bundle --format=esm --outfile=app.js --servedir=. --serve=8080",
+    "test": "node --test tools/*.test.mjs",
+    "pretest": "npm run build",
+    "predev": "npm run build"
   },
   "dependencies": {
     "three": "^0.187.0"

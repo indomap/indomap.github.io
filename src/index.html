@@ -32,20 +32,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://indomap.github.io/#situs","url":"https://indomap.github.io/","name":"INDOMAP","alternateName":["Indomap","DIJAWA","indomap.github.io"],"inLanguage":"id"},{"@type":"WebApplication","@id":"https://indomap.github.io/#aplikasi","url":"https://indomap.github.io/","name":"INDOMAP — Diorama Interaktif Pulau Jawa","description":"Jelajahi Jakarta, Bogor, Depok, Tangerang, Bekasi, Bandung, dan Cirebon dalam peta 3D interaktif bergaya miniatur. Gratis di browser, dengan KRL, Whoosh, dan cuaca.","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Membutuhkan JavaScript dan WebGL 2","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"image":"https://indomap.github.io/assets/preview.jpg","screenshot":"https://indomap.github.io/assets/screens/bundaran-hi.jpg","isPartOf":{"@id":"https://indomap.github.io/#situs"},"spatialCoverage":{"@type":"Place","name":"Jabodetabek, Indonesia"}}]}</script>
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installPrompt=e;dispatchEvent(new Event('installready'));});</script>
-<link rel="modulepreload" href="./app.js?v=05c8e0d9d0">
-<link rel="modulepreload" href="./assets/modules/chunk-PVQAOY23.js">
-<link rel="modulepreload" href="./assets/modules/chunk-MYYWMVP7.js">
-<link rel="modulepreload" href="./assets/modules/chunk-MKVNDKNT.js">
-<link rel="modulepreload" href="./assets/modules/chunk-O4NRIHBP.js">
-<link rel="modulepreload" href="./assets/modules/chunk-Q3BQ5YWC.js">
-<link rel="modulepreload" href="./assets/modules/chunk-UYPULEW3.js">
-<link rel="modulepreload" href="./assets/modules/chunk-RYXHESLS.js">
-<link rel="modulepreload" href="./assets/modules/chunk-URVQXJYB.js">
-<link rel="modulepreload" href="./assets/modules/chunk-5R7XWBGE.js">
-<link rel="modulepreload" href="./assets/modules/chunk-J36NCLY6.js">
-<link rel="modulepreload" href="./assets/modules/chunk-DIGJ2K55.js">
-<link rel="modulepreload" href="./assets/modules/chunk-5KTW2LNV.js">
-<link rel="modulepreload" href="./assets/modules/chunk-K7ZQH2VR.js">
+<link rel="modulepreload" href="./app.js">
 <link rel="preload" href="./data/jakpus.bin.gz" as="fetch" crossorigin>
 <!-- The rest of the first map follows as soon as the scripts are here, so that it neither delays them nor waits for them to run. -->
 <script>
@@ -954,7 +941,6 @@
 <body data-start="initial">
 <script>{const at=/[#&]jam=(\d\d)/.exec(location.hash);if(at&&(at[1]>18||at[1]<5))document.body.style.setProperty('--grass','#0a130b');}</script>
 <!-- view-size:start -->
-<script>(()=>{var T=.8,w=(e,n,a)=>Math.abs(e/n-1)<a,z=[.25,.3333333333333333,.5,.6666666666666666,.75,.8,.9,1,1.1,1.25,1.5,1.75,2,2.5,3,4,5],S=[.3,.5,2/3,.8,.9,1,1.1,1.2,4/3,1.5,1.7,2,2.4,3,4,5],P=[.5,.75,.85,1,1.15,1.25,1.5,1.75,2,2.5,3];function y({engine:e,mac:n,windows:a,dpr:s,inner:f,outer:l,screen:m,avail:p,bar:c}){let o=n?[1,2]:[1,1.25,1.5,1.75,2,2.25,2.5,3,3.5,4];if(e==="safari")return P.find(t=>w(l/f,t,.03))??1;let h=e==="firefox"?t=>Math.abs(60/s-60/t)<.8:t=>w(s,t,.012),r=(e==="firefox"?S:z).flatMap(t=>o.filter(i=>h(i*t)).map(i=>({zoom:t,scale:i})));if(!r.length)return 1;let v=t=>r.reduce((i,d)=>t(d)<t(i)?d:i);if(e==="chromium")return l?v(t=>Math.abs(Math.log(l/f/t.zoom))).zoom:1;let x=(t,i)=>r.filter(d=>i.some(b=>Math.abs(t-b*d.scale)<1.6)),g=a?(m-p)*s:0;for(let[t,i]of[[c*s,n?[15,16]:a?[17]:[12,14]],[g,[48]],[g,[40]]]){let d=t>4?x(t,i):[];if(d.length===1)return d[0].zoom}return(r.find(t=>t.zoom===1)??r.reduce((t,i)=>t.scale<i.scale?t:i)).zoom}function M(){let e=document.createElement("div");e.style.cssText="position:fixed;visibility:hidden;width:90px;height:90px;overflow:scroll;scrollbar-width:auto",document.documentElement.append(e);let n=e.offsetWidth-e.clientWidth;return e.remove(),n}function E(e){if(e)return devicePixelRatio;if(self!==top&&!("mozInnerScreenX"in window))return 1;let n="mozInnerScreenX"in window?"firefox":/^Apple/.test(navigator.vendor)?"safari":"chromium";return y({engine:n,mac:/Mac/.test(navigator.platform),windows:e,dpr:devicePixelRatio,inner:innerWidth,outer:outerWidth,screen:screen.height,avail:screen.availHeight,bar:n==="firefox"?M():0})}function R(){let e={w:1,h:1,zoom:1,hudScale:.8};if(typeof document>"u")return Object.defineProperties(e,{w:{get:()=>globalThis.innerWidth},h:{get:()=>globalThis.innerHeight}});let n=[],a=c=>{for(let o of c)o.media&&/\d+px/.test(o.media.mediaText)&&n.push([o,o.media.mediaText]),o.cssRules&&a(o.cssRules)};for(let c of document.styleSheets)a(c.cssRules);let s=document.documentElement.style,f=/^Win/.test(navigator.platform),l=1;function m(){let c=navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<=480,o=c?1:E(f);if(e.hudScale=c?1:.8,s.setProperty("--hud-scale",e.hudScale),Object.assign(e,{zoom:o,w:innerWidth*o,h:innerHeight*o}),o!==l){document.body.style.zoom=o===1?"":1/o;for(let[h,r]of n)h.media.mediaText=r.replace(/([\d.]+)px/g,(v,x)=>(x/o).toFixed(3)+"px");l=o}for(let[h,r]of[["--vw",e.w],["--vh",e.h],["--dvh",e.h]])o===1?s.removeProperty(h):s.setProperty(h,r/100+"px")}m(),addEventListener("resize",m,{capture:!0});function p(){matchMedia("(resolution: "+devicePixelRatio+"dppx)").addEventListener("change",()=>{p(),e.zoom!==devicePixelRatio&&dispatchEvent(new Event("resize"))},{once:!0})}return f&&p(),e}var u=globalThis.dioramaView??(globalThis.dioramaView=R()),W={get w(){return u.w/u.hudScale},get h(){return u.h/u.hudScale},get zoom(){return u.zoom/u.hudScale}};})();</script>
 <!-- view-size:end -->
 <canvas id="c"></canvas>
 <aside id="cgkPanel" aria-label="Penerbangan Soekarno-Hatta" hidden>
@@ -988,10 +974,6 @@
     <select id="region" aria-label="Pilih kawasan" hidden>
     <option value="">Pilih kawasan…</option>
     <!-- wilayah: utama -->
-    <option value="all">Jabodetabek &amp; Kepulauan Seribu</option>
-    <option value="jawa">Jawa dan Madura</option>
-    <option value="java">Merak sampai Ketapang</option>
-    <option value="metro">Jabodetabek · Daratan</option>
     <!-- /wilayah -->
     <optgroup label="Jakarta">
     <option value="main">Daratan Jakarta</option>
@@ -1003,286 +985,6 @@
     <option value="timur">Jakarta Timur · Jatinegara</option><option value="selatan">Jakarta Selatan · Blok M</option>
     </optgroup>
     <!-- wilayah: kelompok -->
-    <optgroup label="Bogor dan Depok">
-      <option value="bogor">Kota Bogor</option>
-      <option value="istanaBogor">Istana Bogor</option>
-      <option value="pakansari">Stadion Pakansari</option>
-      <option value="cibinong">Kab. Bogor · Cibinong</option>
-      <option value="parung">Parung Panjang</option>
-      <option value="depok">Depok · Margonda</option>
-      <option value="margoCity">Margo City</option>
-      <option value="ui">Universitas Indonesia</option>
-      <option value="harjamukti">Harjamukti</option>
-    </optgroup>
-    <optgroup label="Tangerang dan Tangerang Selatan">
-      <option value="tangerang">Kota Tangerang</option>
-      <option value="azhom">Masjid Raya Al-A'zhom</option>
-      <option value="benteng">Stadion Benteng</option>
-      <option value="cisauk">Kab. Tangerang · Cisauk</option>
-      <option value="bsd">BSD City</option>
-      <option value="aeonBsd">AEON Mall BSD City</option>
-      <option value="paradiseWalk">Paradise Walk Serpong</option>
-      <option value="dreamland">Paradise Dreamland</option>
-      <option value="serpong">Tangerang Selatan · Serpong</option>
-      <option value="sudimara">Sudimara</option>
-    </optgroup>
-    <optgroup label="Bekasi">
-      <option value="bekasi">Kota Bekasi</option>
-      <option value="patriot">Stadion Patriot Candrabhaga</option>
-      <option value="pyramid">Piramida Terbalik Summarecon</option>
-      <option value="wibawa">Stadion Wibawa Mukti</option>
-      <option value="cikarang">Kab. Bekasi · Cikarang</option>
-      <option value="jatimulya">Jati Mulya</option>
-    </optgroup>
-    <optgroup label="Bandung">
-      <option value="bandungRaya">Bandung Raya · Seluruh kota</option>
-      <option value="bandung">Kota Bandung</option>
-      <option value="cimahi">Kota Cimahi</option>
-      <option value="lembang">Lembang</option>
-      <option value="tangkuban">Gunung Tangkuban Parahu</option>
-      <option value="cikalong">Terowongan Whoosh · Bandung Barat</option>
-    </optgroup>
-    <optgroup label="Cianjur, Purwakarta dan Subang">
-      <option value="cipanas">Cipanas · Puncak</option>
-      <option value="cianjur">Cianjur</option>
-      <option value="ciater">Ciater · Pemandian air panas</option>
-      <option value="subang">Subang</option>
-    </optgroup>
-    <optgroup label="Cirebon">
-      <option value="cirebonRaya">Cirebon Raya · Seluruh wilayah</option>
-      <option value="cirebon">Kota Cirebon</option>
-      <option value="indramayu">Indramayu</option>
-      <option value="kuningan">Kuningan</option>
-      <option value="majalengka">Majalengka</option>
-      <option value="sumedang">Sumedang</option>
-    </optgroup>
-    <optgroup label="Banten">
-      <option value="bantenRaya">Banten</option>
-      <option value="cilegon">Kota Cilegon</option>
-      <option value="serang">Kota Serang</option>
-      <option value="bantenLama">Banten Lama</option>
-      <option value="pandeglang">Pandeglang</option>
-      <option value="lebak">Lebak · Rangkasbitung</option>
-      <option value="panaitan">Pulau Panaitan</option>
-    </optgroup>
-    <optgroup label="Sukabumi">
-      <option value="sukabumiRaya">Sukabumi</option>
-      <option value="kotaSukabumi">Kota Sukabumi</option>
-      <option value="palabuhanratu">Palabuhanratu</option>
-      <option value="ciletuh">Geopark Ciletuh</option>
-      <option value="ujungGenteng">Ujung Genteng</option>
-    </optgroup>
-    <optgroup label="Priangan Timur">
-      <option value="prianganRaya">Priangan Timur</option>
-      <option value="garut">Garut</option>
-      <option value="tasik">Tasikmalaya</option>
-      <option value="ciamis">Ciamis</option>
-      <option value="banjar">Banjar</option>
-      <option value="pangandaran">Pangandaran</option>
-    </optgroup>
-    <optgroup label="Jawa Tengah Barat">
-      <option value="jatengBarat">Jawa Tengah Barat</option>
-      <option value="tegal">Tegal</option>
-      <option value="pekalongan">Pekalongan</option>
-      <option value="purwokerto">Purwokerto</option>
-      <option value="cilacap">Cilacap</option>
-      <option value="purbalingga">Purbalingga</option>
-      <option value="pemalang">Pemalang</option>
-    </optgroup>
-    <optgroup label="Semarang dan Kedu">
-      <option value="semarangKedu">Semarang dan Kedu</option>
-      <option value="kotaSemarang">Kota Semarang</option>
-      <option value="kotaMagelang">Kota Magelang</option>
-      <option value="salatiga">Salatiga</option>
-      <option value="dieng">Dataran Tinggi Dieng</option>
-      <option value="wonosobo">Wonosobo</option>
-      <option value="temanggung">Temanggung</option>
-      <option value="kebumen">Kebumen</option>
-      <option value="purworejo">Purworejo</option>
-      <option value="batang">Batang</option>
-    </optgroup>
-    <optgroup label="Yogyakarta dan Solo">
-      <option value="jogjaSolo">Yogyakarta dan Solo</option>
-      <option value="yogyakarta">Kota Yogyakarta</option>
-      <option value="solo">Kota Solo</option>
-      <option value="klaten">Klaten</option>
-      <option value="wonosari">Wonosari</option>
-      <option value="wates">Wates</option>
-      <option value="sragen">Sragen</option>
-      <option value="wonogiri">Wonogiri</option>
-      <option value="parangtritis">Pantai Parangtritis</option>
-    </optgroup>
-    <optgroup label="Muria dan Blora">
-      <option value="muriaRaya">Muria dan Blora</option>
-      <option value="demak">Demak</option>
-      <option value="kudus">Kudus</option>
-      <option value="jepara">Jepara</option>
-      <option value="pati">Pati</option>
-      <option value="rembang">Rembang</option>
-      <option value="kotaLasem">Lasem</option>
-      <option value="purwodadi">Purwodadi</option>
-      <option value="blora">Blora</option>
-      <option value="cepu">Cepu</option>
-    </optgroup>
-    <optgroup label="Madiun dan Pacitan">
-      <option value="madiunRaya">Madiun dan Pacitan</option>
-      <option value="ngawi">Ngawi</option>
-      <option value="magetan">Magetan</option>
-      <option value="madiun">Madiun</option>
-      <option value="ponorogo">Ponorogo</option>
-      <option value="pacitan">Pacitan</option>
-      <option value="trenggalek">Trenggalek</option>
-      <option value="tulungagung">Tulungagung</option>
-      <option value="nganjuk">Nganjuk</option>
-      <option value="kertosono">Kertosono</option>
-    </optgroup>
-    <optgroup label="Surabaya dan Sekitarnya">
-      <option value="surabayaRaya">Surabaya dan Sekitarnya</option>
-      <option value="tuban">Tuban</option>
-      <option value="bojonegoro">Bojonegoro</option>
-      <option value="lamongan">Lamongan</option>
-      <option value="gresik">Gresik</option>
-      <option value="surabaya">Surabaya</option>
-      <option value="sidoarjo">Sidoarjo</option>
-      <option value="mojokerto">Mojokerto</option>
-      <option value="jombang">Jombang</option>
-      <option value="krian">Krian</option>
-      <option value="bangil">Bangil</option>
-    </optgroup>
-    <optgroup label="Madura">
-      <option value="maduraRaya">Madura</option>
-      <option value="bangkalan">Bangkalan</option>
-      <option value="sampang">Sampang</option>
-      <option value="pamekasan">Pamekasan</option>
-      <option value="sumenep">Sumenep</option>
-      <option value="poteran">Poteran</option>
-      <option value="giligenting">Giligenting</option>
-      <option value="giliraja">Giliraja</option>
-      <option value="mandangin">Mandangin</option>
-      <option value="giliIyang">Gili Iyang</option>
-    </optgroup>
-    <optgroup label="Malang dan Kediri">
-      <option value="malangRaya">Malang dan Kediri</option>
-      <option value="malang">Malang</option>
-      <option value="batu">Batu</option>
-      <option value="singosari">Singosari</option>
-      <option value="lawangMalang">Lawang</option>
-      <option value="kepanjen">Kepanjen</option>
-      <option value="sempu">Pulau Sempu</option>
-      <option value="kediri">Kediri</option>
-      <option value="pare">Pare</option>
-      <option value="blitar">Blitar</option>
-      <option value="wlingi">Wlingi</option>
-      <option value="pasuruan">Pasuruan</option>
-      <option value="pandaan">Pandaan</option>
-    </optgroup>
-    <optgroup label="Bromo dan Jember">
-      <option value="jemberRaya">Bromo dan Jember</option>
-      <option value="probolinggo">Probolinggo</option>
-      <option value="kraksaan">Kraksaan</option>
-      <option value="paiton">Paiton</option>
-      <option value="cemoroLawang">Cemoro Lawang</option>
-      <option value="lumajang">Lumajang</option>
-      <option value="klakah">Klakah</option>
-      <option value="jember">Jember</option>
-      <option value="rambipuji">Rambipuji</option>
-      <option value="kalisat">Kalisat</option>
-      <option value="tanggul">Tanggul</option>
-      <option value="ambulu">Ambulu</option>
-      <option value="nusaBarung">Nusa Barung</option>
-    </optgroup>
-    <optgroup label="Banyuwangi dan Ijen">
-      <option value="banyuwangiRaya">Banyuwangi dan Ijen</option>
-      <option value="banyuwangi">Banyuwangi</option>
-      <option value="ketapang">Ketapang</option>
-      <option value="situbondo">Situbondo</option>
-      <option value="bondowoso">Bondowoso</option>
-      <option value="besuki">Besuki</option>
-      <option value="asembagus">Asembagus</option>
-      <option value="genteng">Genteng</option>
-      <option value="rogojampi">Rogojampi</option>
-      <option value="muncar">Muncar</option>
-      <option value="kalibaru">Kalibaru</option>
-      <option value="pesanggaran">Pesanggaran</option>
-      <option value="prajekan">Prajekan</option>
-      <option value="pancer">Pulau Merah</option>
-      <option value="alasPurwo">Alas Purwo</option>
-    </optgroup>
-    <optgroup label="Karimunjawa">
-      <option value="karimunjawaRaya">Karimunjawa</option>
-      <option value="desaKarimunjawa">Desa Karimunjawa</option>
-      <option value="kemujan">Kemujan</option>
-      <option value="menjanganBesar">Menjangan Besar</option>
-      <option value="parang">Pulau Parang</option>
-      <option value="nyamuk">Pulau Nyamuk</option>
-      <option value="genting">Pulau Genting</option>
-    </optgroup>
-    <optgroup label="Bawean">
-      <option value="baweanRaya">Bawean</option>
-      <option value="sangkapura">Sangkapura</option>
-      <option value="tambak">Tambak</option>
-      <option value="kastoba">Danau Kastoba</option>
-      <option value="giliBawean">Pulau Gili Bawean</option>
-    </optgroup>
-    <optgroup label="Sapudi, Raas dan Kangean">
-      <option value="kangeanRaya">Sapudi, Raas dan Kangean</option>
-      <option value="sapudi">Pulau Sapudi</option>
-      <option value="raas">Pulau Raas</option>
-      <option value="arjasa">Arjasa · Kangean</option>
-      <option value="pulauKangean">Pulau Kangean</option>
-      <option value="sapeken">Pulau Sapeken</option>
-      <option value="pagerungan">Pagerungan Besar</option>
-      <option value="paliat">Pulau Paliat</option>
-      <option value="sepanjang">Pulau Sepanjang</option>
-    </optgroup>
-    <optgroup label="Masalembu">
-      <option value="masalembuRaya">Masalembu</option>
-      <option value="pulauMasalembu">Pulau Masalembu</option>
-      <option value="masakambing">Pulau Masakambing</option>
-      <option value="keramian">Pulau Keramian</option>
-    </optgroup>
-    <optgroup label="Gunung">
-      <option value="ciremai">Gunung Ciremai · dari Cirebon</option>
-      <option value="gedePangrango">Gunung Gede–Pangrango</option>
-      <option value="salak">Gunung Salak</option>
-      <option value="halimun">Gunung Halimun</option>
-      <option value="tampomas">Gunung Tampomas</option>
-      <option value="burangrang">Gunung Burangrang</option>
-      <option value="malabar">Gunung Malabar</option>
-      <option value="patuha">Gunung Patuha</option>
-      <option value="karang">Gunung Karang</option>
-      <option value="pulosari">Gunung Pulosari</option>
-      <option value="papandayan">Gunung Papandayan</option>
-      <option value="cikuray">Gunung Cikuray</option>
-      <option value="guntur">Gunung Guntur</option>
-      <option value="galunggung">Gunung Galunggung–Telagabodas</option>
-      <option value="sawal">Gunung Sawal</option>
-      <option value="slamet">Gunung Slamet</option>
-      <option value="sindoro">Gunung Sindoro</option>
-      <option value="sumbing">Gunung Sumbing</option>
-      <option value="prau">Gunung Prau</option>
-      <option value="ungaran">Gunung Ungaran</option>
-      <option value="telomoyo">Gunung Telomoyo</option>
-      <option value="merbabu">Gunung Merbabu</option>
-      <option value="merapi">Gunung Merapi</option>
-      <option value="muria">Gunung Muria</option>
-      <option value="lasem">Gunung Lasem</option>
-      <option value="lawu">Gunung Lawu</option>
-      <option value="kelud">Gunung Kelud</option>
-      <option value="arjunoWelirang">Gunung Arjuno–Welirang</option>
-      <option value="kawiButak">Gunung Kawi–Butak</option>
-      <option value="wilisLiman">Gunung Wilis–Liman</option>
-      <option value="penanggungan">Gunung Penanggungan</option>
-      <option value="semeru">Gunung Semeru</option>
-      <option value="lemongan">Gunung Lemongan</option>
-      <option value="raung">Gunung Raung</option>
-      <option value="ijenMerapi">Gunung Ijen–Merapi</option>
-      <option value="argopuro">Gunung Argopuro</option>
-      <option value="baluran">Gunung Baluran</option>
-      <option value="karimunjawaBesar">Gunung Bendera · Karimunjawa</option>
-      <option value="bawean">Gunung Besar · Bawean</option>
-      <option value="bromo">Gunung Bromo dan Batok · Kaldera Tengger</option>
-    </optgroup>
     <!-- /wilayah -->
     <optgroup label="Koridor KRL">
       <option value="rangkas">Rangkasbitung</option>
@@ -1658,7 +1360,7 @@
   const retry = document.getElementById('retry');
   retry.addEventListener('click', () => location.reload());
   try {
-    const app = await import('./app.js?v=05c8e0d9d0');
+    const app = await import('./app.js');
     await app.ready;
     document.body.dataset.enter = '';
     document.body.removeAttribute('data-start');

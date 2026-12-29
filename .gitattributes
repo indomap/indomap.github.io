@@ -1,8 +1,4 @@
-app.js text eol=lf
-index.html text eol=lf
-sw.js text eol=lf
-assets/model/*.js text eol=lf
-assets/modules/*.js text eol=lf
-assets/versions/*.json text eol=lf
+src/index.html text eol=lf
+src/sw.js text eol=lf
 assets/icons/*.svg text eol=lf
 assets/icons/*.webmanifest text eol=lf
