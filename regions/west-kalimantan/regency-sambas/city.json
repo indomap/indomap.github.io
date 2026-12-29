@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sambas",
+  "adm2": "Sambas",
+  "coverage": ["westkalimantan"],
+  "places": {"klAreaSambas": ["Kab. Sambas", 109.40582, 1.52732, 65000]},
+  "menu": [["klAreaSambas", "Kab. Sambas"]]
+}

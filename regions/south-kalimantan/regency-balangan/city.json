@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Balangan",
+  "adm2": "Balangan",
+  "coverage": ["southkalimantan"],
+  "places": {"klAreaBalangan": ["Kab. Balangan", 115.63546, -2.28139, 65000]},
+  "menu": [["klAreaBalangan", "Kab. Balangan"]]
+}

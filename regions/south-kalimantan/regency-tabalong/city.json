@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tabalong",
+  "adm2": "Tabalong",
+  "coverage": ["southkalimantan"],
+  "places": {"klAreaTabalong": ["Kab. Tabalong", 115.54367, -1.83761, 65000]},
+  "menu": [["klAreaTabalong", "Kab. Tabalong"]]
+}

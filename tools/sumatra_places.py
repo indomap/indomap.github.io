@@ -1,4 +1,4 @@
-"""Place Sumatra OSM amenities with the normal road and building clearance checks."""
+"""Place regional OSM amenities with the normal road and building clearance checks."""
 
 import gzip
 import json
@@ -10,6 +10,7 @@ import build_city as city
 import build_metro as metro
 import build_village as village
 import shapely as sh
+from osm_region import EXTRACT
 from build_sumatra import ROOT, tile
 
 
@@ -60,12 +61,13 @@ def publish(region, kind, table):
 
 if __name__ == "__main__":
     index = json.loads((ROOT / "index.json").read_bytes())
-    index.update(json.loads((ROOT / "bangka.json").read_bytes()))
     pois = [(x, y, k, n) for k, n, x, y in pickle.loads((ROOT / "places.pkl").read_bytes())]
-    pois.extend(json.loads((ROOT / "bangka-places.json").read_bytes()))
-    city.KINDS = {"school", "place_of_worship", "university", "college"}
-    for t in index["bangkabelitung"]:
-        pois.extend(city.read(metro.CACHE / (t["id"].removeprefix("bangkabelitung") + "-14.pbf")))
+    if EXTRACT == "sumatra":
+        index.update(json.loads((ROOT / "bangka.json").read_bytes()))
+        pois.extend(json.loads((ROOT / "bangka-places.json").read_bytes()))
+        city.KINDS = {"school", "place_of_worship", "university", "college"}
+        for t in index["bangkabelitung"]:
+            pois.extend(city.read(metro.CACHE / (t["id"].removeprefix("bangkabelitung") + "-14.pbf")))
     pois.extend(json.loads((ROOT / "nodes.json").read_bytes()))
     city.OSM, city.OVERTURE = ROOT / "osm.json", ROOT / "extra.json"
     city.OSM.write_text(json.dumps(pois))

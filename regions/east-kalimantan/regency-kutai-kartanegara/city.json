@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Kutai Kartanegara",
+  "adm2": "Kutai Kartanegara",
+  "coverage": ["eastkalimantan"],
+  "places": {
+    "klTenggarong": ["Tenggarong", 116.993, -0.441, 3500],
+    "klDanauSemayang": ["Danau Semayang", 116.48, -0.228, 42000],
+    "klDanauMelintang": ["Danau Melintang", 116.325, -0.286, 42000],
+    "klAreaKutaiKartanegara": ["Kab. Kutai Kartanegara", 116.20442, 0.19172, 65000]
+  },
+  "menu": [
+    ["klTenggarong", "Tenggarong"],
+    ["klDanauSemayang", "Danau Semayang"],
+    ["klDanauMelintang", "Danau Melintang"],
+    ["klAreaKutaiKartanegara", "Kab. Kutai Kartanegara"]
+  ]
+}

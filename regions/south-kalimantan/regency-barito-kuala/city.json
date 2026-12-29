@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Barito Kuala",
+  "adm2": "Barito Kuala",
+  "coverage": ["southkalimantan"],
+  "places": {"klAreaBaritoKuala": ["Kab. Barito Kuala", 114.67892, -3.03137, 65000]},
+  "menu": [["klAreaBaritoKuala", "Kab. Barito Kuala"]]
+}

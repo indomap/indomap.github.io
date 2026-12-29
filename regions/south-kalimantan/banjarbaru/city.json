@@ -1,0 +1,7 @@
+{
+  "name": "Kota Banjarbaru",
+  "adm2": "Kota Banjar Baru",
+  "coverage": ["southkalimantan"],
+  "places": {"klBanjarbaru": ["Banjarbaru", 114.8329, -3.442, 3500]},
+  "menu": [["klBanjarbaru", "Banjarbaru"]]
+}

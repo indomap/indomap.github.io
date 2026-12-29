@@ -39,5 +39,17 @@
 "smKrakatau":{"at": [-156286, 8753], "size": 16},
 "smLeuser":{"at": [-1064357, 1096798], "size": 24},
 "smSianok":{"at": [-716512, 649885], "size": 12},
-"smPusukBuhit":{"at": [-906205, 972109], "size": 26}
+"smPusukBuhit":{"at": [-906205, 972109], "size": 26},
+"klRaya":{"at": [647786, 610363], "size": 28},
+"klKelam":{"at": [532660, 691965], "size": 12},
+"klBawang":{"at": [283464, 781860], "size": 18},
+"klPalung":{"at": [351565, 549269], "size": 20},
+"klHalau":{"at": [972901, 383634], "size": 26},
+"klSebatung":{"at": [1038280, 311116], "size": 20},
+"klIKN":{"at": [1091993, 575713], "size": 16},
+"klKongKemul":{"at": [1033878, 889538], "size": 20},
+"klTikung":{"at": [974065, 945490], "size": 20},
+"klApadRunan":{"at": [968519, 1064615], "size": 22},
+"klTangkiling":{"at": [765332, 463504], "size": 12},
+"klBatuDaya":{"at": [386748, 571440], "size": 14}
 }

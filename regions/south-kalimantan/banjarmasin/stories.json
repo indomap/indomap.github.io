@@ -1,0 +1,25 @@
+{
+  "southkalimantan": {
+    "sabilalMuhtadin": {
+      "id": "Kubah lebar Masjid Raya Sabilal Muhtadin menjadi penanda di sisi barat Sungai Martapura. Dari atas terlihat ruang terbuka yang memisahkan bangunan utama dari jalan di sekelilingnya. Ikuti tepian sungai ke arah utara untuk melihat Menara Pandang Siring di antara deretan bangunan Banjarmasin.",
+      "en": "The broad dome stands west of the Martapura River. Look across the open grounds around the mosque, then follow the river north towards the Siring observation tower.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-3.318967&mlon=114.591279#map=18/-3.318967/114.591279"
+      ]
+    },
+    "menaraSiring": {
+      "id": "Menara Pandang Siring berdiri di tepi Sungai Martapura di pusat Banjarmasin. Dari arah sungai, deretan tiang membingkai balkon pada beberapa tingkat. Naikkan kamera sedikit demi sedikit untuk melihat tiga bagian atapnya, lalu bandingkan lebar menara dengan bentang sungai di depannya.",
+      "en": "The Siring observation tower overlooks the Martapura in central Banjarmasin. From the river, columns frame stacked balconies. Raise the camera to see the three sections of its roof.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-3.317037&mlon=114.593121#map=18/-3.317037/114.593121"
+      ]
+    },
+    "museumWasaka": {
+      "id": "Museum Wasaka terletak di kawasan permukiman dekat tepian Sungai Martapura di Banjarmasin. Atapnya menanjak curam di tengah rumah, sedangkan bagian di atas serambi lebih landai. Dari ketinggian, coba telusuri lekuk sungai ke arah pusat kota sampai menemukan Menara Pandang Siring.",
+      "en": "The roof rises steeply over the centre of this house near the Martapura. Trace the bends of the river back towards the Siring tower in central Banjarmasin.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-3.303851&mlon=114.609086#map=18/-3.303851/114.609086"
+      ]
+    }
+  }
+}

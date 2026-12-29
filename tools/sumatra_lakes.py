@@ -11,6 +11,7 @@ import rasterio
 import shapely as sh
 from affine import Affine
 from build_java import read
+from osm_region import EXTRACT
 from build_sumatra import IDS, bounds, tile
 from city_layers import owner
 from rasterio.enums import Resampling
@@ -20,6 +21,14 @@ from region_tiles import meters, parts, points
 
 # Inland windows only. Do not turn ocean, salt pans or paddy fields into lakes.
 WINDOWS = [
+    (111.88, 0.58, 112.38, 1.09),  # Sentarum
+    (116.00, -0.63, 116.77, -0.08),  # Jempang, Melintang and Semayang
+    (114.94, -3.68, 115.22, -3.42),  # Riam Kanan
+    (114.98, -2.59, 115.34, -2.25),  # Bangkau and Panggang
+    (109.24, -0.12, 109.62, 0.03),  # Kapuas at Pontianak
+    (116.86, -0.64, 117.27, -0.34),  # Mahakam at Samarinda
+    (114.39, -3.43, 114.67, -3.05),  # Barito at Banjarmasin
+] if EXTRACT == "kalimantan" else [
     (98.45, 2.28, 99.21, 2.98),  # Toba
     (96.81, 4.52, 97.13, 4.69),  # Laut Tawar
     (100.12, -0.45, 100.30, -0.15),  # Maninjau
@@ -71,7 +80,7 @@ def main():
         region = json.loads((city / "city.json").read_bytes())["coverage"][0]
         assert region in IDS
         name = f"{region}{i}-{j}"
-        path = city / "map/tiles" / (name + ".bin.gz")
+        path = metro.maps.city_tile(city, name)
         if path.exists():
             raw = gzip.decompress(path.read_bytes())
             end = 4 + int.from_bytes(raw[:4], "little")

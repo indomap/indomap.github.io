@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Lamandau",
+  "adm2": "Lamandau",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaLamandau": ["Kab. Lamandau", 111.40216, -1.82755, 65000]},
+  "menu": [["klAreaLamandau", "Kab. Lamandau"]]
+}

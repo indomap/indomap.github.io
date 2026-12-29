@@ -144,7 +144,7 @@ def publish(p):
     tiles=data if venues else data.pop('tiles')
     parts=defaultdict(dict)
     for key,v in tiles.items():
-        city=map_paths.tile('metro',key).parents[2]
+        city=next(p for p in map_paths.tile('metro',key).parents if p.name=='map').parent
         parts[city][key]=v
     for city,part in parts.items():
         write(city/'layers'/p.name,part if venues else {**data,'tiles':part})

@@ -4,10 +4,10 @@ import { readRegions, combine, landmarkFiles } from './build-regions.mjs';
 
 const all=readRegions();
 
-test('every city or regency of Sumatra, Java, Bali and Nusa Tenggara has one folder in its province',()=>{
-  assert.equal(all.provinces.length,19);
-  assert.equal(all.municipalities.length,314);
-  assert.equal(new Set(all.municipalities.map(k=>k.adm2)).size,314);
+test('every city or regency of Sumatra, Kalimantan, Java, Bali and Nusa Tenggara has one folder in its province',()=>{
+  assert.equal(all.provinces.length,24);
+  assert.equal(all.municipalities.length,370);
+  assert.equal(new Set(all.municipalities.map(k=>k.adm2)).size,370);
   for(const k of all.municipalities){
     assert.equal(k.slug.startsWith('regency-'),k.name.startsWith('Kab. '),k.slug);
     assert.ok(k.coverage.length>0,k.slug);
@@ -33,5 +33,5 @@ test('the same name twice stops the build',()=>{
 });
 
 test('the landmarks of every area are found',()=>{
-  assert.equal(landmarkFiles().length,20);
+  assert.equal(landmarkFiles().length,25);
 });

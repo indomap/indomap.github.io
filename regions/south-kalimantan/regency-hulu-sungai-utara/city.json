@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Hulu Sungai Utara",
+  "adm2": "Hulu Sungai Utara",
+  "coverage": ["southkalimantan"],
+  "places": {"klAreaHuluSungaiUtara": ["Kab. Hulu Sungai Utara", 115.17036, -2.4304, 65000]},
+  "menu": [["klAreaHuluSungaiUtara", "Kab. Hulu Sungai Utara"]]
+}

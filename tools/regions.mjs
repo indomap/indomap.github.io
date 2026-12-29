@@ -12,7 +12,7 @@ for(const region of regions)if(region.mapFolder)cityFolders.add(region.mapFolder
 const maps=[...cityFolders].map(path=>[path,'city-'+path.split('/')[2]]);
 const jakarta=['regions/special-capital-region-of-jakarta/coverage.bin.gz','regions/special-capital-region-of-jakarta/landmarks.json'];
 export function tileNames(id){
-  return Object.entries(catalog).filter(([dir])=>dir.endsWith('/tiles/'))
+  return Object.entries(catalog).filter(([dir])=>dir.includes('/tiles/'))
     .flatMap(([,ids])=>ids.split(' ')).filter(key=>key.match(/^[a-z]+/)?.[0]===id)
     .map(key=>'metro-'+key+'.bin.gz');
 }

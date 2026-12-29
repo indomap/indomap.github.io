@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Kapuas Hulu",
+  "adm2": "Kapuas Hulu",
+  "coverage": ["westkalimantan"],
+  "places": {
+    "klDanauSentarum": ["Danau Sentarum", 112.06787, 0.87594, 42000],
+    "klPutussibau": ["Putussibau", 112.93, 0.868, 3500],
+    "klAreaKapuasHulu": ["Kab. Kapuas Hulu", 112.79726, 0.83593, 65000]
+  },
+  "menu": [["klDanauSentarum", "Danau Sentarum"], ["klPutussibau", "Putussibau"], ["klAreaKapuasHulu", "Kab. Kapuas Hulu"]]
+}

@@ -5,6 +5,7 @@ import { clockText, serviceName } from './timetable.js';
 import { dataUrl } from './data-base.js';
 
 export const categories = {
+  city: ['Permukiman', '#efe8ca'],
   office: ['Perkantoran', '#8dd8ff'], station: ['Stasiun', '#ffd478'],
   busway: ['Halte bus', '#76def5'],
   mall: ['Mal', '#ffadcb'], food: ['Restoran dan kafe', '#ff9f6b'], fuel: ['SPBU dan SPBG', '#ff6b6b'], apartments: ['Apartemen dan rusun', '#cfb7ff'],

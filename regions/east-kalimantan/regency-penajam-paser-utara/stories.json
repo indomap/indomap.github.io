@@ -1,0 +1,19 @@
+{
+  "eastkalimantan": {
+    "istanaGarudaIKN": {
+      "id": "Dari arah Istana Negara, bilah pada muka Istana Garuda membentuk dua sayap yang terentang. Bergeraklah ke samping untuk melihat bagaimana ujung sayap melengkung menjauhi bagian tengah. Dari ketinggian, kedua istana tampak berada pada satu sumbu yang berlanjut ke Plaza Seremoni di tenggara.",
+      "en": "From the State Palace, the fins of Garuda Palace read as two outstretched wings. Move sideways to see the tips curve back, then follow the axis southeast towards the ceremonial plaza.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-0.95864&mlon=116.6966#map=18/-0.95864/116.6966",
+        "https://ikn.go.id/en/posts/desain-istana-presiden-di-ibu-kota-baru-rampung-seperti-ini-bentuknya"
+      ]
+    },
+    "istanaNegaraIKN": {
+      "id": "Deretan tiang dan halaman depan menghadap ke arah kawasan upacara Nusantara. Coba posisikan kamera di atas tiang bendera dan lihat ke barat laut. Di belakang atap bertingkat Istana Negara, siluet sayap Istana Garuda terlihat lebih tinggi di sisi lain kompleks ini.",
+      "en": "Look northwest from the flagpole across the colonnade and stepped roof of the State Palace. The wings of Garuda Palace rise behind it on the same axis.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-0.960062&mlon=116.69787#map=18/-0.960062/116.69787"
+      ]
+    }
+  }
+}

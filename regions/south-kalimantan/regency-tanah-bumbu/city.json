@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tanah Bumbu",
+  "adm2": "Tanah Bumbu",
+  "coverage": ["southkalimantan"],
+  "places": {"klAreaTanahBumbu": ["Kab. Tanah Bumbu", 115.71246, -3.45641, 65000]},
+  "menu": [["klAreaTanahBumbu", "Kab. Tanah Bumbu"]]
+}

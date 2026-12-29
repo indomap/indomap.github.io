@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Landak",
+  "adm2": "Landak",
+  "coverage": ["westkalimantan"],
+  "places": {"klAreaLandak": ["Kab. Landak", 109.71832, 0.5117, 65000]},
+  "menu": [["klAreaLandak", "Kab. Landak"]]
+}

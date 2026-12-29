@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sukamara",
+  "adm2": "Sukamara",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaSukamara": ["Kab. Sukamara", 111.20338, -2.56141, 65000]},
+  "menu": [["klAreaSukamara", "Kab. Sukamara"]]
+}

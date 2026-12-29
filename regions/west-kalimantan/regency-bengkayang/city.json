@@ -1,0 +1,15 @@
+{
+  "name": "Kab. Bengkayang",
+  "adm2": "Bengkayang",
+  "coverage": ["westkalimantan"],
+  "places": {
+    "klGunungBawang": ["Gunung Bawang", 109.39643, 0.89191, 4300],
+    "klPulauLemukutan": ["Pulau Lemukutan", 108.713, 0.766, 9500],
+    "klAreaBengkayang": ["Kab. Bengkayang", 109.69312, 1.03293, 65000]
+  },
+  "menu": [
+    ["klGunungBawang", "Gunung Bawang"],
+    ["klPulauLemukutan", "Pulau Lemukutan"],
+    ["klAreaBengkayang", "Kab. Bengkayang"]
+  ]
+}

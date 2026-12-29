@@ -1,0 +1,7 @@
+{
+  "name": "Kota Tarakan",
+  "adm2": "Kota Tarakan",
+  "coverage": ["northkalimantan"],
+  "places": {"klTarakan": ["Tarakan", 117.591, 3.303, 3500]},
+  "menu": [["klTarakan", "Tarakan"]]
+}

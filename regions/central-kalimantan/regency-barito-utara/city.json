@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Barito Utara",
+  "adm2": "Barito Utara",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaBaritoUtara": ["Kab. Barito Utara", 115.11063, -0.73817, 65000]},
+  "menu": [["klAreaBaritoUtara", "Kab. Barito Utara"]]
+}

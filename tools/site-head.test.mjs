@@ -65,9 +65,9 @@ test('the about popup lists all provinces and only mapped provinces can open',as
   assert.equal(provinces.length,38);
   assert.equal(new Set(provinces.map(([name])=>name)).size,38);
   const active=provinces.flatMap(([,view],i)=>view?[String(i)]:[]);
-  assert.equal(active.length,19);
+  assert.equal(active.length,24);
   assert.deepEqual([...html.matchAll(/data-province="(\d+)"/g)].map(m=>m[1]),active);
-  assert.equal([...html.matchAll(/<small>Coming soon<\/small>/g)].length,19);
+  assert.equal([...html.matchAll(/<small>Coming soon<\/small>/g)].length,14);
   for(const [,view] of provinces)if(view)assert.ok(view.length===6&&view.every(Number.isFinite));
   for(const [,file] of html.matchAll(/(?:src|href)="((?!https:)[^"]+)"/g))assert.ok(existsSync(new URL(file,root)),file);
   for(const [tag] of html.matchAll(/<img[^>]+>/g))assert.match(tag,/loading="lazy"/);

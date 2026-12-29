@@ -78,7 +78,7 @@ export function buildLayers(root,cities){
       if(!files.has(file))files.set(file,[]);
       files.get(file).push(join(dir,file));
     }
-    for(const kind of ['tiles','small-houses','landmarks']){
+    for(const kind of ['tiles','tiles/east','small-houses','landmarks']){
       const path=folder+'/map/'+kind+'/';
       if(!existsSync(join(root,path)))continue;
       const ids=readdirSync(join(root,path)).filter(n=>n.endsWith('.bin.gz')).sort()

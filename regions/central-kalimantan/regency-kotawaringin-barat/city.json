@@ -1,0 +1,15 @@
+{
+  "name": "Kab. Kotawaringin Barat",
+  "adm2": "Kotawaringin Barat",
+  "coverage": ["centralkalimantan"],
+  "places": {
+    "klPangkalanBun": ["Pangkalan Bun", 111.622, -2.683, 3500],
+    "klTanjungPuting": ["Tanjung Puting", 111.95, -2.764, 9500],
+    "klAreaKotawaringinBarat": ["Kab. Kotawaringin Barat", 111.64731, -2.56141, 65000]
+  },
+  "menu": [
+    ["klPangkalanBun", "Pangkalan Bun"],
+    ["klTanjungPuting", "Tanjung Puting"],
+    ["klAreaKotawaringinBarat", "Kab. Kotawaringin Barat"]
+  ]
+}

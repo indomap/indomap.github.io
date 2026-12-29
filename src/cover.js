@@ -7,7 +7,10 @@ import { dataUrl } from './data-base.js';
 // the slope below. Roads, water and buildings are drawn above the ground.
 export const KIND={rice:1,field:2,forest:3,garden:4,tea:5,pond:6,salt:7,mangrove:8,sand:9};
 // Separate the northern rows to keep each published directory below 3,000 files.
-export const coverPath=name=>(Number(name.split('_')[1])>=6?'north/':'')+name+'.bin.gz';
+export function coverPath(name){
+  const [x,y]=name.split('_').map(Number);
+  return (y<6?'':x>=17?'northeast/':'north/')+name+'.bin.gz';
+}
 export const CELL=32, SIDE=512, SQUARE=CELL*SIDE;
 const AROUND=3, ACROSS=AROUND*SIDE;
 

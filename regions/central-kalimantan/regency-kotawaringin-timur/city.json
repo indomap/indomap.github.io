@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kotawaringin Timur",
+  "adm2": "Kotawaringin Timur",
+  "coverage": ["centralkalimantan"],
+  "places": {
+    "klSampit": ["Sampit", 112.95, -2.53, 3500],
+    "klAreaKotawaringinTimur": ["Kab. Kotawaringin Timur", 112.79561, -2.22568, 65000]
+  },
+  "menu": [["klSampit", "Sampit"], ["klAreaKotawaringinTimur", "Kab. Kotawaringin Timur"]]
+}

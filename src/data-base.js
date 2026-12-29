@@ -9,7 +9,7 @@ export const DATA_BASE='./';
 // Keep the numeric IDs of new city-only maps local to their folder.
 const paths=new Map();
 for(const [dir,list] of Object.entries(catalog)){
-  const kind=dir.split('/').at(-2);
+  const kind=dir.split('/map/')[1].split('/')[0];
   for(const id of list.split(' ')){
     const key=kind+'/'+id;
     if(paths.has(key))throw Error('Duplicate city map file '+key);

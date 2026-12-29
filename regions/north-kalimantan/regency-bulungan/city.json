@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Bulungan",
+  "adm2": "Bulungan",
+  "coverage": ["northkalimantan"],
+  "places": {
+    "klTanjungSelor": ["Tanjung Selor", 117.365, 2.837, 3500],
+    "klAreaBulungan": ["Kab. Bulungan", 117.07263, 2.76315, 65000]
+  },
+  "menu": [["klTanjungSelor", "Tanjung Selor"], ["klAreaBulungan", "Kab. Bulungan"]]
+}

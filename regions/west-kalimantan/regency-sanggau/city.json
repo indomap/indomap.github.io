@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sanggau",
+  "adm2": "Sanggau",
+  "coverage": ["westkalimantan"],
+  "places": {"klAreaSanggau": ["Kab. Sanggau", 110.5587, 0.35358, 65000]},
+  "menu": [["klAreaSanggau", "Kab. Sanggau"]]
+}

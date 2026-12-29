@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Katingan",
+  "adm2": "Katingan",
+  "coverage": ["centralkalimantan"],
+  "places": {
+    "klBukitRaya": ["Bukit Raya", 112.68831, -0.65954, 4700],
+    "klAreaKatingan": ["Kab. Katingan", 113.3771, -1.87547, 65000]
+  },
+  "menu": [["klBukitRaya", "Bukit Raya"], ["klAreaKatingan", "Kab. Katingan"]]
+}

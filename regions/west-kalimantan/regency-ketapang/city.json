@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Ketapang",
+  "adm2": "Ketapang",
+  "coverage": ["westkalimantan"],
+  "places": {"klKetapang": ["Ketapang", 109.973, -1.844, 3500]},
+  "menu": [["klKetapang", "Ketapang"]]
+}

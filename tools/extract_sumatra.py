@@ -1,12 +1,11 @@
-"""Extract Sumatra roads, buildings, waterways and settlements from Geofabrik OSM."""
+"""Extract regional roads, buildings, waterways and settlements from Geofabrik OSM."""
 
 import json
 import pickle
-from pathlib import Path
 
 import osmium
 
-ROOT = Path("raw/sumatra")
+from osm_region import ROOT
 ROADS = {
     "motorway": 0,
     "trunk": 1,
@@ -95,7 +94,7 @@ class Extract(osmium.SimpleHandler):
 if __name__ == "__main__":
     ROOT.mkdir(exist_ok=True)
     handler = Extract()
-    handler.apply_file("raw/sumatra.osm.pbf", locations=True, idx="sparse_mem_array")
+    handler.apply_file(str(ROOT.with_suffix(".osm.pbf")), locations=True, idx="sparse_mem_array")
     for f in handler.files.values():
         f.close()
     print(handler.count, len(handler.places))

@@ -32,5 +32,10 @@
   {"id": "southsumatra", "bounds": [-409649, 278638, -220682, 462881], "counts": {"toll": 9, "rest": 0, "signals": 19, "junctions": 13, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
   {"id": "bengkulu", "bounds": [-494525, 256972, -475486, 300639], "counts": {"toll": 2, "rest": 0, "signals": 1, "junctions": 1, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
   {"id": "lampung", "bounds": [-305889, 37406, -122530, 237556], "counts": {"toll": 16, "rest": 0, "signals": 5, "junctions": 4, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
-  {"id": "bangkabelitung", "bounds": [-81887, 350492, -40353, 449776], "counts": {"toll": 0, "rest": 0, "signals": 9, "junctions": 6, "cross": 0, "towers": 0, "ranks": 0}, "rest": []}
+  {"id": "bangkabelitung", "bounds": [-81887, 350492, -40353, 449776], "counts": {"toll": 0, "rest": 0, "signals": 9, "junctions": 6, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "westkalimantan", "bounds": [237002, 676253, 281749, 782159], "counts": {"toll": 0, "rest": 0, "signals": 19, "junctions": 11, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "centralkalimantan", "bounds": [632471, 309229, 920791, 498244], "counts": {"toll": 0, "rest": 0, "signals": 32, "junctions": 25, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "southkalimantan", "bounds": [857057, 263309, 955562, 444043], "counts": {"toll": 0, "rest": 0, "signals": 56, "junctions": 49, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "eastkalimantan", "bounds": [981321, 542003, 1184534, 921276], "counts": {"toll": 8, "rest": 0, "signals": 58, "junctions": 38, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "northkalimantan", "bounds": [1081223, 997535, 1192865, 1080040], "counts": {"toll": 0, "rest": 0, "signals": 17, "junctions": 14, "cross": 0, "towers": 0, "ranks": 0}, "rest": []}
 ]
