@@ -1,10 +1,10 @@
 ﻿import * as THREE from 'three';
 import { flag } from './street-life.js';
-import { townHall } from './kawasan/bogor.js';
+import { townHall } from './area/bogor.js';
 
 // These landmarks already have detailed geometry in the central Jakarta tiles.
 export const governmentViews={
-  bumn:['Gedung BP BUMN · Kementerian BUMN',-1061,54,136,197,26,45],
+  stateCompanies:['Gedung BP BUMN · Kementerian BUMN',-1061,54,136,197,26,45],
   parliament:['Gedung MPR DPR DPD RI · Nusantara Senayan',-3922,3218,266,51,32,21],
   mk:['Mahkamah Konstitusi · MK',-1447,-845,151,117,35,26],
   ma:['Mahkamah Agung · MA',-962,-1196,188,130,37,32],

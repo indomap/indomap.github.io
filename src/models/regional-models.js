@@ -1,10 +1,10 @@
 // Landmarks of the regions beyond Jabodetabek. Their names and places are always
 // there, for the menu, the search and links. The models of a region are one file
-// in assets/model/, made by tools/build-models.mjs from ./wilayah/<region>.js, and
+// in assets/model/, made by tools/build-models.mjs from ./regions/<region>.js, and
 // load when the camera sees one of them or the map tile it stands on.
-import regional from './wilayah.json' with { type: 'json' };
-import { shared } from './wilayah-shared.js';
-import { planned } from './bumn/kit.js';
+import regional from './regions.json' with { type: 'json' };
+import { shared } from './regions-shared.js';
+import { planned } from './state-companies/kit.js';
 import { outline } from './districts.js';
 
 export const regionalStops=Object.assign({},...regional.map(r=>r.stops));

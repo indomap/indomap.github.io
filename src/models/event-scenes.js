@@ -4,16 +4,16 @@ import { destination } from './destinations.js';
 import { builder } from './venues.js';
 import { createFireworks } from './fireworks.js';
 import { plans, rally, turmoil } from './demo.js';
-import { natal, candles, churchLights, bells } from './natal.js';
-import { padam, workLight } from './padam.js';
-import { pelabuhan, floodlight, portCues } from './pelabuhan.js';
-import * as laga from './laga.js';
-import * as banjir from './banjir.js';
-import * as kebakaran from './kebakaran.js';
-import * as lomba from './lomba.js';
-import * as konser from './konser.js';
+import { christmas, candles, churchLights, bells } from './christmas.js';
+import { blackout, workLight } from './blackout.js';
+import { harbor, floodlight, portCues } from './harbor.js';
+import * as matchDay from './match.js';
+import * as flood from './flood.js';
+import * as fireEvent from './fire.js';
+import * as competitions from './competitions.js';
+import * as concertScene from './concert.js';
 import { powerCues } from '../outage.js';
-import { imlek, capgomeh, festoon, lionDrum } from './imlek.js';
+import { lunarNewYear, capgomeh, festoon, lionDrum } from './lunar-new-year.js';
 import {
   CLIP_IDLE, CLIP_WALK, CLIP_STRIDE_CYCLE_M, UPPER_HAIL_WAVE, UPPER_CHAT, UPPER_DINE,
   UPPER_CARRY_TRAY, UPPER_PHONE, UPPER_WORK_GUARD, PROFILE_RESIDENT, PROFILE_MUSICIAN, PROFILE_PKL, PROFILE_EXECUTIVE,
@@ -609,8 +609,8 @@ function torches(group,bearers){
 }
 
 // Scenes that bring their own moving parts, see `live` in each file.
-const shows={laga,banjir,kebakaran,lomba,konser};
-const draw={demo:rally,food:festival,birthday,ceremony,newyear:newYear,mudik:exodus,takbiran,natal,imlek,capgomeh,padam,port:pelabuhan};
+const shows={matchDay,flood,fireEvent,competitions,concert:concertScene};
+const draw={demo:rally,food:festival,birthday,ceremony,newyear:newYear,homecoming:exodus,takbiran,christmas,lunarNewYear,capgomeh,blackout,port:harbor};
 
 // The landmark detail layer containing the iron bars is omitted in eco mode.
 function gateRails(){
@@ -646,9 +646,9 @@ export function eventScene(site,module=shows[site.kind]){
     sky.userData.lights=lights;
   }
   const bearers=people.filter(p=>p.torch),fire=bearers.length?torches(group,bearers):null;
-  const lunar=site.kind==='imlek'||site.kind==='capgomeh';
+  const lunar=site.kind==='lunarNewYear'||site.kind==='capgomeh';
   const lit=people.filter(p=>p.candle),glimmer=lit.length?candles(group,lit):null;
-  const lights=site.kind==='takbiran'?illumination(site):site.kind==='natal'?churchLights(site):lunar?festoon(site):site.kind==='padam'?workLight():site.kind==='port'?floodlight():null;
+  const lights=site.kind==='takbiran'?illumination(site):site.kind==='christmas'?churchLights(site):lunar?festoon(site):site.kind==='blackout'?workLight():site.kind==='port'?floodlight():null;
   if(lights)group.add(lights.group);
   // In economy mode only the first part is drawn: police, then a thinner crowd.
   if(site.kind==='demo')people.sort((a,b)=>(a.rank??0)-(b.rank??0));
@@ -707,7 +707,7 @@ export function eventScene(site,module=shows[site.kind]){
     own.stage?.(dt,view);
     brighten(own.glow?.(view.night)??1+1.2*view.night);
   }};
-  return {group,update,...(chaos&&{fleet:plans[site.id].fleet}),...(show&&{stage,show}),...(lights&&{...(site.kind==='natal'?{toll:bells()}:site.kind==='padam'?{cue:powerCues(site)}:site.kind==='port'?{cue:portCues(site)}:{beat:lunar?lionDrum():bedug(),loud:lunar?.42:1}),stage(dt,{night,scale}){
+  return {group,update,...(chaos&&{fleet:plans[site.id].fleet}),...(show&&{stage,show}),...(lights&&{...(site.kind==='christmas'?{toll:bells()}:site.kind==='blackout'?{cue:powerCues(site)}:site.kind==='port'?{cue:portCues(site)}:{beat:lunar?lionDrum():bedug(),loud:lunar?.42:1}),stage(dt,{night,scale}){
     lights.update(night,scale);
     // Torches and lamps brighten the clothes of the crowd.
     brighten(1+2.4*night);

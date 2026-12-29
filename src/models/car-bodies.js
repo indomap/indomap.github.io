@@ -67,7 +67,7 @@ export const CAR_SPECS = {
     [-.92,1.15,2.25,.94,.83,'g'], [.46,1.14,2.24,.94,.83,'p'], [.58,1.14,2.23,.94,.82,'g'], [1.42,1.12,2.1,.94,.79,'ws'],
     [2.22,1.12,1.21,.92,.8,'b'], [2.52,1,1.07,.87,.74,'b'], [2.62,.62,.7,.76,.64]] },
   // The box-shaped minivans used as angkot: engine under the seats, flat nose and small wheels.
-  angkot: { wx: [1.28, -1.2], r: 0.28, side: 0.79, van: true, yellow: true, face: 'carry', st: [
+  minibus: { wx: [1.28, -1.2], r: 0.28, side: 0.79, van: true, yellow: true, face: 'carry', st: [
     [-1.98,.8,1.68,.73,.62,'q'], [-1.94,1.02,1.76,.78,.66,'q'], [-1.74,1.02,1.82,.79,.67,'g'], [-.72,1.01,1.85,.79,.67,'p'],
     [-.64,1.01,1.85,.79,.67,'g'], [.3,1,1.84,.79,.67,'p'], [.4,1,1.83,.79,.67,'g'], [1.14,.98,1.74,.79,.65,'ws'],
     [1.68,.98,1.05,.78,.67,'b'], [1.9,.92,.98,.74,.62,'b'], [1.98,.6,.68,.68,.56]] },
@@ -108,7 +108,7 @@ CAR_SPECS.stargazer = { wx: [1.4, -1.38], r: .33, side: .89, face: 'stargazer', 
   [-2.23,.7,.78,.8,.67,'b'], [-2.19,.98,1.05,.86,.76,'rg'], [-1.98,1.04,1.58,.885,.72,'q'], [-1.78,1.03,1.65,.89,.71,'g'],
   [-1.14,1,1.69,.89,.71,'p'], [-1.05,.99,1.69,.89,.71,'g'], [-.24,.97,1.69,.89,.71,'p'], [-.14,.97,1.69,.89,.71,'g'], [.62,.94,1.58,.89,.68,'ws'],
   [1.5,.94,1.02,.88,.74,'b'], [1.96,.86,.93,.84,.7,'b'], [2.16,.77,.83,.77,.63,'b'], [2.23,.56,.63,.68,.55]] };
-CAR_SPECS.mikro = { ...CAR_SPECS.angkot, livery: 'mikro' };
+CAR_SPECS.mikro = { ...CAR_SPECS.minibus, livery: 'mikro' };
 CAR_SPECS.taxi = { ...CAR_SPECS.mpv, yellow: true, crown: 1.72 };
 CAR_SPECS.patwal = { ...CAR_SPECS.sedan, livery: 'police', bar: 1.46, strobe: 4 };
 CAR_SPECS.ambulance = { ...CAR_SPECS.vanCommuter, livery: 'ambulance', bar: 2.18, barX: 0.95, strobe: 5, st: CAR_SPECS.vanCommuter.st.map((s, i) => i > 1 && i < 5 ? [...s.slice(0, 5), 'q'] : s) };
@@ -386,7 +386,7 @@ export function buildCarBody(kind, hi = true) {
     box(0.3, 0.05, 0.6, -0.1, spec.crown + 0.03, 0, TRIM); box(0.2, 0.17, 0.54, -0.1, spec.crown + 0.13, 0, [1, 0.92, 0.7], 3, 0, 0); box(0.21, 0.05, 0.4, -0.1, spec.crown + 0.12, 0, [0.03, 0.12, 0.45]);
     b.letter(emblem('bird', 0x16398c), 0.3, [-.74, .8]); b.letter(word('BLUE BIRD', 0x16398c, { slant: .2 }), 0.12, [.12, .8]);
   }
-  if (kind === 'angkot' || kind === 'mikro') {
+  if (kind === 'minibus' || kind === 'mikro') {
     const mikro = kind === 'mikro', at = (x0, x1, y1, y0, col, o) => flank([[x0, y1], [x1, y1], [x1, y0], [x0, y0]], col, { mid: 0, n: 10, m: 1, ...o });
     if (mikro) { at(-1.92, 1.66, .88, .72, [0.02, 0.13, 0.5]); at(-1.92, 1.7, .7, .63, [0.02, 0.34, 0.1]); b.letter(emblem('jaklingko'), 0.26, [-1.25, .8], { lift: .03 }); b.letter(word('MIKROTRANS', 0xffffff), 0.1, [.95, .8], { sides: [-1], lift: .03 }); b.letter(word('MIKROTRANS', 0xffffff), 0.1, [.2, .8], { sides: [1], lift: .03 }); box(1.3, 0.16, 0.9, -0.5, 1.93, 0, [0.7, 0.72, 0.75]); }
     else at(-1.92, 1.72, .9, .78, [0.86, 0.82, 0.7]);

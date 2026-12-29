@@ -7,7 +7,7 @@ const bush=[0x38592a,0x476b30,0x5a7438,0x2f4f2a,0xa04c5e,0xc08a38];
 
 // Fences, hedges, driveways and shrubs for low houses. Mapped data has none,
 // so everything here is an estimate that stays off roads, water and buildings.
-// `village` adds what src/models/desa.js puts in the gardens of a region.
+// `village` adds what src/models/village.js puts in the gardens of a region.
 // An `open` village has no fences.
 export function planYards(tile,widths,inside,blocked,village,open=false){
   const [west,south,east,north]=tile.bounds;

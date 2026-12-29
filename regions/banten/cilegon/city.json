@@ -1,0 +1,7 @@
+{
+  "name": "Kota Cilegon",
+  "adm2": "Kota Cilegon",
+  "coverage": ["banten"],
+  "places": {"cilegon": ["Kota Cilegon", 106.052, -6.012, 2000]},
+  "menu": [["cilegon", "Kota Cilegon"]]
+}

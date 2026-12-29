@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { palace } from './kawasan/bogor.js';
+import { palace } from './area/bogor.js';
 import { kit } from './destinations.js';
 import { builder, signPanel, venueBuilding } from './venues.js';
 

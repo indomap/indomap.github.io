@@ -1,0 +1,7 @@
+{
+  "name": "Kota Mojokerto",
+  "adm2": "Kota Mojokerto",
+  "coverage": ["surabaya"],
+  "places": {"mojokerto": ["Mojokerto", 112.433, -7.465, 2200]},
+  "menu": [["mojokerto", "Mojokerto"]]
+}

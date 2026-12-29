@@ -242,7 +242,7 @@ def trains():
 
 if __name__ == "__main__":
     from build_whoosh import add_whoosh
-    from build_kereta import main as add_kereta
+    from build_trains import main as add_kereta
 
     trains()
     buses()

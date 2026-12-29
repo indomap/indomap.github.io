@@ -1,0 +1,7 @@
+{
+  "name": "Kota Salatiga",
+  "adm2": "Kota Salatiga",
+  "coverage": ["semarang"],
+  "places": {"salatiga": ["Salatiga", 110.505, -7.33, 2300]},
+  "menu": [["salatiga", "Salatiga"]]
+}

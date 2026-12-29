@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bondowoso",
+  "adm2": "Bondowoso",
+  "coverage": ["ujungtimur"],
+  "places": {"bondowoso": ["Bondowoso", 113.822, -7.913, 2200], "prajekan": ["Prajekan", 113.966, -7.794, 1700]},
+  "menu": [["bondowoso", "Bondowoso"], ["prajekan", "Prajekan"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kota Surakarta",
+  "adm2": "Kota Surakarta",
+  "coverage": ["jogjasolo"],
+  "places": {"solo": ["Solo", 110.822, -7.567, 3000]},
+  "menu": [["solo", "Kota Solo"]]
+}

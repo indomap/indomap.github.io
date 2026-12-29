@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Bekasi",
+  "adm2": "Bekasi",
+  "coverage": ["metro"],
+  "places": {
+    "cikarang": ["Cikarang", 107.145129, -6.255314, 1650],
+    "jatimulya": ["Jati Mulya", 107.021665, -6.264126, 1300]
+  },
+  "menu": [["wibawa", "Stadion Wibawa Mukti"], ["cikarang", "Kab. Bekasi · Cikarang"], ["jatimulya", "Jati Mulya"]]
+}

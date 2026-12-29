@@ -1,0 +1,7 @@
+{
+  "name": "Kota Banjar",
+  "adm2": "Kota Banjar",
+  "coverage": ["priangan"],
+  "places": {"banjar": ["Banjar", 108.54, -7.37, 1900]},
+  "menu": [["banjar", "Banjar"]]
+}

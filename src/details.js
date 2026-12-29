@@ -3,7 +3,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { landmarkMaterial, parcelMaterial } from './shaders.js';
 import { nearLandmark, wantsTile, RESTING, frameQueue, frameShare, ridingShare } from './performance.js';
 import { clearGrounds } from './models/pertamina.js';
-import { replaced } from './models/bumn/index.js';
+import { replaced } from './models/state-companies/index.js';
 import { clearBasin, roundabout } from './models/bundaran-hi.js';
 import { dataUrl } from './data-base.js';
 

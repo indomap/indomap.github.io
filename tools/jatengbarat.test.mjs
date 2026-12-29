@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 import { mapOf, mountains, regions } from '../src/regions.js';
-import { plans, rows } from '../wilayah/jawa-tengah/_kawasan/jatengbarat/landmark.js';
+import { plans, rows } from '../regions/central-java/_areas/jatengbarat/landmark.js';
 import { joinTracks, prepareNetwork, samplePath } from '../src/transit.js';
 import { clockText, tripPosition } from '../src/timetable.js';
 

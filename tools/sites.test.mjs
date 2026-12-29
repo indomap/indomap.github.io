@@ -102,7 +102,7 @@ test('Bodetabek malls, hospitals, hotels and campuses replace their mapped block
   const regions=['Tangerang','Tangerang Selatan dan BSD','Depok','Bogor','Bekasi'];
   const rows=districts.slice(districts.findIndex(d=>d.id==='ciputraTgr'));
   const count=kind=>rows.filter(d=>d.name&&d.kind===kind).length;
-  // The others stand in bsd-landmarks.js, serpong-landmarks.js and kawasan/, with their own tests.
+  // The others stand in bsd-landmarks.js, serpong-landmarks.js and area/, with their own tests.
   assert.deepEqual(['mall','health','hotel','campus','office'].map(count),[106,80,69,51,5]);
   for(const d of rows){
     if(d.id==='iknMultatuli')assert.equal(d.region,'Banten');

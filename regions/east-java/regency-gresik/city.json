@@ -1,0 +1,19 @@
+{
+  "name": "Kab. Gresik",
+  "adm2": "Gresik",
+  "coverage": ["surabaya", "bawean"],
+  "places": {
+    "gresik": ["Gresik", 112.656, -7.156, 2500],
+    "sangkapura": ["Sangkapura", 112.6575, -5.8475, 2200],
+    "tambak": ["Tambak", 112.6478, -5.735, 2100],
+    "kastoba": ["Danau Kastoba", 112.6728, -5.7716, 1500],
+    "giliBawean": ["Pulau Gili Bawean", 112.7712, -5.8015, 1900]
+  },
+  "menu": [
+    ["gresik", "Gresik"],
+    ["sangkapura", "Sangkapura"],
+    ["tambak", "Tambak"],
+    ["kastoba", "Danau Kastoba"],
+    ["giliBawean", "Pulau Gili Bawean"]
+  ]
+}

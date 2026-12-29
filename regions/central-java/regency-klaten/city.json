@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Klaten",
+  "adm2": "Klaten",
+  "coverage": ["jogjasolo"],
+  "places": {"klaten": ["Klaten", 110.605, -7.705, 2000]},
+  "menu": [["klaten", "Klaten"]]
+}

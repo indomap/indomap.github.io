@@ -598,7 +598,7 @@ function makeVeh(bus) {
   if (r < .45) return { type: 'motor', len: .17, wid: .07, col: pick(['#c0392b', '#222', '#2e86de', '#ddd', '#e67e22']), rider: pick(['#2fa84f', '#2fa84f', '#1d1d1d', '#e9c46a', '#3a6ea5']), vmax: 1.9 + rnd() * .5 };
   if (r < .8) return { type: 'car', len: .4, wid: .2, col: pick(CARC), vmax: 1.4 + rnd() * .4 };
   if (r < .9) return { type: 'bajaj', len: .22, wid: .14, col: pick(['#e67e22', '#2e86de']), vmax: 1.1 };
-  return { type: 'angkot', len: .44, wid: .2, col: pick(['#2a9fd6', '#e8c21c', '#d8452f', '#3aa55b']), vmax: 1.3 };
+  return { type: 'minibus', len: .44, wid: .2, col: pick(['#2a9fd6', '#e8c21c', '#d8452f', '#3aa55b']), vmax: 1.3 };
 }
 function fillLanes(density) {
   for (const L of lanes) {
@@ -779,7 +779,7 @@ function drawVeh(g, v, x, y, along, n, night) {
       box(g, x - cw / 2, y - cd / 2, cw, cd, 4.6, 2.8, '#2b3a4a', n, v.col);
       break;
     }
-    case 'angkot':
+    case 'minibus':
       box(g, x0, y0, w, d, 1, 7, v.col, n);
       band(g, x0, y0, w, d, 4, 6.5, C('#26323d', 1, n));
       break;

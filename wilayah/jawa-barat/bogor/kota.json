@@ -1,7 +1,0 @@
-{
-  "nama": "Kota Bogor",
-  "adm2": "Kota Bogor",
-  "warisan": ["metro"],
-  "tempat": {"bogor": ["Kota Bogor", 106.7985, -6.598, 2150]},
-  "menu": [["bogor", "Kota Bogor"], ["istanaBogor", "Istana Bogor"]]
-}

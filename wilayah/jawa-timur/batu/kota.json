@@ -1,7 +1,0 @@
-{
-  "nama": "Kota Batu",
-  "adm2": "Kota Batu",
-  "warisan": ["malang"],
-  "tempat": {"batu": ["Batu", 112.526, -7.871, 2100]},
-  "menu": [["batu", "Batu"]]
-}

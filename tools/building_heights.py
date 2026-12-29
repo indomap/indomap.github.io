@@ -11,7 +11,7 @@ floors. Two kinds of rows:
                     tower is added, so that a mall around it keeps its own height.
     without `box`   the smallest map building over the point gets the height.
 
-build_wilayah.py applies the same rows while it makes the tiles of a region. Run
+build_region.py applies the same rows while it makes the tiles of a region. Run
 as a script, this repairs the tiles that exist, when the Overture cache is gone.
 Running it again changes nothing, and tiles without a correction keep their bytes.
 """
@@ -81,7 +81,7 @@ def changes(region, blocks, palette):
 
 
 def correct(region, blocks, palette):
-    """For build_wilayah.py: the same blocks with the corrections in them."""
+    """For build_region.py: the same blocks with the corrections in them."""
     heights, extra = changes(region,blocks,palette)
     for t,some in heights.items():
         for i,h in some.items():
@@ -94,7 +94,7 @@ def correct(region, blocks, palette):
 def patch(region):
     os.environ['METRO_OUT'] = f'assets/metro-{region}'
     import build_metro as metro
-    from build_wilayah import Palette
+    from build_region import Palette
     from walkways import walkways
     metro.OUT = Path(os.environ['METRO_OUT'])
     path = Path(f'data/metro-{region}.bin.gz')

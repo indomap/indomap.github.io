@@ -2,13 +2,13 @@
 // once; the copies here are used when it is gone or slower than five seconds.
 // This is a template: tools/version-app.mjs writes /sw.js from it on every build,
 // with the next three lines filled in. Every region of the map has a version and
-// copies of its own, 'umum' is all that they share.
+// copies of its own, 'shared' is all that they share.
 const VERSION='',APP='./app.js';
 const MAPS={},PREFIXES=[];
 const DATA='./';
-const SHELL='indomap-shell-'+VERSION,FILES='indomap-files-'+MAPS.umum;
+const SHELL='indomap-shell-'+VERSION,FILES='indomap-files-'+MAPS.shared;
 const tilesOf=region=>'indomap-peta-'+region+'-'+MAPS[region];
-const REGIONS=Object.keys(MAPS).filter(name=>name!=='umum').map(tilesOf);
+const REGIONS=Object.keys(MAPS).filter(name=>name!=='shared').map(tilesOf);
 const PATIENCE=5000,MOST_TILES=600;
 // After one slow answer the copies come first for a while, not five seconds later each.
 let slowUntil=0;
@@ -29,7 +29,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 // On upgrade, carry intact files across a changed region. A missing
 // manifest or failed digest only loses the offline copy, never serves stale data.
 async function carry(name){
-  const region=name.startsWith('indomap-files-')?'umum':
+  const region=name.startsWith('indomap-files-')?'shared':
     Object.keys(MAPS).find(id=>name.startsWith('indomap-peta-'+id+'-'));
   if(!region)return;
   const source=await caches.open(name),keys=await source.keys();
@@ -37,7 +37,7 @@ async function carry(name){
   const response=await fetch(home+'assets/versions/'+region+'.json?v='+MAPS[region],{cache:'reload'});
   const {version,entries}=await response.json();
   if(version!==MAPS[region])return;
-  const target=await caches.open(region==='umum'?FILES:tilesOf(region));
+  const target=await caches.open(region==='shared'?FILES:tilesOf(region));
   for(const request of keys){
     const url=request.url,path=url.split('?')[0].slice(url.startsWith(home)?home.length:base.length);
     if(!entries[path])continue;
@@ -92,7 +92,7 @@ self.addEventListener('fetch',event=>{
   url.hash='';
   if(request.method!=='GET'||request.headers.has('range')||!wanted(url))return;
   event.respondWith((async()=>{
-    if(url.href===app||/\/(assets|data|wilayah)\/.*\.(gz|js|webp)$/.test(url.pathname)){
+    if(url.href===app||/\/(assets|data|regions)\/.*\.(gz|js|webp)$/.test(url.pathname)){
       const hit=await saved(url,false);
       if(hit)return hit;
     }

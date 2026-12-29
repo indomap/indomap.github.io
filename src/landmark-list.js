@@ -1,4 +1,4 @@
-import regional from './models/wilayah.json' with { type: 'json' };
+import regional from './models/regions.json' with { type: 'json' };
 import { mountains, mountainView } from './regions.js';
 import register from './places.json' with { type: 'json' };
 

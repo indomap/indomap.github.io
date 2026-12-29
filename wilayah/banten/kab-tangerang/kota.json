@@ -1,7 +1,0 @@
-{
-  "nama": "Kab. Tangerang",
-  "adm2": "Tangerang",
-  "warisan": ["metro"],
-  "tempat": {"cisauk": ["Cisauk", 106.641626, -6.3244, 1250], "bsd": ["BSD City", 106.6504, -6.302, 1800]},
-  "menu": [["cisauk", "Kab. Tangerang · Cisauk"], ["bsd", "BSD City"], ["aeonBsd", "AEON Mall BSD City"]]
-}

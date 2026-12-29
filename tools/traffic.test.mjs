@@ -98,7 +98,7 @@ test('commuter cars and scooters dominate and BBG is the common bajaj',()=>{
   }
   const total=(...names)=>names.reduce((n,key)=>n+tally.get(key),0);
   assert(total(...familyCars)>7000);
-  assert(total('moto','motoOjol','motoMaxi','motoPillion')>7500);
+  assert(total('moto','motoDelivery','motoMaxi','motoPillion')>7500);
   assert(tally.get('bebek')>0);
   assert(tally.get('bajaj')>tally.get('bajajOrg'));
   for(let cls=0;cls<=3;cls++) for(let lane=0;lane<6;lane++) {

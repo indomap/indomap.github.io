@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kulon Progo",
+  "adm2": "Kulon Progo",
+  "coverage": ["jogjasolo"],
+  "places": {"wates": ["Wates", 110.158, -7.86, 1800]},
+  "menu": [["wates", "Wates"]]
+}

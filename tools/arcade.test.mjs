@@ -9,12 +9,12 @@ import { decodeJakpus } from '../src/jakpus.js';
 import { decodeFlyovers, deckIndex } from '../src/flyovers.js';
 import { roadGraph, finish, at, along, nextTurn } from '../src/arcade/roads.js';
 import { motor, van, vehicle, step, wrap, contact, body } from '../src/arcade/drive.js';
-import { rating, fare, allowance, createOjol, shift } from '../src/arcade/ojol.js';
-import { createAngkot, routes as trayek, ticket, people, target as setoran } from '../src/arcade/angkot.js';
+import { rating, fare, allowance, createRideHailing, shift } from '../src/arcade/ride-hailing.js';
+import { createMinibus, routes as minibusRoutes, ticket, people, target as dailyTarget } from '../src/arcade/minibus.js';
 import { createHeli, waterIndex, roofIndex, fly, aim } from '../src/arcade/heli.js';
-import { createMasinis, lines, legTime, stationScore, step as roll, effort, whoosh, fastLines, shortcuts, busway, busLines, hazards } from '../src/arcade/masinis.js';
-import { buildNetwork, plan, pick, exits, reached, boardable, points } from '../src/arcade/rute.js';
-import { candidates, placeOf, today, summary, arrow, mark } from '../src/arcade/harian.js';
+import { createTrainDriver, lines, legTime, stationScore, step as roll, effort, whoosh, fastLines, shortcuts, busway, busLines, hazards } from '../src/arcade/train-driver.js';
+import { buildNetwork, plan, pick, exits, reached, boardable, points } from '../src/arcade/route.js';
+import { candidates, placeOf, today, summary, arrow, mark } from '../src/arcade/daily.js';
 import { areas, ordered, registered } from '../src/landmark-list.js';
 import { prepareNetwork } from '../src/transit.js';
 import { airports, createPilot, fly as glideDown, glide, landingScore, runway, skies } from '../src/arcade/pilot.js';
@@ -136,7 +136,7 @@ test('a rider can finish several orders in one shift',()=>{
   const stage=fakeStage();
   let result;
   const traffic={player:null,touching:()=>null};
-  const game=createOjol({stage,graph,places,dining,traffic,sound(){},aspect:()=>1.6,start:()=>({x:-1370,n:-1480})});
+  const game=createRideHailing({stage,graph,places,dining,traffic,sound(){},aspect:()=>1.6,start:()=>({x:-1370,n:-1480})});
   assert.equal(game.play(r=>{result=r;}),true);
   assert.ok(traffic.player.body&&traffic.player.draw);
   stage.run(shift+5,rider);
@@ -170,7 +170,7 @@ test('a perfect stop gives a hundred points and every fault costs some',()=>{
 test('every line can be driven to its last station',()=>{
   for(const id of Object.keys(lines)){
     const stage=fakeStage(),transit={data:network};let result;
-    const game=createMasinis({stage,graph,transit,sound(){},scale:()=>1,aspect:()=>1.6});
+    const game=createTrainDriver({stage,graph,transit,sound(){},scale:()=>1,aspect:()=>1.6});
     game.choose(id);
     assert.equal(game.play(r=>{result=r;}),true,id);
     const run=transit.guest;
@@ -198,7 +198,7 @@ test('Whoosh reaches full speed, skips the long way and stops at its platforms',
   assert.ok(s>45&&s<75&&d<3600,s+' '+d);
   for(const id of Object.keys(fastLines)){
     const stage=fakeStage(),transit={data:network};let result;
-    const game=createMasinis({stage,graph,transit,sound(){},scale:()=>1,aspect:()=>1.6},whoosh);
+    const game=createTrainDriver({stage,graph,transit,sound(){},scale:()=>1,aspect:()=>1.6},whoosh);
     game.choose(id);
     assert.equal(game.play(r=>{result=r;}),true,id);
     const run=transit.guest;let top=0;
@@ -223,7 +223,7 @@ test('Whoosh reaches full speed, skips the long way and stops at its platforms',
 test('a bus driver honks at intruders, waits for people and stops at each shelter',()=>{
   for(const id of Object.keys(busLines))for(const seed of [3,8]){
     const stage=fakeStage(),traffic={player:null},transit={data:network},drawn=[];let result;
-    const game=createMasinis({stage,graph,transit,traffic,sound(){},scale:()=>1,aspect:()=>1.6,dice:seeded(seed)},busway);
+    const game=createTrainDriver({stage,graph,transit,traffic,sound(){},scale:()=>1,aspect:()=>1.6,dice:seeded(seed)},busway);
     game.choose(id);
     assert.equal(game.play(r=>{result=r;}),true,id);
     const run=transit.guest;
@@ -263,7 +263,7 @@ test('the runways of the pilot are those of the models',async()=>{
 
 test('a pilot who follows the slope lands softly, one who dives does not',()=>{
   globalThis.document.getElementById??=()=>({});
-  for(const [id,port] of [...Object.keys(skies).map(s=>[s,'cgk']),['cerah','juanda'],['cerah','yia']])for(const good of [true,false]){
+  for(const [id,port] of [...Object.keys(skies).map(s=>[s,'cgk']),['sunny','juanda'],['sunny','yia']])for(const good of [true,false]){
     const stage=fakeStage(),world=new THREE.Group();let result,u=-8400,v=0,last;
     stage.signs.target=()=>{};
     const game=createPilot({stage,world,sound(){},aspect:()=>1.6,dice:seeded(5)});
@@ -300,9 +300,9 @@ test('the crowd of an angkot always rides a while and leaves before the end',()=
 
 test('a careful angkot driver earns a deposit, a waiting one loses the riders',()=>{
   let best=0;
-  for(const id of Object.keys(trayek)){
+  for(const id of Object.keys(minibusRoutes)){
     const stage=fakeStage(),traffic={player:null,touching:()=>null};let result;
-    const game=createAngkot({stage,graph,traffic,sound(){},aspect:()=>1.6});
+    const game=createMinibus({stage,graph,traffic,sound(){},aspect:()=>1.6});
     game.choose(id);
     assert.equal(game.play(r=>{result=r;}),true,id);
     stage.run(320,(input,m)=>{
@@ -316,9 +316,9 @@ test('a careful angkot driver earns a deposit, a waiting one loses the riders',(
     best=Math.max(best,result.score);
     assert.ok(result.score>20000,id+' '+result.score+' '+result.lines);
   }
-  assert.ok(best<setoran*3);
+  assert.ok(best<dailyTarget*3);
   const stage=fakeStage(),traffic={player:null,touching:()=>null};
-  createAngkot({stage,graph,traffic,sound(){},aspect:()=>1.6}).play(()=>{});
+  createMinibus({stage,graph,traffic,sound(){},aspect:()=>1.6}).play(()=>{});
   let on=0;
   stage.run(290,(input,m)=>{
     on=+/Kursi (\d+)/.exec(stage.chips?.[2])?.[1]||0;
@@ -430,5 +430,5 @@ test('a shared result shows the way but not the name of the place',()=>{
   assert.equal(arrow({x:0,z:0},{x:9,z:9}),'↘️');
   assert.equal(mark(700,false),'🟨');
   const text=summary(3,[{d:6200,hit:false,way:'↗️',text:''},{d:40,hit:true,way:'⬆️',text:''}],true);
-  assert.equal(text,'INDOMAP · Tantangan #3 2/5\n🟥 6,2 km ↗️\n🟩 Ketemu!\nhttps://indomap.github.io/#main=harian');
+  assert.equal(text,'INDOMAP · Tantangan #3 2/5\n🟥 6,2 km ↗️\n🟩 Ketemu!\nhttps://indomap.github.io/#play=daily');
 });

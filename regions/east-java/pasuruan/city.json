@@ -1,0 +1,7 @@
+{
+  "name": "Kota Pasuruan",
+  "adm2": "Kota Pasuruan",
+  "coverage": ["malang"],
+  "places": {"pasuruan": ["Pasuruan", 112.908, -7.64, 2100]},
+  "menu": [["pasuruan", "Pasuruan"]]
+}

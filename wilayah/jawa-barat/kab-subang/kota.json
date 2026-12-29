@@ -1,7 +1,0 @@
-{
-  "nama": "Kab. Subang",
-  "adm2": "Subang",
-  "warisan": ["bandung"],
-  "tempat": {"ciater": ["Ciater", 107.6548, -6.7406, 1500], "subang": ["Kab. Subang", 107.7605, -6.5706, 1700]},
-  "menu": [["ciater", "Ciater · Pemandian air panas"], ["subang", "Subang"]]
-}

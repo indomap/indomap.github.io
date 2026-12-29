@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Lamongan",
+  "adm2": "Lamongan",
+  "coverage": ["surabaya"],
+  "places": {"lamongan": ["Lamongan", 112.416, -7.119, 2000]},
+  "menu": [["lamongan", "Lamongan"]]
+}

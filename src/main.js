@@ -1,7 +1,7 @@
 /*! Model dan material © 2026 0xNihilist (MIT). Lihat THIRD_PARTY_NOTICES.txt. */
 // Diorama Jabodetabek — versi ringan
 // Data: © OpenStreetMap contributors, Overture Maps Foundation (lihat tools/)
-import { addBeaches, seaLevel } from './pantai.js';
+import { addBeaches, seaLevel } from './coast.js';
 import { view as size } from './view-size.js';
 import { decodeJakpus, ll, LON0, LAT0, KX, KY, roadWidths as RW, riverWidths as WW, monasView } from './jakpus.js';
 import { ribbonGeometry, stitchLines, markJunctions, splitLines, streetLampPositions } from './ribbons.js';
@@ -17,10 +17,10 @@ import { phoneProfile, renderRatio, frameShare, ridingShare, adaptiveQuality, cr
 import { createTraffic } from './traffic.js';
 import { addFlyovers, cutGround, cutRoad, deckIndex, loadFlyovers } from './flyovers.js';
 import { createTransit, loadTransit, prepareNetwork } from './transit.js';
-import { shared as modelShared } from './models/wilayah-shared.js';
-import transportUrl from './models/angkutan/url.json' with {type:'json'};
+import { shared as modelShared } from './models/regions-shared.js';
+import transportUrl from './models/transport/url.json' with {type:'json'};
 import { setupTransitPanel } from './transit-panel.js';
-import { setupFerry } from './feri.js';
+import { setupFerry } from './ferry.js';
 import { icons } from './models/regional-icons.js';
 import { venueViews } from './models/venues.js';
 import { siteCatalog, mountSites, uncovered, clearCore, coreSite } from './models/sites.js';
@@ -29,7 +29,7 @@ import { loadInfrastructure, infrastructure, lotIndex, diningLots, diningPlaces,
 import { loadOverview, loadRegion, streamOverviews } from './metro.js';
 import { restLots, streamInfra } from './infra-regions.js';
 import { createHills, createMountains, slopeOf } from './hills.js';
-import { createNature } from './alam.js';
+import { createNature } from './nature.js';
 import { addDistricts } from './dki.js';
 import { createLabels, loadPlaces, singles } from './places.js';
 import { createPedestrians } from './pedestrians.js';
@@ -39,8 +39,8 @@ import { calendarDays } from './timetable.js';
 import { navigation, setupPanel, reportWeather, updateDay } from './hud.js';
 import { createLocalWeather, sceneWeather } from './weather.js';
 import { cloudLayer } from './clouds.js';
-import { midnightOf, moonAt, skyHour, sunAt, sunTimes } from './langit.js';
-import nationalDays from './hari-libur.json' with { type: 'json' };
+import { midnightOf, moonAt, skyHour, sunAt, sunTimes } from './sky.js';
+import nationalDays from './holidays.json' with { type: 'json' };
 import { createLightning } from './lightning.js';
 import { airBoards, airQuality } from './air-quality.js';
 import { createBotany } from './materials/botany.js';
@@ -59,7 +59,7 @@ import { explorer } from './explore.js';
 import { createInteraction } from './interact.js';
 import { setupRecording } from './recording.js';
 import { createTour } from './tour.js';
-import { browserName, createSpeedTest, deviceName } from './kelancaran.js';
+import { browserName, createSpeedTest, deviceName } from './smoothness.js';
 import { createGames, store } from './games.js';
 import { lazyArcade } from './lazy-arcade.js';
 import { fuelLots } from './models/fuel.js';
@@ -1263,7 +1263,7 @@ function applyTime(cloud,haze=0) {
 }
 
 const glide = createGlide({calm:matchMedia('(prefers-reduced-motion: reduce)').matches}), arm = new THREE.Vector3();
-// The panel "Jawa hari ini" and its data, see hari-ini.js.
+// The panel "Jawa hari ini" and its data, see today.js.
 let today = null, wantToday;
 // Keep the plane as the pivot when the user takes over the camera angle.
 function manualCamera(){
@@ -1540,7 +1540,7 @@ function ui() {
     move,vista,overview:partView,picture,landmarks:()=>spots,
     explore,traffic,transit,scale:()=>tall.scale.y,store,conditions,loading:()=>viewport.waiting||loading(),sound:cityAudio.effect,aspect:()=>camera.aspect,
     start:()=>({x:controls.target.x,n:-controls.target.z})});
-  const themed=()=>import('./tur-tema.js').then(m=>m.createThemes({places:[...spots,...peaks],tour,stopOf:v=>measure(vista(...v))}));
+  const themed=()=>import('./theme-tour.js').then(m=>m.createThemes({places:[...spots,...peaks],tour,stopOf:v=>measure(vista(...v))}));
   games=createGames({arcade,tour,themed,icons:known(hunt),places:spots,peaks,props,sound:cityAudio.effect,
     move,vista,target:()=>controls.target,
     onMode(mode){
@@ -1568,7 +1568,7 @@ function ui() {
   wantToday=()=>{
     if(asking)return asking;
     if(performance.now()<askAgain)return Promise.reject();
-    return asking=import('./hari-ini.js').then(({createToday})=>today=createToday({world,uniforms:clouds.uniforms,events:()=>state.events,
+    return asking=import('./today.js').then(({createToday})=>today=createToday({world,uniforms:clouds.uniforms,events:()=>state.events,
       onOpen(){explore.close();guide.end();},
       realtime(){document.querySelector('#weather [data-mode="realtime"]').click();$('live').click();},
       // Without a place: the whole island.
@@ -1590,9 +1590,9 @@ function ui() {
     history.replaceState(null,'',location.pathname+location.search);
   }
   if(invited)ready.then(()=>{toast('Tantangan siap',1200);accept(invited);});
-  // #tur=candi opens a themed tour. The panel sorts out unknown names.
+  // #tour=candi opens a themed tour. The panel sorts out unknown names.
   function openTheme(){
-    const id=/^#tur=([a-z-]{2,20})$/.exec(location.hash)?.[1];
+    const id=/^#tour=([a-z-]{2,20})$/.exec(location.hash)?.[1];
     if(!id)return false;
     guide.end();
     games.themes(id);
@@ -1608,7 +1608,7 @@ function ui() {
   addEventListener('hashchange',()=>{
     const challenge=decodeChallenge(location.hash);
     if(challenge){explore.exit();accept(challenge);return;}
-    if(/^#tur=/.test(location.hash)){explore.exit();openTheme();return;}
+    if(/^#tour=/.test(location.hash)){explore.exit();openTheme();return;}
     const v=decodeView(location.hash),wanted=news(location.hash);
     if(wanted.hide)hideParts(wanted.hide);
     if(wanted.language)changeLanguage(wanted.language);

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Ciamis",
+  "adm2": "Ciamis",
+  "coverage": ["priangan"],
+  "places": {"ciamis": ["Ciamis", 108.353, -7.327, 1700]},
+  "menu": [["ciamis", "Ciamis"]]
+}

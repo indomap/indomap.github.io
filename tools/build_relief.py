@@ -402,7 +402,7 @@ def build():
     Path('data/relief.bin.gz').write_bytes(data)
     np.save('raw/relief.npy',heights)
     np.savez('raw/patches.npz',**{k:v[3] for k,v in details.items()})
-    print('petak',len(names),'ukuran',total,'ikhtisar',len(data),'tertinggi',heights.max(),'tapak diratakan',count)
+    print('tiles',len(names),'ukuran',total,'overview',len(data),'tertinggi',heights.max(),'tapak diratakan',count)
 
 
 if __name__=='__main__':

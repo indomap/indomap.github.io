@@ -42,7 +42,7 @@ test('search engines find the page and its description',()=>{
 
 test('the published site holds every root file, and sw.js belongs to this build',()=>{
   const copied=read('.github/workflows/pages.yml').match(/cp (.*) _site\//)[1].split(' ');
-  for(const file of ['index.html','404.html','kunjungan.js','app.js','sw.js','robots.txt','sitemap.xml'])assert.ok(copied.includes(file),file);
+  for(const file of ['index.html','404.html','visits.js','app.js','sw.js','robots.txt','sitemap.xml'])assert.ok(copied.includes(file),file);
   assert.ok(read('sw.js').includes(stamps().lines));
 });
 

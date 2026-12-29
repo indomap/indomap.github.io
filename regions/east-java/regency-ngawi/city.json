@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Ngawi",
+  "adm2": "Ngawi",
+  "coverage": ["madiun"],
+  "places": {"ngawi": ["Ngawi", 111.446, -7.403, 1900]},
+  "menu": [["ngawi", "Ngawi"]]
+}

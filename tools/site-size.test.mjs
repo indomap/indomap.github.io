@@ -41,11 +41,11 @@ test('the workflow checks the size of what it publishes, before it uploads',()=>
 
 test('every map file belongs to a region',()=>{
   const table=prefixes(),{regions}=summary(siteFiles(),table);
-  for(const name of ['jabodetabek','bandung','cirebon','umum'])assert.ok(regions[name].files,name);
+  for(const name of ['jabodetabek','bandung','cirebon','shared'])assert.ok(regions[name].files,name);
   assert.equal(regionOf('assets/metro/metro-cb13134-8501.bin.gz',table),'cirebon');
   assert.equal(regionOf('assets/metro/metro-bd1-2.bin.gz',table),'bandung');
   assert.equal(regionOf('assets/metro/metro-jk0.bin.gz',table),'jabodetabek');
-  assert.equal(regionOf('data/metro.bin.gz',table),'umum');
+  assert.equal(regionOf('data/metro.bin.gz',table),'shared');
 });
 
 test('files for the build scripts stay in the repository and out of the site',()=>{

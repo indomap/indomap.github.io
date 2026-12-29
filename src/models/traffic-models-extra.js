@@ -376,8 +376,8 @@ export function buildExtraVehicleGeometries(H) {
      E. 5 NEW MOTORCYCLE + DIVERSE JAKARTA RIDER SUBTYPES
      ===================================================================== */
 
-  /* 1. OJOL DELIVERY (motoOjol): Green/Orange Jacket + Matching Brand Helmet + Rear Insulated Delivery Box! */
-  const buildMotoOjol = () => {
+  /* 1. OJOL DELIVERY (motoDelivery): Green/Orange Jacket + Matching Brand Helmet + Rear Insulated Delivery Box! */
+  const buildDeliveryBike = () => {
     const P = [];
     scooter(P);
     /* Handlebar smartphone GPS mount */
@@ -486,7 +486,7 @@ export function buildExtraVehicleGeometries(H) {
     busCoach: buildBusCoach(),
     busSingle: buildBusSingle(),
     bebek: buildBebek(),
-    motoOjol: buildMotoOjol(),
+    motoDelivery: buildDeliveryBike(),
     motoPillion: buildMotoPillion(),
     motoMaxi: buildMotoMaxi(),
     motoSport: buildMotoSport(),

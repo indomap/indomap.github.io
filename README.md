@@ -8,7 +8,7 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 
 | Berburu ikon | Taruh benda | Malam hari |
 |:---:|:---:|:---:|
-| ![Teka-teki berburu ikon dengan Monas di layar](docs/berburu-ikon.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/taruh-benda.jpg) | ![Bundaran HI pada malam hari](docs/malam.jpg) |
+| ![Teka-teki berburu ikon dengan Monas di layar](docs/icon-hunt.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/place-objects.jpg) | ![Bundaran HI pada malam hari](docs/night.jpg) |
 
 Jelajahi Banten, Jabodetabek, Kepulauan Seribu, Sukabumi, Bandung Raya, Cirebon Raya, Priangan Timur, Jawa Tengah, Daerah Istimewa Yogyakarta, serta Jawa Timur dari Ngawi sampai Malang, Surabaya, Madura, Jember dan Banyuwangi di ujung timur dalam diorama 3D. Pulau-pulau kecil di Laut Jawa juga ada: Karimunjawa, Bawean, Masalembu, serta Sapudi, Raas dan Kangean. Klik nama kawasan di kiri atas lalu pilih **Merak sampai Ketapang** untuk melihat seluruh wilayah. Pilih **Banten** atau cari **Pelabuhan Merak** untuk melihat feri di dermaga eksekutif. Pintasan juga tersedia untuk kawasan di sepanjang KRL dan LRT, termasuk koridor menuju Rangkasbitung.
 
@@ -48,9 +48,9 @@ Setelah mengubah JavaScript di `src/` atau data `data/jakpus.bin.gz`, jalankan `
 
 ### Hasil build tidak disimpan di Git
 
-Berkas yang dibuat `npm run build` ada di `.gitignore` dan dibuat ulang oleh workflow: `index.html`, `sw.js`, `app.js`, `assets/modules/`, `assets/model/*.js`, `assets/angkutan.js`, `assets/versions/`, `src/regions.json`, `src/menu.json`, `src/models/wilayah.json`, `src/models/acara.json`, `src/models/wilayah-shared.js`, dan `src/models/angkutan/url.json`. Jadi dua branch yang mengerjakan daerah berbeda tidak bentrok di berkas itu. Ubah halaman di `src/index.html` dan service worker di `src/sw.js`.
+Berkas yang dibuat `npm run build` ada di `.gitignore` dan dibuat ulang oleh workflow: `index.html`, `sw.js`, `app.js`, `assets/modules/`, `assets/model/*.js`, `assets/transport.js`, `assets/versions/`, `src/regions.json`, `src/menu.json`, `src/models/regions.json`, `src/models/events.json`, `src/models/regions-shared.js`, dan `src/models/transport/url.json`. Jadi dua branch yang mengerjakan daerah berbeda tidak bentrok di berkas itu. Ubah halaman di `src/index.html` dan service worker di `src/sw.js`.
 
-Data peta (`data/`, petak di `assets/metro*/`, `assets/kecil/`, `assets/landmarks/`, relief) tetap di-commit, karena dibuat dari unduhan di `raw/` yang tidak tersedia di workflow. `src/places.json` juga tetap di-commit: build menambahkan landmark baru beserta tanggal mulai tampilnya di tantangan harian. [Check pull request](.github/workflows/check.yml) gagal jika build mengubah berkas yang dilacak Git.
+Data peta (`data/`, petak di `assets/metro*/`, `assets/small-houses/`, `assets/landmarks/`, relief) tetap di-commit, karena dibuat dari unduhan di `raw/` yang tidak tersedia di workflow. `src/places.json` juga tetap di-commit: build menambahkan landmark baru beserta tanggal mulai tampilnya di tantangan harian. [Check pull request](.github/workflows/check.yml) gagal jika build mengubah berkas yang dilacak Git.
 
 ## Publikasi ke GitHub Pages
 
@@ -101,14 +101,14 @@ Latar halaman terlihat sampai gambar pertama peta muncul. Peta berjalan di dalam
 
 Nama lama `<dijawa-map>` dan `Dijawa.mount()` dari masa DIJAWA masih dikenali, tetapi alamat skrip harus diganti ke `https://indomap.github.io/embed.js`.
 
-Contoh untuk uji lokal ada di `docs/contoh-embed.html`. Pengaturan dikirim lewat alamat iframe dan dibaca `src/embed.js`.
+Contoh untuk uji lokal ada di `docs/embed-example.html`. Pengaturan dikirim lewat alamat iframe dan dibaca `src/embed.js`.
 
 ## Penyimpanan data peta
 
 Ukur situs dengan satu perintah. Bagian peramban memerlukan Playwright (`npm i -g playwright`), berjalan di salinan sementara, dan tidak menghubungi situs asli.
 
 ```bash
-npm run ukur
+npm run measure
 ```
 
 Skrip mencatat ukuran per wilayah, unduhan dan memori saat pertama dibuka di Monas (HP dan komputer), perjalanan ke Bandung dan Cirebon, serta unduh ulang setelah rilis. Peramban ujinya tanpa kartu grafis dan perintah gambarnya dilewati, jadi angka memori berguna untuk perbandingan, bukan ukuran di HP sungguhan. MB berarti satu juta bita.
@@ -139,77 +139,81 @@ GitHub Pages memberi ETag baru untuk semua berkas pada setiap rilis, juga yang i
 
 ### Struktur per provinsi dan kota
 
-Setiap provinsi dan setiap kabupaten/kota punya folder sendiri di `wilayah/`. Dua orang yang mengerjakan dua kota berbeda mengubah dua folder berbeda, jadi tidak bentrok saat merge.
+Setiap provinsi dan setiap kabupaten/kota punya folder sendiri di `regions/`. Dua orang yang mengerjakan dua kota berbeda mengubah dua folder berbeda, jadi tidak bentrok saat merge.
 
 ```
-wilayah/
-  jawa-timur/
-    provinsi.json                nama provinsi dan urutannya di menu
+regions/
+  east-java/
+    province.json                nama provinsi dan urutannya di menu
     surabaya/                    kota: nama saja
-      kota.json
+      city.json
       landmark.js                landmark khusus kota ini
-    kab-sumenep/                 kabupaten: awalan kab-
-      kota.json
-    _kawasan/madura/             kawasan: wilayah peta yang dibuat sebagai satu
-      kawasan.json               petak, kamera, peta kecil, urutan
+    regency-sumenep/                 kabupaten: awalan regency-
+      city.json
+    _areas/madura/             kawasan: wilayah peta yang dibuat sebagai satu
+      area.json               petak, kamera, peta kecil, urutan
       landmark.js                landmark kawasan, memakai landmark.js kotanya
-  _pulau/jawa/kawasan.json       tampilan seluruh pulau
+  _islands/jawa/area.json       tampilan seluruh pulau
 ```
 
-- `kota.json`: `nama` seperti yang ditulis aplikasi (`"Kab. Sumenep"`), `adm2` nama di `raw/adm2.json` (geoBoundaries), `warisan` kawasan yang petaknya memuat kota ini, `tempat` label beserta kameranya (`[nama, bujur, lintang, tinggi]`), dan `menu` pilihannya di daftar tempat (`[id, nama]`).
-- `kawasan.json` memuat isian `src/regions.js`. `districts` dan `places` diisi dari kota-kotanya, `urutan` adalah posisinya di daftar, dan `pilihan` adalah nama pilihan kawasan itu di menu, di bawah judul `provinsi`.
+- `city.json`: `name` seperti yang ditulis aplikasi (`"Kab. Sumenep"`), `adm2` nama di `raw/adm2.json` (geoBoundaries), `coverage` kawasan yang petaknya memuat kota ini, `places` label beserta kameranya (`[nama, bujur, lintang, tinggi]`), dan `menu` pilihannya di daftar tempat (`[id, nama]`).
+- `area.json` memuat isian `src/regions.js`. `districts` dan `places` diisi dari kota-kotanya, `order` adalah posisinya di daftar, dan `choice` adalah nama pilihan kawasan itu di menu, di bawah judul `province`.
 - `npm run build` menjalankan `tools/build-regions.mjs`. Skrip itu menggabungkan semua folder menjadi `src/regions.json` dan `src/menu.json` (tidak disimpan di Git), dan berhenti jika ada nama folder, tempat, atau pilihan menu yang ganda. Menu dikelompokkan per provinsi.
-- Peta lama tetap di `assets/metro-<kawasan>/` dan `data/*-<kawasan>.bin.gz`. Untuk kota baru, taruh `kawasan.json` di samping `kota.json`. Aplikasi, cache offline, server lokal dan Pages memakai `peta/` di folder yang sama. Hanya berkas biner peta yang diterbitkan dari `wilayah/`.
-- Cerita ada di `cerita.json` kota, dikelompokkan berdasarkan ID kawasan lalu ID landmark. Teks antarmuka lokal memakai kunci yang sama di `locales/id.json` dan `locales/en.json` kota. Teks umum ada di `src/locales/id-umum.json` dan `src/locales/en-umum.json`. Build memeriksa duplikasi dan menyusun kembali katalog bahasa serta potongan cerita yang dimuat saat diperlukan.
-- Model kota yang berbagi kawasan lama dapat memakai fungsi `plans` dan `rows` dengan parameter bersama dari kawasan. Lihat `wilayah/jawa-timur/kab-sampang/landmark.js`. Untuk kota dengan beberapa kawasan, gunakan `landmark-<id>.js` untuk bagian tambahan.
+- Peta lama tetap di `assets/metro-<area>/` dan `data/*-<area>.bin.gz`. Untuk kota baru, taruh `area.json` di samping `city.json`. Aplikasi, cache offline, server lokal dan Pages memakai `map/` di folder yang sama. Hanya berkas biner peta yang diterbitkan dari `regions/`.
+- Cerita ada di `stories.json` kota, dikelompokkan berdasarkan ID kawasan lalu ID landmark. Teks antarmuka lokal memakai kunci yang sama di `locales/id.json` dan `locales/en.json` kota. Teks umum ada di `src/locales/id-common.json` dan `src/locales/en-common.json`. Build memeriksa duplikasi dan menyusun kembali katalog bahasa serta potongan cerita yang dimuat saat diperlukan.
+- Model kota yang berbagi kawasan lama dapat memakai fungsi `plans` dan `rows` dengan parameter bersama dari kawasan. Lihat `regions/east-java/regency-sampang/landmark.js`. Untuk kota dengan beberapa kawasan, gunakan `landmark-<id>.js` untuk bagian tambahan.
+
+### Tautan
+
+Contoh tampilan Monas adalah `#view=-6.1754,106.8272,0,870,20,48&time=1200&weather=sun`. Gunakan `#play=` untuk tantangan dan `#tour=` untuk tur. Tautan dengan nama parameter lama tidak lagi dibaca.
 
 ### Menambah kota atau tempat
 
-- Tempat atau pilihan menu baru: tambahkan ke `tempat` dan `menu` di `kota.json` kota itu.
-- Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/kawasan/`: `plans` dan `rows`. Selama petaknya masih per kawasan, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `wilayah/jawa-timur/_kawasan/surabaya/landmark.js`).
+- Tempat atau pilihan menu baru: tambahkan ke `places` dan `menu` di `city.json` kota itu.
+- Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/area/`: `plans` dan `rows`. Selama petaknya masih per kawasan, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `regions/east-java/_areas/surabaya/landmark.js`).
 ### Membuat peta kota dari nol
 
 Gunakan Node.js 22 dan lingkungan Python untuk pembuat peta. Jalankan `npm ci` dan `npm run build` dahulu. Di Windows gunakan Python dengan mode UTF-8. Contoh berikut untuk wilayah yang belum dicakup peta lama, di dalam kisi Jawa.
 
-1. Buat `wilayah/<provinsi>/<kota>/kota.json` berisi `nama`, `adm2` persis seperti `shapeName` geoBoundaries, serta `tempat` dan `menu` bila ada. Nama folder kabupaten diawali `kab-`. Untuk kota baru `warisan` boleh kosong. Pertahankan ID lama bila sebagian daerah masih di kawasan lain.
-2. Di folder yang sama buat `kawasan.json`. Pilih ID unik berupa huruf kecil tanpa angka atau tanda hubung karena ID ini juga awalan petak. Contoh minimal untuk daerah baru adalah `{"id":"contoh","name":"Contoh","cell":64,"urutan":30,"rumah":"jawa"}`. Pilih corak rumah yang tersedia di `src/rumah.js`. Untuk pulau terpencil, ikuti contoh `wilayah/jawa-timur/kab-sumenep/kawasan.json` dengan `isles`.
+1. Buat `regions/<province>/<city>/city.json` berisi `name`, `adm2` persis seperti `shapeName` geoBoundaries, serta `places` dan `menu` bila ada. Nama folder kabupaten diawali `regency-`. Untuk kota baru `coverage` boleh kosong. Pertahankan ID lama bila sebagian daerah masih di kawasan lain.
+2. Di folder yang sama buat `area.json`. Pilih ID unik berupa huruf kecil tanpa angka atau tanda hubung karena ID ini juga awalan petak. Contoh minimal untuk daerah baru adalah `{"id":"contoh","name":"Contoh","cell":64,"order":30,"houseStyle":"jawa"}`. Pilih corak rumah yang tersedia di `src/houses.js`. Untuk pulau terpencil, ikuti contoh `regions/east-java/regency-sumenep/area.json` dengan `isles`.
 3. Ganti `contoh` dengan ID tadi dan jalankan dari akar repo.
 
    ```sh
    python -m pip install shapely numpy pyarrow requests mercantile mapbox-vector-tile pillow scipy zopfli
-   python -u tools/build_wilayah.py contoh
-   python tools/build_kota.py fetch contoh
-   python tools/build_kota.py contoh
-   python tools/build_desa.py fetch contoh
-   python tools/build_desa.py contoh
-   python tools/build_kecil.py contoh
-   python tools/build_infra_wilayah.py contoh
+   python -u tools/build_region.py contoh
+   python tools/build_city.py fetch contoh
+   python tools/build_city.py contoh
+   python tools/build_village.py fetch contoh
+   python tools/build_village.py contoh
+   python tools/build_small_houses.py contoh
+   python tools/build_region_infrastructure.py contoh
    npm test
    python tools/test_city_tiles.py
    node tools/site-size.mjs
    ```
 
-4. Periksa kamera, label dan peta kecil. Simpan `kawasan.json`, `peta/ikhtisar.bin.gz`, `peta/petak/<x>-<y>.bin.gz`, `peta/kota.bin.gz`, `peta/desa.bin.gz`, `peta/kecil/` dan `peta/infra.bin.gz` bila ada infrastruktur. Periksa pula perubahan pada ikhtisar pulau `data/java.bin.gz` dan daftar `src/infra-regions.json`. Unduhan di `raw/` tidak masuk Git. Perintah `fetch` tanpa ID memakai cakupan lama seluruh Jawa.
-5. Untuk kota berdampingan, daftarkan keduanya sebelum membangun petak. Jalankan ulang pembuat peta untuk kedua sisi bila batas berubah. Pemilik petak z14 ditentukan dari titik tengahnya. Titik tengah di laut memakai daratan terdekat dan ID mengurutkan hasil seri. Peta lama mendapat prioritas. Bandingkan jumlah petak dan bangunan, lihat sambungan jalan lewat `#lihat=`, dan periksa respons jaringan sebelum mengganti kawasan lama.
+4. Periksa kamera, label dan peta kecil. Simpan `area.json`, `map/overview.bin.gz`, `map/tiles/<x>-<y>.bin.gz`, `map/city.bin.gz`, `map/village.bin.gz`, `map/small-houses/` dan `map/infra.bin.gz` bila ada infrastruktur. Periksa pula perubahan pada ikhtisar pulau `data/java.bin.gz` dan daftar `src/infra-regions.json`. Unduhan di `raw/` tidak masuk Git. Perintah `fetch` tanpa ID memakai cakupan lama seluruh Jawa.
+5. Untuk kota berdampingan, daftarkan keduanya sebelum membangun petak. Jalankan ulang pembuat peta untuk kedua sisi bila batas berubah. Pemilik petak z14 ditentukan dari titik tengahnya. Titik tengah di laut memakai daratan terdekat dan ID mengurutkan hasil seri. Peta lama mendapat prioritas. Bandingkan jumlah petak dan bangunan, lihat sambungan jalan lewat `#view=`, dan periksa respons jaringan sebelum mengganti kawasan lama.
 
 Pilot Masalembu hanya mencakup gugusan tersebut. Daratan Sumenep dan Kangean tetap memakai peta kawasan lama. Satu folder kota saat ini menampung satu ikhtisar lokal. Jangan menimpa ikhtisar pulau saat memperbarui daratan.
 
 Desa dibuat terpisah dari petaknya:
 
-- `python3 tools/build_desa.py fetch`, lalu `python3 tools/build_desa.py`, membuat `data/desa-<wilayah>.bin.gz`: masjid, musala, sekolah dasar, balai desa, makam, lapangan, pos ronda, pabrik gula, pabrik di Karawang dan Gresik, pangkalan perahu nelayan, serta rute anak sekolah, petani dan pengunjung pasar. Lokasinya dari Overture Places dan tata guna lahan OpenStreetMap di `raw/tutupan/ov/`. Musala dan pos ronda yang belum dipetakan adalah perkiraan. Jalankan lagi setelah petak wilayah, `build_kota.py` atau landmark berubah. Tampilannya ada di `src/desa.js` dan `src/models/desa.js`.
-- `python3 tools/build_kecil.py fetch`, lalu `python3 tools/build_kecil.py [wilayah]`, membuat `assets/kecil/`: hampir 11 juta rumah 36–80 m² di pedesaan yang tidak ada di petak peta, dari denah Overture. Satu berkas memuat kotak 10 km dan hanya diunduh saat kamera dekat (`src/kecil.js`). Rumah yang menimpa bangunan lain, jalan, atau air dilewati. Jalankan lagi setelah petak suatu wilayah berubah.
-- Pantai landai di seluruh pesisir dibuat `src/pantai.js` dari garis pantai peta: pasir, atau lumpur di dekat bakau dan tambak. Lebar dan warnanya perkiraan. Dermaga pelabuhan dan pesisir Jakarta dari PIK sampai Tanjung Priok tidak ikut.
-- Bentuk dan warna rumah di luar kota diatur per daerah di `src/rumah.js`: joglo dan limasan di Jawa Tengah dan DIY, julang ngapak dan panggung di Priangan, rumah Baduy di Kanekes, tanean lanjhang di Madura, rumah Tengger, dan rumah Osing. Tapak rumahnya dari peta. Rumah mana yang memakai bentuk itu, dan warnanya, adalah perkiraan. Bagian atap dan badannya ada di `src/models/rumah.js`.
+- `python3 tools/build_village.py fetch`, lalu `python3 tools/build_village.py`, membuat `data/village-<region>.bin.gz`: masjid, musala, sekolah dasar, balai desa, makam, lapangan, pos ronda, pabrik gula, pabrik di Karawang dan Gresik, pangkalan perahu nelayan, serta rute anak sekolah, petani dan pengunjung pasar. Lokasinya dari Overture Places dan tata guna lahan OpenStreetMap di `raw/tutupan/ov/`. Musala dan pos ronda yang belum dipetakan adalah perkiraan. Jalankan lagi setelah petak wilayah, `build_city.py` atau landmark berubah. Tampilannya ada di `src/village.js` dan `src/models/village.js`.
+- `python3 tools/build_small_houses.py fetch`, lalu `python3 tools/build_small_houses.py [wilayah]`, membuat `assets/small-houses/`: hampir 11 juta rumah 36–80 m² di pedesaan yang tidak ada di petak peta, dari denah Overture. Satu berkas memuat kotak 10 km dan hanya diunduh saat kamera dekat (`src/small-houses.js`). Rumah yang menimpa bangunan lain, jalan, atau air dilewati. Jalankan lagi setelah petak suatu wilayah berubah.
+- Pantai landai di seluruh pesisir dibuat `src/coast.js` dari garis pantai peta: pasir, atau lumpur di dekat bakau dan tambak. Lebar dan warnanya perkiraan. Dermaga pelabuhan dan pesisir Jakarta dari PIK sampai Tanjung Priok tidak ikut.
+- Bentuk dan warna rumah di luar kota diatur per daerah di `src/houses.js`: joglo dan limasan di Jawa Tengah dan DIY, julang ngapak dan panggung di Priangan, rumah Baduy di Kanekes, tanean lanjhang di Madura, rumah Tengger, dan rumah Osing. Tapak rumahnya dari peta. Rumah mana yang memakai bentuk itu, dan warnanya, adalah perkiraan. Bagian atap dan badannya ada di `src/models/houses.js`.
 
 Aturannya:
 
-- Kawasan dengan `urutan` lebih kecil menyimpan tanahnya. Kawasan berikutnya mengisi sisanya, jadi buat sesuai urutan.
+- Kawasan dengan `order` lebih kecil menyimpan tanahnya. Kawasan berikutnya mengisi sisanya, jadi buat sesuai urutan.
 - Pulau seluas 1 km² ke atas ikut jika jaraknya paling jauh 25 km dari daratan. Isian `islands` mengubah jarak itu, dalam km.
 - Gugusan pulau yang jauh dari Jawa memakai isian `isles`, berisi kotak bujur dan lintang. Garis pantainya diambil dari petak OpenFreeMap zoom 14, semua pulau mulai 2 hektare ikut, dan semua bangunan mulai 14 m² ikut.
-- Kota (nama yang diawali “Kota”, dan kotak di `towns`) memakai denah Overture seluas 14 m² ke atas. Di luar kota hanya bangunan 80 m² ke atas; yang lebih kecil lihat `build_kecil.py`. Skrip memakai PyArrow untuk membaca data per kelompok, menyimpan salinan di `raw/<id>/release/`, lalu memilih warna atap dari palet tetap menurut ukuran bangunan.
+- Kota (nama yang diawali “Kota”, dan kotak di `towns`) memakai denah Overture seluas 14 m² ke atas. Di luar kota hanya bangunan 80 m² ke atas; yang lebih kecil lihat `build_small_houses.py`. Skrip memakai PyArrow untuk membaca data per kelompok, menyimpan salinan di `raw/<id>/release/`, lalu memilih warna atap dari palet tetap menurut ukuran bangunan.
 - Jalan yang masih dibangun atau direncanakan tidak ikut.
 - Satu wilayah memuat paling banyak 3.000 petak dan kisi 4.096 × 4.096. Skrip berhenti jika lebih; pecah menjadi dua nama atau perbesar `cell`. `assets/metro` sudah melewati angka petak itu sebelum aturan ini; petaknya tidak dipindah, tetapi tidak boleh bertambah.
-- Landmark kawasan ditulis di `wilayah/<provinsi>/_kawasan/<id>/landmark.js`, dan landmark kota di `landmark.js` folder kotanya. `npm run build` membuat satu berkas per kawasan di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/wilayah.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
+- Landmark kawasan ditulis di `regions/<province>/_areas/<id>/landmark.js`, dan landmark kota di `landmark.js` folder kotanya. `npm run build` membuat satu berkas per kawasan di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/regions.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
 - Landmark di lereng, seperti Gereja Ayam, memakai tanah halus dari `src/patches.json`. `python3 tools/build_relief.py gerejaAyam` membuat ulang hanya tempat itu; tanpa nama, relief seluruh pulau dibuat ulang.
 - Geometri yang jauh dari Monas digambar dari titik asal terdekat (`src/origin.js`), supaya koordinatnya tetap teliti sampai Banyuwangi. Model baru cukup memakai koordinat adegan biasa.
 
@@ -221,44 +225,44 @@ Ujung timur Jawa bisa dicoba sebelum petanya ada. `node tools/fake-region.mjs FO
 - Tag `google-site-verification` di `src/index.html` dipakai Google Search Console. Jangan dihapus selama situs terdaftar.
 - Situs bisa dipasang sebagai aplikasi lewat **Jelajah → Pasang aplikasi**. Nama, ikon, tangkapan layar, dan pintasannya ada di `assets/icons/site.webmanifest`.
 - `sw.js` membuat kawasan yang pernah dibuka tetap bisa dilihat tanpa internet. Jaringan selalu didahulukan, sehingga rilis baru langsung tampil; salinan dipakai jika jaringan putus atau tidak menjawab dalam lima detik. Petak peta dibatasi 600 berkas.
-- `kunjungan.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `indomap.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
+- `visits.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `indomap.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
 - `npm run build` membuat `sw.js` dari `src/sw.js` dan mengisi baris versinya dari isi `data/` dan `assets/`.
 
 ## Kontrol
 
-- **Cerita tempat** ada di `wilayah/<provinsi>/<kota>/cerita.json` dan digabung saat build menjadi `src/cerita/<wilayah>.json`: teks Indonesia 40–80 kata, teks Inggris, dan tautan sumber. Berkas wilayah baru dimuat saat kartu tempat dibuka. Tahun dan angka hanya ditulis bila ada di sumbernya, dan `tools/cerita.test.mjs` menolak cerita tanpa sumber atau yang terlalu panjang. **Bacakan** memakai suara bawaan perangkat dan tersembunyi bila suara untuk bahasa itu tidak ada.
-- **Jelajah → Tur bertema** berisi enam perjalanan dengan 6–12 perhentian, diatur di `src/tema.js`. Tautan seperti `#tur=candi` langsung membuka tur itu.
+- **Cerita tempat** ada di `regions/<province>/<city>/stories.json` dan digabung saat build menjadi `src/stories/<region>.json`: teks Indonesia 40–80 kata, teks Inggris, dan tautan sumber. Berkas wilayah baru dimuat saat kartu tempat dibuka. Tahun dan angka hanya ditulis bila ada di sumbernya, dan `tools/stories.test.mjs` menolak cerita tanpa sumber atau yang terlalu panjang. **Bacakan** memakai suara bawaan perangkat dan tersembunyi bila suara untuk bahasa itu tidak ada.
+- **Jelajah → Tur bertema** berisi enam perjalanan dengan 6–12 perhentian, diatur di `src/themes.js`. Tautan seperti `#tour=temples` langsung membuka tur itu.
 - Tombol perbesar, perkecil, dan putar bergerak halus. Ketuk untuk satu langkah, atau tahan untuk terus bergerak. Gerakannya diatur di `src/glide.js`.
 - **Acara** menyediakan demo ricuh fiktif di pelataran selatan Monas, jalan di depan Plaza Indonesia pada Bundaran HI, dan depan gerbang DPR/MPR sampai Gatot Subroto. Ratusan orang mendorong barikade dan kawat berduri, dengan ban terbakar, gas air mata, lemparan botol, dan mobil komando. Di seberangnya berjaga polisi bertameng, truk pasukan, kendaraan taktis, meriam air, mobil dan motor patroli, serta ambulans. Jalan yang dipakai massa ditutup untuk kendaraan dan bus. Yel-yel, tepuk tangan, peluit, dan sirene terdengar saat kamera berada di dekatnya. Mode hemat menampilkan sekitar 60% orangnya. Susunan tiap lokasi ada di `src/models/demo.js`. Pilih **Lihat** untuk mengaktifkan acara sekaligus memusatkan kamera. Gunakan sakelar untuk menyalakan beberapa acara atau mematikannya satu per satu.
 - Lihat formasi 17, 8, dan 45, pengibaran Merah Putih, serta atraksi udara saat **Upacara 17 Agustus** di halaman Istana Merdeka, Jakarta, empat panggung dan parade **HUT Jakarta** di sekeliling Monas, serta 72 kios **Festival Kuliner Betawi** di jalur luar Monas. Gerakan peserta berulang secara mandiri, terpisah dari jam simulasi. Semua acara fiktif. Demo memperlambat arus kendaraan di sekitar lokasi. Saat halaman dimuat ulang semua acara kembali mati. Label nama di atas lokasi acara dan kejadian disembunyikan. Nyalakan **Label simulasi** di tab yang sama untuk menampilkannya.
 - **Acara → Tahun Baru di Monas** menampilkan panggung di pelataran barat, penonton, penjual terompet dan balon, serta kembang api di sekeliling tugu. **Lihat** menyetel cuaca cerah dan jam 15 detik sebelum tengah malam. Layar panggung menghitung mundur mengikuti jam diorama, kembang api berhenti pada 10 detik terakhir, lalu mencapai puncaknya pukul 00.00–00.10. Di luar waktu itu kembang api lebih jarang dan hanya muncul saat gelap. Dentumannya diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Kembang api digambar oleh `src/models/fireworks.js`.
 - **Acara → Mudik dan Lebaran → Mudik se-Jawa** memadatkan tol Merak sampai Probolinggo dan pantura searah perjalanan mudik, membalik jalur Jakarta menjadi satu arah di KM 70 sampai Kalikangkung, memenuhi rest area, dan melengangkan jalan di dalam Jakarta. **Arus balik** membalik arahnya. Di Tol Cikampek ruas Cibitung, lajur dekat median arah Jakarta dibalik menjadi contraflow dengan pembatas kerucut. Mobil membawa barang di atap dan rest area penuh, lengkap dengan pos pelayanan.
-- **Peta mudik se-Jawa** menggambar garis arus di ruas padat saat peta dilihat dari jauh. Warnanya mengikuti jam: lancar, ramai, padat, tersendat. Semua angka di `src/mudik.js` adalah simulasi, bukan info lalu lintas.
+- **Peta mudik se-Jawa** menggambar garis arus di ruas padat saat peta dilihat dari jauh. Warnanya mengikuti jam: lancar, ramai, padat, tersendat. Semua angka di `src/homecoming.js` adalah simulasi, bukan info lalu lintas.
 - Kelompok yang sama berisi antrean Pelabuhan Merak dan Ketapang, pemudik di Stasiun Pasar Senen dan Terminal Pondok Cabe, takbiran dan salat Id di enam tempat (Istiqlal, Masjid Agung Jawa Tengah, Alun-Alun Yogyakarta, Al-Akbar, Alun-Alun Bandung, Alun-Alun Malang), dan Lebaran ketupat di Pantai Kartini, Jepara. Mudik menyala sendiri mulai tujuh hari sebelum Lebaran, arus balik mulai dua hari sesudahnya, dan ketupat pada hari ketujuh. Sakelarnya bisa dicoba kapan saja.
-- **Tanggal Lebaran** hanya diatur di `src/tanggal-lebaran.json`: satu tanggal hari pertama untuk tiap tahun. Setelah pemerintah menetapkan tanggalnya, ubah atau tambahkan di sana lalu jalankan `npm run build`. Tahun yang belum tercantum memakai hitungan kalender Hijriah.
-- `python3 tools/build_mudik.py` menyusun ulang garis tol dan pantura di `src/mudik-routes.json` bila data jalan berubah.
+- **Tanggal Lebaran** hanya diatur di `src/eid-dates.json`: satu tanggal hari pertama untuk tiap tahun. Setelah pemerintah menetapkan tanggalnya, ubah atau tambahkan di sana lalu jalankan `npm run build`. Tahun yang belum tercantum memakai hitungan kalender Hijriah.
+- `python3 tools/build_homecoming.py` menyusun ulang garis tol dan pantura di `src/homecoming-routes.json` bila data jalan berubah.
 - **Acara → Malam Takbiran** menutup jalan antara Masjid Istiqlal dan Katedral untuk pawai obor dan mobil hias berbedug. Kubah dan menara Istiqlal diterangi lampu saat gelap.
-- **Acara → Malam Natal** menghias halaman Gereja Katedral dengan pohon Natal, kandang Natal, paduan suara, umat yang membawa lilin, dan tenda misa. Saat gelap, kaca patri, fasad dan kedua menara menyala. Lonceng berdentang enam kali lalu memainkan lagu “Malam Kudus” (Gruber, 1818), diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Modelnya ada di `src/models/natal.js`.
+- **Acara → Malam Natal** menghias halaman Gereja Katedral dengan pohon Natal, kandang Natal, paduan suara, umat yang membawa lilin, dan tenda misa. Saat gelap, kaca patri, fasad dan kedua menara menyala. Lonceng berdentang enam kali lalu memainkan lagu “Malam Kudus” (Gruber, 1818), diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Modelnya ada di `src/models/christmas.js`.
 - **Acara → Imlek di Pantjoran PIK** mengisi halaman ruko dengan lampion, barongsai di atas tonggak, liong, panggung tambur, kios, dan pohon mei hwa. Papan panggung menyebut shio tahun itu.
-- **Acara → Kirab Cap Go Meh** menutup jalur selatan Jalan Pancoran, Glodok, untuk liong 24 meter, barongsai, gerobak tambur, dan tiga joli. Jalur utaranya tetap dilalui kendaraan. Tambur kedua acara diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Modelnya ada di `src/models/imlek.js`.
-- **Acara → Mati lampu** memadamkan Menteng dan Bundaran HI bergiliran per penyulang, lalu menyalakannya kembali satu per satu. Satu putaran berlangsung 75 detik. Jendela, papan nama, lampu jalan dan lampu lalu lintas ikut mati, sedangkan sebagian gedung tinggi memakai genset. Regu PLN memperbaiki trafo di jalan kecil utara Kali Cideng dan warga keluar membawa senter. Acara ini fiktif dan hanya menyala lewat sakelar. Suara ledakan sekring, genset dan sorak warga diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Batas kawasan dan urutan waktunya ada di `src/outage.js`, adegannya di `src/models/padam.js`.
-- **Acara → Pelabuhan sibuk** membangun terminal peti kemas di dermaga kosong Tanjung Priok, menghadap laut lepas. Lima derek memindahkan kontainer dari kapal ke 15 truk, lalu derek lapangan menurunkannya di tumpukan. Truk dari luar mengantre di gerbang. Dalam satu putaran 200 detik sebuah kapal pengumpan datang, disandarkan dua kapal tunda, dibongkar, lalu berangkat lagi, sementara kapal lain menunggu di laut. Tata letaknya ilustrasi dan acara ini hanya menyala lewat sakelar. Klakson kapal, alarm derek dan bunyi kontainer diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Jadwal dan modelnya ada di `src/models/pelabuhan.js`.
-- **Acara → Laga malam di GBK** memenuhi Stadion Utama dengan penonton merah putih. Sekitar 32 ribu orang membuat gelombang, menyalakan suar saat gol, lalu berjalan pulang ke arah MRT Istora sementara jalan di sekitar Senayan macet. Pertandingan 22 pemain, papan skor, tiga gol dan bubaran diringkas dalam 180 detik. Tim dan hasilnya fiktif. Modelnya ada di `src/models/laga.js`.
-- **Acara → Banjir besar** meluapkan Ciliwung ke Kampung Pulo, Kampung Melayu. Air mengikuti garis sungai dan rumah di peta, naik sampai setinggi jendela, lalu surut meninggalkan lumpur dalam putaran 150 detik. Perahu karet menjemput warga dari atap ke posko, truk pompa bekerja, dan jalan yang terendam ditutup. **Lihat** menyetel cuaca hujan. Kejadian ini fiktif dan tanpa korban. Modelnya ada di `src/models/banjir.js`.
-- **Acara → Kebakaran kampung** membakar sebaris rumah padat di Krukut, Taman Sari. Dalam satu putaran 170 detik api menjalar dari atap ke atap, warga mengoper ember dari kali, dan tiga mobil pemadam tertahan di mulut gang lalu menggelar selang sampai api padam. Kejadian ini fiktif dan tanpa korban. Modelnya ada di `src/models/kebakaran.js`.
-- **Acara → 17 Agustus di kampung** mengisi tanah lapang di Kuningan Barat dengan panjat pinang, balap karung, bakiak, tarik tambang, makan kerupuk dan balap kelereng yang bergantian dalam 150 detik, lengkap dengan panggung dan umbul-umbul. Angka HUT RI mengikuti tahun berjalan. Modelnya ada di `src/models/lomba.js`.
-- **Acara → Konser besar** menampilkan band fiktif di Jakarta International Stadium dengan hampir dua puluh ribu penonton. Lampu, laser, layar, lompatan penonton dan musik memakai ketukan yang sama. Satu putaran 144 detik berisi hitungan mundur, lagu cepat, lagu pelan dengan lautan lampu ponsel, dan klimaks dengan kembang api. Siang hari hanya ada cek suara. Musiknya disintesis di browser. Modelnya ada di `src/models/konser.js`.
+- **Acara → Kirab Cap Go Meh** menutup jalur selatan Jalan Pancoran, Glodok, untuk liong 24 meter, barongsai, gerobak tambur, dan tiga joli. Jalur utaranya tetap dilalui kendaraan. Tambur kedua acara diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Modelnya ada di `src/models/lunar-new-year.js`.
+- **Acara → Mati lampu** memadamkan Menteng dan Bundaran HI bergiliran per penyulang, lalu menyalakannya kembali satu per satu. Satu putaran berlangsung 75 detik. Jendela, papan nama, lampu jalan dan lampu lalu lintas ikut mati, sedangkan sebagian gedung tinggi memakai genset. Regu PLN memperbaiki trafo di jalan kecil utara Kali Cideng dan warga keluar membawa senter. Acara ini fiktif dan hanya menyala lewat sakelar. Suara ledakan sekring, genset dan sorak warga diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Batas kawasan dan urutan waktunya ada di `src/outage.js`, adegannya di `src/models/blackout.js`.
+- **Acara → Pelabuhan sibuk** membangun terminal peti kemas di dermaga kosong Tanjung Priok, menghadap laut lepas. Lima derek memindahkan kontainer dari kapal ke 15 truk, lalu derek lapangan menurunkannya di tumpukan. Truk dari luar mengantre di gerbang. Dalam satu putaran 200 detik sebuah kapal pengumpan datang, disandarkan dua kapal tunda, dibongkar, lalu berangkat lagi, sementara kapal lain menunggu di laut. Tata letaknya ilustrasi dan acara ini hanya menyala lewat sakelar. Klakson kapal, alarm derek dan bunyi kontainer diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Jadwal dan modelnya ada di `src/models/harbor.js`.
+- **Acara → Laga malam di GBK** memenuhi Stadion Utama dengan penonton merah putih. Sekitar 32 ribu orang membuat gelombang, menyalakan suar saat gol, lalu berjalan pulang ke arah MRT Istora sementara jalan di sekitar Senayan macet. Pertandingan 22 pemain, papan skor, tiga gol dan bubaran diringkas dalam 180 detik. Tim dan hasilnya fiktif. Modelnya ada di `src/models/match.js`.
+- **Acara → Banjir besar** meluapkan Ciliwung ke Kampung Pulo, Kampung Melayu. Air mengikuti garis sungai dan rumah di peta, naik sampai setinggi jendela, lalu surut meninggalkan lumpur dalam putaran 150 detik. Perahu karet menjemput warga dari atap ke posko, truk pompa bekerja, dan jalan yang terendam ditutup. **Lihat** menyetel cuaca hujan. Kejadian ini fiktif dan tanpa korban. Modelnya ada di `src/models/flood.js`.
+- **Acara → Kebakaran kampung** membakar sebaris rumah padat di Krukut, Taman Sari. Dalam satu putaran 170 detik api menjalar dari atap ke atap, warga mengoper ember dari kali, dan tiga mobil pemadam tertahan di mulut gang lalu menggelar selang sampai api padam. Kejadian ini fiktif dan tanpa korban. Modelnya ada di `src/models/fire.js`.
+- **Acara → 17 Agustus di kampung** mengisi tanah lapang di Kuningan Barat dengan panjat pinang, balap karung, bakiak, tarik tambang, makan kerupuk dan balap kelereng yang bergantian dalam 150 detik, lengkap dengan panggung dan umbul-umbul. Angka HUT RI mengikuti tahun berjalan. Modelnya ada di `src/models/competitions.js`.
+- **Acara → Konser besar** menampilkan band fiktif di Jakarta International Stadium dengan hampir dua puluh ribu penonton. Lampu, laser, layar, lompatan penonton dan musik memakai ketukan yang sama. Satu putaran 144 detik berisi hitungan mundur, lagu cepat, lagu pelan dengan lautan lampu ponsel, dan klimaks dengan kembang api. Siang hari hanya ada cek suara. Musiknya disintesis di browser. Modelnya ada di `src/models/concert.js`.
 - Suara kelima acara itu diatur di **Setelan → Suara kota → Kembang api, bedug, lonceng**. Penonton stadion digambar ringan lewat shader, dan mode hemat menguranginya.
-- Malam Natal menyala sendiri pada 24 Desember pukul 17.00 sampai 25 Desember pukul 22.00, Tahun Baru pada 31 Desember pukul 18.00 sampai 1 Januari pukul 01.00, Imlek selama tiga hari sejak tahun baru Tionghoa pukul 09.00–22.00, Cap Go Meh pada hari ke-15 pukul 15.00–21.00, mudik pada 7 hari sebelum Lebaran, takbiran pada malam 1 Syawal, dan lomba kampung pada 17 Agustus pukul 07.00–17.00. Acara yang diubah lewat sakelar mengikuti pilihan pengguna. Tanggal Imlek 2026–2035 ditulis tetap di `src/lebaran.js`, karena kalender di browser meleset sehari untuk 2027. Tanggal Lebaran 2026 dan 2027 mengikuti ketetapan pemerintah di `src/tanggal-lebaran.json`; tahun lain dihitung dari kalender Hijriah sipil dan dapat berbeda sehari. Kepadatan, letak contraflow, pos, rute pawai dan hiasan Natal merupakan ilustrasi. Aturannya ada di `src/lebaran.js`.
+- Malam Natal menyala sendiri pada 24 Desember pukul 17.00 sampai 25 Desember pukul 22.00, Tahun Baru pada 31 Desember pukul 18.00 sampai 1 Januari pukul 01.00, Imlek selama tiga hari sejak tahun baru Tionghoa pukul 09.00–22.00, Cap Go Meh pada hari ke-15 pukul 15.00–21.00, mudik pada 7 hari sebelum Lebaran, takbiran pada malam 1 Syawal, dan lomba kampung pada 17 Agustus pukul 07.00–17.00. Acara yang diubah lewat sakelar mengikuti pilihan pengguna. Tanggal Imlek 2026–2035 ditulis tetap di `src/eid.js`, karena kalender di browser meleset sehari untuk 2027. Tanggal Lebaran 2026 dan 2027 mengikuti ketetapan pemerintah di `src/eid-dates.json`; tahun lain dihitung dari kalender Hijriah sipil dan dapat berbeda sehari. Kepadatan, letak contraflow, pos, rute pawai dan hiasan Natal merupakan ilustrasi. Aturannya ada di `src/eid.js`.
 - Seret kiri untuk menggeser kamera, seret kanan untuk memutar, gulir untuk zoom. Klik dua kali pada tanah atau jalan untuk kembali ke tampilan awal Monas.
 - Aplikasi dimulai pada pukul 07.41 dengan waktu berjalan 1×. Tombol jeda dan penggeser waktu menghentikan simulasi angkutan umum. Setelan menyediakan 1×, 6× dan 30×. Live mengikuti jam dan kalender Jakarta.
 - Pilih **Cuaca → Berawan** untuk melihat awan tanpa hujan. Dari atas, awan menipis di tengah layar agar lokasi tujuan tetap terlihat. Saat berjalan kaki atau memakai drone, arahkan kamera ke langit. Sakelar **Angin** juga mengatur gerak awan.
 - **Cuaca → Badai** menampilkan kilat tiap 4–11 detik. Cahayanya menerangi awan dan kota, lalu guntur menyusul sesuai jarak sambaran, diatur di **Setelan → Suara kota → Hujan dan guntur**. Jika perangkat meminta gerak minimal, kilat menjadi satu cahaya lembut. Kodenya ada di `src/lightning.js`.
 - **Cuaca → Polusi** menyelimuti kota dengan kabut kecokelatan sehingga gedung jauh memudar. Papan kualitas udara di Bundaran HI dan Monas menampilkan ISPU menurut cuaca dan jam. Angkanya simulasi, dihitung di `src/air-quality.js` dengan batas PM2,5 dari Permen LHK 14/2020. Pada **Realtime** papan menulis “tidak ada data”, tetapi kode BMKG “udara kabur” tetap menampilkan kabut. Cari **Kabut polusi** untuk langsung ke Jalan Sudirman pada jam sibuk pagi.
 - **Otomatis** menampilkan awan tipis pukul 06.00–10.00 WIB, berawan pukul 12.00–14.00 dan 16.10–18.00, serta hujan pukul 14.00–16.10 dengan badai petir pukul 14.30–15.10. Pada **Realtime**, ketebalan awan mengikuti kategori cuaca dari penyedia data. Bentuk dan posisi awan disimulasikan.
-- **Jelajah → Jawa hari ini** (juga ada di menu Cuaca) menampilkan cuaca 12 kota, matahari dan bulan, hari pasaran, libur nasional, acara yang menyala, gempa, dan pasang surut. Cuaca dan pasang surut adalah perkiraan model Open-Meteo, gempa dari data terbuka BMKG (`publik/gempa/dirasakan` dan `publik/gempa/m5`). Semua lokasi yang diminta tetap, jadi posisi pengunjung tidak terkirim. Tidak ada permintaan sebelum panel dibuka atau Realtime dipilih, dan tiap sumber yang gagal bisa dicoba lagi sendiri-sendiri. Kodenya di `src/hari-ini.js`, `src/jawa-live.js`, dan `src/langit-jawa.js`.
+- **Jelajah → Jawa hari ini** (juga ada di menu Cuaca) menampilkan cuaca 12 kota, matahari dan bulan, hari pasaran, libur nasional, acara yang menyala, gempa, dan pasang surut. Cuaca dan pasang surut adalah perkiraan model Open-Meteo, gempa dari data terbuka BMKG (`publik/gempa/dirasakan` dan `publik/gempa/m5`). Semua lokasi yang diminta tetap, jadi posisi pengunjung tidak terkirim. Tidak ada permintaan sebelum panel dibuka atau Realtime dipilih, dan tiap sumber yang gagal bisa dicoba lagi sendiri-sendiri. Kodenya di `src/today.js`, `src/java-live.js`, dan `src/java-sky.js`.
 - Saat Realtime dan peta dilihat dari atas 14 km, awan dan hujan mengikuti prakiraan 29 titik di Jawa dan Madura. Gempa di sekitar Jawa ditandai cincin. Permukaan air di pantai naik turun mengikuti model laut setelah datanya dimuat; pantai tertentu yang punya model sendiri, seperti Parangtritis, tidak ikut.
-- Posisi matahari dan bulan dihitung untuk tanggal hari ini di `src/langit.js`, jadi langit terbit lebih awal di Banyuwangi daripada di Merak. Bulan digambar empat kali ukuran aslinya. Libur nasional dan cuti bersama ada di `src/hari-libur.json`; perbarui setiap SKB baru terbit.
+- Posisi matahari dan bulan dihitung untuk tanggal hari ini di `src/sky.js`, jadi langit terbit lebih awal di Banyuwangi daripada di Merak. Bulan digambar empat kali ukuran aslinya. Libur nasional dan cuti bersama ada di `src/holidays.json`; perbarui setiap SKB baru terbit.
 - **Cuaca → Realtime** mengikuti pusat kamera. Pilih **BMKG** (pilihan awal) atau **Open-Meteo**. Tekan **Gunakan jam Live** untuk mengikuti waktu Jakarta. Jam simulasi memakai tanggal hari ini dalam WIB.
 - [BMKG](https://www.bmkg.go.id/data/prakiraan-cuaca) menerima kode desa atau kelurahan. Aplikasi memilih prakiraan terdekat dengan selisih kurang dari tiga jam dan menampilkan waktu prakiraan tersebut. Prakiraan ini bisa berbeda dari bagian “Saat Ini” di situs BMKG. Klik tautan BMKG untuk membuka halaman wilayah. Batas indikatif desa dan kelurahan [BIG](https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0) disederhanakan dengan `tools/build_weather.py` dan dimuat secara lokal saat memilih BMKG.
 - [Open-Meteo](https://open-meteo.com/en/docs) menerima koordinat kamera pada grid 0,04° dan menggunakan kondisi model terkini saat Live atau prakiraan per jam saat simulasi. Jika BMKG gagal atau tidak mencakup lokasi atau jam yang dipilih, panel menampilkan **Cadangan Open-Meteo**. [API gratis Open-Meteo](https://open-meteo.com/en/terms) ditujukan untuk penggunaan nonkomersial.
@@ -354,7 +358,7 @@ Jalankan `python tools/build_transit.py` dengan Python 3.12, requests dan Shapel
 - [LRT Jakarta](https://www.lrtjakarta.co.id/schedule) menyediakan waktu tiba dan berangkat tiap stasiun untuk kedua arah Kelapa Gading–Manggarai. Pola ini diterapkan setiap hari. Cache disimpan di `raw/lj0.json` dan `raw/lj1.json`.
 - [GTFS TransJakarta](https://gtfs.transjakarta.co.id/files/file_gtfs.zip) menyediakan geometri, gerbang, waktu dan interval dalam `raw/tj.zip`. Periksa ID pola jika versi GTFS berubah. Geometri rel rinci dan stasiun berasal dari [OpenStreetMap](https://www.openstreetmap.org/copyright) melalui Overpass di `raw/rail-dki.json` dan `raw/rail-stations.json`. Jalur lanjutan memakai geometri GTFS.
 
-- Gapeka 1 Desember 2026, dari kompilasi [168Railway](https://www.168railway.com/gapeka-2026/ka), menjadi acuan 489 perjalanan pilihan di [`tools/gapeka_2026.json`](tools/gapeka_2026.json). Simulasi mengulangnya setiap hari dan tidak memakai GPS. Jalankan `python tools/build_kereta.py` untuk memperbarui KA konvensional saja. Skrip memakai data rel OpenStreetMap. Rel yang dipakai beberapa rute disimpan sekali. Pembuat jaringan, ikhtisar Jawa dan relief memadatkan berkasnya dengan Zopfli (`pip install zopfli`).
+- Gapeka 1 Desember 2026, dari kompilasi [168Railway](https://www.168railway.com/gapeka-2026/ka), menjadi acuan 489 perjalanan pilihan di [`tools/gapeka_2026.json`](tools/gapeka_2026.json). Simulasi mengulangnya setiap hari dan tidak memakai GPS. Jalankan `python tools/build_trains.py` untuk memperbarui KA konvensional saja. Skrip memakai data rel OpenStreetMap. Rel yang dipakai beberapa rute disimpan sekali. Pembuat jaringan, ikhtisar Jawa dan relief memadatkan berkasnya dengan Zopfli (`pip install zopfli`).
 
 JSON versi 3 menyimpan koordinat meter timur dan utara di `routes[].paths[].points`, dan `calls` berupa `[stopKey, jarakMeter, gateId]`. Kunci `osm:…` menunjuk node OSM. Entri `trips` berisi ID, jenis hari dan waktu. KA konvensional menambahkan nama layanan dan, bila perlu, terminus di luar peta. Waktu dihitung dalam detik sejak tengah malam hari layanan dan dapat melampaui 24 jam.
 
@@ -425,11 +429,11 @@ Dua puluh dua landmark BSD (`src/models/bsd-landmarks.js`) dibentuk ulang dari f
 
 Tiga puluh dua landmark Alam Sutera dan Gading Serpong (`src/models/serpong-landmarks.js`) dibentuk ulang dengan cara yang sama, antara lain IKEA, Living World, Binus, JHL Solitaire, Bethsaida, Carstensz, Gereja Santo Laurensius, dan Christ Cathedral. Bentuk atap Mall @ Alam Sutera, Jakarta Premium Outlets, dan Summarecon Mall Serpong terutama mengikuti citra satelit.
 
-Enam kawasan lain dikerjakan dengan cara yang sama, satu berkas per kawasan di `src/models/kawasan`: Sudirman–Thamrin–SCBD (31 landmark, termasuk 78 rumah Cosmo Park di atap Thamrin City), Kota Tua dan Glodok (31), Kuningan dan Mega Kuningan (30), Kelapa Gading–Kemayoran–Ancol (20), Bekasi dan Cikarang (39), serta Bogor dan Sentul (23). Denahnya dari Overture Maps dan OpenStreetMap, bentuknya dari foto dan citra satelit. Sebagian besar tinggi gedung adalah perkiraan. Beberapa bagian tanpa foto yang layak ikut dikira-kira, antara lain fasad Mandarin Oriental, dinding aula Dufan, dan panel Keboen Raya. Tes `tools/kawasan.test.mjs` memeriksa denah, tumpang tindih, dan jumlah segitiganya; batasi ke satu kawasan dengan `AREA=bogor`.
+Enam kawasan lain dikerjakan dengan cara yang sama, satu berkas per kawasan di `src/models/area`: Sudirman–Thamrin–SCBD (31 landmark, termasuk 78 rumah Cosmo Park di atap Thamrin City), Kota Tua dan Glodok (31), Kuningan dan Mega Kuningan (30), Kelapa Gading–Kemayoran–Ancol (20), Bekasi dan Cikarang (39), serta Bogor dan Sentul (23). Denahnya dari Overture Maps dan OpenStreetMap, bentuknya dari foto dan citra satelit. Sebagian besar tinggi gedung adalah perkiraan. Beberapa bagian tanpa foto yang layak ikut dikira-kira, antara lain fasad Mandarin Oriental, dinding aula Dufan, dan panel Keboen Raya. Tes `tools/area.test.mjs` memeriksa denah, tumpang tindih, dan jumlah segitiganya; batasi ke satu kawasan dengan `AREA=bogor`.
 
 ## Bandung dan Whoosh
 
-- Kelompok **Bandung** di `wilayah/jawa-barat/_kawasan/bandung/landmark.js` memuat antara lain: Gedung Sate, Masjid Raya Al Jabbar, Masjid Raya Bandung dan alun-alunnya, Gedung Merdeka, Savoy Homann, Stasiun Bandung, Trans Studio Mall dan hotelnya, GBLA, kedua aula ITB, Monumen Perjuangan, Museum Geologi, Villa Isola, Bosscha, Pusdai, Jembatan Pasupati, Sabuga, Paris Van Java, Ciwalk, BIP, 23 Paskal, Pasar Baru, Katedral Santo Petrus, Bank Indonesia, Stadion Siliwangi, Gasibu, Unpad, Telkom University, IKEA Kota Baru Parahyangan, Farmhouse Lembang, dan beberapa mal lain. Tapaknya dari OpenStreetMap, bentuknya dari foto dan citra satelit, dan sebagian besar tingginya perkiraan.
+- Kelompok **Bandung** di `regions/west-java/_areas/bandung/landmark.js` memuat antara lain: Gedung Sate, Masjid Raya Al Jabbar, Masjid Raya Bandung dan alun-alunnya, Gedung Merdeka, Savoy Homann, Stasiun Bandung, Trans Studio Mall dan hotelnya, GBLA, kedua aula ITB, Monumen Perjuangan, Museum Geologi, Villa Isola, Bosscha, Pusdai, Jembatan Pasupati, Sabuga, Paris Van Java, Ciwalk, BIP, 23 Paskal, Pasar Baru, Katedral Santo Petrus, Bank Indonesia, Stadion Siliwangi, Gasibu, Unpad, Telkom University, IKEA Kota Baru Parahyangan, Farmhouse Lembang, dan beberapa mal lain. Tapaknya dari OpenStreetMap, bentuknya dari foto dan citra satelit, dan sebagian besar tingginya perkiraan.
 - Kelompok **Kereta cepat Whoosh** berisi empat stasiun: Halim, Karawang, Padalarang, dan Tegalluar. Jalurnya mengikuti OpenStreetMap sepanjang 141 km.
 - Simulasi Whoosh memperkirakan 62 perjalanan sehari dengan jarak 30 menit berdasarkan jam kereta pertama dan terakhir. Commuter Line Bandung Raya memakai 38 perjalanan dari Gapeka Desember 2026. KA 403 berangkat dari Cicalengka pukul 20.15 dan tiba di Purwakarta pukul 00.14 keesokan harinya.
 - Tanah seluruh peta mengikuti ketinggian aslinya dari Copernicus DEM GLO-30, dengan skala tegak yang sama dengan skala mendatar. Kisinya 256 m di sekitar kamera dan 1.024 m di kejauhan, jadi tebing dan lembah yang lebih sempit dari itu menjadi landai. Atap dan pohon ikut terukur satelit, sehingga setiap titik memakai seperempat terendah di sekitarnya. Tapak landmark diratakan. Tanjakan rel dibatasi 2,5% (Whoosh 3%, MRT dan LRT 4%) dengan meratakan tanah di bawahnya. Buat ulang dengan `python tools/build_relief.py`.
@@ -444,13 +448,13 @@ Data mentahnya disimpan di `raw/bandung`. Urutan membangun ulang:
 python3 tools/build_bandung.py
 python3 -u tools/build_clusters.py bandung
 python3 tools/build_whoosh.py
-python3 tools/build_kereta.py
+python3 tools/build_trains.py
 ```
 
 ## Cirebon
 
 - Peta berlanjut dari Subang dan Bandung ke Sumedang, Majalengka, Indramayu, Cirebon, dan Kuningan. Kota Cirebon memakai denah Overture Maps dengan warna atap dari citra satelit, daerah lain memakai bangunan OpenStreetMap yang di desa masih jarang.
-- Kelompok **Cirebon** memuat antara lain di `wilayah/jawa-barat/_kawasan/cirebon/landmark.js`: Balai Kota, Stasiun Kejaksan, Keraton Kasepuhan, Masjid Raya At-Taqwa, Gua Sunyaragi, Gedung BAT, Masjid Agung Sang Cipta Rasa, dan Bandara Kertajati dengan landasan 3.000 m. Sebagian besar tingginya perkiraan.
+- Kelompok **Cirebon** memuat antara lain di `regions/west-java/_areas/cirebon/landmark.js`: Balai Kota, Stasiun Kejaksan, Keraton Kasepuhan, Masjid Raya At-Taqwa, Gua Sunyaragi, Gedung BAT, Masjid Agung Sang Cipta Rasa, dan Bandara Kertajati dengan landasan 3.000 m. Sebagian besar tingginya perkiraan.
 - Tiap kabupaten dan kota di Jawa Barat dan Banten punya sedikitnya satu landmark. Ikon yang ditambahkan terakhir: Mercusuar Cikoneng Anyer, Masjid Agung Ar-Rahman dan Alun-Alun Pandeglang, Stasiun Cimahi, Bendungan Jatiluhur, Istana Cipanas, Situs Gunung Padang, Pelabuhan Patimban, Bendungan Jatigede, Alun-Alun Sumedang, Museum Prabu Geusan Ulun, Makam Sunan Gunung Jati, Kilang Balongan, Gedung Perundingan Linggarjati, Alun-Alun Ciamis, dan Stasiun Banjar. Denahnya dari OpenStreetMap dan citra satelit, bentuknya dari foto. Tinggi yang tidak punya sumber tertulis adalah perkiraan. Bentuk tugu jam dan patung badak di Alun-Alun Pandeglang juga perkiraan, begitu pula rangka proses di Kilang Balongan.
 - Jawa Tengah dan Daerah Istimewa Yogyakarta juga lengkap: Alun-Alun Brebes, Pemalang, Kajen, Kendal, Temanggung, dan Pati, pemandian Guci Forest, Patung Jenderal Soedirman di Purbalingga, Benteng Van der Wijck, PLTU Batang, Candi Gedong Songo, Museum Kereta Api Ambarawa, Lapangan Pancasila Salatiga, Menara Air Magelang, Telaga Warna Dieng, Stasiun Kutoarjo, Bandara Adi Soemarmo, Tugu Kartasura, Museum Sangiran, Waduk Gajah Mungkur, Pantai Parangtritis, Makam Raja-Raja Imogiri, dan Pantai Baron. Pancuran 13 Guci tidak dibuat karena rusak oleh banjir Desember 2025 dan Januari 2026. Tinggi tanpa sumber tertulis dan bentuk Gapura Bawang Merah adalah perkiraan.
 - Di Jawa Timur bertambah Alun-Alun Mejayan, Nganjuk, Bojonegoro, Kota Mojokerto, dan Kota Pasuruan, Pantai Klayar, Waduk Wonorejo, Jembatan Lama Kediri, Candi Jawi, gerbang gading Taman Safari Prigen, Tumpak Sewu, Masjid Agung Tuban, Klenteng Kwan Sing Bio, Wisata Bahari Lamongan, Ringin Contong, museum di Tebuireng, Monumen Gerbong Maut, Stasiun Ketapang, dan Pelabuhan Masalembu. Gerbang gading berdiri di jalan raya; tamannya sekitar 6 km dari sana. Tumpak Sewu lebih pendek daripada aslinya karena mengikuti data ketinggian tanah. Bangunan di darat pelabuhan Masalembu adalah perkiraan, dan Stasiun Ketapang masih tampilan sebelum renovasi.
@@ -502,7 +506,7 @@ Pintasan **Kampung**, **Kompleks perumahan** dan **Ruko** masing-masing membuka 
 
 ### Kantor BUMN
 
-195 gedung kantor BUMN punya model sendiri di `src/models/bumn/`, terbagi dalam lima kelompok menu berawalan **Kantor BUMN**:
+195 gedung kantor BUMN punya model sendiri di `src/models/state-companies/`, terbagi dalam lima kelompok menu berawalan **Kantor BUMN**:
 
 - **PLN**: Kantor Pusat, unit induk, UP3 (area), beberapa ULP, UPT, dan anak usaha.
 - **Pertamina dan PGN**: kantor regional dan area, gedung anak usaha, Terminal Plumpang, DPPU Soekarno-Hatta dan Halim, serta RSPP.
@@ -512,7 +516,7 @@ Pintasan **Kampung**, **Kompleks perumahan** dan **Ruko** masing-masing membuka 
 
 Tapak mengikuti OpenStreetMap yang dicocokkan dengan citra satelit. Pola jendela, papan nama, dan sebagian tinggi gedung adalah perkiraan. Kantor sewa yang lokasinya tidak bisa dipastikan tidak dibuat. Bangunan lama di petak rinci dilepas oleh `clearOffices` di `src/details.js`.
 
-Untuk menambah kantor, unduh denah dengan `python tools/build_offices.py near X Z`, lalu `add` atau `box` untuk menuliskannya ke berkas kelompoknya. Tambahkan baris di `offices` dan jalankan `node --test tools/bumn.test.mjs`. Tes itu menolak kantor yang menimpa model lain atau SPBU.
+Untuk menambah kantor, unduh denah dengan `python tools/build_offices.py near X Z`, lalu `add` atau `box` untuk menuliskannya ke berkas kelompoknya. Tambahkan baris di `offices` dan jalankan `node --test tools/state-companies.test.mjs`. Tes itu menolak kantor yang menimpa model lain atau SPBU.
 
 ### Pemerintahan dan gedung perkantoran
 

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Banyumas",
+  "adm2": "Banyumas",
+  "coverage": ["jatengbarat"],
+  "places": {"purwokerto": ["Purwokerto", 109.236, -7.424, 2300]},
+  "menu": [["purwokerto", "Purwokerto"]]
+}

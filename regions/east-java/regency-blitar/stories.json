@@ -1,0 +1,20 @@
+{
+  "gunung": {
+    "gunung-kelud": {
+      "id": "Gunung Kelud berada di antara Kediri, Blitar, dan Malang. Danau kawahnya membuat letusan berbahaya karena airnya berubah menjadi banjir lahar. Pada 1919 lebih dari lima ribu orang tewas, dan sesudah itu terowongan dibuat untuk mengurangi air danau. Letusan 2014 menghancurkan kubah lava dan menaburkan abu sampai ke Yogyakarta.",
+      "en": "Kelud's crater lake turns eruptions into deadly mudflows: in 1919 more than five thousand people died. In 2014 it blew apart its lava dome and spread ash across Java.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Gunung_Kelud"
+      ]
+    }
+  },
+  "malang": {
+    "penataran": {
+      "id": "Candi Penataran di Blitar adalah kompleks candi terbesar di Jawa Timur. Nama aslinya Palah, dan pembangunannya dimulai sekitar 1194 pada masa Raja Kertajaya dari Kediri, lalu diteruskan zaman Majapahit. Hayam Wuruk pernah berkunjung. Di dindingnya terpahat cerita Ramayana, Sang Satyawan, dan Sri Tanjung, sementara ular naga melilit salah satu bangunannya.",
+      "en": "Penataran near Blitar is East Java's largest temple complex. Begun about 1194 as Palah and extended in Majapahit times, its walls carry carved stories and coiling serpents.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Candi_Penataran"
+      ]
+    }
+  }
+}

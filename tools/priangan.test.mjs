@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 import { mapOf, mountains, regions } from '../src/regions.js';
-import { plans, rows } from '../wilayah/jawa-barat/_kawasan/priangan/landmark.js';
+import { plans, rows } from '../regions/west-java/_areas/priangan/landmark.js';
 
 const file=path=>new URL('../'+path,import.meta.url);
 function unpack(path){

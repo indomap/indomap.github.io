@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bogor",
+  "adm2": "Bogor",
+  "coverage": ["metro"],
+  "places": {"cibinong": ["Cibinong", 106.839, -6.479, 1850], "parung": ["Parung Panjang", 106.569846, -6.3442, 1300]},
+  "menu": [["pakansari", "Stadion Pakansari"], ["cibinong", "Kab. Bogor · Cibinong"], ["parung", "Parung Panjang"]]
+}

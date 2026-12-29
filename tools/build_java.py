@@ -85,7 +85,7 @@ def main():
     # One plane after the other packs smaller than the pairs in the other grids.
     blob = struct.pack('<I',len(meta))+meta+out.T.tobytes()
     Path('data/java.bin.gz').write_bytes(pack(blob))
-    print('kisi',GRID,'wilayah',[r['id'] for r in regions],'sel terisi',int(known.sum()))
+    print('kisi',GRID,'regions',[r['id'] for r in regions],'sel terisi',int(known.sum()))
 
 
 if __name__=='__main__':

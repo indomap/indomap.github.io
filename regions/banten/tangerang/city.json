@@ -1,0 +1,7 @@
+{
+  "name": "Kota Tangerang",
+  "adm2": "Kota Tangerang",
+  "coverage": ["metro"],
+  "places": {"tangerang": ["Kota Tangerang", 106.632011, -6.17694, 1750]},
+  "menu": [["tangerang", "Kota Tangerang"], ["azhom", "Masjid Raya Al-A'zhom"], ["benteng", "Stadion Benteng"]]
+}

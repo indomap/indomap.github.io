@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Blitar",
+  "adm2": "Blitar",
+  "coverage": ["malang"],
+  "places": {"wlingi": ["Wlingi", 112.32, -8.077, 1800]},
+  "menu": [["wlingi", "Wlingi"]]
+}

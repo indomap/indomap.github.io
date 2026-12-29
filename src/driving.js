@@ -8,7 +8,7 @@ import { doors, exchange } from './boarding.js';
 
 const clamp=t=>Math.min(1,Math.max(0,t));
 const ease=t=>clamp(t)**2*(3-2*clamp(t));
-const service=type=>type==='angkot'||type==='mikro';
+const service=type=>type==='minibus'||type==='mikro';
 const heavy=/^(semi|truck|busCoach)/;
 
 export function driver(v,type){

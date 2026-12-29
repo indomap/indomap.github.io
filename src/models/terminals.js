@@ -1,6 +1,6 @@
 import { apron } from './airfield.js';
 ﻿import * as THREE from 'three';
-import { glow, wordmark } from './bumn/kit.js';
+import { glow, wordmark } from './state-companies/kit.js';
 
 const silver=0xd7dddf,white=0xf2f0e6,glass=0x315468,red=0xa34d30,steps=0x9da3a3;
 const roof=new THREE.ConeGeometry(.7071,1,4).rotateY(Math.PI/4);

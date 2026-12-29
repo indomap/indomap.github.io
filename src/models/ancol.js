@@ -2,7 +2,7 @@
 import { wheel } from './destinations.js';
 import { builder } from './venues.js';
 import { mapBounds } from '../viewport.js';
-import { glow, mass, vec, walls, wordmark } from './bumn/kit.js';
+import { glow, mass, vec, walls, wordmark } from './state-companies/kit.js';
 import { gable, hip } from './roofs.js';
 
 // Local metres, +Z towards the southern entrance. Terrain, pools, paths and

@@ -5,7 +5,7 @@ import { roaming } from './origin.js';
 import { commitInstances } from './viewport.js';
 import { umbrellas } from './street-props.js';
 import { G } from './shaders.js';
-import { marketDay } from './desa.js';
+import { marketDay } from './village.js';
 import {
   createHumanGeometry, createMesoHumanGeometry, createHumanMaterials, createPedContactShadowResources, deterministicSeedHash,
   generateContinuousHumanTraits, packAgeBuildRain, CLIP_IDLE, CLIP_WALK, CLIP_JOG,
@@ -31,7 +31,7 @@ export function activity(kind, hour, day) {
     case 'mall': return .20 + .80*Math.max(peak(13,5)*.82,peak(19,4));
     case 'hotel': return .34 + .6*Math.max(peak(9,5),peak(15,4),peak(19,4)*.7);
     case 'campus': return off ? .08 : .04 + .83*peak(12,7);
-    // Villages, from src/desa.js: to school and home, and to the paddies early.
+    // Villages, from src/village.js: to school and home, and to the paddies early.
     case 'sekolah': return off ? 0 : Math.max(peak(6.7,.75),peak(12.2,.9)*.85);
     case 'sawah': return Math.max(peak(7.5,2.8),peak(15.8,1.6)*.6);
     default: return open ? .4 + .6*Math.max(peak(7,4),peak(16,4),day==='cfd' ? peak(9,6) : 0) : .06;

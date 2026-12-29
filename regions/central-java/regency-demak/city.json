@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Demak",
+  "adm2": "Demak",
+  "coverage": ["muria"],
+  "places": {"demak": ["Demak", 110.638, -6.893, 1900]},
+  "menu": [["demak", "Demak"]]
+}

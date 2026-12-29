@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Jombang",
+  "adm2": "Jombang",
+  "coverage": ["surabaya"],
+  "places": {"jombang": ["Jombang", 112.231, -7.546, 2200]},
+  "menu": [["jombang", "Jombang"]]
+}

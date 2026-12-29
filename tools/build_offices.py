@@ -1,7 +1,7 @@
 """Look up mapped building outlines for the state company offices.
 
 python tools/build_offices.py near X Z [radius]      list the buildings around a point (scene metres)
-python tools/build_offices.py add FILE ID X Z [W]    write the closest outline into src/models/bumn/FILE.js
+python tools/build_offices.py add FILE ID X Z [W]    write the closest outline into src/models/state-companies/FILE.js
 python tools/build_offices.py box FILE ID X Z YAW W D H   a rectangle for a building missing from the map
 Tiles are fetched from OpenFreeMap into raw/metro when they are missing.
 """
@@ -32,7 +32,7 @@ def fetch(x, z, radius):
 
 
 def save(name, key, row):
-    path = Path(f'src/models/bumn/{name}.js')
+    path = Path(f'src/models/state-companies/{name}.js')
     text = path.read_text(encoding='utf8')
     head, body = text.split('export const plans={\n', 1)
     body, tail = body.split('};\n', 1)

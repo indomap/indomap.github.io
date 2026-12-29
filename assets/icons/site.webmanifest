@@ -20,11 +20,11 @@
   "screenshots": [
     {"src": "../screens/bundaran-hi.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Bundaran HI dan gedung di sekitarnya"},
     {"src": "../screens/monas.jpg", "sizes": "780x1328", "type": "image/jpeg", "form_factor": "narrow", "label": "Berburu ikon di sekitar Monas"},
-    {"src": "../screens/malam.jpg", "sizes": "780x1328", "type": "image/jpeg", "form_factor": "narrow", "label": "Bundaran HI pada malam hari"}
+    {"src": "../screens/night.jpg", "sizes": "780x1328", "type": "image/jpeg", "form_factor": "narrow", "label": "Bundaran HI pada malam hari"}
   ],
   "shortcuts": [
-    {"name": "Monas", "url": "../../#lihat=-6.175394,106.827159,62,340,48,25&jam=0800&cuaca=sun", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-    {"name": "Bundaran HI malam hari", "url": "../../#lihat=-6.194953,106.823202,10,420,45,36&jam=1900&cuaca=sun", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-    {"name": "Bogor", "url": "../../#lihat=-6.597965,106.797378,7,228,207,32&jam=0930&cuaca=sun", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+    {"name": "Monas", "url": "../../#view=-6.175394,106.827159,62,340,48,25&time=0800&weather=sun", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Bundaran HI malam hari", "url": "../../#view=-6.194953,106.823202,10,420,45,36&time=1900&weather=sun", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Bogor", "url": "../../#view=-6.597965,106.797378,7,228,207,32&time=0930&weather=sun", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
   ]
 }

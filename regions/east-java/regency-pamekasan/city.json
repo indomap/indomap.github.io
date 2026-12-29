@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pamekasan",
+  "adm2": "Pamekasan",
+  "coverage": ["madura"],
+  "places": {"pamekasan": ["Pamekasan", 113.482, -7.157, 2100]},
+  "menu": [["pamekasan", "Pamekasan"]]
+}

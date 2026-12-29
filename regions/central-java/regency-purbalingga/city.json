@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Purbalingga",
+  "adm2": "Purbalingga",
+  "coverage": ["jatengbarat"],
+  "places": {"purbalingga": ["Purbalingga", 109.363, -7.388, 1700]},
+  "menu": [["purbalingga", "Purbalingga"]]
+}

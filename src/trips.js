@@ -16,7 +16,7 @@ export function temperOf(id,type){
   const r=roll(id,7);
   if(/^(ambulance|patwal|truckFire)$/.test(type))return tempers.biasa;
   if(/^(truck|semi|bus)/.test(type))return r<.6?tempers.sabar:tempers.biasa;
-  const hasty=type==='motoSport'||type==='motoOjol'||type==='angkot'?.45:type==='patwal'?0:.22;
+  const hasty=type==='motoSport'||type==='motoDelivery'||type==='minibus'?.45:type==='patwal'?0:.22;
   return r<.26?tempers.sabar:r>1-hasty?tempers.buru:tempers.biasa;
 }
 
@@ -49,7 +49,7 @@ function goal(v,find,near,far){
 }
 
 // Vehicles that carry strangers look for one, pick them up and bring them somewhere.
-export const hired=type=>type==='motoOjol'||type==='taxi';
+export const hired=type=>type==='motoDelivery'||type==='taxi';
 
 /** The next leg of a journey. A leg ends with a stop for passengers, or on arrival. */
 export function nextLeg(v,find){
@@ -63,10 +63,10 @@ export function nextLeg(v,find){
     if(trip.task==='antar')trip.to=goal(v,find,500,3500);
     trip.end=v.mileage+(trip.task==='antar'?500+v.id%900:90+hash(v.id,v.legs)%260);
     v.pickup=trip.task==='cari'?Infinity:trip.end;
-  }else if(type==='angkot'||type==='mikro')trip.task='trayek';
+  }else if(type==='minibus'||type==='mikro')trip.task='minibusRoutes';
   else if(/^(ambulance|patwal|truckFire)$/.test(type)){trip.task='darurat';trip.to=goal(v,find,900,4500);}
   else if(/^(semi|truck|boxvan|pikap|motoCargo)/.test(type)){trip.task='kirim';trip.to=goal(v,find,1500,4500);}
-  else if(type.startsWith('bus'))trip.task='trayek';
+  else if(type.startsWith('bus'))trip.task='minibusRoutes';
   else{trip.task=v.legs%2?'pulang':'pergi';trip.to=goal(v,find,600,4500);}
   v.plan=null;
 }
@@ -87,8 +87,8 @@ export function away(v,ux,un){
 }
 
 const names={mpv:'Avanza',veloz:'Veloz',car:'Xpander',innova:'Innova',hatch:'Brio',calya:'Calya',brv:'BR-V',hrv:'HR-V',crv:'CR-V',ertiga:'Ertiga',stargazer:'Stargazer',
-  rush:'Rush',raize:'Raize',suv:'Fortuner',pajero:'Pajero Sport',sedan:'Camry',mpvLux:'Alphard',evMicro:'Air ev',pickup:'Hilux',pikap:'Pikap',taxi:'Taksi',motoOjol:'Ojol',
-  angkot:'Angkot',mikro:'Mikrotrans',semi:'Trailer',truckTank:'Truk tangki',truckMixer:'Truk molen',truckDump:'Dump truck',truckSampah:'Truk sampah',truckFire:'Damkar',
+  rush:'Rush',raize:'Raize',suv:'Fortuner',pajero:'Pajero Sport',sedan:'Camry',mpvLux:'Alphard',evMicro:'Air ev',pickup:'Hilux',pikap:'Pikap',taxi:'Taksi',motoDelivery:'Ojol',
+  minibus:'Angkot',mikro:'Mikrotrans',semi:'Trailer',truckTank:'Truk tangki',truckMixer:'Truk molen',truckDump:'Dump truck',truckSampah:'Truk sampah',truckFire:'Damkar',
   ambulance:'Ambulans',patwal:'Polisi',boxvan:'Mobil boks',vanCommuter:'HiAce',bajaj:'Bajaj',bajajOrg:'Bajaj',andong:'Andong',dokar:'Dokar',becak:'Becak',becakJogja:'Becak'};
 
 /** One line about what this driver is doing. */
@@ -99,7 +99,7 @@ export function story(v){
   const to=trip.to?.name?' ke '+trip.to.name:'';
   const what=trip.task==='cari'?type==='taxi'?'mencari penumpang':'menunggu pesanan':trip.task==='jemput'?'menjemput penumpang':
     trip.task==='antar'?'mengantar penumpang'+to:trip.task==='kirim'?'mengirim barang'+to:trip.task==='darurat'?'menuju panggilan darurat':
-    trip.task==='trayek'?v.stop?'menaikkan penumpang':'menyusuri trayek':trip.task==='pulang'&&!to?'pulang':to?'menuju'+to.slice(3):'dalam perjalanan';
+    trip.task==='minibusRoutes'?v.stop?'menaikkan penumpang':'menyusuri trayek':trip.task==='pulang'&&!to?'pulang':to?'menuju'+to.slice(3):'dalam perjalanan';
   const mood=v.temper===tempers.buru?', buru-buru':v.temper===tempers.sabar&&familyCars.has(type)?', santai':'';
   return who+' '+what+mood;
 }

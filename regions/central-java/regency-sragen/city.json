@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sragen",
+  "adm2": "Sragen",
+  "coverage": ["jogjasolo"],
+  "places": {"sragen": ["Sragen", 111.025, -7.427, 1900]},
+  "menu": [["sragen", "Sragen"]]
+}

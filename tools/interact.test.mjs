@@ -26,9 +26,9 @@ test('a shared link restores the camera, clock and weather',()=>{
 });
 
 test('damaged or hostile links are ignored',()=>{
-  for(const s of ['','#','#lihat=','#lihat=1,2,3','#lihat=-6.2,106.8,0,340,48,','#lihat=-6.2,106.8,0,NaN,48,35',
-    '#lihat=51,0,0,340,48,35','#lihat=-6.2,106.8,0,1e99,48,35','#lihat=-6.2,106.8,0,340,48,-20'])assert.equal(decodeView(s),null,s);
-  const odd=decodeView('#lihat=-6.2,106.8,0,340,48,35&jam=2561&cuaca="><script>');
+  for(const s of ['','#','#view=','#view=1,2,3','#view=-6.2,106.8,0,340,48,','#view=-6.2,106.8,0,NaN,48,35',
+    '#view=51,0,0,340,48,35','#view=-6.2,106.8,0,1e99,48,35','#view=-6.2,106.8,0,340,48,-20'])assert.equal(decodeView(s),null,s);
+  const odd=decodeView('#view=-6.2,106.8,0,340,48,35&time=2561&weather="><script>');
   assert.ok(odd);
   assert.equal(odd.minutes,undefined);
   assert.equal(odd.weather,undefined);
@@ -78,7 +78,7 @@ test('the outline surrounds the walls and has finite vertices',()=>{
 });
 
 test('moving objects answer in their own voice, unless a wall hides them',()=>{
-  assert.equal(reaction('motoOjol').sound,'moto');
+  assert.equal(reaction('motoDelivery').sound,'moto');
   assert.equal(reaction('motor').sound,'moto');
   assert.equal(reaction('mobil').sound,'car');
   assert.equal(reaction('truckFire').sound,'siren');

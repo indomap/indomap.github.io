@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { flags, grow, mass, rect, walls, within, wordmark } from './bumn/kit.js';
+import { flags, grow, mass, rect, walls, within, wordmark } from './state-companies/kit.js';
 import { footprints } from './district-plans.js';
 import { gable } from './roofs.js';
 
@@ -345,7 +345,7 @@ function osaka(k,p){
 
 export const pikGroup='Kawasan PIK 1 dan PIK 2';
 const parts=(name,...keys)=>keys.map(key=>name+'_'+key);
-// Rows as in bumn/index.js, with the kind of each place.
+// Rows as in state-companies/index.js, with the kind of each place.
 export const landmarks=[
   {id:'nicePik',plan:'nice_main',parts:parts('nice','a','b','c','lobby'),name:'NICE PIK 2 · Nusantara International Convention Exhibition',kind:'culture',h:28,draw:nice,view:{zoom:640,bearing:35,pitch:36},
     alias:['Nusantara International Convention Exhibition','NICE PIK2','Hall A','Hall B','Hall C']},

@@ -577,8 +577,8 @@
   #gameExtra .net{grid-column:1/-1;width:100%;height:calc(24*var(--dvh));max-height:230px;border-radius:14px;background:var(--well);display:block}
   .net .letter{font:700 calc(11px * var(--type,1)) Inter,sans-serif;fill:#fff}
   .net .where{font:650 calc(12.5px * var(--type,1)) Inter,sans-serif;fill:#14312a;stroke:#fff;stroke-width:3.5px;paint-order:stroke}
-  body[data-game=harian] #gameExtra{grid-template-columns:1.25fr 1fr;gap:12px;align-items:center}
-  body[data-game=harian] #gameExtra:has(.wide){grid-template-columns:1fr 1fr;gap:6px}
+  body[data-game=daily] #gameExtra{grid-template-columns:1.25fr 1fr;gap:12px;align-items:center}
+  body[data-game=daily] #gameExtra:has(.wide){grid-template-columns:1fr 1fr;gap:6px}
   #gameExtra .mystery{width:100%;border-radius:12px;display:block;cursor:zoom-in}
   #gameExtra .mystery.large{grid-column:1/-1;cursor:zoom-out}
   #gameExtra .score{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;font-size:calc(13px * var(--type,1));border-top:1px solid var(--rule)}
@@ -588,7 +588,7 @@
   body[data-arcade] #gameTitle{font-size:calc(20px * var(--type,1));font-weight:750;line-height:1.25;letter-spacing:-.02em;color:var(--text)}
   body[data-arcade] #gameText{margin-top:3px;font-size:calc(14px * var(--type,1));font-weight:500;color:var(--muted)}
   body[data-arcade] #gameExtra{grid-auto-rows:max-content;align-content:start;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-top:14px}
-  body:is([data-game=ojol],[data-game=angkot]) #gameExtra{grid-template-columns:repeat(3,1fr)}
+  body:is([data-game=rideHailing],[data-game=minibus]) #gameExtra{grid-template-columns:repeat(3,1fr)}
   body[data-arcade] #gameButtons{flex:none;flex-wrap:wrap;gap:8px;margin-top:14px}
   body[data-arcade] #gameButtons button{min-height:46px;border-radius:13px;font-size:calc(14px * var(--type,1))}
   body[data-arcade] #gameButtons .main{flex:1 0 100%;min-height:50px;font-size:calc(16px * var(--type,1));font-weight:700}
@@ -622,21 +622,21 @@
   .trail{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin:5px 0;font-size:calc(13px * var(--type,1));font-weight:600}
   .trail .end{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#14312a;color:#fff;font-size:calc(12px * var(--type,1))}.trail .goal{background:#d1391a}.trail .gap{color:var(--muted);font-style:normal}
   .sign{flex:none;min-width:22px;height:22px;box-sizing:border-box;padding:0 7px;border-radius:6px;font-size:calc(12px * var(--type,1));font-weight:750;line-height:22px;text-align:center}.sign.bus{padding:0 5px;border-radius:11px}
-  body[data-game=rute] #gameExtra .route{grid-column:1/-1;justify-content:flex-start;gap:11px;min-height:52px;padding:7px 12px;border-radius:13px;text-align:left;background:var(--well);flex-direction:row}
+  body[data-game=routeGame] #gameExtra .route{grid-column:1/-1;justify-content:flex-start;gap:11px;min-height:52px;padding:7px 12px;border-radius:13px;text-align:left;background:var(--well);flex-direction:row}
   .route>.sign{min-width:44px;height:28px;line-height:28px;font-size:calc(13px * var(--type,1));border-radius:8px}.route>.sign.bus{min-width:28px;margin:0 8px;border-radius:14px}
   .route .words{min-width:0;flex:1}.route strong{display:block;font-size:calc(14px * var(--type,1))}.route small{display:block;font-size:calc(12px * var(--type,1));font-weight:500;color:var(--muted)}
   .route .signs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:45%}
   .route.last{box-shadow:inset 0 0 0 2px #d1391a}
-  body[data-game=harian] #gameExtra .aim{margin:0}
+  body[data-game=daily] #gameExtra .aim{margin:0}
   .tries{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:calc(13px * var(--type,1));font-weight:600}
   .tries li{display:flex;align-items:center;gap:8px;min-height:22px}
   .tries b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--raised);color:var(--muted);display:grid;place-items:center;font-size:calc(12px * var(--type,1))}
   .tries .cold b{background:#c23a1c;color:#fff}.tries .mild b{background:#d9711a;color:#fff}.tries .warm b{background:#c79a00;color:#fff}.tries .hit b{background:#3f8f3a;color:#fff}
   .mystery.large+.tries{grid-column:1/-1;grid-template-columns:1fr 1fr}
   @media(min-width:900px){
-    body:is([data-game=rute],[data-game=harian]) #gameBar{left:auto;right:18px;transform:none;width:392px;max-height:calc(100*var(--dvh) - 128px)}
-    body:is([data-game=rute],[data-game=harian]) #mapbox{visibility:hidden}
-    body[data-game=harian] #gameExtra .mystery{grid-column:1/-1;max-height:calc(27*var(--dvh));object-fit:cover}body[data-game=harian] #gameExtra .mystery.large{max-height:none}body[data-game=harian] .tries{grid-column:1/-1;grid-template-columns:1fr 1fr}
+    body:is([data-game=routeGame],[data-game=daily]) #gameBar{left:auto;right:18px;transform:none;width:392px;max-height:calc(100*var(--dvh) - 128px)}
+    body:is([data-game=routeGame],[data-game=daily]) #mapbox{visibility:hidden}
+    body[data-game=daily] #gameExtra .mystery{grid-column:1/-1;max-height:calc(27*var(--dvh));object-fit:cover}body[data-game=daily] #gameExtra .mystery.large{max-height:none}body[data-game=daily] .tries{grid-column:1/-1;grid-template-columns:1fr 1fr}
   }
   @media(max-width:680px){
     body[data-arcade] #gameBar{max-height:calc(100*var(--dvh) - 150px);padding:16px}
@@ -939,7 +939,7 @@
 </style>
 </head>
 <body data-start="initial">
-<script>{const at=/[#&]jam=(\d\d)/.exec(location.hash);if(at&&(at[1]>18||at[1]<5))document.body.style.setProperty('--grass','#0a130b');}</script>
+<script>{const at=/[#&]time=(\d\d)/.exec(location.hash);if(at&&(at[1]>18||at[1]<5))document.body.style.setProperty('--grass','#0a130b');}</script>
 <!-- view-size:start -->
 <!-- view-size:end -->
 <canvas id="c"></canvas>
@@ -973,8 +973,8 @@
     <button id="jump" data-icon="search" aria-label="Cari kawasan" aria-expanded="false" aria-controls="regionMenu" title="Cari kawasan"><span id="area">Monas</span></button>
     <select id="region" aria-label="Pilih kawasan" hidden>
     <option value="">Pilih kawasan…</option>
-    <!-- wilayah: utama -->
-    <!-- /wilayah -->
+    <!-- regions: primary -->
+    <!-- /regions -->
     <optgroup label="Jakarta">
     <option value="main">Daratan Jakarta</option>
     <option value="jis">Jakarta International Stadium · JIS</option>
@@ -984,8 +984,8 @@
     <option value="barat">Jakarta Barat · Tanjung Duren</option><option value="utara">Jakarta Utara · Ancol</option>
     <option value="timur">Jakarta Timur · Jatinegara</option><option value="selatan">Jakarta Selatan · Blok M</option>
     </optgroup>
-    <!-- wilayah: kelompok -->
-    <!-- /wilayah -->
+    <!-- regions: groups -->
+    <!-- /regions -->
     <optgroup label="Koridor KRL">
       <option value="rangkas">Rangkasbitung</option>
     </optgroup>
@@ -1039,23 +1039,23 @@
   </div>
   <h3>Bermain</h3>
   <div id="games" class="cards" role="group" aria-label="Bermain">
-    <button id="playHarian" data-icon="harian" style="--hue:#b57600"><span>Tantangan Harian<small>Satu misteri tiap hari</small></span></button>
-    <button id="playOjol" data-icon="moto" style="--hue:#0f8a40"><span>Ojol Ngebut<small>Antar sebelum telat</small></span></button>
-    <button id="playMudik" data-icon="home" style="--hue:#147a52"><span>Pulang Kampung<small>Susun rencana mudik, lalu setir</small></span></button>
-    <button id="playMasinis" data-icon="train" style="--hue:#c5361f"><span>Masinis KRL<small>Berhenti pas di peron</small></span></button>
+    <button id="playDailyGame" data-icon="daily" style="--hue:#b57600"><span>Tantangan Harian<small>Satu misteri tiap hari</small></span></button>
+    <button id="playRideHailing" data-icon="moto" style="--hue:#0f8a40"><span>Ojol Ngebut<small>Antar sebelum telat</small></span></button>
+    <button id="playHomecoming" data-icon="home" style="--hue:#147a52"><span>Pulang Kampung<small>Susun rencana mudik, lalu setir</small></span></button>
+    <button id="playTrainDriver" data-icon="train" style="--hue:#c5361f"><span>Masinis KRL<small>Berhenti pas di peron</small></span></button>
     <button id="playWhoosh" data-icon="bullet" style="--hue:#af1430"><span>Masinis Whoosh<small>350 km/jam ke Bandung</small></span></button>
     <button id="playBusway" data-icon="bus" style="--hue:#1d5fae"><span>Sopir TransJakarta<small>Jaga jalur busway tetap lancar</small></span></button>
     <button id="playPilot" data-icon="plane" style="--hue:#177d8c"><span>Pilot Mendarat<small>Tiga bandara, tiga cuaca</small></span></button>
-    <button id="playAngkot" data-icon="angkot" style="--hue:#2379b5"><span>Sopir Angkot<small>Cari penumpang, kejar setoran</small></span></button>
+    <button id="playMinibus" data-icon="minibus" style="--hue:#2379b5"><span>Sopir Angkot<small>Cari penumpang, kejar setoran</small></span></button>
     <button id="playHeli" data-icon="heli" style="--hue:#d0600f"><span>Heli Pemadam<small>Padamkan kebakaran kota</small></span></button>
-    <button id="playRute" data-icon="rute" style="--hue:#6a4fb3"><span>Susun Rute<small>A ke B, sedikit pindah</small></span></button>
-    <button id="playKoleksi" data-icon="star" style="--hue:#3f6fae"><span>Koleksi<small>Kunjungi landmark, raih lencana</small></span></button>
+    <button id="playRouteGame" data-icon="routeGame" style="--hue:#6a4fb3"><span>Susun Rute<small>A ke B, sedikit pindah</small></span></button>
+    <button id="playCollection" data-icon="star" style="--hue:#3f6fae"><span>Koleksi<small>Kunjungi landmark, raih lencana</small></span></button>
     <button id="playHunt" data-icon="hunt" style="--hue:#1a6a58"><span>Berburu Ikon<small>Teka-teki dan stempel</small></span></button>
     <button id="playQuiz" data-icon="quiz" style="--hue:#b53a73"><span>Tebak Tempat<small>Seluruh Jawa, tanpa label</small></span></button>
   </div>
   <h3>Membuat</h3>
   <div class="games" role="group" aria-label="Membuat">
-    <button id="playTema" data-icon="tour"><span>Tur bertema<small>Enam perjalanan dengan cerita</small></span></button>
+    <button id="playThemes" data-icon="tour"><span>Tur bertema<small>Enam perjalanan dengan cerita</small></span></button>
     <button id="playTour" data-icon="film"><span>Tur sendiri<small>Tandai lokasi, putar, jadikan video</small></span></button>
     <button id="playRecord" data-icon="film"><span>Rekam video<small>Rekam aktivitas di peta dengan atau tanpa panel</small></span></button>
     <button id="playBuild" data-icon="build"><span>Taruh benda<small>Pohon, gerobak, balon, papan nama</small></span></button>
@@ -1254,7 +1254,7 @@
       <h3>Upacara dan perayaan</h3>
       <div class="block event-sites" id="otherSites"></div>
       <h3>Mudik dan Lebaran</h3>
-      <div class="block event-sites" id="lebaranSites"></div>
+      <div class="block event-sites" id="eidSites"></div>
       <h3>Acara daerah</h3>
       <div class="block event-sites" id="regionSites"></div>
       <h3>Kejadian di jalan</h3>
@@ -1370,7 +1370,7 @@
     }, 1700);
     for (const control of controls) control.inert = false;
     // Statistics may be blocked or offline, the map does not need them.
-    import('./kunjungan.js').catch(() => {});
+    import('./visits.js').catch(() => {});
   } catch (error) {
     console.error(error);
     document.body.dataset.start = 'error';

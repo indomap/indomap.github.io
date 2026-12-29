@@ -3,7 +3,7 @@ import { areaName, areas, cities, first, inArea } from './landmark-list.js';
 import { ask as confirmed } from './dialog.js';
 import { shareText, toast } from './share.js';
 import { drawn, icon, label as write } from './icons.js';
-import { badges as medals, createCollection } from './koleksi.js';
+import { badges as medals, createCollection } from './collection.js';
 import { encodeChallenge, seeded, site, versus } from './challenge.js';
 
 const $=id=>document.getElementById(id);
@@ -81,7 +81,7 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
     catch{if(mode==='tema')paint('Tur bertema','Tur belum bisa dimuat. Periksa koneksi, lalu coba lagi.',[button('Coba lagi',()=>openThemes(id),'main')]);return;}
     if(mode==='tema')themes.open({paint,button},id);
   }
-  const starts={ojol:'playOjol',masinis:'playMasinis',whoosh:'playWhoosh',busway:'playBusway',pilot:'playPilot',angkot:'playAngkot',heli:'playHeli',rute:'playRute',mudik:'playMudik',harian:'playHarian'};
+  const starts={rideHailing:'playRideHailing',trainDriver:'playTrainDriver',whoosh:'playWhoosh',busway:'playBusway',pilot:'playPilot',minibus:'playMinibus',heli:'playHeli',routeGame:'playRouteGame',homecoming:'playHomecoming',daily:'playDailyGame'};
   function set(next){
     if(mode==='tour'&&next!=='tour')tour.close();
     if(mode==='tema'&&next!=='tema')themes?.close();
@@ -302,16 +302,16 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   $('gameClose').onclick=leave;
   $('playHunt').onclick=()=>{set('hunt');next();};
   $('playQuiz').onclick=()=>{set('quiz');choose();};
-  $('playKoleksi').onclick=()=>{set('koleksi');city='';drawCollection();};
+  $('playCollection').onclick=()=>{set('koleksi');city='';drawCollection();};
   $('playTour').onclick=()=>{set('tour');tour.open({paint,button});};
-  $('playTema').onclick=()=>openThemes();
+  $('playThemes').onclick=()=>openThemes();
   $('playBuild').onclick=()=>{set('build');build();};
   for(const [id,name] of Object.entries(starts))$(name).onclick=()=>{set(id);arcade.open(id,{paint,button,close:()=>set('')});};
   // Records on the cards, read again whenever the menu opens.
   function badges(){
     const rows=Object.entries(starts).map(([id,name])=>[name,arcade.badge(id)]);
     rows.push(['playHunt',found.value.length?found.value.length+' dari '+icons.length+' stempel':''],['playQuiz',best.value?'Rekor '+best.value+' dari '+rounds:'']);
-    rows.push(['playKoleksi',collection.total?collection.total+' dari '+collection.size:'']);
+    rows.push(['playCollection',collection.total?collection.total+' dari '+collection.size:'']);
     for(const [name,text] of rows){
       const card=$(name);
       let el=card.querySelector('em');

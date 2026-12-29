@@ -89,7 +89,7 @@ def main():
     index = dict(land=metro.rings(land.simplify(6)),tiles=made,
                  areas={label:metro.rings(adm[name].intersection(land.buffer(30)).simplify(40)) for name,label in NAMES.items()})
     metro.overview(index,grid,'metro-cirebon')
-    print('petak',len(made),'bangunan',sum(t['count'] for t in made),'kisi',grid)
+    print('tiles',len(made),'bangunan',sum(t['count'] for t in made),'kisi',grid)
 
 
 if __name__=='__main__':

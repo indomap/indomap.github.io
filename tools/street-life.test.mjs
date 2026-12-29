@@ -11,7 +11,7 @@ import { diningCell } from '../src/models/dining.js';
 import { industrialSites } from '../src/models/industry.js';
 import { governmentSites, governmentViews } from '../src/models/government.js';
 import { streets } from '../src/models/utilities.js';
-import { angkotColor } from '../src/traffic.js';
+import { minibusColor } from '../src/traffic.js';
 import { lotIndex } from '../src/infrastructure.js';
 import { release } from '../src/viewport.js';
 
@@ -97,8 +97,8 @@ test('industrial vehicles move and stay inside their yard over the whole route',
 test('government catalogue distinguishes legacy tiles and new towers, and angkot colours vary by region',()=>{
   assert.equal(Object.keys(governmentViews).length+governmentSites.length,21);
   assert.match(governmentViews.parliament[0],/MPR/);
-  assert.match(governmentViews.bumn[0],/BUMN/);
+  assert.match(governmentViews.stateCompanies[0],/BUMN/);
   for(const id of ['kpk','danantara'])assert(governmentSites.some(r=>r[0]===id));
   const towns=[[0,0],[-4000,46000],[0,23000],[-23000,0],[18000,6500]];
-  assert.equal(new Set(towns.map(p=>angkotColor(...p).getHex())).size,5);
+  assert.equal(new Set(towns.map(p=>minibusColor(...p).getHex())).size,5);
 });

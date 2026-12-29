@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Nganjuk",
+  "adm2": "Nganjuk",
+  "coverage": ["madiun"],
+  "places": {"nganjuk": ["Nganjuk", 111.902, -7.604, 1900], "kertosono": ["Kertosono", 112.1, -7.59, 1800]},
+  "menu": [["nganjuk", "Nganjuk"], ["kertosono", "Kertosono"]]
+}

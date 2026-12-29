@@ -1,0 +1,16 @@
+{
+  "name": "Kota Depok",
+  "adm2": "Kota Depok",
+  "coverage": ["metro"],
+  "places": {
+    "depok": ["Depok", 106.824, -6.39, 1700],
+    "ui": ["Universitas Indonesia", 106.8279, -6.362, 1650],
+    "harjamukti": ["Harjamukti", 106.89567, -6.373893, 1250]
+  },
+  "menu": [
+    ["depok", "Depok · Margonda"],
+    ["margoCity", "Margo City"],
+    ["ui", "Universitas Indonesia"],
+    ["harjamukti", "Harjamukti"]
+  ]
+}

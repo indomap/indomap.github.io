@@ -1,0 +1,7 @@
+{
+  "name": "Kota Malang",
+  "adm2": "Kota Malang",
+  "coverage": ["malang"],
+  "places": {"malang": ["Malang", 112.633, -7.978, 2300]},
+  "menu": [["malang", "Malang"]]
+}

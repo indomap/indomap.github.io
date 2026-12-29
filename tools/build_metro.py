@@ -96,7 +96,7 @@ def download(jobs):
 
 
 def tile_path(name):
-    if OUT.name == 'petak':
+    if OUT.name == 'tiles':
         return OUT/(name.lstrip('abcdefghijklmnopqrstuvwxyz')+'.bin.gz')
     return OUT/f'metro-{name}.bin.gz'
 

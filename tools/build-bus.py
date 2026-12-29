@@ -131,4 +131,4 @@ for city,operator,color,groups in services:
         if group[0] in (15570541,9215878,18712480):
             paths.append(path_for(group[0],True))
         routes.append(dict(id='bus:'+str(group[0]),mode='bus',city=city,name=operator+' '+ref,color=color,routeId=ref,paths=paths))
-Path('src/models/angkutan/bus.json').write_text(json.dumps(dict(stops=stops,routes=routes),separators=(',',':'))+'\n')
+Path('src/models/transport/bus.json').write_text(json.dumps(dict(stops=stops,routes=routes),separators=(',',':'))+'\n')

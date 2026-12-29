@@ -2,20 +2,20 @@ import { roadGraph } from './roads.js';
 import { createStage, rupiah } from './stage.js';
 import { drawn, icon } from '../icons.js';
 import { shareText } from '../share.js';
-import { createOjol } from './ojol.js';
-import { createAngkot } from './angkot.js';
+import { createRideHailing } from './ride-hailing.js';
+import { createMinibus } from './minibus.js';
 import { encodeChallenge, seeded, site, versus } from '../challenge.js';
-import { createHarian, today, tries } from './harian.js';
+import { createDailyGame, today, tries } from './daily.js';
 import { createHeli } from './heli.js';
-import { createMasinis, busway, whoosh } from './masinis.js';
-import { createMudik } from './mudik.js';
+import { createTrainDriver, busway, whoosh } from './train-driver.js';
+import { createHomecoming } from './homecoming.js';
 import { createPilot } from './pilot.js';
-import { createRute } from './rute.js';
+import { createRouteGame } from './route.js';
 
 // The games that need their own rules. Each one offers a title, a short text,
 // optional choices and play(finish); this file draws the start and the result.
-const makers={ojol:createOjol,masinis:createMasinis,whoosh:tools=>createMasinis(tools,whoosh),busway:tools=>createMasinis(tools,busway),pilot:createPilot,angkot:createAngkot,heli:createHeli,rute:createRute,mudik:createMudik,harian:createHarian};
-const money=['ojol','angkot'];
+const makers={rideHailing:createRideHailing,trainDriver:createTrainDriver,whoosh:tools=>createTrainDriver(tools,whoosh),busway:tools=>createTrainDriver(tools,busway),pilot:createPilot,minibus:createMinibus,heli:createHeli,routeGame:createRouteGame,homecoming:createHomecoming,daily:createDailyGame};
+const money=['rideHailing','minibus'];
 const make=(tag,name,...inside)=>{
   const e=document.createElement(tag);
   if(name)e.className=name;
@@ -125,8 +125,8 @@ export function createArcade(world){
     ids:Object.keys(makers),
     // One line for the card in the menu.
     badge(id){
-      if(id==='harian'){
-        const v=store('jabodetabek.harian.v1',{}).value;
+      if(id==='daily'){
+        const v=store('jabodetabek.daily.v1',{}).value;
         if(v.day!==today()||!v.guesses?.length)return 'Belum main hari ini';
         return v.done?(v.won?'Ketemu '+v.guesses.length+'/'+tries:'Belum ketemu')+' hari ini':'Sisa '+(tries-v.guesses.length)+' tebakan';
       }

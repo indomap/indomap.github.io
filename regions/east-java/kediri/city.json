@@ -1,0 +1,7 @@
+{
+  "name": "Kota Kediri",
+  "adm2": "Kota Kediri",
+  "coverage": ["malang"],
+  "places": {"kediri": ["Kediri", 112.009, -7.827, 2200]},
+  "menu": [["kediri", "Kediri"]]
+}

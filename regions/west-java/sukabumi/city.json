@@ -1,0 +1,7 @@
+{
+  "name": "Kota Sukabumi",
+  "adm2": "Kota Sukabumi",
+  "coverage": ["sukabumi"],
+  "places": {"kotaSukabumi": ["Kota Sukabumi", 106.927, -6.922, 2000]},
+  "menu": [["kotaSukabumi", "Kota Sukabumi"]]
+}

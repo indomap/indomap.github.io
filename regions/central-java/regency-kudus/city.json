@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kudus",
+  "adm2": "Kudus",
+  "coverage": ["muria"],
+  "places": {"kudus": ["Kudus", 110.84, -6.805, 2200]},
+  "menu": [["kudus", "Kudus"]]
+}

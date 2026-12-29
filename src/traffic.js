@@ -30,7 +30,7 @@ const liveries={
   hatch:bright,calya:bright,raize:bright,evMicro:colors('#f4f4f0','#8fc7c0','#e8a9b4','#d9d27a','#6d9ac0'),
   hrv:colors('#f4f4f0','#15171a','#8f1f24','#6d7176','#a9b7bd'),suv:dark,pajero:dark,crv:dark,innova:dark,mpvLux:colors('#15171a','#15171a','#f4f4f0'),
   sedan:colors('#15171a','#f4f4f0','#8d9196','#3a3d42'),
-  taxi:colors('#54b9eb'),motoOjol:colors('#0c9d43','#13a34d','#0c9d43','#e8591f','#e6bd12'),
+  taxi:colors('#54b9eb'),motoDelivery:colors('#0c9d43','#13a34d','#0c9d43','#e8591f','#e6bd12'),
   andong:colors('#147051','#892823','#294784'),becak:colors('#159274','#258acb','#f5bc20'),
   dokar:colors('#8a2f24','#1f6a54','#2b4b86','#c88a22'),becakJogja:colors('#1f7fc4','#d8392c','#1d9a63','#f2b61c'),
   bajaj:colors('#175cc2'),bajajOrg:colors('#df5015'),
@@ -45,11 +45,11 @@ const liveries={
   boxvan:colors('#24559d','#bd2c39','#e45034'),ambulance:colors('#faf7ef'),patwal:colors('#ededed'),
   vanCommuter:colors('#f4f4f0','#f4f4f0','#b4b8bc','#15171a')
 };
-const angkot=colors('#5cb5dd','#239358','#318ad0','#e1b32c','#da4837');
+const minibus=colors('#5cb5dd','#239358','#318ad0','#e1b32c','#da4837');
 // Regional liveries are illustrative. Use the road origin so colour stays
 // constant as a vehicle moves across a district boundary.
-export function angkotColor(x,z){
-  return angkot[z>30800?1:x>11100?4:x< -10200?3:z>17200?2:0];
+export function minibusColor(x,z){
+  return minibus[z>30800?1:x>11100?4:x< -10200?3:z>17200?2:0];
 }
 
 export { slowLane } from './lanes.js';
@@ -586,7 +586,7 @@ export function createTraffic(world,roads,glow,routes,flyovers=[],onDeck,control
         v.type=type;
         v.travel=vehicle.mileage+id%37;
         const palette=liveries[type] || (moto ? jackets : cars);
-        v.color=vehicle.paint??=marked((type==='angkot'?angkotColor(p[0],-p[1]):palette[(id>>>8)%palette.length]).clone(),id>>>13);
+        v.color=vehicle.paint??=marked((type==='minibus'?minibusColor(p[0],-p[1]):palette[(id>>>8)%palette.length]).clone(),id>>>13);
         if(close && detail<detailLimit && !(view.eye && view.beyond(x,z,320)) && fleet.draw(v,matrix)){
           detail++;
           if(type==='semi')drawTrailer(vehicle,x,y+hop,z,ux*dir,-un*dir,grade*dir);

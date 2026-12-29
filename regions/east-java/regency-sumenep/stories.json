@@ -1,0 +1,51 @@
+{
+  "kangean": {
+    "batuGuluk": {
+      "id": "Pelabuhan Batu Guluk menghubungkan Pulau Kangean dengan Kalianget dan pulau-pulau di sekitarnya. Kangean secara administratif masuk Kabupaten Sumenep, padahal letaknya lebih dekat ke Bali: sekitar 120 kilometer di utaranya. Kepulauannya terdiri atas lebih dari seratus pulau, dan hanya sebagian kecil yang dihuni. Hasilnya kelapa, jati, garam, dan gas alam.",
+      "en": "Batu Guluk is the harbour of Kangean, a group of over a hundred islands. It belongs to Sumenep on Madura, yet lies about 120 kilometres north of Bali.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Pulau_Kangean"
+      ]
+    },
+    "kilangPagerungan": {
+      "id": "Pagerungan Besar adalah pulau kecil di ujung timur Kepulauan Kangean. Penduduknya banyak berbahasa Mandar dan Bajo, warisan pelaut yang datang dari Sulawesi, dan hidup dari menangkap ikan. Di pulau yang sama berdiri fasilitas gas alam dengan landasan pesawat sendiri. Kepulauan Kangean memang dikenal sebagai penghasil gas.",
+      "en": "Pagerungan Besar is a small island in the far east of the Kangean group. Many people speak Mandar and Bajo, languages of seafarers from Sulawesi. A gas plant with its own airstrip stands here.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Pulau_Pagerungan_Besar",
+        "https://id.wikipedia.org/wiki/Pulau_Kangean"
+      ]
+    }
+  },
+  "madura": {
+    "keratonSumenep": {
+      "id": "Keraton Sumenep adalah istana yang masih utuh di Madura, dibangun mulai 1781 pada masa Panembahan Somala. Arsiteknya Lauw Piango, seorang Tionghoa, sehingga gaya Jawa, Eropa, dan Tiongkok bertemu di sini. Gerbangnya disebut Labang Mesem, pintu tersenyum. Di dalamnya ada Taman Sare, kolam pemandian putri, dan museum berisi kereta kerajaan.",
+      "en": "Sumenep Palace, begun in 1781, was designed by the Chinese architect Lauw Piango and blends Javanese, European and Chinese styles. Its entrance is called Labang Mesem, the \"smiling gate\".",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Keraton_Sumenep"
+      ]
+    },
+    "kalianget": {
+      "id": "Kalianget adalah pelabuhan di ujung timur Madura dan pintu menuju puluhan pulau Sumenep: Poteran, Sapudi, Raas, Kangean, sampai Masalembu. Feri juga menyeberang ke Jangkar di Situbondo. Bagi warga kepulauan, jadwal kapal di sini menentukan kapan mereka bisa berobat, bersekolah, atau berbelanja. Kawasannya dulu juga ramai karena industri garam.",
+      "en": "Kalianget, at Madura's eastern end, is the port for Sumenep's many islands, from Poteran and Sapudi to Kangean and Masalembu. Ferries also cross to Jangkar on Java.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Pelabuhan_Kalianget"
+      ]
+    },
+    "agungSumenep": {
+      "id": "Masjid Agung Sumenep dibangun antara 1779 dan 1787 atas perintah Panembahan Somala. Arsiteknya Lauw Piango, yang juga merancang keraton. Gerbang putih kuningnya besar dan bertingkat, memadukan unsur Tiongkok, Eropa, Jawa, dan Madura. Kata gapura di sini dihubungkan dengan kata Arab ghafura, pengampun, sebagai pesan bagi yang masuk.",
+      "en": "Sumenep's Great Mosque was built from 1779 to 1787 by the palace architect Lauw Piango. Its grand white-and-yellow gate mixes Chinese, European, Javanese and Madurese forms.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Masjid_Agung_Sumenep"
+      ]
+    }
+  },
+  "masalembu": {
+    "pelabuhanMasalembu": {
+      "id": "Masalembu adalah gugusan pulau kecil di tengah jalur antara Madura dan Kalimantan. Tiga pulau utamanya Masalembu, Masakambing, dan Karamian. Kapal perintis singgah di pelabuhan ini membawa penumpang dan kebutuhan sehari-hari. Air tawarnya terbatas dan tanahnya rendah berpasir. Di Masakambing hidup burung kakatua kecil yang sangat langka.",
+      "en": "Masalembu is a cluster of small islands halfway between Madura and Borneo. Pioneer ships bring passengers and supplies, and a very rare small cockatoo lives on nearby Masakambing.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Kepulauan_Masalembu"
+      ]
+    }
+  }
+}
