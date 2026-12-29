@@ -1,4 +1,4 @@
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname } from 'node:path';
 
@@ -6,6 +6,13 @@ import { aviationHandler } from './aviation.mjs';
 import { flightHistory } from './cgk-history.mjs';
 const aviation=aviationHandler(process.env.AERODATABOX_KEY,fetch,flightHistory(new URL('../raw/cgk-history.json',import.meta.url)));
 const root = new URL('../', import.meta.url);
+// index.html, sw.js dan app.js dibuat oleh build, tidak disimpan di Git.
+for (const made of ['index.html', 'sw.js', 'app.js']) {
+  if (!existsSync(new URL(made, root))) {
+    console.error(made + ' belum ada. Jalankan dulu: npm ci && npm run build');
+    process.exit(1);
+  }
+}
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -50,4 +57,4 @@ createServer((req, res) => {
     if (req.method === 'HEAD') res.end();
     else stream.pipe(res);
   });
-}).listen(8080, '127.0.0.1', () => console.log('Diorama Jabodetabek http://127.0.0.1:8080/'));
+}).listen(8080, '127.0.0.1', () => console.log('INDOMAP http://127.0.0.1:8080/'));

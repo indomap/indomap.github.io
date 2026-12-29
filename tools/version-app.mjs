@@ -31,12 +31,12 @@ export function stamps({read=fromDisk,base=DATA_BASE}={}){
     (files[name]??={})[path]=digest([bytes]);
   }
   const maps=Object.fromEntries(Object.entries(parts).map(([name,list])=>[name,digest(list)]));
-  const version=digest([html,read('assets/icons/site.webmanifest'),read('assets/icons/favicon.svg'),read('assets/icons/icon-192.png'),read('sw.js').toString().replace(stamped,'')]);
+  const version=digest([html,read('assets/icons/site.webmanifest'),read('assets/icons/favicon.svg'),read('assets/icons/icon-192.png'),read('src/sw.js').toString().replace(stamped,'')]);
   return {app,html,maps,files,lines:`const VERSION='${version}',APP='${app}';\nconst MAPS=${JSON.stringify(maps)},PREFIXES=${JSON.stringify(table)};\nconst DATA=${JSON.stringify(base)};`};
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const page=fromDisk('index.html').toString(),worker=fromDisk('sw.js').toString(),{app,html,lines,files,maps}=stamps();
+  const page=fromDisk('index.html').toString(),worker=fromDisk('src/sw.js').toString(),{app,html,lines,files,maps}=stamps();
   mkdirSync(new URL('assets/versions/',root),{recursive:true});
   for(const [name,entries] of Object.entries(files)){
     writeFileSync(new URL('assets/versions/'+name+'.json',root),JSON.stringify({version:maps[name],entries})+'\n');
@@ -44,6 +44,5 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
   if(html.split(app).length!==3)throw Error('Alamat app.js di index.html tidak sesuai');
   if(!stamped.test(worker))throw Error('Baris versi di sw.js tidak ditemukan');
   if(html!==page)writeFileSync(new URL('index.html',root),html);
-  const output=worker.replace(stamped,()=>lines);
-  if(output!==worker)writeFileSync(new URL('sw.js',root),output);
+  writeFileSync(new URL('sw.js',root),worker.replace(stamped,()=>lines));
 }

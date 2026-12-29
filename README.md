@@ -35,9 +35,22 @@ Buka **Transport → Kapal ke Karimunjawa dan Bawean** untuk mengikuti KMP Sigin
 Peta memakai data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), lewat [Overture](https://overturemaps.org/), [OpenFreeMap](https://openfreemap.org/) dan [geoBoundaries](https://www.geoboundaries.org/) (gbOpen IDN ADM1, sumber OpenStreetMap/Wambacher). Batas kota dan kabupaten luar DKI diadaptasi dari [geoBoundaries gbOpen IDN ADM2](https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/) tahun 2020, sumber BPS, World Food Programme dan OCHA ROAP ([CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/)). Tekstur tanah memakai ambientCG, lihat [kredit aset](assets/CREDITS.txt).
 
 ## Menjalankan
-Jalankan `npm start` dan buka [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Jalan, rel, dan perairan di sekitar Monas langsung tampil sebagai peta vektor di HTML. Setelah lapisan 3D pertama siap, peta dapat digeser sambil menunggu detail lain. Huruf logo INDOMAP bergelombang selama isi peta di layar masih dimuat, juga saat berpindah tempat.
 
-Setelah mengubah JavaScript di `src/` atau data `data/jakpus.bin.gz`, jalankan `npm run build`. Perintah ini memperbarui peta awal di `index.html` dari data dan pengaturan kamera yang sama dengan diorama, lalu membangun `app.js`. Setelah itu alamat `app.js` di `index.html` diberi versi dari isi berkasnya, supaya browser tidak memakai bundel lama dari cache.
+```bash
+npm ci
+npm run build
+npm start
+```
+
+Buka [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Jalan, rel, dan perairan di sekitar Monas langsung tampil sebagai peta vektor di HTML. Setelah lapisan 3D pertama siap, peta dapat digeser sambil menunggu detail lain. Huruf logo INDOMAP bergelombang selama isi peta di layar masih dimuat, juga saat berpindah tempat.
+
+Setelah mengubah JavaScript di `src/` atau data `data/jakpus.bin.gz`, jalankan `npm run build`. Perintah ini membuat `index.html` dari templat `src/index.html` (peta awal, menu wilayah, dan pramuat modul), membangun `app.js`, lalu membuat `sw.js` dari `src/sw.js` dengan versi tiap wilayah. Alamat `app.js` diberi versi dari isi berkasnya, supaya browser tidak memakai bundel lama dari cache. `npm test` membangun lalu menjalankan semua pengujian.
+
+### Hasil build tidak disimpan di Git
+
+Berkas yang dibuat `npm run build` ada di `.gitignore` dan dibuat ulang oleh workflow: `index.html`, `sw.js`, `app.js`, `assets/modules/`, `assets/model/*.js`, `assets/angkutan.js`, `assets/versions/`, `src/models/wilayah.json`, `src/models/acara.json`, `src/models/wilayah-shared.js`, dan `src/models/angkutan/url.json`. Jadi dua branch yang mengerjakan daerah berbeda tidak bentrok di berkas itu. Ubah halaman di `src/index.html` dan service worker di `src/sw.js`.
+
+Data peta (`data/`, petak di `assets/metro*/`, `assets/kecil/`, `assets/landmarks/`, relief) tetap di-commit, karena dibuat dari unduhan di `raw/` yang tidak tersedia di workflow. `src/places.json` juga tetap di-commit: build menambahkan landmark baru beserta tanggal mulai tampilnya di tantangan harian. [Check pull request](.github/workflows/check.yml) gagal jika build mengubah berkas yang dilacak Git.
 
 ## Publikasi ke GitHub Pages
 
@@ -45,9 +58,9 @@ Di **Settings → Pages → Build and deployment**, pilih **GitHub Actions** seb
 
 Setiap push ke `main` menjalankan [Publish GitHub Pages](.github/workflows/pages.yml). Untuk menerbitkan ulang secara manual, buka **Actions → Publish GitHub Pages → Run workflow** dan pilih `main`.
 
-Workflow memasang dependensi dari lockfile, membangun `app.js`, dan menjalankan pengujian. Jika berhasil, GitHub Pages menerima halaman HTML, bundel, `embed.js`, `sw.js`, `robots.txt`, `sitemap.xml`, pemberitahuan lisensi, serta folder `assets/` dan `data/`. Tautan situs tersedia di ringkasan deployment. Untuk Vercel atau Netlify, gunakan susunan berkas publik yang sama.
+Workflow memasang dependensi dari lockfile, menjalankan `npm run build`, dan menjalankan pengujian. Setiap pull request diperiksa dengan cara yang sama. Jika berhasil, GitHub Pages menerima halaman HTML, bundel, `embed.js`, `sw.js`, `robots.txt`, `sitemap.xml`, pemberitahuan lisensi, serta folder `assets/` dan `data/`. Tautan situs tersedia di ringkasan deployment. Untuk Vercel atau Netlify, gunakan susunan berkas publik yang sama.
 
-Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview.jpg`. Media sosial membutuhkan alamat lengkap, jadi perbarui tag `canonical` dan `og:` di `index.html` jika alamat situs berubah. Tangkapan layar untuk README ada di `docs/` dan tidak ikut diterbitkan.
+Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview.jpg`. Media sosial membutuhkan alamat lengkap, jadi perbarui tag `canonical` dan `og:` di `src/index.html` jika alamat situs berubah. Tangkapan layar untuk README ada di `docs/` dan tidak ikut diterbitkan.
 
 ## Memasang di situs lain
 
@@ -157,7 +170,7 @@ Aturannya:
 - Kota (nama yang diawali “Kota”, dan kotak di `towns`) memakai denah Overture seluas 14 m² ke atas. Di luar kota hanya bangunan 80 m² ke atas; yang lebih kecil lihat `build_kecil.py`. Skrip memakai PyArrow untuk membaca data per kelompok, menyimpan salinan di `raw/<id>/release/`, lalu memilih warna atap dari palet tetap menurut ukuran bangunan.
 - Jalan yang masih dibangun atau direncanakan tidak ikut.
 - Satu wilayah memuat paling banyak 3.000 petak dan kisi 4.096 × 4.096. Skrip berhenti jika lebih; pecah menjadi dua nama atau perbesar `cell`. `assets/metro` sudah melewati angka petak itu sebelum aturan ini; petaknya tidak dipindah, tetapi tidak boleh bertambah.
-- Landmark wilayah ditulis di `src/models/wilayah/<id>.js` dengan susunan yang sama seperti `src/models/kawasan/`: `plans` dan `rows`. `npm run build` membuatnya menjadi berkas sendiri di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/wilayah.json`, jadi menu dan pencarian tetap lengkap sejak awal. Jangan ubah berkas hasil build itu dengan tangan.
+- Landmark wilayah ditulis di `src/models/wilayah/<id>.js` dengan susunan yang sama seperti `src/models/kawasan/`: `plans` dan `rows`. `npm run build` membuatnya menjadi berkas sendiri di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/wilayah.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
 - Landmark di lereng, seperti Gereja Ayam, memakai tanah halus dari `src/patches.json`. `python3 tools/build_relief.py gerejaAyam` membuat ulang hanya tempat itu; tanpa nama, relief seluruh pulau dibuat ulang.
 - Geometri yang jauh dari Monas digambar dari titik asal terdekat (`src/origin.js`), supaya koordinatnya tetap teliti sampai Banyuwangi. Model baru cukup memakai koordinat adegan biasa.
 
@@ -166,11 +179,11 @@ Ujung timur Jawa bisa dicoba sebelum petanya ada. `node tools/fake-region.mjs FO
 ## Pencarian dan pemasangan
 
 - `robots.txt` menunjuk ke `sitemap.xml`. Jika alamat situs berubah, perbarui keduanya bersama tag `canonical`, `og:`, dan data JSON-LD.
-- Tag `google-site-verification` di `index.html` dipakai Google Search Console. Jangan dihapus selama situs terdaftar.
+- Tag `google-site-verification` di `src/index.html` dipakai Google Search Console. Jangan dihapus selama situs terdaftar.
 - Situs bisa dipasang sebagai aplikasi lewat **Jelajah → Pasang aplikasi**. Nama, ikon, tangkapan layar, dan pintasannya ada di `assets/icons/site.webmanifest`.
 - `sw.js` membuat kawasan yang pernah dibuka tetap bisa dilihat tanpa internet. Jaringan selalu didahulukan, sehingga rilis baru langsung tampil; salinan dipakai jika jaringan putus atau tidak menjawab dalam lima detik. Petak peta dibatasi 600 berkas.
 - `kunjungan.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `indomap.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
-- `npm run build` mengisi baris versi di `sw.js`. Commit berkas itu bersama `app.js` dan `index.html`, dan jalankan build lagi setelah mengubah `data/` atau `assets/`.
+- `npm run build` membuat `sw.js` dari `src/sw.js` dan mengisi baris versinya dari isi `data/` dan `assets/`.
 
 ## Kontrol
 
@@ -524,7 +537,7 @@ Jalankan `node --test tools/viewport.test.mjs` untuk menguji kamera dan pelepasa
 
 ## Cakupan dan struktur
 
-- `index.html` dan `src/hud.js` mengatur panel, pilihan kawasan, koordinat, kompas, skala dan peta navigasi.
+- `src/index.html` dan `src/hud.js` mengatur panel, pilihan kawasan, koordinat, kompas, skala dan peta navigasi.
 - `src/main.js`, `src/shaders.js` dan `src/details.js` mengatur dunia 3D, material, simulasi dan model khusus. Jalankan `npm ci` lalu `npm run build` untuk memperbarui `app.js`.
 - `data/jakpus.bin.gz` memuat 68.268 tapak di Jakarta Pusat dari Overture, termasuk detail bentuk atap dan podium.
 - `data/places.bin.gz` memuat label dan segmen jalur lokal. Nama dan posisi bersumber dari OpenStreetMap melalui OpenFreeMap dan Overpass. Sebagian tinggi label mengikuti estimasi tinggi gedung. Jalur di sisi jalan dihitung dari lebar jalan dan dipotong terhadap tapak gedung, air, rel, dan persimpangan. Beberapa pelataran memakai jalur khusus. Posisi dan keramaian merupakan perkiraan untuk simulasi.
