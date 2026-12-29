@@ -16,6 +16,24 @@
       115.325,
       -8.243,
       3600
+    ],
+    "baliGunungBatur": [
+      "Gunung Batur",
+      115.377962,
+      -8.239417,
+      6500
+    ],
+    "baliDanauBatur": [
+      "Danau Batur",
+      115.412112,
+      -8.254956,
+      9100
+    ],
+    "baliAirTerjunTukadCepung": [
+      "Air Terjun Tukad Cepung",
+      115.387902,
+      -8.442324,
+      850
     ]
   },
   "menu": [
@@ -26,6 +44,18 @@
     [
       "baliKintamani",
       "Kintamani"
+    ],
+    [
+      "baliGunungBatur",
+      "Gunung Batur"
+    ],
+    [
+      "baliDanauBatur",
+      "Danau Batur"
+    ],
+    [
+      "baliAirTerjunTukadCepung",
+      "Air Terjun Tukad Cepung"
     ]
   ]
 }

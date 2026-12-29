@@ -1,0 +1,39 @@
+{
+  "bali": {
+    "tanahLot": {
+      "id": "Di pesisir Tabanan, pura kecil ini berdiri di atas batu karang yang menjorok ke laut. Saat air pasang, laut memisahkan batu tempat pura berdiri dari daratan di belakangnya. Ke arah tenggara, jarak dari titik ini ke Pura Petitenget sekitar 9,9 kilometer dalam garis lurus.",
+      "en": "On the Tabanan coast, the shrine rises from a rocky outcrop. High tide separates the rock from the mainland behind it. Pura Petitenget is about 9.9 km to the southeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.621226&mlon=115.086878#map=18/-8.621226/115.086878"
+      ]
+    },
+    "ulunBeratan": {
+      "id": "Atap meru yang bertumpuk menjulang dari pulau kecil di Danau Beratan. Jika dilihat dari timur, menara itu tampak di depan daratan Bedugul dengan perbukitan sebagai latar. Pada peta, Gerbang Handara terletak di sebelah utara, dengan jarak lurus sekitar 2,6 kilometer dari sini.",
+      "en": "A tiered meru rises from a tiny island in Lake Beratan. From the east, Bedugul’s hills form its backdrop. Gerbang Handara is about 2.6 km to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.275177&mlon=115.166625#map=18/-8.275177/115.166625"
+      ]
+    },
+    "batukaru": {
+      "id": "Di lereng selatan pegunungan Tabanan, jalur menuju pura naik dari kawasan persawahan ke tepian hutan. Bangunan beratap gelap di halaman pura tampak kecil dibandingkan bentang lereng di belakangnya. Dari sini, Pura Ulun Danu Tamblingan berada sekitar 12,1 kilometer ke arah utara jika diukur dalam garis lurus.",
+      "en": "The approach climbs from Tabanan’s rice fields towards forest on the southern slopes. The dark temple roofs sit beneath a broad mountainside. Pura Ulun Danu Tamblingan is about 12.1 km to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.372646&mlon=115.102751#map=18/-8.372646/115.102751"
+      ]
+    },
+    "margarana": {
+      "id": "Monumen di Marga ini memperingati perjuangan I Gusti Ngurah Rai dan pasukannya. Dari tengah halaman, bangunan batu yang mengerucut ke atas menjadi penanda kompleks peringatan di antara desa dan persawahan. Ke arah selatan, jarak dari titik ini ke Pura Taman Ayun sekitar 8,5 kilometer dalam garis lurus.",
+      "en": "The monument in Marga commemorates I Gusti Ngurah Rai and his troops. A tapering stone tower marks the memorial grounds among villages and fields. Pura Taman Ayun is about 8.5 km to the south in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.465008&mlon=115.163798#map=18/-8.465008/115.163798"
+      ]
+    },
+    "subakBali": {
+      "id": "Museum di Tabanan ini memperkenalkan subak, perkumpulan petani yang mengatur pengairan sawah. Perhatikan pola lahan di luar kota, tempat aliran air mengikuti perbedaan ketinggian dari lereng menuju pesisir. Pada peta, Pura Taman Ayun terletak di sebelah timur, dengan jarak lurus sekitar 3,8 kilometer dari sini.",
+      "en": "This Tabanan museum explores subak, the associations of farmers who manage irrigation. Outside town, fields follow the slope towards the coast. Pura Taman Ayun is about 3.8 km to the east in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.545289&mlon=115.138119#map=18/-8.545289/115.138119"
+      ]
+    }
+  }
+}

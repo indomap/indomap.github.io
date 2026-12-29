@@ -16,6 +16,18 @@
       115.087,
       -8.617,
       3600
+    ],
+    "baliSawahJatiluwih": [
+      "Sawah Jatiluwih",
+      115.1304,
+      -8.369,
+      3100
+    ],
+    "baliDanauBeratan": [
+      "Danau Beratan",
+      115.172,
+      -8.274,
+      3600
     ]
   },
   "menu": [
@@ -26,6 +38,14 @@
     [
       "baliTanahLot",
       "Tanah Lot"
+    ],
+    [
+      "baliSawahJatiluwih",
+      "Sawah Jatiluwih"
+    ],
+    [
+      "baliDanauBeratan",
+      "Danau Beratan"
     ]
   ]
 }

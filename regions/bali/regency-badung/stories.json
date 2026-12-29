@@ -1,0 +1,54 @@
+{
+  "bali": {
+    "ngurahRai": {
+      "id": "Di bagian Bali yang menyempit antara Kuta dan Jimbaran, landasan bandara membentang hampir tepat dari barat ke timur. Deretan pesawat di sisi utara menghadap dua kelompok atap terminal. Dari sini, Monumen Ground Zero Bali berada sekitar 3,1 kilometer ke arah utara jika diukur dalam garis lurus.",
+      "en": "The runway crosses Bali’s narrow waist between Kuta and Jimbaran. Look for parked aircraft along the two terminal roofs north of the runway. Monumen Ground Zero Bali is about 3.1 km to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.7441&mlon=115.1658#map=18/-8.7441/115.1658"
+      ]
+    },
+    "gwkBali": {
+      "id": "Di atas perbukitan Ungasan, Wisnu duduk di punggung Garuda. Dari samping terlihat paruh yang melengkung di depan tubuh burung, sedangkan dari belakang tampak deretan bulu sayap yang menjulang. Ke arah timur, jarak dari titik ini ke Museum Pasifika sekitar 7,3 kilometer dalam garis lurus.",
+      "en": "Vishnu rides Garuda above the hills of Ungasan. Look from the side for the hooked beak and from behind for the soaring wings. Museum Pasifika is about 7.3 km to the east in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.814161&mlon=115.166652#map=18/-8.814161/115.166652",
+        "https://www.indonesia.travel/gb/en/travel-ideas/culture/10-unique-way-s-to-explore-the-majestic-gwk-cultural-park"
+      ]
+    },
+    "puraUluwatu": {
+      "id": "Di ujung barat daya Semenanjung Bukit, halaman pura berakhir dekat garis tebing. Laut terbuka mengisi pandangan ke arah barat dan selatan, sementara jalan menuju pura datang dari pedalaman. Pada peta, Garuda Wisnu Kencana terletak di sebelah timur, dengan jarak lurus sekitar 9,3 kilometer dari sini.",
+      "en": "The temple stands near the cliffs at the southwestern tip of the Bukit Peninsula, with open ocean to the west and south. Garuda Wisnu Kencana is about 9.3 km to the east in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.829369&mlon=115.084341#map=18/-8.829369/115.084341"
+      ]
+    },
+    "tamanAyun": {
+      "id": "Di Mengwi, deretan meru membentuk garis atap yang naik turun di belakang halaman pura. Dari atas, kelompok bangunan itu terlihat terpisah dari permukiman di sekitarnya oleh sabuk hijau. Dari sini, Museum Subak berada sekitar 3,8 kilometer ke arah barat jika diukur dalam garis lurus.",
+      "en": "At Mengwi, a row of tiered shrines creates an undulating skyline behind the temple courtyard. Greenery separates the grounds from nearby houses. Museum Subak is about 3.8 km to the west in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.541852&mlon=115.172494#map=18/-8.541852/115.172494"
+      ]
+    },
+    "bomBali": {
+      "id": "Di antara pertokoan dan penginapan Legian berdiri tugu peringatan bagi para korban bom Bali. Panel gelap di tengah monumen diapit dua sisi gerbang batu yang bertingkat. Ke arah selatan, jarak dari titik ini ke Bandara Internasional I Gusti Ngurah Rai sekitar 3,1 kilometer dalam garis lurus.",
+      "en": "Among the shops and hotels of Legian, a memorial honours victims of the Bali bombings. Two stepped stone wings flank its dark central panel. Bandara Internasional I Gusti Ngurah Rai is about 3.1 km to the south in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.717319&mlon=115.17449#map=18/-8.717319/115.17449"
+      ]
+    },
+    "petitenget": {
+      "id": "Di pesisir Seminyak, pura ini berada dekat pertemuan jalan menuju pantai dan kawasan penginapan. Halamannya yang berpagar memberi ruang terbuka di antara bangunan wisata yang rapat. Pada peta, Monumen Ground Zero Bali terletak di sebelah tenggara, dengan jarak lurus sekitar 4,6 kilometer dari sini.",
+      "en": "This walled temple courtyard near Seminyak Beach makes a small clearing among the closely spaced hotels and streets leading to the water. Monumen Ground Zero Bali is about 4.6 km to the southeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.682088&mlon=115.152673#map=18/-8.682088/115.152673"
+      ]
+    },
+    "pasifikaBali": {
+      "id": "Di Nusa Dua, museum seni ini menempati kawasan di antara hotel dan taman dekat pantai. Dalam diorama, tiga atap terakota menghadap halaman dengan sebuah bale di tengah. Dari sini, Pelabuhan Benoa berada sekitar 6,3 kilometer ke arah utara jika diukur dalam garis lurus.",
+      "en": "This art museum sits among the gardens and hotels of Nusa Dua. Three terracotta roofs face a courtyard pavilion in the diorama. Pelabuhan Benoa is about 6.3 km to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.799901&mlon=115.230757#map=18/-8.799901/115.230757"
+      ]
+    }
+  }
+}

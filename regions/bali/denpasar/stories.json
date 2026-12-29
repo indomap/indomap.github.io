@@ -1,0 +1,53 @@
+{
+  "bali": {
+    "bajraSandhi": {
+      "id": "Di tengah lapangan Renon, bentuk monumen perjuangan rakyat Bali menyerupai bajra, genta yang digunakan dalam upacara. Jalur dari beberapa arah bertemu di kaki bangunan batu yang bertingkat. Ke arah barat laut, jarak dari titik ini ke Museum Bali sekitar 2,3 kilometer dalam garis lurus.",
+      "en": "The monument in Renon recalls a ceremonial bell called a bajra. Paths converge at the stepped stone base from several directions. Museum Bali is about 2.3 km to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.671752&mlon=115.233895#map=18/-8.671752/115.233895"
+      ]
+    },
+    "museumBali": {
+      "id": "Di sisi timur Lapangan Puputan Badung, museum ini bertetangga dengan pura kota. Dari atas terlihat bagaimana halaman dan deretan paviliun mengikuti arah jalan di pusat Denpasar. Pada peta, Pura Agung Jagatnatha terletak di sebelah utara, dengan jarak lurus sekitar 90 meter dari sini.",
+      "en": "The museum stands east of Puputan Badung Square, beside a city temple. Its courtyard and pavilions follow the street grid of central Denpasar. Pura Agung Jagatnatha is about 90 m to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.657651&mlon=115.218676#map=18/-8.657651/115.218676"
+      ]
+    },
+    "jagatnathaBali": {
+      "id": "Di dekat sudut lapangan pusat Denpasar, halaman Pura Agung Jagatnatha berada tepat di sebelah utara museum. Dari sini jalan kota mengapit ruang terbuka yang luas di sebelah barat. Dari sini, Museum Bali berada sekitar 90 meter ke arah selatan jika diukur dalam garis lurus.",
+      "en": "Pura Agung Jagatnatha stands just north of the museum in central Denpasar. City streets frame the broad square to its west. Museum Bali is about 90 m to the south in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.656903&mlon=115.218864#map=18/-8.656903/115.218864"
+      ]
+    },
+    "puputanBadung": {
+      "id": "Sekelompok sosok berdiri di atas alas bundar di Lapangan Puputan Badung. Tugu ini mengenang perlawanan rakyat Badung, dengan latar ruang terbuka yang dikelilingi jalan kota Denpasar. Ke arah timur, jarak dari titik ini ke Pura Agung Jagatnatha sekitar 130 meter dalam garis lurus.",
+      "en": "A group of figures on a circular pedestal commemorates the resistance of the people of Badung in a square surrounded by Denpasar streets. Pura Agung Jagatnatha is about 130 m to the east in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.656458&mlon=115.217738#map=18/-8.656458/115.217738"
+      ]
+    },
+    "pelabuhanBenoa": {
+      "id": "Dari atas teluk, terlihat jalan panjang yang menghubungkan dermaga Benoa dengan daratan Denpasar. Di seberang alur masuk pelabuhan terbentang pesisir Serangan dan ujung utara Tanjung Benoa. Pada peta, Pelabuhan Serangan terletak di sebelah timur laut, dengan jarak lurus sekitar 4,2 kilometer dari sini.",
+      "en": "A long road links Benoa’s port to Denpasar. Serangan and the northern tip of Tanjung Benoa frame the entrance to the bay. Pelabuhan Serangan is about 4.2 km to the northeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.746619&mlon=115.211767#map=18/-8.746619/115.211767"
+      ]
+    },
+    "pelabuhanSanur": {
+      "id": "Di sisi timur Denpasar, terminal kapal cepat menghadap perairan antara Sanur dan gugusan Nusa. Bandingkan arah dermaganya dengan garis pantai yang memanjang ke selatan menuju pusat Sanur. Dari sini, Monumen Bajra Sandhi berada sekitar 3,3 kilometer ke arah barat jika diukur dalam garis lurus.",
+      "en": "The fast boat terminal looks across the water towards the Nusa islands. The shoreline runs south from here towards central Sanur. Monumen Bajra Sandhi is about 3.3 km to the west in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.6713&mlon=115.2638#map=18/-8.6713/115.2638"
+      ]
+    },
+    "pelabuhanSerangan": {
+      "id": "Pulau Serangan berada di antara Sanur dan mulut Teluk Benoa. Dermaga di sisi timurnya menghadap perairan terbuka, sedangkan jalan penghubung ke Denpasar berada di seberang pulau. Ke arah barat daya, jarak dari titik ini ke Pelabuhan Benoa sekitar 4,2 kilometer dalam garis lurus.",
+      "en": "Serangan sits between Sanur and Benoa Bay. The eastern pier faces open water while the road to Denpasar approaches from the opposite side. Pelabuhan Benoa is about 4.2 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.72059&mlon=115.23912#map=18/-8.72059/115.23912"
+      ]
+    }
+  }
+}

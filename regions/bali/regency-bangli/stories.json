@@ -1,0 +1,32 @@
+{
+  "bali": {
+    "ulunBatur": {
+      "id": "Di kawasan Kintamani, kompleks pura berdiri dekat jalan yang mengikuti tepian kaldera. Dari ketinggian ini Gunung Batur menjulang di sisi timur dengan danau membentang di belakangnya. Dari sini, Museum Geopark Batur berada sekitar 4,5 kilometer ke arah tenggara jika diukur dalam garis lurus.",
+      "en": "The temple stands near the road along the caldera rim at Kintamani. Mount Batur rises to the east with the lake beyond. Museum Geopark Batur is about 4.5 km to the southeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.254632&mlon=115.336061#map=18/-8.254632/115.336061"
+      ]
+    },
+    "puraKehen": {
+      "id": "Di bagian utara kota Bangli, tangga menuju pura mengikuti lereng bukit. Dari arah selatan, gerbang dan atap meru tampak berurutan di antara pohon dan bangunan di halaman. Ke arah utara, jarak dari titik ini ke Desa Wisata Penglipuran sekitar 2,2 kilometer dalam garis lurus.",
+      "en": "On the northern edge of Bangli, steps climb a hillside towards the temple. From the south the gateway frames the tiered roofs. Desa Wisata Penglipuran is about 2.2 km to the north in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.441921&mlon=115.360056#map=18/-8.441921/115.360056"
+      ]
+    },
+    "penglipuran": {
+      "id": "Di desa ini, jalan utama membentang di antara dua barisan pintu pekarangan. Dari atas terlihat pola berulang antara gerbang, halaman rumah dan bangunan beratap miring di kedua sisi jalan. Pada peta, Pura Kehen terletak di sebelah selatan, dengan jarak lurus sekitar 2,2 kilometer dari sini.",
+      "en": "The main village street passes between two rows of courtyard entrances. From above, gates and pitched roofs repeat on either side. Pura Kehen is about 2.2 km to the south in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.422388&mlon=115.359761#map=18/-8.422388/115.359761"
+      ]
+    },
+    "museumBatur": {
+      "id": "Di Penelokan, museum ini memperkenalkan bentang vulkanik yang terlihat dari tepian kaldera. Di sebelah utara bangunan, lereng turun ke dasar cekungan sebelum kembali naik menuju puncak Gunung Batur. Dari sini, Pura Ulun Danu Batur berada sekitar 4,5 kilometer ke arah barat laut jika diukur dalam garis lurus.",
+      "en": "At Penelokan the museum overlooks a volcanic landscape. North of the building the ground drops into the caldera before rising again towards Mount Batur. Pura Ulun Danu Batur is about 4.5 km to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.283878&mlon=115.36447#map=18/-8.283878/115.36447"
+      ]
+    }
+  }
+}

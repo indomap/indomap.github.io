@@ -16,7 +16,7 @@ export function placeOf(day,places){
   return shuffled(list,seeded(7919*(round+1)))[((day-1)%n+n)%n];
 }
 // The first days only knew the first places. A part of the island starts complete.
-export const candidates=(day,places,area='jawa')=>inArea(places,area).filter(p=>(p.since??0)<=(area==='jawa'?day:Math.max(day,launch)));
+export const candidates=(day,places,area='jawa')=>inArea(places,area).filter(p=>(p.since??0)<=(area==='jawa'?day:Math.max(day,areas[area]?.launch??launch)));
 // Distances count ten times as much on the map of the whole island.
 export const wide=(day,area)=>area==='jabodetabek'||area==='jawa'&&day<launch?1:10;
 export const near=(p,k=1)=>Math.max(150,p.reach)*k;

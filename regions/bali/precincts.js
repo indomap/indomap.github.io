@@ -1,0 +1,111 @@
+import { bale,gate,meru,shrine,terrace,temple,grotto,drum,oval,stone,water,ivory,thatch,gold } from './architecture.js';
+
+export function baths(k){
+  for(const s of [-1,1]){
+    k.box(stone,16*s,.45,6,31,.9,15);
+    k.box(water,16*s,.95,6,29,.1,13);
+    for(let i=-6;i<=6;i++){
+      k.box(stone,16*s+i*2,1.5,-1,1,2,1);
+      k.beam(0xb1eeef,[16*s+i*2,2,-.5],[16*s+i*2,1,1],.11);
+    }
+    bale(k,16*s,-12,20,11,0,thatch);
+  }
+  gate(k,0,18,10);
+}
+export function cliff(k){
+  k.box(0x736957,0,7,-4,53,14,7);
+  for(let i=-2;i<=2;i++){
+    shrine(k,i*10,0,13);
+    k.box(0x241e17,i*10,2,2.9,2,4,.5);
+  }
+}
+export function zoo(k){
+  bale(k,0,0,23,10);
+  for(const s of [-1,1]){
+    gate(k,14*s,3,9);
+    k.tree(s*19,-4,11);
+  }
+  k.text('BALI ZOO',0,5,5.3,12);
+}
+export function safari(k){
+  for(const s of [-1,1]){
+    bale(k,16*s,0,18,14,0,thatch);
+    k.tree(26*s,-8,13);
+  }
+  gate(k,0,4,13,7,stone);
+  k.text('BALI SAFARI',0,9,5,15);
+}
+export function seaTemple(k){
+  for(let i=0;i<4;i++)k.shape(drum,i%2?0x625340:stone,0,1+i*2,0,40-i*5,2.3,31-i*4);
+  for(let i=0;i<17;i++){
+    const a=i*2.4;
+    k.shape(oval,i%2?0x756252:stone,Math.cos(a)*16,1.3,Math.sin(a)*12,6+i%5,4+i%3,6,a);
+  }
+  meru(k,-3,0,3,8);
+  bale(k,5,0,7,5,8,thatch);
+  k.tree(-9,2,7);
+}
+export function lakeTemple(k){
+  k.shape(drum,stone,0,.7,0,26,2,23);
+  k.shape(drum,0x829742,0,1.8,0,25,.4,22);
+  meru(k,0,0,11,2);
+  bale(k,-8,2,4,4,2,thatch);
+}
+export function hero(k){
+  terrace(k,0,0,27,27,1);
+  shrine(k,0,0,19);
+  for(const s of [-1,1])for(const t of [-1,1])shrine(k,s*10,t*10,6);
+}
+export function motherTemple(k){
+  temple(80,98,11,9)(k);
+  for(const s of [-1,1]){
+    meru(k,s*12,-17,7);
+    meru(k,s*20,-36,5);
+    bale(k,s*25,33,16,9,0,thatch);
+  }
+  for(let i=0;i<16;i++)k.box(stone,0,.5+i*.18,35-i,11,.5,1.1);
+  gate(k,0,18,16,4,stone);
+}
+export function heaven(k){
+  for(let j=0;j<10;j++)k.box(stone,0,.12+j*.17,13-j,21-j,.25,1.1);
+  terrace(k,0,-4,16,16,1.8);
+  gate(k,0,0,17,4,stone);
+}
+export function waterPalace(k){
+  k.box(water,0,.3,0,108,.6,66);
+  k.box(ivory,0,1,0,108,.6,5);
+  for(let i=-12;i<=12;i++)for(const s of [-1,1])k.box(ivory,i*4,2,s*2.5,.4,2,.4);
+  terrace(k,0,0,34,22,1.6);
+  k.box(ivory,0,4,0,26,5,13);
+  for(let i=-4;i<=4;i++)k.box(0x416153,i*2.7,4,6.6,1.6,3,.3);
+  bale(k,0,0,29,15,1.7);
+}
+export function justice(k){
+  k.box(water,0,.35,0,58,.6,46);
+  terrace(k,0,0,30,18,2);
+  bale(k,0,0,27,15,2,thatch);
+  k.box(stone,0,1,15,5,2,15);
+  gate(k,0,20,6,2);
+}
+export function batCave(k){
+  grotto(k);
+  for(const s of [-1,1])meru(k,12*s,8,5);
+  gate(k,0,16,10);
+}
+export function village(k){
+  k.box(0xc5aa88,0,.2,0,5,.4,82);
+  for(const s of [-1,1])for(let i=-2;i<=2;i++){
+    bale(k,s*14,i*16,12,9,0,thatch);
+    gate(k,s*6,i*16,5,1.6);
+    k.tree(s*5,i*16+5,6);
+  }
+}
+export function stupa(k){
+  for(let j=0;j<4;j++)terrace(k,0,0,42-j*7,42-j*7,1+j*1.4);
+  k.shape(oval,stone,0,6,0,13,14,13);
+  k.shape(drum,gold,0,15,0,1,7,1);
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6;
+    k.shape(oval,stone,14*Math.cos(a),4,14*Math.sin(a),4,6,4);
+  }
+}

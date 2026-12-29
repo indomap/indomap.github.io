@@ -16,6 +16,24 @@
       115.025,
       -8.162,
       3600
+    ],
+    "baliPulauMenjangan": [
+      "Pulau Menjangan",
+      114.516925,
+      -8.096047,
+      3400
+    ],
+    "baliAirTerjunGitgit": [
+      "Air Terjun Gitgit",
+      115.138435,
+      -8.203892,
+      1050
+    ],
+    "baliAirTerjunSekumpul": [
+      "Air Terjun Sekumpul",
+      115.18759,
+      -8.173834,
+      1250
     ]
   },
   "menu": [
@@ -26,6 +44,18 @@
     [
       "baliLovina",
       "Lovina"
+    ],
+    [
+      "baliPulauMenjangan",
+      "Pulau Menjangan"
+    ],
+    [
+      "baliAirTerjunGitgit",
+      "Air Terjun Gitgit"
+    ],
+    [
+      "baliAirTerjunSekumpul",
+      "Air Terjun Sekumpul"
     ]
   ]
 }

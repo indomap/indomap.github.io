@@ -1,0 +1,13 @@
+import { justice, hero, batCave } from '../precincts.js';
+import { temple, grotto } from '../architecture.js';
+import { port } from '../transport.js';
+
+export const sites=[
+  {id:'giriPutri',name:'Pura Goa Giri Putri',lon:115.586064,lat:-8.708808,w:34,d:28,h:14,draw:grotto},
+  {id:'kerthaGosa',name:'Taman Kertha Gosa',lon:115.403336,lat:-8.535571,w:60,d:48,h:15,draw:justice,alias:["Kerta Gosa","Bale Kambang"]},
+  {id:'puputanKlungkung',name:'Monumen Puputan Klungkung',lon:115.403459,lat:-8.534854,w:38,d:38,h:22,draw:hero},
+  {id:'goaLawah',name:'Pura Goa Lawah',lon:115.468969,lat:-8.551522,w:40,d:40,h:18,draw:batCave,alias:["Bat Cave Temple"]},
+  {id:'dalemPed',name:'Pura Dalem Ped',lon:115.439320,lat:-8.690185,w:46,d:48,h:19,draw:temple(44,46,7),alias:["Pura Penataran Ped"]},
+  {id:'pelabuhanSampalan',name:'Pelabuhan Sampalan',lon:115.553808,lat:-8.672696,w:80,d:82,h:14,draw:port('ferry'),alias:["Nusa Penida"],angle:3.14,kind:'transit'},
+  {id:'pelabuhanKusamba',name:'Pelabuhan Kusamba',lon:115.456390,lat:-8.561702,w:64,d:84,h:16,draw:port('fast'),kind:'transit'}
+];

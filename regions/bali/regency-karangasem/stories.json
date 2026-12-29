@@ -1,0 +1,40 @@
+{
+  "bali": {
+    "besakih": {
+      "id": "Sejumlah halaman pura tersusun di lereng barat daya Gunung Agung. Tangga yang diapit gerbang mengarahkan pandangan ke deretan meru dengan jumlah tingkat berbeda di bagian atas kompleks. Dari sini, Desa Wisata Penglipuran berada sekitar 11,6 kilometer ke arah barat daya jika diukur dalam garis lurus.",
+      "en": "Temple courtyards climb the southwestern slope of Mount Agung. A staircase leads towards a group of meru towers with different numbers of tiers. Desa Wisata Penglipuran is about 11.6 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.373983&mlon=115.452265#map=18/-8.373983/115.452265",
+        "https://www.indonesia.travel/id/id/travel-ideas/pilgrimage/pura-besakih"
+      ]
+    },
+    "lempuyang": {
+      "id": "Dua belahan gerbang batu di perbukitan Karangasem membingkai pemandangan ke arah Gunung Agung. Dari sisi timur gerbang, pandangan melintasi lembah sebelum mencapai lereng gunung di kejauhan. Ke arah barat daya, jarak dari titik ini ke Tirta Gangga sekitar 5,4 kilometer dalam garis lurus.",
+      "en": "Two halves of a stone gate in the Karangasem hills frame a view west across the valley towards Mount Agung. Tirta Gangga is about 5.4 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.391338&mlon=115.63068#map=18/-8.391338/115.63068"
+      ]
+    },
+    "tirtaGangga": {
+      "id": "Di taman air Karangasem ini, batu pijakan membentuk jalur yang berkelok di atas kolam. Menara air bertingkat di tengah taman menjadi patokan saat mengikuti pola batu itu dari atas. Pada peta, Pura Penataran Agung Lempuyang terletak di sebelah timur laut, dengan jarak lurus sekitar 5,4 kilometer dari sini.",
+      "en": "Stepping stones trace a winding path across the pools of this Karangasem water garden. A tiered fountain marks the centre of the scene. Pura Penataran Agung Lempuyang is about 5.4 km to the northeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.412379&mlon=115.586901#map=18/-8.412379/115.586901"
+      ]
+    },
+    "tamanUjung": {
+      "id": "Di dekat pesisir timur Karangasem, jembatan panjang melintasi kolam menuju sebuah bangunan di tengah air. Dari atas, garis lurus jembatan terlihat kontras dengan perbukitan dan pesisir di sekitarnya. Dari sini, Tirta Gangga berada sekitar 7,5 kilometer ke arah barat laut jika diukur dalam garis lurus.",
+      "en": "Near the eastern coast of Karangasem, long bridges cross a pool to a pavilion surrounded by water, with hills rising inland. Tirta Gangga is about 7.5 km to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.464546&mlon=115.630497#map=18/-8.464546/115.630497"
+      ]
+    },
+    "pelabuhanPadangbai": {
+      "id": "Jalan dari pedalaman Karangasem berakhir di teluk kecil Padangbai. Dari dermaga ini feri menuju Lembar di Lombok berangkat melintasi selat, melewati ujung daratan yang mengapit teluk. Ke arah barat daya, jarak dari titik ini ke Pura Goa Lawah sekitar 4,8 kilometer dalam garis lurus.",
+      "en": "The road from inland Karangasem reaches the sheltered bay of Padangbai. Ferries leave here for Lembar across the strait on Lombok. Pura Goa Lawah is about 4.8 km to the southwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.533884&mlon=115.508934#map=18/-8.533884/115.508934"
+      ]
+    }
+  }
+}

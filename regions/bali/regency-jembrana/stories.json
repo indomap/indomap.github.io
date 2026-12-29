@@ -1,0 +1,32 @@
+{
+  "bali": {
+    "pelabuhanGilimanuk": {
+      "id": "Di ujung barat Bali, barisan kendaraan yang mengikuti jalan utama berakhir di dermaga penyeberangan. Dari sini pantai Banyuwangi tampak dekat di seberang selat yang memisahkan dua pulau. Pada peta, Museum Manusia Purba Gilimanuk terletak di sebelah tenggara, dengan jarak lurus sekitar 650 meter dari sini.",
+      "en": "At Bali’s western tip the main road meets the ferry berths. The coast of Banyuwangi lies across the narrow strait. Museum Manusia Purba Gilimanuk is about 650 m to the southeast in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.161998&mlon=114.437397#map=18/-8.161998/114.437397"
+      ]
+    },
+    "museumGilimanuk": {
+      "id": "Beranjak sedikit dari jalur feri, museum kecil ini memperkenalkan jejak penghuni lama Gilimanuk. Letaknya di dataran sempit yang diapit teluk dan Selat Bali memberi gambaran lingkungan permukiman pesisir. Dari sini, Pelabuhan Gilimanuk berada sekitar 650 meter ke arah barat laut jika diukur dalam garis lurus.",
+      "en": "A short distance from the ferry route, this museum explores Gilimanuk’s early inhabitants on a narrow strip between the bay and Bali Strait. Pelabuhan Gilimanuk is about 650 m to the northwest in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.167027&mlon=114.440353#map=18/-8.167027/114.440353"
+      ]
+    },
+    "rambutSiwi": {
+      "id": "Di selatan Jembrana, jalur utama dari Gilimanuk menuju Denpasar mengikuti pesisir. Pura Rambut Siwi menempati sisi jalan yang menghadap laut, di antara lahan pertanian dan garis pantai. Ke arah barat, jarak dari titik ini ke Pura Jagatnatha Jembrana sekitar 15,0 kilometer dalam garis lurus.",
+      "en": "The main road through southern Jembrana follows the coast. Rambut Siwi lies on its seaward side between farmland and the shore. Pura Jagatnatha Jembrana is about 15.0 km to the west in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.403093&mlon=114.766123#map=18/-8.403093/114.766123"
+      ]
+    },
+    "jagatJembrana": {
+      "id": "Di kawasan pusat pemerintahan Jembrana, halaman pura ini bersebelahan dengan taman dan panggung terbuka. Dari atas, jalan lebar di sekitarnya membentuk batas antara kompleks itu dan permukiman. Pada peta, Pura Rambut Siwi terletak di sebelah timur, dengan jarak lurus sekitar 15,0 kilometer dari sini.",
+      "en": "Near Jembrana’s administrative centre, the temple stands beside gardens and an open stage. Broad roads divide the complex from surrounding homes. Pura Rambut Siwi is about 15.0 km to the east in a straight line.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.357663&mlon=114.638826#map=18/-8.357663/114.638826"
+      ]
+    }
+  }
+}
