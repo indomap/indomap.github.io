@@ -51,9 +51,27 @@ test('yards outside the camera are not drawn',()=>{
   assert.equal(count(),0);
 });
 
-test('the miniature finish works from camera depth and converts output itself',()=>{
+test('the miniature finish keeps depth for shading and converts output itself',()=>{
   const {uniforms,fragmentShader}=FinishShader;
   for(const key of ['tDiffuse','tDepth','uRange','uOrtho','uFocus','uView','uNight','uAmt'])assert.ok(key in uniforms,key);
   assert.match(fragmentShader,/<tonemapping_fragment>/);
   assert.match(fragmentShader,/<colorspace_fragment>/);
+});
+
+test('tilt-shift keeps the middle sharp and blurs both edges equally; photo keeps depth focus',()=>{
+  const {fragmentShader,uniforms}=FinishShader;
+  const body=fragmentShader.match(/float blurAt\(vec2 uv, float z\)\{([\s\S]*?)\n\}/)[1];
+  const smoothstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  // Evaluate the actual scalar GLSL expression, including photo mode's branch.
+  const blur=new Function('uv','z','uPhoto','uFocus','uView','smoothstep','abs',body);
+  const at=(y,z=1000,photo=0)=>blur({y},z,photo,1000,374,smoothstep,Math.abs);
+  assert.equal(uniforms.uPhoto.value,0);
+  for(const y of [.2,.35,.5,.65,.8])for(const z of [10,1000,10000])assert.ok(at(y,z)<1e-12);
+  for(const y of [0,.05,.1,.15])assert.ok(Math.abs(at(y)-at(1-y))<1e-12);
+  assert.ok(at(.15)<at(.1)&&at(.1)<at(.05)&&at(.05)<at(0));
+  assert.equal(at(0),.65);
+  assert.equal(at(0,1000,1),0);
+  assert.equal(at(.5,2000,1),1);
+  assert.match(fragmentShader,/max\(focus, uPhoto \* scrim \* .8\)/);
+  assert.match(fragmentShader,/uPhoto < .5 \|\| zs > z/);
 });
