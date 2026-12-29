@@ -44,13 +44,13 @@ npm start
 
 Buka [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Jalan, rel, dan perairan di sekitar Monas langsung tampil sebagai peta vektor di HTML. Setelah lapisan 3D pertama siap, peta dapat digeser sambil menunggu detail lain. Huruf logo INDOMAP bergelombang selama isi peta di layar masih dimuat, juga saat berpindah tempat.
 
-Setelah mengubah JavaScript di `src/` atau data `data/jakpus.bin.gz`, jalankan `npm run build`. Perintah ini membuat `index.html` dari templat `src/index.html` (peta awal, menu wilayah, dan pramuat modul), membangun `app.js`, lalu membuat `sw.js` dari `src/sw.js` dengan versi tiap wilayah. Alamat `app.js` diberi versi dari isi berkasnya, supaya browser tidak memakai bundel lama dari cache. `npm test` membangun lalu menjalankan semua pengujian.
+Setelah mengubah JavaScript di `src/` atau data `regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz`, jalankan `npm run build`. Perintah ini membuat `index.html` dari templat `src/index.html` (peta awal, menu wilayah, dan pramuat modul), membangun `app.js`, lalu membuat `sw.js` dari `src/sw.js` dengan versi tiap kota dan tampilan bersama. Alamat `app.js` diberi versi dari isi berkasnya, supaya browser tidak memakai bundel lama dari cache. `npm test` membangun lalu menjalankan semua pengujian.
 
 ### Hasil build tidak disimpan di Git
 
 Berkas yang dibuat `npm run build` ada di `.gitignore` dan dibuat ulang oleh workflow: `index.html`, `sw.js`, `app.js`, `assets/modules/`, `assets/model/*.js`, `assets/transport.js`, `assets/versions/`, `src/regions.json`, `src/menu.json`, `src/models/regions.json`, `src/models/events.json`, `src/models/regions-shared.js`, dan `src/models/transport/url.json`. Jadi dua branch yang mengerjakan daerah berbeda tidak bentrok di berkas itu. Ubah halaman di `src/index.html` dan service worker di `src/sw.js`.
 
-Data peta (`data/`, petak di `assets/metro*/`, `assets/small-houses/`, `assets/landmarks/`, relief) tetap di-commit, karena dibuat dari unduhan di `raw/` yang tidak tersedia di workflow. `src/places.json` juga tetap di-commit: build menambahkan landmark baru beserta tanggal mulai tampilnya di tantangan harian. [Check pull request](.github/workflows/check.yml) gagal jika build mengubah berkas yang dilacak Git.
+Sumber peta di `regions/`, geometri bersama di `src/views/`, data jaringan transportasi dan relief tetap di-commit, karena dibuat dari unduhan di `raw/` yang tidak tersedia di workflow. `src/places.json` juga tetap di-commit: build menambahkan landmark baru beserta tanggal mulai tampilnya di tantangan harian. [Check pull request](.github/workflows/check.yml) gagal jika build mengubah berkas yang dilacak Git.
 
 ## Publikasi ke GitHub Pages
 
@@ -150,16 +150,20 @@ regions/
       landmark.js                landmark khusus kota ini
     regency-sumenep/                 kabupaten: awalan regency-
       city.json
-    _areas/madura/             kawasan: wilayah peta yang dibuat sebagai satu
-      area.json               petak, kamera, peta kecil, urutan
-      landmark.js                landmark kawasan, memakai landmark.js kotanya
-  _islands/jawa/area.json       tampilan seluruh pulau
+      map/tiles/                 petak lengkap milik kabupaten
+      map/small-houses/          kelompok rumah kecil
+      layers/                    bagian indeks, desa, usaha, infrastruktur
+    view-madura.json             kamera, peta kecil dan menu lintas kota
+    models-madura.js             gabungan model kota untuk tampilan Madura
+  view-java.json                 tampilan seluruh pulau
 ```
 
 - `city.json`: `name` seperti yang ditulis aplikasi (`"Kab. Sumenep"`), `adm2` nama di `raw/adm2.json` (geoBoundaries), `coverage` kawasan yang petaknya memuat kota ini, `places` label beserta kameranya (`[nama, bujur, lintang, tinggi]`), dan `menu` pilihannya di daftar tempat (`[id, nama]`).
 - `area.json` memuat isian `src/regions.js`. `districts` dan `places` diisi dari kota-kotanya, `order` adalah posisinya di daftar, dan `choice` adalah nama pilihan kawasan itu di menu, di bawah judul `province`.
 - `npm run build` menjalankan `tools/build-regions.mjs`. Skrip itu menggabungkan semua folder menjadi `src/regions.json` dan `src/menu.json` (tidak disimpan di Git), dan berhenti jika ada nama folder, tempat, atau pilihan menu yang ganda. Menu dikelompokkan per provinsi.
-- Peta lama tetap di `assets/metro-<area>/` dan `data/*-<area>.bin.gz`. Untuk kota baru, taruh `area.json` di samping `city.json`. Aplikasi, cache offline, server lokal dan Pages memakai `map/` di folder yang sama. Hanya berkas biner peta yang diterbitkan dari `regions/`.
+- Setiap petak punya satu pemilik. Titik tengah petak z14 menentukan kabupaten/kota. Untuk petak khusus bernomor, skrip memakai titik tengah batas petaknya. Di laut, poligon adm2 terdekat menjadi pemilik. Rumah kecil dikelompokkan dalam sel 10 km, dan detail landmark Jakarta dalam sel 768 m.
+- `tools/city_layers.py` membagi hasil pembuat peta ke `layers/` kota dan menyimpan garis pantai serta parameter kisi bersama di `src/views/`. Saat build, `tools/build-map-layers.mjs` menggabungkan lapisan lintas kota di `data/` agar urutan objek, jaringan jalan dan sambungan di batas tetap utuh. Indeks tersebut dan katalog `src/map-files.json` diabaikan Git. Build biasa hanya perlu Node.js. Untuk membuat ulang peta dari data mentah, siapkan `raw/adm2.json`.
+- Aplikasi mengambil petak, rumah kecil dan detail landmark langsung dari `map/`. Cache petak mengikuti kabupaten/kota. Pages menerbitkan berkas biner di `map/` serta indeks dan masker landmark DKI. Data mentah bangunan DKI hanya dipakai pembuat peta.
 - Cerita ada di `stories.json` kota, dikelompokkan berdasarkan ID kawasan lalu ID landmark. Teks antarmuka lokal memakai kunci yang sama di `locales/id.json` dan `locales/en.json` kota. Teks umum ada di `src/locales/id-common.json` dan `src/locales/en-common.json`. Build memeriksa duplikasi dan menyusun kembali katalog bahasa serta potongan cerita yang dimuat saat diperlukan.
 - Model kota yang berbagi kawasan lama dapat memakai fungsi `plans` dan `rows` dengan parameter bersama dari kawasan. Lihat `regions/east-java/regency-sampang/landmark.js`. Untuk kota dengan beberapa kawasan, gunakan `landmark-<id>.js` untuk bagian tambahan.
 
@@ -170,7 +174,7 @@ Contoh tampilan Monas adalah `#view=-6.1754,106.8272,0,870,20,48&time=1200&weath
 ### Menambah kota atau tempat
 
 - Tempat atau pilihan menu baru: tambahkan ke `places` dan `menu` di `city.json` kota itu.
-- Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/area/`: `plans` dan `rows`. Selama petaknya masih per kawasan, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `regions/east-java/_areas/surabaya/landmark.js`).
+- Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/area/`: `plans` dan `rows`. Untuk tampilan lintas kota, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `regions/east-java/models-surabaya.js`).
 ### Membuat peta kota dari nol
 
 Gunakan Node.js 22 dan lingkungan Python untuk pembuat peta. Jalankan `npm ci` dan `npm run build` dahulu. Di Windows gunakan Python dengan mode UTF-8. Contoh berikut untuk wilayah yang belum dicakup peta lama, di dalam kisi Jawa.
@@ -194,14 +198,14 @@ Gunakan Node.js 22 dan lingkungan Python untuk pembuat peta. Jalankan `npm ci` d
    ```
 
 4. Periksa kamera, label dan peta kecil. Simpan `area.json`, `map/overview.bin.gz`, `map/tiles/<x>-<y>.bin.gz`, `map/city.bin.gz`, `map/village.bin.gz`, `map/small-houses/` dan `map/infra.bin.gz` bila ada infrastruktur. Periksa pula perubahan pada ikhtisar pulau `data/java.bin.gz` dan daftar `src/infra-regions.json`. Unduhan di `raw/` tidak masuk Git. Perintah `fetch` tanpa ID memakai cakupan lama seluruh Jawa.
-5. Untuk kota berdampingan, daftarkan keduanya sebelum membangun petak. Jalankan ulang pembuat peta untuk kedua sisi bila batas berubah. Pemilik petak z14 ditentukan dari titik tengahnya. Titik tengah di laut memakai daratan terdekat dan ID mengurutkan hasil seri. Peta lama mendapat prioritas. Bandingkan jumlah petak dan bangunan, lihat sambungan jalan lewat `#view=`, dan periksa respons jaringan sebelum mengganti kawasan lama.
+5. Untuk kota berdampingan, daftarkan keduanya sebelum membangun petak. Jalankan ulang pembuat peta untuk kedua sisi bila batas berubah. Pemilik petak z14 ditentukan dari titik tengahnya. Titik tengah di laut memakai daratan terdekat dan ID mengurutkan hasil seri. Bandingkan jumlah petak dan bangunan, lihat sambungan jalan lewat `#view=`, dan periksa respons jaringan sebelum menerbitkan perubahan.
 
 Pilot Masalembu hanya mencakup gugusan tersebut. Daratan Sumenep dan Kangean tetap memakai peta kawasan lama. Satu folder kota saat ini menampung satu ikhtisar lokal. Jangan menimpa ikhtisar pulau saat memperbarui daratan.
 
 Desa dibuat terpisah dari petaknya:
 
 - `python3 tools/build_village.py fetch`, lalu `python3 tools/build_village.py`, membuat `data/village-<region>.bin.gz`: masjid, musala, sekolah dasar, balai desa, makam, lapangan, pos ronda, pabrik gula, pabrik di Karawang dan Gresik, pangkalan perahu nelayan, serta rute anak sekolah, petani dan pengunjung pasar. Lokasinya dari Overture Places dan tata guna lahan OpenStreetMap di `raw/tutupan/ov/`. Musala dan pos ronda yang belum dipetakan adalah perkiraan. Jalankan lagi setelah petak wilayah, `build_city.py` atau landmark berubah. Tampilannya ada di `src/village.js` dan `src/models/village.js`.
-- `python3 tools/build_small_houses.py fetch`, lalu `python3 tools/build_small_houses.py [wilayah]`, membuat `assets/small-houses/`: hampir 11 juta rumah 36–80 m² di pedesaan yang tidak ada di petak peta, dari denah Overture. Satu berkas memuat kotak 10 km dan hanya diunduh saat kamera dekat (`src/small-houses.js`). Rumah yang menimpa bangunan lain, jalan, atau air dilewati. Jalankan lagi setelah petak suatu wilayah berubah.
+- `python3 tools/build_small_houses.py fetch`, lalu `python3 tools/build_small_houses.py [wilayah]`, membuat `regions/<province>/<city>/map/small-houses/`: hampir 11 juta rumah 36–80 m² di pedesaan yang tidak ada di petak peta, dari denah Overture. Satu berkas memuat kotak 10 km dan hanya diunduh saat kamera dekat (`src/small-houses.js`). Rumah yang menimpa bangunan lain, jalan, atau air dilewati. Jalankan lagi setelah petak suatu wilayah berubah.
 - Pantai landai di seluruh pesisir dibuat `src/coast.js` dari garis pantai peta: pasir, atau lumpur di dekat bakau dan tambak. Lebar dan warnanya perkiraan. Dermaga pelabuhan dan pesisir Jakarta dari PIK sampai Tanjung Priok tidak ikut.
 - Bentuk dan warna rumah di luar kota diatur per daerah di `src/houses.js`: joglo dan limasan di Jawa Tengah dan DIY, julang ngapak dan panggung di Priangan, rumah Baduy di Kanekes, tanean lanjhang di Madura, rumah Tengger, dan rumah Osing. Tapak rumahnya dari peta. Rumah mana yang memakai bentuk itu, dan warnanya, adalah perkiraan. Bagian atap dan badannya ada di `src/models/houses.js`.
 
@@ -212,8 +216,8 @@ Aturannya:
 - Gugusan pulau yang jauh dari Jawa memakai isian `isles`, berisi kotak bujur dan lintang. Garis pantainya diambil dari petak OpenFreeMap zoom 14, semua pulau mulai 2 hektare ikut, dan semua bangunan mulai 14 m² ikut.
 - Kota (nama yang diawali “Kota”, dan kotak di `towns`) memakai denah Overture seluas 14 m² ke atas. Di luar kota hanya bangunan 80 m² ke atas; yang lebih kecil lihat `build_small_houses.py`. Skrip memakai PyArrow untuk membaca data per kelompok, menyimpan salinan di `raw/<id>/release/`, lalu memilih warna atap dari palet tetap menurut ukuran bangunan.
 - Jalan yang masih dibangun atau direncanakan tidak ikut.
-- Satu wilayah memuat paling banyak 3.000 petak dan kisi 4.096 × 4.096. Skrip berhenti jika lebih; pecah menjadi dua nama atau perbesar `cell`. `assets/metro` sudah melewati angka petak itu sebelum aturan ini; petaknya tidak dipindah, tetapi tidak boleh bertambah.
-- Landmark kawasan ditulis di `regions/<province>/_areas/<id>/landmark.js`, dan landmark kota di `landmark.js` folder kotanya. `npm run build` membuat satu berkas per kawasan di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/regions.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
+- Batas publikasi adalah 3.000 berkas per folder dan ukuran kisi maksimum 4.096 × 4.096 per tampilan.
+- Landmark kawasan ditulis di `regions/<province>/models-<id>.js`, dan landmark kota di `landmark.js` folder kotanya. `npm run build` membuat satu berkas per kawasan di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/regions.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
 - Landmark di lereng, seperti Gereja Ayam, memakai tanah halus dari `src/patches.json`. `python3 tools/build_relief.py gerejaAyam` membuat ulang hanya tempat itu; tanpa nama, relief seluruh pulau dibuat ulang.
 - Geometri yang jauh dari Monas digambar dari titik asal terdekat (`src/origin.js`), supaya koordinatnya tetap teliti sampai Banyuwangi. Model baru cukup memakai koordinat adegan biasa.
 
@@ -371,7 +375,7 @@ JSON versi 3 menyimpan koordinat meter timur dan utara di `routes[].paths[].poin
 
 Pilih nama kawasan di kiri atas untuk menuju GBK, Senayan, SCBD, Dukuh Atas, Grogol, atau Lapangan Banteng. Perbesar peta untuk melihat halte, perabot jalan, serta detail fasad. Mode Hemat memakai bangunan dasar.
 
-- `assets/landmarks/tiles.json` mencatat 117 petak berukuran 768 m. Awalan `m` menandai model khusus, `b` menandai bangunan dari tapak, dan `d` menandai detail jarak dekat. Geometri terkompresi Meshoptimizer dan gzip berukuran total sekitar 84 MB. Aplikasi hanya mengambil petak di sekitar kamera.
+- `regions/special-capital-region-of-jakarta/landmarks.json` mencatat 117 petak berukuran 768 m. Awalan `m` menandai model khusus, `b` menandai bangunan dari tapak, dan `d` menandai detail jarak dekat. Geometri terkompresi Meshoptimizer dan gzip berukuran total sekitar 84 MB. Aplikasi hanya mengambil petak di sekitar kamera.
 - `src/details.js` memuat petak dan menggunakan `coverage.bin.gz` untuk menyembunyikan tapak yang tergantikan. Kawasan di luar cakupan model rinci memakai petak regional Jabodetabek. Bentuk, ketinggian, dan detail tiap wilayah bisa berbeda dari kondisi sebenarnya.
 - `src/models/` memuat pembuat geometri kendaraan, kereta, pejalan kaki, dan pesawat. Simulasi pejalan kaki memakai animasi tulang dan satu mesh instans untuk orang dalam bidang pandang. Batasnya 720 orang, atau 170 dalam mode Hemat.
 - `src/materials/` memuat pembuat 16 jenis pohon, bahan fasad dan atap, serta shader air dan tanah. Tekstur rumput dan tanah ada di `assets/terrain/`.
@@ -433,7 +437,7 @@ Enam kawasan lain dikerjakan dengan cara yang sama, satu berkas per kawasan di `
 
 ## Bandung dan Whoosh
 
-- Kelompok **Bandung** di `regions/west-java/_areas/bandung/landmark.js` memuat antara lain: Gedung Sate, Masjid Raya Al Jabbar, Masjid Raya Bandung dan alun-alunnya, Gedung Merdeka, Savoy Homann, Stasiun Bandung, Trans Studio Mall dan hotelnya, GBLA, kedua aula ITB, Monumen Perjuangan, Museum Geologi, Villa Isola, Bosscha, Pusdai, Jembatan Pasupati, Sabuga, Paris Van Java, Ciwalk, BIP, 23 Paskal, Pasar Baru, Katedral Santo Petrus, Bank Indonesia, Stadion Siliwangi, Gasibu, Unpad, Telkom University, IKEA Kota Baru Parahyangan, Farmhouse Lembang, dan beberapa mal lain. Tapaknya dari OpenStreetMap, bentuknya dari foto dan citra satelit, dan sebagian besar tingginya perkiraan.
+- Kelompok **Bandung** di `regions/west-java/models-bandung.js` memuat antara lain: Gedung Sate, Masjid Raya Al Jabbar, Masjid Raya Bandung dan alun-alunnya, Gedung Merdeka, Savoy Homann, Stasiun Bandung, Trans Studio Mall dan hotelnya, GBLA, kedua aula ITB, Monumen Perjuangan, Museum Geologi, Villa Isola, Bosscha, Pusdai, Jembatan Pasupati, Sabuga, Paris Van Java, Ciwalk, BIP, 23 Paskal, Pasar Baru, Katedral Santo Petrus, Bank Indonesia, Stadion Siliwangi, Gasibu, Unpad, Telkom University, IKEA Kota Baru Parahyangan, Farmhouse Lembang, dan beberapa mal lain. Tapaknya dari OpenStreetMap, bentuknya dari foto dan citra satelit, dan sebagian besar tingginya perkiraan.
 - Kelompok **Kereta cepat Whoosh** berisi empat stasiun: Halim, Karawang, Padalarang, dan Tegalluar. Jalurnya mengikuti OpenStreetMap sepanjang 141 km.
 - Simulasi Whoosh memperkirakan 62 perjalanan sehari dengan jarak 30 menit berdasarkan jam kereta pertama dan terakhir. Commuter Line Bandung Raya memakai 38 perjalanan dari Gapeka Desember 2026. KA 403 berangkat dari Cicalengka pukul 20.15 dan tiba di Purwakarta pukul 00.14 keesokan harinya.
 - Tanah seluruh peta mengikuti ketinggian aslinya dari Copernicus DEM GLO-30, dengan skala tegak yang sama dengan skala mendatar. Kisinya 256 m di sekitar kamera dan 1.024 m di kejauhan, jadi tebing dan lembah yang lebih sempit dari itu menjadi landai. Atap dan pohon ikut terukur satelit, sehingga setiap titik memakai seperempat terendah di sekitarnya. Tapak landmark diratakan. Tanjakan rel dibatasi 2,5% (Whoosh 3%, MRT dan LRT 4%) dengan meratakan tanah di bawahnya. Buat ulang dengan `python tools/build_relief.py`.
@@ -454,7 +458,7 @@ python3 tools/build_trains.py
 ## Cirebon
 
 - Peta berlanjut dari Subang dan Bandung ke Sumedang, Majalengka, Indramayu, Cirebon, dan Kuningan. Kota Cirebon memakai denah Overture Maps dengan warna atap dari citra satelit, daerah lain memakai bangunan OpenStreetMap yang di desa masih jarang.
-- Kelompok **Cirebon** memuat antara lain di `regions/west-java/_areas/cirebon/landmark.js`: Balai Kota, Stasiun Kejaksan, Keraton Kasepuhan, Masjid Raya At-Taqwa, Gua Sunyaragi, Gedung BAT, Masjid Agung Sang Cipta Rasa, dan Bandara Kertajati dengan landasan 3.000 m. Sebagian besar tingginya perkiraan.
+- Kelompok **Cirebon** memuat antara lain di `regions/west-java/models-cirebon.js`: Balai Kota, Stasiun Kejaksan, Keraton Kasepuhan, Masjid Raya At-Taqwa, Gua Sunyaragi, Gedung BAT, Masjid Agung Sang Cipta Rasa, dan Bandara Kertajati dengan landasan 3.000 m. Sebagian besar tingginya perkiraan.
 - Tiap kabupaten dan kota di Jawa Barat dan Banten punya sedikitnya satu landmark. Ikon yang ditambahkan terakhir: Mercusuar Cikoneng Anyer, Masjid Agung Ar-Rahman dan Alun-Alun Pandeglang, Stasiun Cimahi, Bendungan Jatiluhur, Istana Cipanas, Situs Gunung Padang, Pelabuhan Patimban, Bendungan Jatigede, Alun-Alun Sumedang, Museum Prabu Geusan Ulun, Makam Sunan Gunung Jati, Kilang Balongan, Gedung Perundingan Linggarjati, Alun-Alun Ciamis, dan Stasiun Banjar. Denahnya dari OpenStreetMap dan citra satelit, bentuknya dari foto. Tinggi yang tidak punya sumber tertulis adalah perkiraan. Bentuk tugu jam dan patung badak di Alun-Alun Pandeglang juga perkiraan, begitu pula rangka proses di Kilang Balongan.
 - Jawa Tengah dan Daerah Istimewa Yogyakarta juga lengkap: Alun-Alun Brebes, Pemalang, Kajen, Kendal, Temanggung, dan Pati, pemandian Guci Forest, Patung Jenderal Soedirman di Purbalingga, Benteng Van der Wijck, PLTU Batang, Candi Gedong Songo, Museum Kereta Api Ambarawa, Lapangan Pancasila Salatiga, Menara Air Magelang, Telaga Warna Dieng, Stasiun Kutoarjo, Bandara Adi Soemarmo, Tugu Kartasura, Museum Sangiran, Waduk Gajah Mungkur, Pantai Parangtritis, Makam Raja-Raja Imogiri, dan Pantai Baron. Pancuran 13 Guci tidak dibuat karena rusak oleh banjir Desember 2025 dan Januari 2026. Tinggi tanpa sumber tertulis dan bentuk Gapura Bawang Merah adalah perkiraan.
 - Di Jawa Timur bertambah Alun-Alun Mejayan, Nganjuk, Bojonegoro, Kota Mojokerto, dan Kota Pasuruan, Pantai Klayar, Waduk Wonorejo, Jembatan Lama Kediri, Candi Jawi, gerbang gading Taman Safari Prigen, Tumpak Sewu, Masjid Agung Tuban, Klenteng Kwan Sing Bio, Wisata Bahari Lamongan, Ringin Contong, museum di Tebuireng, Monumen Gerbong Maut, Stasiun Ketapang, dan Pelabuhan Masalembu. Gerbang gading berdiri di jalan raya; tamannya sekitar 6 km dari sana. Tumpak Sewu lebih pendek daripada aslinya karena mengikuti data ketinggian tanah. Bangunan di darat pelabuhan Masalembu adalah perkiraan, dan Stasiun Ketapang masih tampilan sebelum renovasi.
@@ -552,7 +556,7 @@ Pintasan lain di daftar kawasan mencakup Istana Bogor, Margo City, Masjid Raya A
 
 Data `data/venues.bin.gz` memetakan tapak mal, hotel, dan bangunan wisata ke indeks blok serta label di petak regional. Model rinci dimuat saat kamera mendekat dan berganti bentuk sederhana saat menjauh atau saat mode Hemat aktif.
 
-Indeks awal `data/metro.bin.gz` berisi batas wilayah, daftar petak dan kisi 40 meter untuk menampilkan kepadatan bangunan, jalan utama, rel dan air dari jauh. Data rinci disimpan dalam 1.430 berkas di `assets/metro/`. Aplikasi tetap memuat Jakarta Pusat dan jaringan transit saat dibuka.
+Indeks awal `data/metro.bin.gz` berisi batas wilayah, daftar petak dan kisi 40 meter untuk menampilkan kepadatan bangunan, jalan utama, rel dan air dari jauh. Data rinci disimpan dalam folder `map/tiles/` tiap kabupaten/kota. Aplikasi tetap memuat Jakarta Pusat dan jaringan transit saat dibuka.
 
 `src/metro.js` memilih petak yang memotong bidang pandang dan mengutamakan yang terdekat dengan titik fokus kamera. Maksimal 48 petak aktif atau 20 pada mode Hemat. Ada empat unduhan regional paralel dan maksimal satu petak dipasang per bingkai. Saat petak keluar dari cakupan, aplikasi membatalkan unduhan yang masih berjalan dan melepas geometri serta indeks lalu lintas, label dan pejalan kaki.
 
@@ -560,7 +564,7 @@ Indeks awal `data/metro.bin.gz` berisi batas wilayah, daftar petak dan kisi 40 m
 - Pada 2–5 km, bangunan kecil dikurangi. Pada 5–15 km, bangunan besar dan jalan utama diprioritaskan.
 - Jika tinggi bidang pandang melebihi 15 km, tampilan memakai kisi regional tanpa memuat petak 3D tambahan. Tingkat detail juga mengikuti zoom dan mode Hemat. Jarak diukur ke tepi petak, sehingga peralihan terjadi per petak.
 
-Setiap lapisan model rinci memiliki batas tiga dimensi di `assets/landmarks/tiles.json`. Di dalam petak, indeks segitiga dikelompokkan dalam blok 192 m. Blok yang memotong tepi layar tetap digambar untuk menjaga bangunan utuh. Tampilan jauh memakai geometri yang lebih sederhana.
+Setiap lapisan model rinci memiliki batas tiga dimensi di `regions/special-capital-region-of-jakarta/landmarks.json`. Di dalam petak, indeks segitiga dikelompokkan dalam blok 192 m. Blok yang memotong tepi layar tetap digambar untuk menjaga bangunan utuh. Tampilan jauh memakai geometri yang lebih sederhana.
 
 Jalankan `node --test tools/viewport.test.mjs` untuk menguji kamera dan pelepasan buffer. Setelah mengubah berkas model, jalankan `npm run check:models -- --bounds` untuk menghitung ulang batas lapisan.
 
@@ -582,10 +586,9 @@ Jalankan `node --test tools/viewport.test.mjs` untuk menguji kamera dan pelepasa
 
 - `src/index.html` dan `src/hud.js` mengatur panel, pilihan kawasan, koordinat, kompas, skala dan peta navigasi.
 - `src/main.js`, `src/shaders.js` dan `src/details.js` mengatur dunia 3D, material, simulasi dan model khusus. Jalankan `npm ci` lalu `npm run build` untuk memperbarui `app.js`.
-- `data/jakpus.bin.gz` memuat 68.268 tapak di Jakarta Pusat dari Overture, termasuk detail bentuk atap dan podium.
+- `regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz` memuat 68.268 tapak di Jakarta Pusat dari Overture, termasuk detail bentuk atap dan podium.
 - `data/places.bin.gz` memuat label dan segmen jalur lokal. Nama dan posisi bersumber dari OpenStreetMap melalui OpenFreeMap dan Overpass. Sebagian tinggi label mengikuti estimasi tinggi gedung. Jalur di sisi jalan dihitung dari lebar jalan dan dipotong terhadap tapak gedung, air, rel, dan persimpangan. Beberapa pelataran memakai jalur khusus. Posisi dan keramaian merupakan perkiraan untuk simulasi.
-- `data/dki.bin.gz` adalah bahan untuk membuat 219 petak lama DKI. Berkas ini tidak ikut diterbitkan. Sebanyak 1.211 petak baru melengkapi cakupan regional. Seluruh petak memuat 1.779.519 tapak regional dan 803.135 ruas jalan sebelum penggantian model khusus. `src/dki.js` memakai instancing dan membatasi detail jauh. Tapak di luar pusat disederhanakan ke persegi panjang berorientasi dan tinggi yang kosong diestimasi. Poligon pulau berasal dari garis pantai yang disaring berdasarkan lokasi dan luas. Hasilnya untuk visualisasi dan bisa berbeda dari batas administrasi resmi.
-- `v1-canvas.html` menyimpan versi isometrik awal.
+- `regions/special-capital-region-of-jakarta/buildings.bin.gz` adalah bahan untuk membuat 219 petak lama DKI. Berkas ini tidak ikut diterbitkan. Sebanyak 1.211 petak baru melengkapi cakupan regional. Seluruh petak memuat 1.779.519 tapak regional dan 803.135 ruas jalan sebelum penggantian model khusus. `src/dki.js` memakai instancing dan membatasi detail jauh. Tapak di luar pusat disederhanakan ke persegi panjang berorientasi dan tinggi yang kosong diestimasi. Poligon pulau berasal dari garis pantai yang disaring berdasarkan lokasi dan luas. Hasilnya untuk visualisasi dan bisa berbeda dari batas administrasi resmi.
 
 ## Membuat ulang data
 
@@ -593,7 +596,7 @@ Jalankan `python tools/build_districts.py` dari akar proyek setelah petak OpenFr
 
 Berkas peta dasar dan petak model tersedia di repositori. Perintah di bawah hanya memperbarui peta dasar. Agar browser dapat membacanya, sajikan berkas .gz sebagai data biner tanpa header HTTP Content-Encoding tambahan.
 
-Untuk memperbarui wilayah luar pusat saja, gunakan Python 3.12 dari direktori proyek. Skrip mengambil petak OpenFreeMap, menyimpan cache di `raw/dki/`, lalu memotong wilayah Jakarta Pusat berdasarkan `data/jakpus.bin.gz` yang sudah ada. Untuk rilis peta baru gunakan cache kosong.
+Untuk memperbarui wilayah luar pusat saja, gunakan Python 3.12 dari direktori proyek. Skrip mengambil petak OpenFreeMap, menyimpan cache di `raw/dki/`, lalu memotong wilayah Jakarta Pusat berdasarkan `regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz` yang sudah ada. Untuk rilis peta baru gunakan cache kosong.
 
 ```bash
 pip install numpy "shapely>=2.1" mercantile mapbox-vector-tile requests pillow
@@ -620,5 +623,5 @@ python3 tools/fetch_overture.py transportation segment raw/seg.parquet geometry,
 python3 tools/fetch_overture.py base water raw/water.parquet geometry,subtype,class,names
 python3 tools/fetch_overture.py base land_use raw/landuse.parquet geometry,subtype,class,names
 python3 tools/fetch_overture.py base land raw/land.parquet geometry,subtype,class,names
-python3 tools/build_data.py raw data/jakpus.bin.gz 70
+python3 tools/build_data.py raw regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz 70
 ```

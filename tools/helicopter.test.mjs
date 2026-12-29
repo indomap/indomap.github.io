@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -27,8 +28,8 @@ test('Monas flyover starts in frame on landscape and portrait displays',()=>{
 });
 
 test('helicopter clears the towers and approaches the roof used in both detail levels',async()=>{
-  const unpack=file=>gunzipSync(readFileSync(new URL('../'+file+'.bin.gz',import.meta.url)));
-  const building=decodeJakpus(unpack('data/jakpus')).buildings[pad.building];
+  const unpack=file=>gunzipSync(readFileSync(new URL('../'+mapPath(file+'.bin.gz'),import.meta.url)));
+  const building=decodeJakpus(unpack('regions/special-capital-region-of-jakarta/jakarta-pusat/map/core')).buildings[pad.building];
   assert.equal(building.h,pad.roof);
   const [east,north]=ll(106.82752125,-6.1836195);
   await MeshoptDecoder.ready;

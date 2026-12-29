@@ -12,7 +12,7 @@ import { infrastructure } from '../src/infrastructure.js';
 import { prepareNetwork } from '../src/transit.js';
 import { Viewport } from '../src/viewport.js';
 
-const read=name=>gunzipSync(readFileSync(new URL('../data/'+name+'.bin.gz',import.meta.url)));
+const read=name=>gunzipSync(readFileSync(new URL(name==='jakpus'?'../regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz':'../data/'+name+'.bin.gz',import.meta.url)));
 const json=name=>JSON.parse(read(name));
 export const spots={
   dpr:[-3100,3440,290],thamrin:[-1340,1950,290],pancoran:[980,6860,290],menteng:[-200,1800,290],monas:[-600,-300,290],

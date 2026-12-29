@@ -18,7 +18,7 @@ import requests
 import shapely as sh
 import shapely.ops
 from PIL import Image
-from build_metro import OUT, overview
+from build_metro import tile_path, overview
 from squeeze import pack
 
 RELEASE = 'release/2026-12-16.0'
@@ -346,7 +346,7 @@ def main():
         owner[(pos[:,0]>=w)&(pos[:,0]<e)&(-pos[:,1]>=s)&(-pos[:,1]<n)] = k
     print('di luar petak',(owner<0).sum(),'dari',len(made))
     for k,entry in enumerate(tiles):
-        path = OUT/('metro-'+entry['id']+'.bin.gz')
+        path = tile_path(entry['id'])
         raw = gzip.decompress(path.read_bytes())
         end = 4+struct.unpack_from('<I',raw)[0]
         meta = json.loads(raw[4:end])

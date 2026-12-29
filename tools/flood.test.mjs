@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -15,7 +16,7 @@ const places=mesh=>{
 };
 
 test('the houses of the flood are those of the map',()=>{
-  const raw=gunzipSync(readFileSync(new URL('../assets/metro/metro-jk156.bin.gz',import.meta.url)));
+  const raw=gunzipSync(readFileSync(new URL('../'+mapPath('assets/metro/metro-jk156.bin.gz'),import.meta.url)));
   const size=raw.readUInt32LE(0),meta=JSON.parse(raw.subarray(4,4+size)),blocks=new Int16Array(raw.buffer.slice(raw.byteOffset+4+size,raw.byteOffset+raw.length));
   const mapped=new Set();
   for(let i=0;i<blocks.length;i+=6)mapped.add((meta.x+blocks[i]/2)+','+-(meta.y+blocks[i+1]/2)+','+blocks[i+5]/10);

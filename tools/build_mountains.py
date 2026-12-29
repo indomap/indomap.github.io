@@ -3,6 +3,7 @@
 Copernicus DEM GLO-30, sampled on a 90 m grid (45 m at Tengger and Ijen). Choose the lowest
 50 m contour with at most 150 mapped buildings, excluding unrelated ridges.
 """
+import map_paths as maps
 import gzip
 import json
 from pathlib import Path
@@ -102,8 +103,7 @@ def build():
     for file in sorted(Path('data').glob('metro*.bin.gz')):
         meta,_ = read(file)
         area = file.name[:-7]
-        folder = area if Path('assets',area).is_dir() else 'metro'
-        tiles.extend((Path('assets',folder,'metro-'+t['id']+'.bin.gz'),t['bounds']) for t in meta['tiles'])
+        tiles.extend((maps.tile(area,t['id']),t['bounds']) for t in meta['tiles'])
     index,blob = [],bytearray()
     for ident,name,lon,lat,start in PEAKS:
         x,n = round((lon-X0)*KX),round((lat-Y0)*KY)

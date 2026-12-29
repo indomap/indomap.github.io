@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ import { frameQueue, frameShare } from '../src/performance.js';
 await MeshoptDecoder.ready;
 
 test('a tile answers taps the same after its arrays are gone',()=>{
-  const raw=gunzipSync(readFileSync('assets/landmarks/b-1_-1.bin.gz'));
+  const raw=gunzipSync(readFileSync(mapPath('assets/landmarks/b-1_-1.bin.gz')));
   const buffer=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length),center=new THREE.Vector3(5000,0,5000);
   const make=()=>{
     const geometry=decodeTile(buffer,true);

@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ const config=eventSites.find(s=>s.id==='fireEvent');
 const scene=()=>{const site={...config,elapsed:0};return {site,...eventScene(site)};};
 
 test('the roofs that burn are houses of the map',()=>{
-  const raw=gunzipSync(readFileSync(new URL('../assets/metro/metro-jk127.bin.gz',import.meta.url)));
+  const raw=gunzipSync(readFileSync(new URL('../'+mapPath('assets/metro/metro-jk127.bin.gz'),import.meta.url)));
   const length=raw.readUInt32LE(0),meta=JSON.parse(raw.subarray(4,4+length).toString()),mapped=[];
   const c=Math.cos(config.angle),s=Math.sin(config.angle);
   for(let i=0;i<meta.count;i++){

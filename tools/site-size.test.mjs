@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { FROZEN, MOST, PRIVATE, crowded, siteFiles, summary, prefixes, regionOf } from './regions.mjs';
+import { MOST, PRIVATE, crowded, siteFiles, summary, prefixes, regionOf } from './regions.mjs';
 import { tileUrl } from '../src/metro.js';
 import { verdict } from './site-size.mjs';
 
@@ -53,24 +53,32 @@ test('files for the build scripts stay in the repository and out of the site',()
   const app=readFileSync(new URL('../app.js',import.meta.url),'utf8');
   for(const path of PRIVATE){
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);
-    assert.ok(flow.indexOf('rm _site/'+path)>flow.indexOf('cp -R assets data'),path);
+    assert.ok(!flow.includes(path),path);
     assert.ok(!listed.includes(path)&&!app.includes(path),path);
   }
 });
 
-test('a new folder holds at most 3000 files and the old tile folder takes no more',()=>{
+test('each city tile folder holds at most 3000 files',()=>{
   const fill=(dir,n)=>Array.from({length:n},(_,i)=>[dir+'/metro-'+i+'.bin.gz',1]);
   assert.deepEqual(crowded(siteFiles()),[]);
   assert.deepEqual(crowded(fill('assets/metro-uji',MOST)),[]);
   assert.match(crowded(fill('assets/metro-uji',MOST+1))[0],/^assets\/metro-uji: 3001/);
-  assert.deepEqual(crowded(fill('assets/metro',FROZEN['assets/metro'])),[]);
-  assert.equal(crowded(fill('assets/metro',FROZEN['assets/metro']+1)).length,1);
 });
 
-test('every new region has one folder and one overview with its name',()=>{
-  const list=dir=>readdirSync(new URL('../'+dir,import.meta.url)).map(f=>f.match(/^metro-([a-z0-9-]+)(\.bin\.gz)?$/)?.[1]).filter(Boolean);
-  // Cirebon came before the rule, its tiles are in assets/metro.
-  assert.deepEqual(list('assets').sort(),list('data').filter(name=>name!=='cirebon').sort());
+test('every province contains only municipalities and every municipality owns tiles',()=>{
+  const dirs=dir=>readdirSync(dir,{withFileTypes:true}).filter(f=>f.isDirectory()).map(f=>f.name);
+  assert.ok(!dirs('assets').some(name=>name.startsWith('metro')));
+  const table=prefixes();
+  for(const province of dirs('regions')){
+    assert.ok(existsSync('regions/'+province+'/province.json'));
+    for(const city of dirs('regions/'+province)){
+      const dir='regions/'+province+'/'+city+'/';
+      assert.ok(existsSync(dir+'city.json'));
+      const files=readdirSync(dir+'map/tiles');
+      assert.ok(files.length,city);
+      for(const file of files)assert.equal(regionOf(dir+'map/tiles/'+file,table),'city-'+city);
+    }
+  }
   const at=mkdtempSync(join(tmpdir(),'situs-'));
   try{
     mkdirSync(join(at,'assets/metro-uji'),{recursive:true});

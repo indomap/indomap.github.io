@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -44,7 +45,7 @@ test('the region at the far end of Java has everything the app reads',()=>withFa
 test('streets at x = 860,000 keep their shape to the centimetre',()=>withFake((dir,{tiles})=>{
   let seen=0,rough=0;
   for(const {id} of tiles){
-    const {meta}=read(`${dir}/assets/metro-uji/metro-${id}.bin.gz`),old=read(`${root}/assets/metro/metro-cb${id.slice(2)}.bin.gz`).meta;
+    const {meta}=read(`${dir}/assets/metro-uji/metro-${id}.bin.gz`),old=read(root+'/'+mapPath('assets/metro/metro-cb'+id.slice(2)+'.bin.gz')).meta;
     const dx=meta.x-old.x,dn=meta.y-old.y;
     meta.roads.forEach(([cls,pts],i)=>{
       if(cls>6)return;

@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -72,7 +73,7 @@ test('the seats lie on the stands of the detailed tile, inside the footprint',as
   await MeshoptDecoder.ready;
   const [east,north]=ll(106.82752125,-6.1836195),a=place[3]*Math.PI/180,c=Math.cos(a),s=Math.sin(a),faces=[];
   for(const name of ['m-4_5','d-4_5','m-3_5','d-3_5']){
-    const g=decodeTile(new Uint8Array(gunzipSync(readFileSync(new URL('../assets/landmarks/'+name+'.bin.gz',import.meta.url)))).buffer,false);
+    const g=decodeTile(new Uint8Array(gunzipSync(readFileSync(new URL('../'+mapPath('assets/landmarks/'+name+'.bin.gz'),import.meta.url)))).buffer,false);
     const p=g.attributes.position.array,index=g.index.array,ox=east-(name[2]*768)-place[0],oz=-north+5*768-place[1];
     const at=i=>{const x=ox+p[i*3]*tileScale.x,z=oz+p[i*3+2]*tileScale.z;return [x*c-z*s,p[i*3+1]*tileScale.y,x*s+z*c];};
     for(let i=0;i<index.length;i+=3){

@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { railLines } from '../src/ribbons.js';
 import { restoreGrades } from '../src/metro.js';
 
 function read(file) {
-  return gunzipSync(readFileSync(new URL('../'+file,import.meta.url)));
+  return gunzipSync(readFileSync(new URL('../'+mapPath(file),import.meta.url)));
 }
 function unpack(file) {
   const bytes=read(file);

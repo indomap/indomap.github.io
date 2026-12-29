@@ -115,7 +115,7 @@ async function travel({page,state,say}){
     const from=performance.now();
     // Returning to Monas can be entirely offline, with no server requests.
     if(id==='monas')await wait(2200);
-    else while(!state.log.some(([path])=>/^assets\/metro/.test(path)&&regionOf(path,table)===region)&&performance.now()-from<120000)await wait(300);
+    else while(!state.log.some(([path])=>path.includes('/map/tiles/')&&regionOf(path,table)==='city-'+region)&&performance.now()-from<120000)await wait(300);
     await settled(page,state);
     say(`Lalu ke ${id}: unduh ${downloads(state)}`);
     say('  memori: '+await memory(page));
@@ -125,14 +125,14 @@ async function travel({page,state,say}){
 async function update({page,context,state,say}){
   await travel({page,state,say:()=>{}});
   say('Salinan offline sebelum rilis: '+perRegion(await saved(page)));
-  const {site}=state,tile=files.find(([path])=>path.startsWith('assets/metro/metro-cb'))[0];
+  const {site}=state,tile=files.find(([path])=>path.includes('/cirebon/map/tiles/cb'))[0];
   const read=path=>site.get(path)??readFileSync(join(root,path));
   site.set(tile,gzipSync(gunzipSync(read(tile)),{level:1}));
   site.set('app.js',Buffer.from(read('app.js')+'\n'));
   const {html,lines,maps,files:entries}=stamps({read});
   site.set('index.html',Buffer.from(html));
   site.set('sw.js',Buffer.from(read('sw.js').toString().replace(/^const VERSION=.*\n.*\n.*$/m,()=>lines)));
-  site.set('assets/versions/cirebon.json',Buffer.from(JSON.stringify({version:maps.cirebon,entries:entries.cirebon})));
+  site.set('assets/versions/city-cirebon.json',Buffer.from(JSON.stringify({version:maps['city-cirebon'],entries:entries['city-cirebon']})));
   state.release++;
   await page.close();
   const again=await context.newPage();

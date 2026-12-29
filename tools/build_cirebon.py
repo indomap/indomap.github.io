@@ -8,6 +8,7 @@ land is in data/metro-cirebon.bin.gz, which is only read after the first picture
 the outline, the list of tiles with their bridges and one-way streets, and a grid
 of its own. The tiles are called cb*. Running this again gives the same files.
 """
+import map_paths as maps
 import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -62,7 +63,7 @@ def main():
     print('luas km2',round(land.area/1e6),'batas',[round(v) for v in land.bounds],flush=True)
     jobs = list(metro.tile_list(land))
     metro.download(jobs)
-    for f in metro.OUT.glob('metro-cb*.bin.gz'):
+    for f in maps.matching_tiles('cb'):
         f.unlink()
     with ProcessPoolExecutor(4) as pool:
         made = list(pool.map(tile,jobs,chunksize=3))

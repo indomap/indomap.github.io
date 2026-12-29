@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -146,7 +147,7 @@ test('the lot is empty on the detailed map and the houses of the kampung stand a
   const [x,n]=ll(106.82752125,-6.1836195),cx=x-768,cz=-n+9*768,c=Math.cos(config.angle),s=Math.sin(config.angle);
   let around=0;
   for(const layer of 'mbd'){
-    const bytes=gunzipSync(readFileSync(new URL('../assets/landmarks/'+layer+'-1_9.bin.gz',import.meta.url)));
+    const bytes=gunzipSync(readFileSync(new URL('../'+mapPath('assets/landmarks/'+layer+'-1_9.bin.gz'),import.meta.url)));
     const {index,attributes:{position}}=decodeTile(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),layer==='b');
     for(let i=0;i<index.count;i+=3){
       // Corners, edges and the middle of every triangle.

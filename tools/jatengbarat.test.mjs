@@ -1,14 +1,16 @@
+import { mapPath } from '../src/data-base.js';
+import { tileNames } from './regions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 import { mapOf, mountains, regions } from '../src/regions.js';
-import { plans, rows } from '../regions/central-java/_areas/jatengbarat/landmark.js';
+import { plans, rows } from '../regions/central-java/models-jatengbarat.js';
 import { joinTracks, prepareNetwork, samplePath } from '../src/transit.js';
 import { clockText, tripPosition } from '../src/timetable.js';
 
-const file=path=>new URL('../'+path,import.meta.url);
+const file=path=>new URL('../'+mapPath(path),import.meta.url);
 const json=path=>JSON.parse(gunzipSync(readFileSync(file(path))));
 function unpack(path){
   const bytes=gunzipSync(readFileSync(file(path+'.bin.gz')));
@@ -22,7 +24,7 @@ test('Jawa Tengah Barat covers seven districts, two cities and twelve landmarks'
   assert.deepEqual(Object.keys(map.areas).sort(),Object.values(area.districts).sort());
   assert.equal(Object.keys(map.areas).length,9);
   assert.ok(map.tiles.length<3000);
-  assert.deepEqual(readdirSync(file('assets/metro-jatengbarat/')).sort(),map.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
+  assert.deepEqual(tileNames('jatengbarat').sort(),map.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
   assert.ok(map.tiles.reduce((n,t)=>n+t.count,0)>2200000);
   assert.deepEqual(rows.map(r=>r.id).sort(),['alunBrebes','alunKajen','alunPemalang','birao','cilacapKA','guciForest','museumBatik','pwtKA','soedirman','tegalKA','teratai','wijck']);
   const places=Object.values(area.places).map(([,lon,lat])=>ll(lon,lat));

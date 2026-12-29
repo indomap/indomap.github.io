@@ -3,7 +3,7 @@ carriage ranks of the regions beyond Jabodetabek.
 
     python3 -u tools/build_region_infrastructure.py [region ...]
 
-Reads the rendered tiles of each region (assets/metro*/), the train routes in
+Reads the rendered tiles of each region (regions/*/*/map/tiles/), the train routes in
 data/transit.bin.gz and six Overpass extracts of Java and Madura in raw/, which
 it fetches when they are missing. Writes data/infra-<region>.bin.gz and the list
 src/infra-regions.json with their bounds and counts, and with the rest areas,
@@ -536,9 +536,11 @@ def main(names):
             index.pop(region,None)
             if not spots:
                 path.unlink(missing_ok=True)
+                maps.publish(path)
                 print(region,'kosong',flush=True)
                 continue
             path.write_bytes(pack(json.dumps(compact(out),separators=(',',':')).encode()))
+            maps.publish(path)
             total += path.stat().st_size
             xs, ns = zip(*spots)
             index[region] = dict(id=region,bounds=[math.floor(min(xs)),math.floor(min(ns)),math.ceil(max(xs)),math.ceil(max(ns))],counts=counts,rest=out['rest'])

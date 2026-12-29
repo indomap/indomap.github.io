@@ -1,4 +1,5 @@
 """Generate the regional index and independently compressed scenery tiles."""
+import map_paths as maps
 import gzip
 import json
 import os
@@ -16,7 +17,7 @@ from build_places import tile_places
 from walkways import walkways, core
 
 CACHE = Path("raw/metro")
-# A new region sets METRO_OUT to a folder of its own, assets/metro-<name>.
+# A new region sets METRO_OUT to a folder of its own, using a logical view name.
 OUT = Path(os.environ.get("METRO_OUT","assets/metro"))
 ADM2 = ("https://www.geoboundaries.org/data/snapshots/"
         "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/"
@@ -45,7 +46,7 @@ def rings(poly):
 
 
 def coverage():
-    raw = gzip.decompress(Path("data/dki.bin.gz").read_bytes())
+    raw = gzip.decompress(Path("regions/special-capital-region-of-jakarta/buildings.bin.gz").read_bytes())
     end = 4 + struct.unpack_from("<I", raw)[0]
     dki = json.loads(raw[4:end])
     adm = json.loads(fetch(ADM2, Path("raw/adm2.json")).read_bytes())
@@ -98,14 +99,16 @@ def download(jobs):
 def tile_path(name):
     if OUT.name == 'tiles':
         return OUT/(name.lstrip('abcdefghijklmnopqrstuvwxyz')+'.bin.gz')
-    return OUT/f'metro-{name}.bin.gz'
+    return maps.tile(OUT.name,name)
 
 
 def pack(name, item, blocks):
     meta = json.dumps(item, separators=(",", ":")).encode()
     meta += b" " * (len(meta) % 2)
     raw = struct.pack("<I", len(meta)) + meta + blocks
-    tile_path(name).write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
+    path = tile_path(name) if OUT.name=='tiles' else maps.tile(OUT.name,name,item['bounds'])
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
     return dict(id=name, bounds=item["bounds"], count=item["count"],
                 roads=sum(c<7 for c, _ in item["roads"]))
 
@@ -202,10 +205,10 @@ def overview(index, grid=GRID, name="metro"):
     meta = json.dumps(index,separators=(",",":")).encode()
     blob = struct.pack("<I",len(meta))+meta+mask.tobytes()
     dataset(name).write_bytes(gzip.compress(blob,compresslevel=6,mtime=0))
+    maps.publish(dataset(name))
 
 if __name__ == "__main__":
     CACHE.mkdir(exist_ok=True)
-    OUT.mkdir(exist_ok=True)
     dki, blocks, land, outer, names = coverage()
     jobs = list(tile_list(outer))
     download(jobs)

@@ -441,6 +441,7 @@ def main(only=()):
     for region, tiles in sorted(files.items()):
         path = maps.dataset('village-'+region)
         path.write_bytes(pack(json.dumps(dict(tiles=dict(sorted(tiles.items()))), separators=(',', ':')).encode()))
+        maps.publish(path)
     print(dict(total), sum(p.stat().st_size for p in Path('data').glob('village-*.bin.gz')))
 
 

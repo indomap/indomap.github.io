@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rows as all } from '../regions/east-java/_areas/surabaya/landmark.js';
+import { rows as all } from '../regions/east-java/models-surabaya.js';
 import { plans, rows } from '../regions/east-java/surabaya/landmark.js';
 import { destination } from '../src/models/destinations.js';
 import { planned } from '../src/models/state-companies/kit.js';

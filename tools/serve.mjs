@@ -19,6 +19,7 @@ const types = {
   '.json': 'application/json',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml',
+  '.ico': 'image/x-icon',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.png': 'image/png',
@@ -28,9 +29,9 @@ const types = {
 };
 
 // Hanya berkas publik diorama. Jangan sajikan raw, kode sumber, atau metadata Git.
-const pages = new Set(['index.html', 'app.js', 'assets/transport.js', 'v1-canvas.html', '404.html', 'visits.js', 'embed.js', 'sw.js', 'robots.txt', 'sitemap.xml', 'THIRD_PARTY_NOTICES.txt']);
+const pages = new Set(['index.html', 'app.js', 'assets/transport.js', '404.html','favicon.ico', 'visits.js', 'embed.js', 'sw.js', 'robots.txt', 'sitemap.xml', 'THIRD_PARTY_NOTICES.txt']);
 const asset = /^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:svg|webp|png|jpg|json|webmanifest|txt|bin\.gz)$|^assets\/(?:model|modules)\/[\w-]+\.js$/;
-const cityMap = /^regions\/[a-z0-9-]+\/[a-z0-9-]+\/map\/(?:(?:tiles|small-houses)\/[-\d_]+|overview|infra|city|village)\.bin\.gz$/;
+const cityMap = /^regions\/[a-z0-9-]+\/[a-z0-9-]+\/map\/(?:(?:tiles|small-houses|landmarks)\/[a-z0-9_-]+|core|overview|infra|city|village)\.bin\.gz$/;
 const dataset = /^data\/[\w-]+\.bin\.gz$/;
 
 const port=Number(process.env.PORT??8080);
@@ -43,14 +44,20 @@ createServer((req, res) => {
     if(req.method!=='GET'||req.headers['sec-fetch-site']==='cross-site')return res.writeHead(403).end();
     return aviation(path.split('/').pop(),res);
   }
+  function missing(){
+    if(!req.headers.accept?.includes('text/html'))return res.writeHead(404).end();
+    res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'});
+    if(req.method==='HEAD')return res.end();
+    createReadStream(new URL('404.html','favicon.ico',root)).on('error',()=>res.end()).pipe(res);
+  }
   const file = path === '/' ? 'index.html' : path.slice(1);
-  if (!pages.has(file) && !asset.test(file) && !dataset.test(file) && !cityMap.test(file)) {
-    return res.writeHead(404).end();
+  if (!pages.has(file) && !asset.test(file) && !dataset.test(file) && !cityMap.test(file) && !['regions/special-capital-region-of-jakarta/coverage.bin.gz','regions/special-capital-region-of-jakarta/landmarks.json'].includes(file)) {
+    return missing();
   }
   const stream = createReadStream(new URL(file, root));
   stream.on('error', () => {
     if (res.headersSent) res.destroy();
-    else res.writeHead(404).end();
+    else missing();
   });
   res.on('close', () => stream.destroy());
   stream.on('open', () => {

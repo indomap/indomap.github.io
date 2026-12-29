@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 // Lists what the detailed Jakarta tiles give up for the stations. Without
 // arguments it adds the rows to data/infrastructure.bin.gz. With `find` it
 // prints the stations that those tiles draw themselves, for tools/build_fuel.py.
@@ -12,8 +13,8 @@ await MeshoptDecoder.ready;
 const json=name=>JSON.parse(gunzipSync(readFileSync(`data/${name}.bin.gz`)));
 const start=[(106.82752125-106.83514670871315)*110672.82753326274,(6.1836195-6.181184035345233)*110540];
 function* tiles(layer){
-  for(const [x,z,layers] of JSON.parse(readFileSync('assets/landmarks/tiles.json')))if(layers.includes(layer)){
-    const raw=gunzipSync(readFileSync(`assets/landmarks/${layer}${x}_${z}.bin.gz`));
+  for(const [x,z,layers] of JSON.parse(readFileSync('regions/special-capital-region-of-jakarta/landmarks.json')))if(layers.includes(layer)){
+    const raw=gunzipSync(readFileSync(mapPath(`assets/landmarks/${layer}${x}_${z}.bin.gz`)));
     yield [decodeTile(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length),layer==='b'),
       new THREE.Vector3(start[0]+x*768,0,start[1]+z*768)];
   }

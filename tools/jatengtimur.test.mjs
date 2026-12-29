@@ -1,15 +1,17 @@
+import { mapPath } from '../src/data-base.js';
+import { tileNames } from './regions.mjs';
 import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { landmarkFile } from './build-regions.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 import { mapOf, mountains, regions } from '../src/regions.js';
 import { prepareNetwork, samplePath } from '../src/transit.js';
 import { clockText, tripPosition } from '../src/timetable.js';
 
-const file=path=>new URL('../'+path,import.meta.url);
+const file=path=>new URL('../'+mapPath(path),import.meta.url);
 function unpack(path){
   const bytes=gunzipSync(readFileSync(file(path+'.bin.gz')));
   return JSON.parse(bytes.toString('utf8',4,4+bytes.readUInt32LE()));
@@ -37,7 +39,7 @@ test('Central Java, DIY and East Java hold their districts, cities and mountains
     assert.deepEqual(Object.keys(map.areas).sort(),Object.values(area.districts).sort());
     assert.equal(Object.keys(map.areas).length,districts);
     assert.ok(map.tiles.length<3000);
-    assert.deepEqual(readdirSync(file(`assets/metro-${name}/`)).sort(),map.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
+    assert.deepEqual(tileNames(name).sort(),map.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
     assert.ok(map.tiles.reduce((n,t)=>n+t.count,0)>buildings,name);
     for(const [label,lon,lat] of Object.values(area.places)){
       const [x,n]=ll(lon,lat);

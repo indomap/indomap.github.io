@@ -3,12 +3,12 @@
 // `npm run build` makes from the folders in regions/ (tools/build-regions.mjs),
 // together with menu.json, the headings and choices of the menu by province.
 //
-//   id        also the name of the files: assets/metro-<id>/, data/metro-<id>.bin.gz
+//   id        the view ID, also used for generated indexes
 //   name      above the map, and the heading of its small map
 //   menu      the choice in the list of regions, at the top
 //   option    or: the id of its own choice in the menu, see menu.json
 //   overview  file in data/ with its outline, tiles and grid of `cell` metres
-//   tiles     first letters of its tiles, when they lie in assets/metro
+//   tiles     prefix of tiles inside a shared view
 //   area      boxes of west, south, east, north where its small map shows
 //   isles     or: boxes in degrees around far islands, see build_region.py
 //   districts names in raw/adm2.json, and how the app writes them

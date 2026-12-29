@@ -1,6 +1,6 @@
 import { local, sign } from '../../../src/models/bsd-landmarks.js';
 import { hipped, pitched, wall } from '../../../src/models/area/bogor.js';
-import { airstrip, ball, band, boat, cone, drum, farBall, glass, grey, jetty, kerb, pi, plane, ship, sides, white } from '../../_islands/shared.js';
+import { airstrip, ball, band, boat, cone, drum, farBall, glass, grey, jetty, kerb, pi, plane, ship, sides, white } from '../../island-models.js';
 
 export function plans(){
   return {

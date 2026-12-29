@@ -29,18 +29,70 @@ def datasets(kind):
     yield from sorted(files.items())
 
 
-def tile(folder, name):
+@cache
+def catalog():
+    # One index per process. The build checks for duplicated IDs.
+    paths = {}
+    for folder in Path('regions').glob('*/*/map'):
+        for kind in ('tiles', 'small-houses'):
+            for p in (folder/kind).glob('*.bin.gz'):
+                key = p.name[:-7]
+                if (folder.parent/'area.json').exists():
+                    prefix = json.loads((folder.parent/'area.json').read_bytes())['id']
+                    if kind == 'tiles' and key[0].isdigit():
+                        key = prefix+key
+                    if kind == 'small-houses' and not key[0].isalpha():
+                        key = prefix+'-'+key
+                if (kind,key) in paths:
+                    raise ValueError(f'Duplicate {kind} ID {key}')
+                paths[kind,key] = p
+    return paths
+
+
+def tile(folder, name, bounds=None):
     region = folder.removeprefix('metro-')
     if region in folders() and folder.startswith('metro-'):
         return folders()[region]/'tiles'/(name.removeprefix(region)+'.bin.gz')
-    return Path('assets', folder, 'metro-'+name+'.bin.gz')
+    key = ('tiles',name)
+    if key not in catalog():
+        from city_layers import tile_owner
+        city = tile_owner(dict(id=name,bounds=bounds))
+        catalog()[key] = city/'map/tiles'/(name+'.bin.gz')
+    return catalog()[key]
+
+
+def matching_tiles(prefix):
+    return sorted(path for (kind,name),path in catalog().items()
+                  if kind=='tiles' and name.startswith(prefix))
+
+
+def capital_tiles():
+    # The original index spans Jabodetabek and Bandung. Cirebon has a separate index.
+    import gzip
+    for view in ('metro','metro-cirebon'):
+        raw = gzip.decompress(dataset(view).read_bytes())
+        index = json.loads(raw[4:4+int.from_bytes(raw[:4], 'little')])
+        for entry in index['tiles']:
+            yield tile(view,entry['id'])
 
 
 def small(name):
     region, _, cell = name.partition('-')
     if region in folders():
         return folders()[region]/'small-houses'/(cell+'.bin.gz')
-    return Path('assets/small-houses', name+'.bin.gz')
+    key = ('small-houses',name)
+    if key not in catalog():
+        from city_layers import owner
+        x,n = map(int,cell.split('_'))
+        catalog()[key] = owner(10000*x+5000,10000*n+5000)/'map/small-houses'/(name+'.bin.gz')
+    return catalog()[key]
+
+
+def publish(path):
+    if path.parent == Path('data'):
+        from city_layers import publish as split
+        split(path)
+
 
 def source_area(region):
     """Bound optional downloads to the selected city's tiles, including edges."""

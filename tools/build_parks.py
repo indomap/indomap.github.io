@@ -3,6 +3,7 @@
 Coordinates in these files are east/north metres. Keep venue and building
 indices stable when replacing the old simplified bodies of water and lawns.
 """
+import map_paths as maps
 import math
 import random
 from pathlib import Path
@@ -10,7 +11,7 @@ from pathlib import Path
 import mercantile
 import shapely as sh
 
-from build_ancol import INDEX, ROOT, pack, polygon, polygons, unpack
+from build_ancol import INDEX, pack, polygon, polygons, unpack
 from region_tiles import layers, meters, parts, points
 
 
@@ -44,7 +45,7 @@ def clean(index, lawn, ponds):
     for entry in index['tiles']:
         if not lawn.intersects(sh.box(*entry['bounds'])):
             continue
-        path = ROOT / ('metro-'+entry['id']+'.bin.gz')
+        path = maps.tile('metro',entry['id'])
         tile, binary = unpack(path)
         dirty = False
         for key, cover in [('green', lawn), ('water', water)]:
@@ -157,7 +158,7 @@ def build(index, name, extent, spacing):
     tile = dict(x=(x0+x1)//2,y=(n0+n1)//2,bounds=bounds,count=0,green=[],water=[],
                 roads=[],walks=walks,landscape=landscape)
     clean(index,lawn,ponds)
-    pack(ROOT/f'metro-{name}.bin.gz',tile,b'')
+    pack(maps.tile('metro',name,tile['bounds']),tile,b'')
     index['tiles'].append(dict(id=name,bounds=bounds,count=0,roads=0))
     print(name,len(trees),len(walks),len(edges),flush=True)
 
@@ -179,3 +180,4 @@ if __name__=='__main__':
     for name, (extent,spacing) in areas.items():
         build(index,name,extent,spacing)
     pack(INDEX,index,mask)
+    maps.publish(INDEX)

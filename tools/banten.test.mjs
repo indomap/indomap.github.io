@@ -1,6 +1,8 @@
+import { mapPath } from '../src/data-base.js';
+import { tileNames } from './regions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { Box3,Frustum,Matrix4,PerspectiveCamera,Vector3 } from 'three';
 import { mapOf } from '../src/regions.js';
@@ -9,9 +11,9 @@ import { selectTiles,streamOverviews } from '../src/metro.js';
 import { mountShips } from '../src/models/transport/sea.js';
 import { siteCatalog } from '../src/models/sites.js';
 import { attach } from '../src/models/regional-models.js';
-import { rows } from '../regions/banten/_areas/banten/landmark.js';
+import { rows } from '../regions/banten/models-banten.js';
 
-const file=path=>new URL('../'+path,import.meta.url);
+const file=path=>new URL('../'+mapPath(path),import.meta.url);
 function unpack(path){
   const bytes=gunzipSync(readFileSync(file(path))),end=4+bytes.readUInt32LE(0);
   return [JSON.parse(bytes.toString('utf8',4,end)),bytes.length-end];
@@ -28,7 +30,7 @@ const pathOf=(area,t)=>'assets/'+area+'/metro-'+t.id+'.bin.gz';
 test('Banten covers five districts, Panaitan and both sides of the ferry channel',()=>{
   assert.equal(Object.keys(west.areas).length,5);
   assert.ok(west.tiles.length<3000);
-  assert.deepEqual(readdirSync(file('assets/metro-banten/')).sort(),west.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
+  assert.deepEqual(tileNames('banten').sort(),west.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
   assert.ok(west.tiles.reduce((sum,t)=>sum+t.count,0)>900000);
   for(const [x,n] of [[-180500,-45175],[-93580,27380],[-92777,27750],[-75373,16051],[-60939,-25756]]){
     assert.ok(onLand(x,n),String(x));

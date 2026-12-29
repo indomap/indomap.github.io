@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import * as THREE from 'three';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -22,7 +23,7 @@ function check(name, geometry) {
 }
 
 await MeshoptDecoder.ready;
-const read = file => readFileSync(new URL('../assets/landmarks/'+file,import.meta.url));
+const read = file => readFileSync(new URL('../'+(file==='tiles.json'?'regions/special-capital-region-of-jakarta/landmarks.json':file==='coverage.bin.gz'?'regions/special-capital-region-of-jakarta/coverage.bin.gz':mapPath('assets/landmarks/'+file)),import.meta.url));
 const manifest = JSON.parse(read('tiles.json'));
 assert.equal(gunzipSync(read('coverage.bin.gz')).length,4096*4096);
 const names = new Set();
@@ -65,7 +66,7 @@ for (const tile of manifest) {
   if (rebuild) tile[3]=bounds;
   else assert.deepEqual(tile[3],bounds,'Batas petak '+x+','+z);
 }
-if(rebuild)writeFileSync(new URL('../assets/landmarks/tiles.json',import.meta.url),JSON.stringify(manifest));
+if(rebuild)writeFileSync(new URL('../regions/special-capital-region-of-jakarta/landmarks.json',import.meta.url),JSON.stringify(manifest));
 console.log(manifest.length,'petak,',names.size,'berkas,',triangles,'segitiga');
 
 for (const [kind,collection] of Object.entries({

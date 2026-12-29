@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {icons,addIcons} from '../src/models/regional-icons.js';
 import {Viewport} from '../src/viewport.js';
 import {addVenues,venueBuilding,dreamland} from '../src/models/venues.js';
 
-const unpack=file=>gunzipSync(readFileSync(new URL('../'+file,import.meta.url)));
+const unpack=file=>gunzipSync(readFileSync(new URL('../'+mapPath(file),import.meta.url)));
 const sites=JSON.parse(unpack('data/venues.bin.gz'));
 function tileFor(id){
   const buf=unpack('assets/metro/metro-'+id+'.bin.gz');

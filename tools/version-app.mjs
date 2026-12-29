@@ -21,7 +21,7 @@ const stamped=/^const VERSION=.*\n.*\n.*$/m;
 export function stamps({read=fromDisk,base=DATA_BASE}={}){
   const app='./app.js?v='+digest([read('app.js')]);
   const html=writeMenu(read('index.html').toString()).replace(/\.\/app\.js(\?v=\w+)?(?=["'])/g,app)
-    .replace(/(<link rel="preload" href=")[^"]*(?=data\/)/g,(_,tag)=>tag+base);
+    .replace(/(<link rel="preload" href=")[^"]*(?=regions\/)/g,(_,tag)=>tag+base);
   const table=prefixes(),parts={shared:[]},files={};
   // Numeric filenames are not stable identifiers. Hash the actual bytes,
   // and only fetch a manifest when replacing an existing regional cache.

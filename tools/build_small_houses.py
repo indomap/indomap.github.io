@@ -1,7 +1,7 @@
 """Houses below 80 m2 in the countryside, which the map tiles leave out.
 
     python3 tools/build_small_houses.py fetch     save the outlines in raw/<any>/release/
-    python3 tools/build_small_houses.py [region]  write assets/small-houses/<region>-<x>-<y>.bin.gz
+    python3 tools/build_small_houses.py [region]  write regions/<province>/<city>/map/small-houses/<region>-<x>-<y>.bin.gz
 
 Overture has the outlines. Only those of 36 to 80 m2 in tiles with a look of
 their own (see src/houses.js) come along, where the tile shows no building yet.
@@ -33,7 +33,7 @@ from squeeze import pack
 
 LEAST, MOST = 36, 80                        # m2
 AREA, CELL = 10000, 64                      # metres, as in src/small-houses.js
-OUT, RAW = Path('assets/small-houses'), Path('raw/gedung')
+RAW = Path('raw/gedung')
 JAVA = (105.0, -8.9, 116.4, -5.0)
 
 
@@ -172,17 +172,12 @@ def main(only=None):
         groups = defaultdict(list)
         for (name, region, _, (x0, y0, x1, y1)), table in zip(tiles, pool.map(free, jobs, chunksize=16)):
             groups[f'{region}-{math.floor((x0+x1)/2/AREA)}_{math.floor((y0+y1)/2/AREA)}'].append((name, table))
-    OUT.mkdir(parents=True, exist_ok=True)
-    for region in maps.folders():
-        if only in (None, region):
-            maps.small(region+'-0_0').parent.mkdir(parents=True, exist_ok=True)
-    stale = set(OUT.glob((only+'-' if only else '')+'*.bin.gz'))
-    for region, folder in maps.folders().items():
-        if only in (None, region):
-            stale.update((folder/'small-houses').glob('*.bin.gz'))
+    stale = {path for (kind,key),path in maps.catalog().items()
+             if kind=='small-houses' and (not only or key.startswith(only+'-'))}
     total = Counter()
     with ProcessPoolExecutor(4) as pool:
         for name, count, packed in pool.map(bundle, sorted(groups.items()), chunksize=4):
+            maps.small(name).parent.mkdir(parents=True,exist_ok=True)
             maps.small(name).write_bytes(packed)
             stale.discard(maps.small(name))
             total[name.split('-')[0]] += len(packed)

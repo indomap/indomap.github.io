@@ -8,11 +8,16 @@ const root=new URL('../',import.meta.url);
 const read=file=>readFileSync(new URL(file,root),'utf8');
 
 test('icons and the link preview point to published files',()=>{
-  for(const page of ['index.html','v1-canvas.html']){
+  for(const page of ['index.html','404.html']){
     const files=[...read(page).matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(files.shift(),'/favicon.ico');
     assert.equal(files.length,4,page);
-    for(const file of files)assert.ok(file.startsWith('assets/')&&existsSync(new URL(file,root)),file);
+    for(const file of files)assert.ok(file.startsWith(page==='404.html'?'/assets/':'assets/')&&existsSync(new URL(file.replace(/^\//,''),root)),file);
   }
+  const ico=readFileSync(new URL('favicon.ico',root));
+  assert.equal(ico.readUInt16LE(2),1);
+  assert.equal(ico.readUInt16LE(4),3);
+  assert.deepEqual([6,22,38].map(i=>[ico[i],ico[i+1]]),[[16,16],[32,32],[48,48]]);
   const folder=new URL('assets/icons/',root);
   for(const {src} of JSON.parse(read('assets/icons/site.webmanifest')).icons)assert.ok(existsSync(new URL(src,folder)),src);
   const html=read('index.html'),site=html.match(/<link rel="canonical" href="([^"]+)"/)[1];
@@ -81,4 +86,19 @@ test('an embedded page stays transparent until the first picture',()=>{
   assert.match(html,/body\[data-start\]\{background:url\("data:image\/svg\+xml,[^"]*feTurbulence/);
   assert.match(html,/html\[data-blank\],html\[data-blank\] body\{background:none\}/);
   assert.match(read('src/main.js'),/drawScene\(now,active,height\);\r?\n  delete document\.documentElement\.dataset\.blank;/);
+});
+
+test('search, social previews and the installed app share the same identity',()=>{
+  const html=read('index.html'),manifest=JSON.parse(read('assets/icons/site.webmanifest'));
+  const [site,app]=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+  const title=html.match(/<title>(.*?)<\/title>/)[1];
+  assert.match(title,/INDOMAP.*3D.*Indonesia/);
+  assert.equal(manifest.name,title);
+  assert.equal(app.name,title);
+  assert.equal(app.description,manifest.description);
+  assert.equal(site.description,manifest.description);
+  for(const tag of ['og:title','twitter:title','description','og:description','twitter:description']){
+    const text=tag.endsWith('title')?title:manifest.description;
+    assert.ok(html.includes('"'+tag+'" content="'+text+'"'),tag);
+  }
 });

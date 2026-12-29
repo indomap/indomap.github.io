@@ -6,21 +6,21 @@
 //   regions/<province>/<city>/city.json        a city by name, a regency as regency-<name>
 //     stories.json, locales/{id,en}.json        source for the story chunks and translations
 //     area.json, map/                     city map descriptor and its published data
-//   regions/<province>/_areas/<id>/          an area that was built as one region,
-//     area.json                             its map files, camera and small map
-//     landmark.js                              its landmark models, see build-models.mjs
-//   regions/_islands/<id>/area.json           views of the whole island
+//   regions/<province>/view-<id>.json       cross-city camera and menu
+//   regions/<province>/models-<id>.js       composition of city models
+//   regions/view-<id>.json                  island views
 //
 // city.json:
 //   name     how the app writes it, as in "Kab. Sumenep"
 //   adm2     its name in raw/adm2.json (geoBoundaries)
-//   coverage  the areas (_areas) whose map files hold it
+//   coverage  the views whose map files hold it
 //   places   labels: name, longitude, latitude and the height of the view
 //   menu     its choices in the list of places: [id, name]
 //
 // area.json holds the fields of src/regions.js. `districts` and `places` come
 // from the municipalities of the area, `order` is its place in the list, `choice` the name
 // of its own choice in the menu, under the heading of `province`.
+import { buildLayers } from './build-map-layers.mjs';
 import { mkdirSync, unlinkSync, readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,11 +32,19 @@ const folders=path=>existsSync(path)?readdirSync(path,{withFileTypes:true}).filt
 
 export function readRegions(at=join(root,'regions')){
   const provinces=[],municipalities=[],areaList=[];
-  for(const id of folders(join(at,'_islands')))areaList.push({folder:'_islands/'+id,...json(join(at,'_islands',id,'area.json'))});
-  for(const p of folders(at).filter(name=>!name.startsWith('_'))){
+  function views(folder){
+    for(const name of readdirSync(join(at,folder)).sort()){
+      if(!/^view-[a-z]+\.json$/.test(name))continue;
+      const view=json(join(at,folder,name));
+      if(name!=='view-'+view.id+'.json'||(folder&&view.province!==folder))throw Error(name+': incorrect view ID or province');
+      areaList.push({folder,...view});
+    }
+  }
+  views('');
+  for(const p of folders(at)){
     provinces.push({id:p,...json(join(at,p,'province.json'))});
-    for(const id of folders(join(at,p,'_areas')))areaList.push({folder:p+'/_areas/'+id,...json(join(at,p,'_areas',id,'area.json'))});
-    for(const k of folders(join(at,p)).filter(name=>!name.startsWith('_'))){
+    views(p);
+    for(const k of folders(join(at,p))){
       const folder=p+'/'+k,city=json(join(at,folder,'city.json')),file=join(at,folder,'area.json');
       if(existsSync(file)){
         const area=json(file);
@@ -149,6 +157,7 @@ export function content(municipalities,base=root){
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const source=readRegions();
+  buildLayers(root,source.municipalities);
   const {regions,groups}=combine(source);
   const write=(name,text)=>{
     const path=join(root,name);
@@ -166,7 +175,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
 
 // The landmark models of each area, see build-models.mjs: [id, absolute path].
 export function landmarkFiles(at=join(root,'regions')){
-  return readRegions(at).areaList.map(a=>[a.id,join(at,a.folder,'landmark.js')]).filter(([,file])=>existsSync(file))
+  return readRegions(at).areaList.map(a=>[a.id,join(at,a.folder,a.mapFolder?'landmark.js':'models-'+a.id+'.js')]).filter(([,file])=>existsSync(file))
     .sort(([a],[b])=>a<b?-1:1);
 }
 export const landmarkFile=id=>Object.fromEntries(landmarkFiles())[id];

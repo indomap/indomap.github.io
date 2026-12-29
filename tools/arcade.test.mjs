@@ -21,7 +21,7 @@ import { airports, createPilot, fly as glideDown, glide, landingScore, runway, s
 import { seeded } from '../src/challenge.js';
 import { leftLane } from '../src/arcade/stage.js';
 
-export const data=name=>gunzipSync(readFileSync(new URL('../data/'+name+'.bin.gz',import.meta.url)));
+export const data=name=>gunzipSync(readFileSync(new URL(name==='jakpus'?'../regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz':'../data/'+name+'.bin.gz',import.meta.url)));
 export const json=name=>JSON.parse(data(name));
 const D=decodeJakpus(new Uint8Array(data('jakpus'))),flow=json('traffic').core;
 D.roads.forEach((r,i)=>{r.flow=flow[i];});

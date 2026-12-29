@@ -1,10 +1,11 @@
+import { mapPath } from '../src/data-base.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { roofOf } from '../src/dki.js';
 
-const read=file=>gunzipSync(readFileSync(new URL('../'+file,import.meta.url)));
+const read=file=>gunzipSync(readFileSync(new URL('../'+mapPath(file),import.meta.url)));
 const index=(buf=>JSON.parse(buf.subarray(4,4+buf.readUInt32LE(0))))(read('data/metro.bin.gz'));
 const rows=index.tiles.filter(({count,bounds:[w,s,e,n]})=>count&&w<-15600&&e>-27150&&s<-5250&&n>-19600).flatMap(({id,count})=>{
   const buf=read(`assets/metro/metro-${id}.bin.gz`),end=4+buf.readUInt32LE(0),{x,y}=JSON.parse(buf.subarray(4,end));

@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -42,7 +43,7 @@ test('search engines find the page and its description',()=>{
 
 test('the published site holds every root file, and sw.js belongs to this build',()=>{
   const copied=read('.github/workflows/pages.yml').match(/cp (.*) _site\//)[1].split(' ');
-  for(const file of ['index.html','404.html','visits.js','app.js','sw.js','robots.txt','sitemap.xml'])assert.ok(copied.includes(file),file);
+  for(const file of ['index.html','404.html','favicon.ico','visits.js','app.js','sw.js','robots.txt','sitemap.xml'])assert.ok(copied.includes(file),file);
   assert.ok(read('sw.js').includes(stamps().lines));
 });
 
@@ -118,7 +119,7 @@ const release=(changed,base)=>{
 };
 
 test('one other tile of Cirebon keeps the copies of Jakarta and Bandung',async()=>{
-  const tile='assets/metro/metro-cb13134-8501.bin.gz',others=['data/metro.bin.gz','assets/metro/metro-jk0.bin.gz','assets/landmarks/tiles.json','assets/metro/metro-bd13077-8516.bin.gz'];
+  const tile=mapPath('assets/metro/metro-cb13134-8501.bin.gz'),others=['data/metro.bin.gz','assets/metro/metro-jk0.bin.gz','regions/special-capital-region-of-jakarta/landmarks.json','assets/metro/metro-bd13077-8516.bin.gz'].map(mapPath);
   const page=url=>new Response(url===site?'<script src="'+stamps().app+'">':'isi '+url);
   const old=worker(page),kept=()=>[...old.stores.values()].flatMap(map=>[...map.keys()]);
   await old.run('install');await old.run('activate');
@@ -129,13 +130,13 @@ test('one other tile of Cirebon keeps the copies of Jakarta and Bandung',async()
   await next({[tile]:Buffer.from('baru')});
   assert.ok(!kept().includes(site+tile));
   for(const path of others)assert.ok(kept().includes(site+path),path);
-  await next({'assets/metro/metro-bd13077-8516.bin.gz':Buffer.from('baru')});
+  await next({[others[3]]:Buffer.from('baru')});
   assert.ok(!kept().includes(site+others[3])&&kept().includes(site+others[1]));
 });
 
 test('one value moves the map files to another host, offline copies included',async()=>{
   const base='https://peta.example/v1/',page=stamps({base});
-  assert.match(page.html,/href="https:\/\/peta\.example\/v1\/data\/jakpus\.bin\.gz"/);
+  assert.match(page.html,/href="https:\/\/peta\.example\/v1\/regions\/special-capital-region-of-jakarta\/jakarta-pusat\/map\/core\.bin\.gz"/);
   // The script in the page asks for the rest once all modules are here.
   const script=page.html.match(/<script>\s*(\{\s*const scripts=[\s\S]*?)<\/script>/)[1],asked=[],modules=[{},{}];
   new Function('document',script)({
@@ -182,14 +183,15 @@ test('a half published release is not installed',async()=>{
 });
 
 test('an upgrade keeps identical bytes inside a changed region and downloads the changed tile once',async()=>{
-  const a='data/metro-cirebon.bin.gz',b='assets/metro/metro-cb13134-8501.bin.gz';
+  const a='data/metro-cirebon.bin.gz',b=mapPath('assets/metro/metro-cb13134-8501.bin.gz');
+  const city='city-'+b.split('/')[2];
   const old=worker(url=>new Response(url===site+a?readFileSync(new URL(a,root)):'old'));
   await old.get(a);await old.get(b);
   const changed={[b]:Buffer.from('new')};
   const {maps,files}=stamps({read:path=>changed[path]??readFileSync(new URL(path,root))});
   let requests=0;
   const next=worker(url=>{
-    if(url.startsWith(site+'assets/versions/'))return Response.json({version:maps.cirebon,entries:files.cirebon});
+    if(url.startsWith(site+'assets/versions/'))return Response.json({version:maps[city],entries:files[city]});
     requests++;
     return new Response('new');
   },{stores:old.stores,source:release(changed)});

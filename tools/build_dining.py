@@ -4,6 +4,7 @@ Rows are [x, north, angle, design, form, name]. Forms: 0 free-standing lot,
 1 narrow shophouse, 2 kerbside sign where a detailed building is already present,
 3 label only (inside a mall, tower or another modelled site).
 """
+import map_paths as maps
 import gzip
 import json
 import math
@@ -117,7 +118,7 @@ def oriented(x, y, w, d, a):
 
 def blocks():
     """Buildings that remain beside a shop: tall ones and large podiums."""
-    for path in sorted(Path('assets/metro').glob('metro-*.bin.gz')):
+    for path in maps.capital_tiles():
         raw = gzip.decompress(path.read_bytes())
         end = 4+int.from_bytes(raw[:4], 'little')
         tile = json.loads(raw[4:end])
@@ -134,7 +135,7 @@ def centre_buildings():
 
 
 def coverage():
-    data = gzip.decompress(Path('assets/landmarks/coverage.bin.gz').read_bytes())
+    data = gzip.decompress(Path('regions/special-capital-region-of-jakarta/coverage.bin.gz').read_bytes())
     ox, oz = (106.82752125-106.83514670871315)*110672.82753326274, (6.1836195-6.181184035345233)*110540
 
     def inside(x, y):

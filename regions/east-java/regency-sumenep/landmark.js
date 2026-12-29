@@ -1,7 +1,7 @@
 import { footprints } from '../../../src/models/district-plans.js';
 import { local, sign } from '../../../src/models/bsd-landmarks.js';
 import { hipped, pitched, row, wall } from '../../../src/models/area/bogor.js';
-import { band, boat, dark, glass, grey, jetty, quay, ship, sides, white, yellow } from '../../_islands/shared.js';
+import { band, boat, dark, glass, grey, jetty, quay, ship, sides, white, yellow } from '../../island-models.js';
 
 const group='Masalembu';
 // Causeway, pier and roofs traced from satellite imagery; the walls below the

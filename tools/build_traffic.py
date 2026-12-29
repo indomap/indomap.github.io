@@ -75,7 +75,7 @@ def build():
         import {readFileSync} from 'node:fs';
         import {gunzipSync} from 'node:zlib';
         import {decodeJakpus} from './src/jakpus.js';
-        const {roads}=decodeJakpus(gunzipSync(readFileSync('data/jakpus.bin.gz')));
+        const {roads}=decodeJakpus(gunzipSync(readFileSync('regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz')));
         console.log(JSON.stringify(roads.map(r=>[r.cls,[...r.pts]])));
     """]))
     tiles = {tile_at(x,n) for _,p in core for x,n in zip(p[::2],p[1::2])}

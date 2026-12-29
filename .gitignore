@@ -18,3 +18,12 @@ __pycache__/
 /src/stories/*.json
 /src/locales/id.json
 /src/locales/en.json
+
+# Built from the city layers and shared view geometry
+/src/map-files.json
+/data/metro*.bin.gz
+/data/city-*.bin.gz
+/data/village-*.bin.gz
+/data/infra-*.bin.gz
+/data/infrastructure.bin.gz
+/data/venues.bin.gz
