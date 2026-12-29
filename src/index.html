@@ -90,7 +90,7 @@
   #scale{right:23px;top:20px;display:flex;gap:18px;align-items:center;font:calc(11px * var(--type,1)) monospace;text-align:right}
   #bar{border:solid white;border-width:0 1px 1px;display:block;height:6px;margin-top:5px}
   #compass{width:42px;height:42px;border:1px solid #fffa;border-radius:50%;background:#181c2180;display:grid;place-items:center}
-  #needle{width:10px;height:33px;background:linear-gradient(var(--lime) 50%,white 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+  #needle{width:10px;height:33px;stroke:none;pointer-events:none}
   /* Semua panel putih. Pilihan aktif hijau tua bertulisan lime, tindakan utama lime. */
   :root{--panel:#fbfcf7;--well:#ecf1ea;--raised:#e2eae3;--hover:#d3dfd6;--edge:#163a3326;--rule:#163a331f;
     --text:#132e2d;--muted:#4c6660;--deep:#0d2523;--accent:#1a6a58;--track:#b7c6bf;
@@ -235,9 +235,17 @@
   #cameraTools i{width:23px;height:1px;background:var(--rule);margin:4px 0}
   #mapbox{right:21px;--diameter:164px}
   .atlas{margin:auto;position:relative;width:var(--diameter);height:var(--diameter);padding:5px;border-radius:20px}
-  #map{display:block;width:100%;height:100%;border-radius:15px;cursor:crosshair;touch-action:manipulation}
-  .north{position:absolute;left:14px;top:12px;font:700 calc(12px * var(--type,1))/1 system-ui;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none}
-  .north:before{content:"";display:block;margin:0 auto 3px;width:0;border:4px solid transparent;border-top:0;border-bottom:6px solid var(--lime)}
+  #compass,#mapRing{pointer-events:auto;touch-action:none;cursor:grab;user-select:none}
+  #mapRing{padding:9px}
+  #mapRing:before{content:"";position:absolute;inset:-7px;border-radius:26px}
+  #mapRing:after{content:"";position:absolute;inset:4px;border:1px dashed #17655880;border-radius:16px;pointer-events:none}
+  #mapRing:not(:has(>:hover)):hover:after,#mapRing.rotating:after{border:2px solid #098c88}
+  #compass:hover,#compass:focus-visible{border-color:var(--lime);box-shadow:0 0 0 2px #18292488}
+  #compass:active,#mapRing.rotating{cursor:grabbing}
+  #map{position:relative;display:block;width:100%;height:100%;border-radius:12px;cursor:crosshair;touch-action:none}
+  #mapNorth{position:absolute;left:9px;top:9px;width:30px;height:31px;display:block;font:700 calc(12px * var(--type,1))/1 system-ui;color:#fff;text-shadow:0 1px 3px #000;background:#16352f99;border-radius:12px 0 9px 0}
+  #mapbox #mapNorth:hover{background:#176558}
+  #mapNorth svg{display:block;margin:0 auto 3px;width:10px;height:7px;stroke:none}
   #mapToggle{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:11px;box-shadow:none}
   #mapToggle svg{width:16px;height:16px}
   #mapbox.expanded{--diameter:min(320px,calc(100*var(--vw) - 32px),calc(100*var(--dvh) - 170px))}
@@ -1018,15 +1026,15 @@
   <div id="regionOptions" role="listbox" aria-label="Kawasan dan lokasi"></div>
   <div id="regionEmpty" role="status" hidden>Lokasi tidak ditemukan.</div>
 </section>
-<div id="scale"><div><span id="metres"></span><i id="bar"></i></div><div id="compass" title="Arah utara"><i id="needle"></i></div></div>
+<div id="scale"><div><span id="metres"></span><i id="bar"></i></div><button id="compass" title="Seret untuk memutar, klik untuk menghadap utara" aria-label="Seret untuk memutar, klik untuk menghadap utara"><svg id="needle" viewBox="0 0 10 34" aria-hidden="true"><path fill="var(--lime)" d="M5 0 10 17H0Z"/><path fill="white" d="M0 17H10L5 34Z"/></svg></button></div>
 <div id="flowNote" role="note" hidden>
   <b id="flowWay">Arus mudik</b><span><i style="--c:#3fae6a"></i>Lancar</span><span><i style="--c:#f2c230"></i>Ramai</span><span><i style="--c:#f08a24"></i>Padat</span><span><i style="--c:#d8342c"></i>Tersendat</span>
   <small>Simulasi menurut jam, bukan info lalu lintas</small>
 </div>
 <aside id="mapbox" aria-label="Navigasi peta">
-  <div class="atlas">
-    <canvas id="map" width="560" height="560" aria-label="Klik untuk berpindah di peta"></canvas>
-    <span class="north" aria-hidden="true">U</span>
+  <div class="atlas" id="mapRing" title="Seret tepi peta untuk memutar kamera">
+    <canvas id="map" width="560" height="560" title="Klik atau seret untuk berpindah di peta" aria-label="Klik atau seret untuk berpindah di peta"></canvas>
+    <button class="north" id="mapNorth" title="Arah utara" aria-label="Arah utara"><svg viewBox="0 0 10 7" aria-hidden="true"><path fill="var(--lime)" d="M5 0 10 7H0Z"/></svg>N</button>
     <button id="mapToggle" data-icon="expand" title="Perbesar peta" aria-expanded="false" aria-controls="map mapLinks"></button>
   </div>
   <div id="mapLinks" hidden>

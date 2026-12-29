@@ -1,9 +1,9 @@
 {
   "id": "jawa",
-  "name": "Jawa dan Madura",
-  "menu": "Jawa dan Madura",
-  "view": {"x": 345000, "z": 110000, "height": 360000, "width": 1130000, "elevation": 80},
-  "upright": {"x": 345000, "z": 110000, "height": 1130000, "width": 360000, "bearing": 90, "elevation": 86},
+  "name": "Jawa, Madura, dan Bali",
+  "menu": "Jawa, Madura, dan Bali",
+  "view": {"x": 394000, "z": 110000, "height": 450000, "width": 1260000, "elevation": 80},
+  "upright": {"x": 394000, "z": 110000, "height": 1260000, "width": 450000, "bearing": 90, "elevation": 86},
   "map": {"width": 1340000, "x": 380000, "z": 110000},
   "order": 1
 }

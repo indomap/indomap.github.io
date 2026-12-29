@@ -1,8 +1,15 @@
 import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const dir='assets/modules';
+// The browser may still have the previous island outlines after a deployment.
+const terrainFiles=['data/java.bin.gz','data/relief.bin.gz',
+  ...readdirSync('assets/relief').filter(name=>name.endsWith('.bin.gz')).sort().map(name=>'assets/relief/'+name)];
+const versions=Object.fromEntries(terrainFiles.map(path=>[path,
+  createHash('sha256').update(readFileSync(path)).digest('hex').slice(0,10)]));
 const {metafile,outputFiles}=await build({entryPoints:{app:'src/main.js'},bundle:true,minify:true,write:false,
+  define:{__TERRAIN_VERSIONS__:JSON.stringify(versions)},
   splitting:true,format:'esm',target:'es2020',outdir:'.',chunkNames:dir+'/[name]-[hash]',metafile:true});
 mkdirSync(dir,{recursive:true});
 // Three.js embeds multiline GLSL strings in the shared module.

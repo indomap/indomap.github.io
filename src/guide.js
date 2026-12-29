@@ -5,8 +5,8 @@ import { label } from './icons.js';
 const $=id=>document.getElementById(id);
 export const steps=touch=>[
   {title:'Jelajahi seluruh Jawa',text:touch?
-    'Cari Merak, Ketapang, atau alun-alun di kota pilihanmu. Geser dan cubit untuk melihat lebih dekat.':
-    'Cari Merak, Ketapang, atau alun-alun di kota pilihanmu. Seret dan gulir untuk melihat lebih dekat.'},
+    'Cubit untuk zoom. Seret kompas atau tepi peta kecil untuk memutar kamera. Ketuk kompas untuk menghadap utara.':
+    'Gulir untuk zoom. Tahan Shift dan gulir ke samping untuk memutar atau ke atas dan bawah untuk memiringkan kamera. Seret kompas atau tepi peta kecil untuk memutar. Klik kompas untuk menghadap utara.'},
   {title:'Ikuti perjalanan',text:'Buka Transport untuk mengikuti kereta, pesawat, atau kapal. Geser jam untuk melihat suasana malam.',at:'ui'},
   {title:'Main dan jelajah',text:'Coba kuis, kendarai angkot, atau buat tur sendiri dari tempat favoritmu.',at:'explore'}
 ];
