@@ -337,8 +337,8 @@ def tile(job):
             if not 45 < len(near) < 420:
                 continue
             e, f = float(np.median(x[near])), float(np.median(y[near]))
-            # In Bali only show prayer halls recorded by the source data.
-            if region != 'bali' and not any(math.hypot(p-e, q-f) < 260 for p, q in known):
+            # In Bali and Nusa Tenggara only show prayer halls recorded by the source data.
+            if region not in ('bali','lombok','sumbawa','flores','alor','sumba','timor') and not any(math.hypot(p-e, q-f) < 260 for p, q in known):
                 row = replace('musala', e, f, 90, 82, 170, True)
                 if row:
                     known.append((mid[0]+row[1]/10, mid[1]+row[2]/10))

@@ -35,7 +35,7 @@ from squeeze import pack
 
 X0, Y0, KX, KY = 106.83514670871315, -6.181184035345233, 110672.82753326274, 110540
 CELL, SIDE, WIDE = 256, 128, 4
-WEST, SOUTH, COLS, ROWS = -6, -9, 38, 13
+WEST, SOUTH, COLS, ROWS = -6, -17, 69, 21
 OX, OY = WEST*SIDE, SOUTH*SIDE
 FINE = 8
 DETAIL = 8
@@ -315,7 +315,7 @@ def terrain(areas,peaks):
     turn = Affine(CELL,0,(OX-.5)*CELL,0,CELL,(OY-.5)*CELL)
     dry = rasterize([(p,1) for p in land],shape,transform=turn,dtype='u1').astype(bool)
     for a in sorted({math.floor(X0+(OX+i*SIDE)*CELL/KX) for i in range(COLS+1)}):
-        for b in range(-10,-4):
+        for b in range(-12,-4):
             key = f'Copernicus_DSM_COG_10_S{-b:02}_00_E{a:03}_00_DEM'
             path = Path('raw',key+'.tif')
             box = shapely.box((a-X0)*KX,(b-Y0)*KY,(a+1-X0)*KX,(b+1-Y0)*KY)
@@ -340,17 +340,25 @@ def decode(data,width,height):
     return np.where(z&1,-(z+1)//2,z//2).cumsum(0).cumsum(1)
 
 
-def island(ident):
-    """Update a detached island with no graded railways or custom summits."""
+def island(*idents):
+    """Update detached islands with no graded railways or custom summits."""
     path = Path('data/relief.bin.gz')
     meta,body = read(path)
-    view = next((v for v in json.loads(Path('src/regions.json').read_bytes()) if v['id']==ident),None)
-    if not view or not view.get('keepIslands'):
-        raise ValueError('Expected a detached island view with keepIslands')
-    grid,dry = terrain([read(Path('data',f'metro-{ident}.bin.gz'))[0]],[])
+    views = {v['id']:v for v in json.loads(Path('src/regions.json').read_bytes())}
+    if not idents or not all(views.get(k,{}).get('keepIslands') for k in idents):
+        raise ValueError('Expected detached island views with keepIslands')
+    areas = [read(maps.dataset(views[k]['overview']))[0] for k in idents]
+    grid,dry = terrain(areas,[])
     width,height = meta['width'],meta['height']
-    if (meta['west'],meta['south'],width,height)!=(OX*CELL,OY*CELL,COLS*SIDE//WIDE,ROWS*SIDE//WIDE):
-        raise ValueError('Relief grid changed, run a full build')
+    # Grow the overview on whole coarse cells without resampling older terrain.
+    dx,dy = meta['west']-OX*CELL,meta['south']-OY*CELL
+    step = CELL*WIDE
+    x,y = dx//step,dy//step
+    wide = np.zeros((ROWS*SIDE//WIDE,COLS*SIDE//WIDE),np.int32)
+    if dx%step or dy%step or min(x,y)<0 or y+height>wide.shape[0] or x+width>wide.shape[1]:
+        raise ValueError('Incompatible relief grid, run a full build')
+    wide[y:y+height,x:x+width] = decode(body,width,height)
+    meta.update(west=OX*CELL,south=OY*CELL,width=wide.shape[1],height=wide.shape[0])
     folder = Path('assets/relief')
     for j,i in np.argwhere(dry.reshape(ROWS,SIDE,COLS,SIDE).any(axis=(1,3))):
         cx,cy = WEST+int(i),SOUTH+int(j)
@@ -365,13 +373,12 @@ def island(ident):
             if [cx,cy] not in meta['squares']:
                 meta['squares'].append([cx,cy])
     meta['squares'].sort(key=lambda p:(p[1],p[0]))
-    wide = decode(body,width,height)
     mask = dry[::WIDE,::WIDE]
     wide[mask] = np.rint(ndimage.gaussian_filter(grid,1.4)[::WIDE,::WIDE][mask])
     head = json.dumps(meta,separators=(',',':')).encode()
     head += b' '*(-len(head)%4)
     path.write_bytes(pack(len(head).to_bytes(4,'little')+head+encode(wide)+body[2*width*height:]))
-    print(ident,'highest node',round(grid.max()),'m')
+    print(*idents,'highest node',round(grid.max()),'m')
 
 
 def build():
@@ -455,7 +462,7 @@ def build():
 
 if __name__=='__main__':
     if sys.argv[1:2]==['--island']:
-        island(sys.argv[2])
+        island(*sys.argv[2:])
         sys.exit()
     # With names, only those places of src/patches.json are made again.
     for name in sys.argv[1:]:

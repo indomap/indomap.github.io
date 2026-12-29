@@ -12,6 +12,8 @@
 //   area      boxes of west, south, east, north where its small map shows
 //   isles     or: boxes in degrees around far islands, see build_region.py
 //   districts names in raw/adm2.json, and how the app writes them
+//   lakeTints local water colours by fragment centre [west, south, east, north, colour]
+//   minHeight show a province map from this view height up to its map width
 //   view      camera: centre x and z, and the metres that must fit on screen
 //   upright   another camera for a tall screen
 //   map       width and centre of the small map
@@ -44,8 +46,12 @@ const inside=(boxes,x,n)=>boxes?.some(([w,s,e,t])=>x>w&&x<=e&&n>=s&&n<t);
 const mapped=regions.filter(r=>r.area).reverse(), {width,x:middle}=regions.find(r=>r.id==='java').map, reach=middle+width/2;
 export function mapOf(x,z,height) {
   // New regions can overlap the older, broad overview rectangles.
-  const local=mapped.find(r=>inside(r.area,x,-z));
+  const province=mapped.find(r=>r.minHeight&&height>=r.minHeight&&height<=r.map.width&&inside(r.area,x,-z));
+  if(province)return province.id;
+  const local=mapped.find(r=>!r.minHeight&&inside(r.area,x,-z));
   if(!local&&z < -12000 && x<10000 && height<120000)return 'all';
+  // Keep the island group visible even when its full view spans a wide strait.
+  if(local?.keepIslands&&height<=Math.max(local.view.width,local.view.height))return local.id;
   if(height>400000)return 'jawa';
   if(height>135000)return x>reach ? 'jawa' : 'java';
   // Open sea belongs to no region: show the island as a whole.

@@ -1,0 +1,19 @@
+{
+  "name": "Kab. Lombok Barat",
+  "adm2": "Lombok Barat",
+  "coverage": ["lombok"],
+  "places": {
+    "ntGerung": ["Gerung", 116.122, -8.682, 3600],
+    "ntSenggigi": ["Senggigi", 116.047, -8.498, 3600],
+    "ntLembar": ["Lembar", 116.077, -8.727, 3600],
+    "ntPuraBatuBolong": ["Pura Batu Bolong", 116.05732, -8.509375, 1400],
+    "ntTamanNarmada": ["Taman Narmada", 116.20359, -8.595147, 1400]
+  },
+  "menu": [
+    ["ntGerung", "Gerung"],
+    ["ntSenggigi", "Senggigi"],
+    ["ntLembar", "Lembar"],
+    ["ntPuraBatuBolong", "Pura Batu Bolong"],
+    ["ntTamanNarmada", "Taman Narmada"]
+  ]
+}

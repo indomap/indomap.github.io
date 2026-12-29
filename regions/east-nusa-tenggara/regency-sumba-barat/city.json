@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sumba Barat",
+  "adm2": "Sumba Barat",
+  "coverage": ["sumba"],
+  "places": {"ntWaikabubak": ["Waikabubak", 119.409, -9.635, 3600]},
+  "menu": [["ntWaikabubak", "Waikabubak"]]
+}

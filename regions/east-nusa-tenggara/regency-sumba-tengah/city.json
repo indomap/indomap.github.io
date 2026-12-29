@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sumba Tengah",
+  "adm2": "Sumba Tengah",
+  "coverage": ["sumba"],
+  "places": {"ntWaibakul": ["Waibakul", 119.568, -9.624, 3600]},
+  "menu": [["ntWaibakul", "Waibakul"]]
+}

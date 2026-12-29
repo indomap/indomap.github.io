@@ -88,7 +88,11 @@ test('stations and minimarkets are there in every regency with data, brands and 
     for(const [name,rings] of Object.entries(areas)){
       const has=kind=>rows.some(t=>t[kind].some(r=>rings.some(ring=>inPoly(ring,r[0],r[1]))));
       if(region==='bandung'&&!has('dining'))continue;
-      assert.ok(has('fuel')&&has('shops'),region+' '+name);
+      // The source has markets on Sabu and fuel stations in Malaka, but
+      // no qualifying minimarket in either district.
+      if(region==='timor'&&name==='Kab. Sabu Raijua')assert.ok(has('markets')&&has('dining'));
+      else if(region==='timor'&&name==='Kab. Malaka')assert.ok(has('fuel')&&has('dining'));
+      else assert.ok(has('fuel')&&has('shops'),region+' '+name);
     }
   }
   const keys=region=>new Set(all.filter(t=>t.region===region).flatMap(t=>t.rows.dining.map(r=>r[3])));

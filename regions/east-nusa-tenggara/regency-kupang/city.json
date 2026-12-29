@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Kupang",
+  "adm2": "Kupang",
+  "coverage": ["timor"],
+  "places": {
+    "ntOelamasi": ["Oelamasi", 123.861, -10.108, 3600],
+    "ntPulauSemau": ["Pulau Semau", 123.376, -10.21, 26000],
+    "ntPantaiLiman": ["Pantai Liman", 123.308571, -10.306498, 1400]
+  },
+  "menu": [["ntOelamasi", "Oelamasi"], ["ntPulauSemau", "Pulau Semau"], ["ntPantaiLiman", "Pantai Liman"]]
+}

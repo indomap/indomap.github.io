@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Sumbawa Barat",
+  "adm2": "Sumbawa Barat",
+  "coverage": ["sumbawa"],
+  "places": {
+    "ntTaliwang": ["Taliwang", 116.854, -8.744, 3600],
+    "ntMaluk": ["Maluk", 116.731681, -8.994367, 3600],
+    "ntPotoTano": ["Poto Tano", 116.832348, -8.520332, 3600]
+  },
+  "menu": [["ntTaliwang", "Taliwang"], ["ntMaluk", "Maluk"], ["ntPotoTano", "Poto Tano"]]
+}

@@ -273,7 +273,7 @@ export function groundMaterial(color, { amt = .12, scale = .08, big = .06, layer
 }
 
 // ------------------------------------------------------------------ air
-export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1) {
+export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, tinted = false) {
   const m = new THREE.MeshLambertMaterial({ color, polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer * 2 });
   const river = biome === 0;
   return patch(m, {
@@ -288,6 +288,7 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1) {
       vec2 vWRoad2 = ${river ? 'vec2(0.,1.)' : 'vec2(0.)'};
       vec2 vWUv = ${river ? 'vec2(vRd.x, .5 + vRd.y/(2.*vRd.z))' : 'vWPos.xz'};
       ${WATER_COLOR}
+      ${tinted ? 'diffuseColor.rgb = diffuse * _shoreAO * (0.85 + 0.3 * _macroVar);' : ''}
     `,
     emissive: /* glsl */`
   {

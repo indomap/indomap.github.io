@@ -18,7 +18,7 @@ export const areas={
   timur:{name:'Jawa Timur dan Madura',cities:['madiun','surabaya','madura','malang','jember','ujungtimur','bawean','kangean','masalembu']}
 };
 export const islands=['karimunjawa','bawean','kangean','masalembu'];
-export const areaName=id=>areas[id]?.name??'Jawa dan Bali';
+export const areaName=id=>areas[id]?.name??'Jawa, Bali, dan Nusa Tenggara';
 export const inArea=(places,id)=>areas[id]?places.filter(p=>areas[id].cities.includes(p.city)):places;
 
 export const hunt=[

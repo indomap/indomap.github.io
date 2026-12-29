@@ -47,6 +47,15 @@ test('the small map follows the camera as before, and the whole island beyond it
     const local=added.find(r=>h<=135000&&r.area.some(([w,s,e,n])=>x>w&&x<=e&&-z>=s&&-z<n));
     assert.equal(mapOf(x,z,h),local?.id??before(x,z,h),[x,z,h].join());
   }
-  for(const h of [100,50000,300000])assert.equal(mapOf(1000000,240000,h),'jawa');
+  for(const h of [100,50000,300000])assert.equal(mapOf(985000,240000,h),'jawa');
+  assert.equal(mapOf(1000000,240000,100),'lombok');
+  assert.equal(mapOf(1095000,240000,2000),'lombok');
+  assert.equal(mapOf(1095000,285000,2000),'sumbawa');
+  assert.equal(mapOf(1816000,244000,2000),'flores');
+  assert.equal(mapOf(1816000,258000,2000),'alor');
+  for(const id of ['ntb','ntt']){
+    const {x,z,height}=regionView(id+'Raya');
+    assert.equal(mapOf(x,z,height),id);
+  }
   assert.equal(mapOf(0,0,700000),'jawa');
 });

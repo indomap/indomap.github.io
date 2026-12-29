@@ -43,6 +43,7 @@ test('the map reads what the element writes',()=>{
   const {Indomap}=page(),hash=options=>hashOf(Indomap.address(options));
   const all=hash({place:'-6.195,106.823',time:'20:30',weather:'rain',lang:'en-GB',ui:'labels, panel'});
   assert.deepEqual(decodeOptions(all),{minutes:1230,weather:'rain',language:'en',hide:['map','tools']});
+  assert.equal(decodeView(hash({place:'-10.174,123.608,3200'})).height,3200);
   const view=decodeView(all);
   assert.deepEqual([view.height,view.bearing,view.elevation],[monasView.height,monasView.bearing,monasView.elevation]);
   assert.deepEqual(decodeOptions(hash({})),{hide:[]});

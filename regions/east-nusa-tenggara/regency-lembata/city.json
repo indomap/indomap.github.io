@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Lembata",
+  "adm2": "Lembata",
+  "coverage": ["alor"],
+  "places": {
+    "ntLewoleba": ["Lewoleba", 123.415, -8.372, 3600],
+    "ntIleLewotolok": ["Ile Lewotolok", 123.507778, -8.273889, 9200],
+    "ntLamalera": ["Lamalera", 123.424, -8.573, 3600]
+  },
+  "menu": [["ntLewoleba", "Lewoleba"], ["ntIleLewotolok", "Ile Lewotolok"], ["ntLamalera", "Lamalera"]]
+}

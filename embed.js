@@ -15,7 +15,7 @@
     const given=String(text).split(',').map(number);
     if(given.length<2||given.length>5||!given.every(Number.isFinite))return null;
     const [lat,lon,height,bearing,elevation]=[...given,...USUAL.slice(given.length-2)];
-    if(lat<-9.5||lat>-4.8||lon<104.5||lon>116||height<8||height>1300000||Math.abs(bearing)>360||elevation<5||elevation>90)return null;
+    if(lat<-11.2||lat>-4.8||lon<104.5||lon>125.5||height<8||height>2600000||Math.abs(bearing)>360||elevation<5||elevation>90)return null;
     return [lat,lon,0,height,bearing,elevation].join(',');
   }
 

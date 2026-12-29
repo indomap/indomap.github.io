@@ -1,0 +1,7 @@
+{
+  "name": "Kota Bima",
+  "adm2": "Kota Bima",
+  "coverage": ["sumbawa"],
+  "places": {"ntBima": ["Bima", 118.728, -8.455, 3600]},
+  "menu": [["ntBima", "Bima"]]
+}

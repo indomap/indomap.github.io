@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Ende",
+  "adm2": "Ende",
+  "coverage": ["flores"],
+  "places": {
+    "ntEnde": ["Ende", 121.654, -8.843, 3600],
+    "ntDanauKelimutu": ["Danau Kelimutu", 121.813, -8.765, 2150],
+    "ntMoni": ["Moni", 121.851, -8.745, 3600]
+  },
+  "menu": [["ntEnde", "Ende"], ["ntDanauKelimutu", "Danau Kelimutu"], ["ntMoni", "Moni"]]
+}

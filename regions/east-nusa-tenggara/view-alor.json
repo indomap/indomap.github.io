@@ -1,0 +1,18 @@
+{
+  "id": "alor",
+  "name": "Alor dan Lembata",
+  "cell": 56,
+  "localSources": true,
+  "houseStyle": "nusa",
+  "keepIslands": true,
+  "order": 28,
+  "option": "alorRaya",
+  "choice": "Alor dan Lembata",
+  "province": "east-nusa-tenggara",
+  "districts": {},
+  "towns": [[1831439, -245673, 1838439, -238673], [1832435, -267891, 1839435, -260891], [1953954, -228429, 1960954, -221429]],
+  "overview": "metro-alor",
+  "area": [[1811000, -266000, 1825000, -246000], [1825000, -266000, 1827000, -240000], [1827000, -266000, 2027000, -213000]],
+  "view": {"x": 1919100, "z": 239800, "height": 59000, "width": 246000, "elevation": 78},
+  "map": {"width": 236000, "x": 1919100, "z": 239800}
+}

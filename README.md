@@ -12,6 +12,8 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 
 Pilih **Bali → Seluruh Bali** untuk melihat provinsi ini, atau langsung ke Denpasar, Ubud, Kuta, Nusa Penida, dan Nusa Lembongan. Cari **GWK**, **Ngurah Rai**, **Besakih**, atau **Pelabuhan Benoa** untuk melihat model 3D. Bentuk dan ukuran model merupakan perkiraan. Pintasan pantai, gunung, dan air terjun mengarahkan kamera ke bentang alam di peta.
 
+Pilih **Nusa Tenggara Barat** atau **Nusa Tenggara Timur** untuk melihat seluruh provinsi. Enam tampilan kawasan mencakup 32 kabupaten/kota. Cari **Gunung Rinjani**, **Segara Anak**, **Gunung Tambora**, **Pulau Padar**, **Danau Kelimutu**, **Gunung Mutis**, atau **Pulau Ndana** untuk langsung membuka bentang alamnya. Ketinggian berasal dari Copernicus DEM GLO-30. Tutupan lahan memakai ESA WorldCover 2021 dan Overture. Jenis tanaman dan bentuk atap merupakan perkiraan. Tiga warna danau Kelimutu bersifat ilustratif dan tidak mengikuti perubahan warna di lapangan.
+
 Jelajahi Banten, Jabodetabek, Kepulauan Seribu, Sukabumi, Bandung Raya, Cirebon Raya, Priangan Timur, Jawa Tengah, Daerah Istimewa Yogyakarta, serta Jawa Timur dari Ngawi sampai Malang, Surabaya, Madura, Jember dan Banyuwangi di ujung timur dalam diorama 3D. Pulau-pulau kecil di Laut Jawa juga ada: Karimunjawa, Bawean, Masalembu, serta Sapudi, Raas dan Kangean. Klik nama kawasan di kiri atas lalu pilih **Merak sampai Ketapang** untuk melihat seluruh Jawa. Pilih **Banten** atau cari **Pelabuhan Merak** untuk melihat feri di dermaga eksekutif. Pintasan juga tersedia untuk kawasan di sepanjang KRL dan LRT, termasuk koridor menuju Rangkasbitung.
 
 Pilih **Gunung Bromo dan Batok · Kaldera Tengger** untuk melihat kawah Bromo, Batok dan Semeru dalam satu pandangan. Di kelompok **Bromo dan Jember**, kunjungi Pura Luhur Poten, PLTU Paiton, Stasiun Probolinggo, Stasiun Jember, Universitas Jember, Tanjung Papuma dan Nusa Barung.
@@ -221,6 +223,14 @@ Aturannya:
 - Batas publikasi adalah 3.000 berkas per folder dan ukuran kisi maksimum 4.096 × 4.096 per tampilan.
 - Landmark kawasan ditulis di `regions/<province>/models-<id>.js`, dan landmark kota di `landmark.js` folder kotanya. `npm run build` membuat satu berkas per kawasan di `assets/model/`, yang dimuat saat kamera melihat landmark itu atau petaknya. Nama dan letaknya masuk ke `app.js` lewat `src/models/regions.json`, jadi menu dan pencarian tetap lengkap sejak awal. Berkas hasil build itu tidak disimpan di Git.
 - Untuk membuat ulang elevasi Bali setelah peta dibangun, jalankan `python tools/build_relief.py --island bali`. Perintah ini memakai Copernicus DEM GLO-30 dan mempertahankan elevasi Jawa di petak bersama Selat Bali. Gunakan hanya untuk pulau terpisah tanpa rel, model puncak, atau tapak khusus.
+- Untuk NTB dan NTT, buat peta dalam urutan `lombok sumbawa flores alor sumba timor`. Setelah semua peta tersedia, jalankan perintah berikut dari akar repositori. Siapkan petak ESA WorldCover di `raw/tutupan/` sesuai petunjuk `tools/build_cover.py` dan satu ekstrak Overture `base/land_use` dengan kolom `class` dan `geometry` yang mencakup kedua provinsi. Gunakan semua kawasan yang berbagi petak tutupan lahan dalam satu proses.
+
+```sh
+python tools/build_relief.py --island lombok sumbawa flores alor sumba timor
+python tools/build_relief.py ntRinjani ntTambora ntKelimutu ntInerie ntMutis ntPadar ntLewotolok ntWairinding
+python tools/build_cover.py --island raw/nusa/land_use.parquet lombok sumbawa flores alor sumba timor
+```
+
 - Landmark di lereng, seperti Gereja Ayam, memakai tanah halus dari `src/patches.json`. `python3 tools/build_relief.py gerejaAyam` membuat ulang hanya tempat itu; tanpa nama, relief seluruh pulau dibuat ulang.
 - Geometri yang jauh dari Monas digambar dari titik asal terdekat (`src/origin.js`), supaya koordinatnya tetap teliti sampai Banyuwangi. Model baru cukup memakai koordinat adegan biasa.
 

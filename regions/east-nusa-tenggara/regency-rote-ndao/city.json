@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Rote Ndao",
+  "adm2": "Rote Ndao",
+  "coverage": ["timor"],
+  "places": {
+    "ntBaa": ["Baa", 123.048, -10.73, 3600],
+    "ntNembrala": ["Nembrala", 122.823, -10.889, 3600],
+    "ntPulauNdana": ["Pulau Ndana", 122.877, -11.001, 4200]
+  },
+  "menu": [["ntBaa", "Baa"], ["ntNembrala", "Nembrala"], ["ntPulauNdana", "Pulau Ndana"]]
+}

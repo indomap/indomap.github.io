@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Belu",
+  "adm2": "Belu",
+  "coverage": ["timor"],
+  "places": {"ntAtambua": ["Atambua", 124.89, -9.106, 3600]},
+  "menu": [["ntAtambua", "Atambua"]]
+}

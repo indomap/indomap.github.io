@@ -1,3 +1,4 @@
+import { regions } from './regions.js';
 import { crossing, overBridges } from './relief.js';
 import { railLines } from './ribbons.js';
 import { covers, kindAt, monthOf } from './cover.js';
@@ -22,7 +23,7 @@ import { PLAIN as PLAIN_TREE, treeDetail, treeGroup } from './trees.js';
 import { addMedians, addYards, medianSpots, paved, walkLines, yardsOf } from './pavements.js';
 import * as THREE from 'three';
 import { fallbackMaterial, fallbackDepth } from './details.js';
-import { districtMaterial, groundMaterial } from './shaders.js';
+import { districtMaterial, groundMaterial, waterMaterial } from './shaders.js';
 
 const widths = [22,20,16,12,9,6,4.5,4.2,9];
 
@@ -206,6 +207,21 @@ export const roofOf=angle=>ROOFS.get(Math.round(angle/2000/Math.PI));
 const joinBlocks=(a,b)=>{const out=new Int16Array(a.length+b.length);out.set(a);out.set(b,a.length);return out;};
 
 export function addDistricts(region, root, world, tall, mats, {surfaces,rail,inside,onDeck,traffic,addPlaces,addWalks,sites,inLot}) {
+  // Classify fragments by their bounding centres, including split crater lakes.
+  const tints=regions.flatMap(r=>r.lakeTints??[]);
+  const lakes=new Map();
+  function lakeMaterial(ring){
+    let west=Infinity,east=-Infinity,south=Infinity,north=-Infinity;
+    for(let i=0;i<ring.length;i+=2){
+      west=Math.min(west,ring[i]);east=Math.max(east,ring[i]);
+      south=Math.min(south,ring[i+1]);north=Math.max(north,ring[i+1]);
+    }
+    const x=(west+east)/2,n=(south+north)/2;
+    const color=tints.find(([w,s,e,t])=>x>=w&&x<e&&n>=s&&n<t)?.[4];
+    if(!color)return mats.water;
+    if(!lakes.has(color))lakes.set(color,waterMaterial(2,color,.36,1,true));
+    return lakes.get(color);
+  }
   const yard=sites.find(s=>s.id==='depoDepok');
   addPgn(root, tall);
   const geo = blockGeometry(), material = fallbackMaterial(districtMaterial());
@@ -272,7 +288,9 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     // Keep stream centrelines below the mapped water polygons.
     surfaces.lines(lines[3],.5,mats.river,false,viewport);
     surfaces.flat(tile.green.map(p=>[p]),.3,mats.park,viewport);
-    surfaces.flat(tile.water.map(p=>[p]),.6,mats.water,viewport);
+    if(tints.some(([w,s,e,n])=>tile.bounds[0]<e&&tile.bounds[2]>w&&tile.bounds[1]<n&&tile.bounds[3]>s)){
+      for(const ring of tile.water)surfaces.flat([[ring]],.6,lakeMaterial(ring),viewport);
+    }else surfaces.flat(tile.water.map(p=>[p]),.6,mats.water,viewport);
     if(joined.length)addFlyovers(world,viewport,joined);
     const land=landWithin(region.land,tile.bounds,inside);
     const removeRoads=traffic.addRoads(slot.entry.id,roads,decks);
