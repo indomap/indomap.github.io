@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mempawah",
+  "adm2": "Mempawah",
+  "coverage": ["westkalimantan"],
+  "places": {"klAreaMempawah": ["Kab. Mempawah", 109.10104, 0.34695, 65000]},
+  "menu": [["klAreaMempawah", "Kab. Mempawah"]]
+}

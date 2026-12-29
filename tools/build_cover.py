@@ -97,7 +97,7 @@ def mapped():
 def world(x, n):
     """WorldCover class of each cell: the most common of nine samples."""
     lon, lat = X0+x/KX, Y0+n/KY
-    votes = np.zeros((11,len(n),len(x)),np.uint8)
+    votes = np.zeros((12,len(n),len(x)),np.uint8)
     third = CELL/3
     for a in np.unique(np.floor(lon/3)*3).astype(int):
         for b in np.unique(np.floor(lat/3)*3).astype(int):
@@ -113,10 +113,11 @@ def world(x, n):
                 img = r.read(1,window=((r0,r1+1),(c0,c1+1)))
                 for dx in (-third,0,third):
                     for dn in (-third,0,third):
-                        part = img[row(n[j]+dn)-r0][:,col(x[i]+dx)-c0]//10
+                        samples = img[row(n[j]+dn)-r0][:,col(x[i]+dx)-c0]
+                        # Keep mangroves (95) separate from herbaceous wetlands (90).
+                        part = np.where(samples==95,11,samples//10)
                         np.put_along_axis(votes[:,j[0]:j[-1]+1,i[0]:i[-1]+1],part[None],
                             np.take_along_axis(votes[:,j[0]:j[-1]+1,i[0]:i[-1]+1],part[None],0)+1,0)
-    # Mangroves have 95.
     return votes.argmax(0), votes
 
 
@@ -158,6 +159,7 @@ def square(job):
     out[seen==4] = crop[seen==4]
     out[seen==1] = np.where((slope>.16)|(height>900),FOREST,GARDEN)[seen==1]
     out[((seen==8)|(seen==9))&(height<4)] = POND
+    out[seen==11] = MANGROVE
     out[(seen==6)&(height<10)] = SAND
     grid = Affine(CELL,0,x[0]-CELL/2,0,CELL,n[0]-CELL/2)
     if len(areas):
@@ -230,6 +232,7 @@ def render(land, areas, kinds, islands):
         shutil.rmtree(out,ignore_errors=True)
     out.mkdir(exist_ok=True)
     (out/'north').mkdir(exist_ok=True)
+    (out/'northeast').mkdir(exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         done = [r for r in pool.map(square,jobs,chunksize=4) if r[2]]
     step = SIDE//WIDE
@@ -249,7 +252,7 @@ def render(land, areas, kinds, islands):
     shares, total, size = np.zeros((rows,cols,4),np.float32), np.zeros(10), 0
     for cx,cy,data,(share,count) in done:
         if data is not None:
-            folder = out/'north' if cy>=6 else out
+            folder = out if cy<6 else out/('northeast' if cx>=17 else 'north')
             (folder/f'{cx}_{cy}.bin.gz').write_bytes(data)
         shares[(cy-oy)*step:(cy-oy+1)*step,(cx-ox)*step:(cx-ox+1)*step] = share
         total += count

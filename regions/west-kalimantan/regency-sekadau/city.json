@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sekadau",
+  "adm2": "Sekadau",
+  "coverage": ["westkalimantan"],
+  "places": {"klAreaSekadau": ["Kab. Sekadau", 110.94162, 0.05309, 65000]},
+  "menu": [["klAreaSekadau", "Kab. Sekadau"]]
+}

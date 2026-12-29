@@ -1,0 +1,10 @@
+{
+  "name": "Kota Pontianak",
+  "adm2": "Kota Pontianak",
+  "coverage": ["westkalimantan"],
+  "places": {
+    "klPontianak": ["Pontianak", 109.3425, -0.0236, 3500],
+    "klTuguKhatulistiwa": ["Kawasan Tugu Khatulistiwa", 109.3224, 0.001, 3500]
+  },
+  "menu": [["klPontianak", "Pontianak"], ["klTuguKhatulistiwa", "Kawasan Tugu Khatulistiwa"]]
+}

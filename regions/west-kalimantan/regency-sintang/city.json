@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sintang",
+  "adm2": "Sintang",
+  "coverage": ["westkalimantan"],
+  "places": {"klBukitKelam": ["Bukit Kelam", 111.64807, 0.07868, 3100], "klSintang": ["Sintang", 111.493, 0.077, 3500]},
+  "menu": [["klBukitKelam", "Bukit Kelam"], ["klSintang", "Sintang"]]
+}

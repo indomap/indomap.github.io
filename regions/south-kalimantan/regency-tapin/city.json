@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tapin",
+  "adm2": "Tapin",
+  "coverage": ["southkalimantan"],
+  "places": {"klAreaTapin": ["Kab. Tapin", 115.01553, -2.8669, 65000]},
+  "menu": [["klAreaTapin", "Kab. Tapin"]]
+}

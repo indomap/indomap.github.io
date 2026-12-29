@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kutai Barat",
+  "adm2": "Kutai Barat",
+  "coverage": ["eastkalimantan"],
+  "places": {
+    "klDanauJempang": ["Danau Jempang", 116.16322, -0.43327, 42000],
+    "klAreaKutaiBarat": ["Kab. Kutai Barat", 115.79272, -0.47291, 65000]
+  },
+  "menu": [["klDanauJempang", "Danau Jempang"], ["klAreaKutaiBarat", "Kab. Kutai Barat"]]
+}

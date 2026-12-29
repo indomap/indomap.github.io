@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kapuas",
+  "adm2": "Kapuas",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaKapuas": ["Kab. Kapuas", 114.32355, -1.91972, 65000]},
+  "menu": [["klAreaKapuas", "Kab. Kapuas"]]
+}

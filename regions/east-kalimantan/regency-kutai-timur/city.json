@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kutai Timur",
+  "adm2": "Kutai Timur",
+  "coverage": ["eastkalimantan"],
+  "places": {"klAreaKutaiTimur": ["Kab. Kutai Timur", 117.01382, 0.93109, 65000]},
+  "menu": [["klAreaKutaiTimur", "Kab. Kutai Timur"]]
+}

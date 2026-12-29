@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kubu Raya",
+  "adm2": "Kubu Raya",
+  "coverage": ["westkalimantan"],
+  "places": {"klAreaKubuRaya": ["Kab. Kubu Raya", 109.51939, -0.32061, 65000]},
+  "menu": [["klAreaKubuRaya", "Kab. Kubu Raya"]]
+}

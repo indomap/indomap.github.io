@@ -1,0 +1,34 @@
+{
+  "centralkalimantan": {
+    "bundaranBesar": {
+      "id": "Perhatikan ruang kosong di antara kedua sisi monumen. Garis luarnya menyerupai talawang, perisai khas Dayak. Dari atas Bundaran Besar, pola jalan Palangka Raya juga terlihat jelas. Beberapa ruas panjang bertemu di sini, sementara jalan yang lebih kecil menyambung di antara ruas utama itu.",
+      "en": "The opening in the monument recalls the outline of a Dayak shield, or talawang. From above the roundabout, long avenues radiate into the surrounding streets of Palangka Raya.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-2.20746&mlon=113.916445#map=18/-2.20746/113.916445",
+        "https://commons.wikimedia.org/wiki/File:Bundaran_Besar_Palangka_Raya_(1).jpg"
+      ]
+    },
+    "tuguSoekarnoKalteng": {
+      "id": "Tugu ini menandai peletakan batu pertama pembangunan Palangka Raya. Di atas prasasti, bentuk yang meruncing berakhir dengan lidah api. Arahkan pandangan ke utara untuk menemukan Sungai Kahayan, lalu putar ke barat daya. Bundaran Besar berada sekitar enam ratus meter dari sini.",
+      "en": "This monument marks the founding of Palangka Raya. A flame rises above the inscription. Look north for the Kahayan River or southwest towards Bundaran Besar, about six hundred metres away.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-2.204769&mlon=113.921085#map=18/-2.204769/113.921085",
+        "https://ppid.palangkaraya.go.id/storage/dokumen/IttRdrX36ESMZpj8MBfsYaPiqCLSOyttbe5Y1aQB.pdf#page=26"
+      ]
+    },
+    "betangPalangka": {
+      "id": "Di lingkungan Universitas Palangka Raya terdapat rumah betang dengan lantai tinggi dan serambi panjang. Dari sisi depan, deretan tiang memperlihatkan cara lantai terangkat dari tanah. Di sebelah selatan kampus, kubah Masjid Raya Darussalam dapat ditemukan sekitar satu setengah kilometer dari sini.",
+      "en": "The raised floor and long veranda of this betang stand among university buildings. The dome of Darussalam Mosque lies roughly a kilometre and a half south of the house.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-2.217777&mlon=113.892879#map=18/-2.217777/113.892879"
+      ]
+    },
+    "darussalamPalangka": {
+      "id": "Dari arah halaman, dua menara mengapit bangunan utama Masjid Raya Darussalam. Perhatikan susunan kubah dari atas, lalu tarik kamera menjauh untuk melihat letaknya di antara jalan panjang Palangka Raya. Ke arah utara terdapat kawasan kampus dengan rumah betang di dalamnya.",
+      "en": "Two minarets frame the entrance to Darussalam Mosque. Look down at the arrangement of domes, then follow the long streets north towards the university and its traditional longhouse.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-2.230718&mlon=113.89022#map=18/-2.230718/113.89022"
+      ]
+    }
+  }
+}

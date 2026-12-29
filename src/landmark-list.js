@@ -8,6 +8,8 @@ export const cities={jakarta:'Jakarta',bogor:'Bogor',depok:'Depok',tangerang:'Ta
   bandung:'Bandung',cirebon:'Cirebon',banten:'Banten',sukabumi:'Sukabumi',priangan:'Priangan Timur',
   jatengbarat:'Tegal dan Banyumas',semarang:'Semarang dan Kedu',jogjasolo:'Yogyakarta dan Solo',muria:'Muria dan Blora',karimunjawa:'Karimunjawa',
   madiun:'Madiun dan Pacitan',surabaya:'Surabaya dan Sekitarnya',madura:'Madura',malang:'Malang dan Kediri',jember:'Bromo dan Jember',ujungtimur:'Banyuwangi dan Ijen',
+  westkalimantan:'Kalimantan Barat',centralkalimantan:'Kalimantan Tengah',southkalimantan:'Kalimantan Selatan',
+  eastkalimantan:'Kalimantan Timur',northkalimantan:'Kalimantan Utara',
   bali:'Bali',bawean:'Bawean',kangean:'Raas dan Kangean',masalembu:'Masalembu',gunung:'Gunung'};
 // Regions that the quiz and the daily place can keep to.
 export const areas={
@@ -15,10 +17,11 @@ export const areas={
   barat:{name:'Jawa Barat dan Banten',cities:['bandung','cirebon','banten','sukabumi','priangan']},
   tengah:{name:'Jawa Tengah dan DIY',cities:['jatengbarat','semarang','jogjasolo','muria','karimunjawa']},
   bali:{name:'Bali',cities:['bali'],launch:9},
+  kalimantan:{name:'Kalimantan',cities:['westkalimantan','centralkalimantan','southkalimantan','eastkalimantan','northkalimantan'],launch:9},
   timur:{name:'Jawa Timur dan Madura',cities:['madiun','surabaya','madura','malang','jember','ujungtimur','bawean','kangean','masalembu']}
 };
 export const islands=['karimunjawa','bawean','kangean','masalembu'];
-export const areaName=id=>areas[id]?.name??'Jawa, Bali, dan Nusa Tenggara';
+export const areaName=id=>areas[id]?.name??'Semua kawasan';
 export const inArea=(places,id)=>areas[id]?places.filter(p=>areas[id].cities.includes(p.city)):places;
 
 export const hunt=[
@@ -207,7 +210,22 @@ export const hunt=[
   ['puriUbud','bali','Puri Saren Agung Ubud','Istana di seberang pasar seni di pusat Ubud.'],
   ['besakih','bali','Pura Agung Besakih','Kompleks pura bertingkat di lereng Gunung Agung.'],
   ['penglipuran','bali','Desa Wisata Penglipuran','Deretan gerbang rumah tradisional di sepanjang jalan desa di Bangli.'],
-  ['kerthaGosa','bali','Taman Kertha Gosa','Bale di tengah kolam di kompleks istana Klungkung.']
+  ['kerthaGosa','bali','Taman Kertha Gosa','Bale di tengah kolam di kompleks istana Klungkung.'],
+  ['tuguEkuator','westkalimantan','Tugu Khatulistiwa','Empat tiang hitam dan dua lingkaran di tepi Kapuas.'],
+  ['digulisPontianak','westkalimantan','Tugu Digulis','Sebelas batang bambu berujung merah di sebuah bundaran.'],
+  ['betangPontianak','westkalimantan','Rumah Betang Pontianak','Rumah panjang bertiang di sebelah barat laut bundaran bambu.'],
+  ['bundaranBesar','centralkalimantan','Bundaran Besar Palangka Raya','Cari perisai raksasa di pertemuan jalan utama ibu kota Kalteng.'],
+  ['tuguSoekarnoKalteng','centralkalimantan','Tugu Soekarno Palangka Raya','Lidah api di atas prasasti dekat Sungai Kahayan.'],
+  ['darussalamPalangka','centralkalimantan','Masjid Raya Darussalam Palangka Raya','Kubah hijau besar di selatan kampus ibu kota Kalteng.'],
+  ['museumLambungMangkurat','southkalimantan','Museum Lambung Mangkurat','Atap tinggi Banjar di timur Lapangan Murjani.'],
+  ['menaraSiring','southkalimantan','Menara Pandang Siring','Tiga atap di atas balkon yang menghadap Martapura.'],
+  ['jukungLokBaintan','southkalimantan','Pasar Terapung Lok Baintan','Belanja dari jukung di hulu Banjarmasin.'],
+  ['istanaGarudaIKN','eastkalimantan','Istana Garuda','Kantor presiden bersayap di Nusantara.'],
+  ['islamicCenterSamarinda','eastkalimantan','Islamic Center Samarinda','Menara tinggi dan kubah besar di tepi Mahakam.'],
+  ['museumMulawarman','eastkalimantan','Museum Mulawarman','Bekas istana kesultanan di Tenggarong.'],
+  ['istiqomahBulungan','northkalimantan','Masjid Agung Istiqomah Tanjung Selor','Masjid berkubah besar di timur Sungai Kayan.'],
+  ['baloyTidung','northkalimantan','Baloy Mayo Adat Tidung','Rumah panggung Tarakan dengan pendopo di kolam.'],
+  ['tamanBerlabuh','northkalimantan','Taman Berlabuh Tarakan','Taman tepi laut di tenggara Pelabuhan Tengkayu.']
 ];
 
 // The quiz also uses places with a recognisable shape or setting.

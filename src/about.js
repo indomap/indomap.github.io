@@ -19,8 +19,12 @@ export const provinces=[
   ['Bengkulu',[-506344,-264321,4200,25,48,0]],
   ['Lampung',[-173551,-83368,4200,25,48,0]],
   ['Kepulauan Bangka Belitung',[-80586,-447818,4200,25,48,0]],
-  ...['Kalimantan Barat','Kalimantan Tengah','Kalimantan Selatan','Kalimantan Timur','Kalimantan Utara',
-    'Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara',
+  ['Kalimantan Barat',[277496,-680659,4200,25,48,0]],
+  ['Kalimantan Tengah',[784245,-439505,4200,25,48,0]],
+  ['Kalimantan Selatan',[885134,-302789,4200,25,48,0]],
+  ['Kalimantan Timur',[1141353,-627777,4200,25,48,0]],
+  ['Kalimantan Utara',[1165369,-996870,4200,25,48,0]],
+  ...['Sulawesi Utara','Gorontalo','Sulawesi Tengah','Sulawesi Barat','Sulawesi Selatan','Sulawesi Tenggara',
     'Maluku','Maluku Utara','Papua','Papua Barat','Papua Barat Daya','Papua Tengah','Papua Pegunungan','Papua Selatan'].map(name=>[name]),
 ];
 

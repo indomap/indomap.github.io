@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Penajam Paser Utara",
+  "adm2": "Penajam Paser Utara",
+  "coverage": ["eastkalimantan"],
+  "places": {
+    "klIKNNusantara": ["IKN Nusantara", 116.702, -0.973, 3500],
+    "klAreaPenajamPaserUtara": ["Kab. Penajam Paser Utara", 116.57043, -1.2057, 65000]
+  },
+  "menu": [["klIKNNusantara", "IKN Nusantara"], ["klAreaPenajamPaserUtara", "Kab. Penajam Paser Utara"]]
+}

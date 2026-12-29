@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Paser",
+  "adm2": "Paser",
+  "coverage": ["eastkalimantan"],
+  "places": {"klAreaPaser": ["Kab. Paser", 116.01936, -1.68761, 65000]},
+  "menu": [["klAreaPaser", "Kab. Paser"]]
+}

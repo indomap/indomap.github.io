@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tana Tidung",
+  "adm2": "Tana Tidung",
+  "coverage": ["northkalimantan"],
+  "places": {"klAreaTanaTidung": ["Kab. Tana Tidung", 116.96914, 3.51259, 65000]},
+  "menu": [["klAreaTanaTidung", "Kab. Tana Tidung"]]
+}

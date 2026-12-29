@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Melawi",
+  "adm2": "Melawi",
+  "coverage": ["westkalimantan"],
+  "places": {"klAreaMelawi": ["Kab. Melawi", 111.64959, -0.73568, 65000]},
+  "menu": [["klAreaMelawi", "Kab. Melawi"]]
+}

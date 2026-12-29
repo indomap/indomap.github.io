@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Hulu Sungai Tengah",
+  "adm2": "Hulu Sungai Tengah",
+  "coverage": ["southkalimantan"],
+  "places": {
+    "klGunungHalauHalau": ["Gunung Halau Halau", 115.62593, -2.71064, 4300],
+    "klAreaHuluSungaiTengah": ["Kab. Hulu Sungai Tengah", 115.49098, -2.61195, 65000]
+  },
+  "menu": [["klGunungHalauHalau", "Gunung Halau Halau"], ["klAreaHuluSungaiTengah", "Kab. Hulu Sungai Tengah"]]
+}

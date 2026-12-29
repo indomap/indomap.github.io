@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tanah Laut",
+  "adm2": "Tanah Laut",
+  "coverage": ["southkalimantan"],
+  "places": {"klAreaTanahLaut": ["Kab. Tanah Laut", 114.98776, -3.84319, 65000]},
+  "menu": [["klAreaTanahLaut", "Kab. Tanah Laut"]]
+}

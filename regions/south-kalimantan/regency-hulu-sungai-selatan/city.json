@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Hulu Sungai Selatan",
+  "adm2": "Hulu Sungai Selatan",
+  "coverage": ["southkalimantan"],
+  "places": {
+    "klLoksado": ["Loksado", 115.496, -2.796, 3500],
+    "klAreaHuluSungaiSelatan": ["Kab. Hulu Sungai Selatan", 115.16621, -2.71708, 65000]
+  },
+  "menu": [["klLoksado", "Loksado"], ["klAreaHuluSungaiSelatan", "Kab. Hulu Sungai Selatan"]]
+}

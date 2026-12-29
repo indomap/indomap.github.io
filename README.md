@@ -10,6 +10,10 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 |:---:|:---:|:---:|
 | ![Teka-teki berburu ikon dengan Monas di layar](docs/icon-hunt.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/place-objects.jpg) | ![Bundaran HI pada malam hari](docs/night.jpg) |
 
+Lima provinsi di Kalimantan bisa dibuka dari **Tentang**. Pilih ibu kota provinsi, jelajahi 56 kabupaten/kota, atau cari **IKN Nusantara**, **Bukit Raya**, **Gunung Halau Halau**, **Danau Sentarum**, **Pulau Derawan**, dan **Pulau Sebatik**. Kisi elevasi 256 m dilengkapi 12 area beresolusi 32 m. Garis pantai pulau kecil di Kepulauan Derawan dilengkapi dari ESA WorldCover 2021.
+
+Koleksi Kalimantan memuat 20 miniatur di lima provinsi. Cari **Tugu Khatulistiwa**, **Bundaran Besar Palangka Raya**, **Pasar Terapung Lok Baintan**, **Istana Garuda** atau **Baloy Tidung** lewat menu tempat. Bentuk dan ukuran model disederhanakan untuk tampilan diorama.
+
 Sepuluh provinsi di Sumatera dan kepulauan sekitarnya bisa dibuka dari **Tentang**. Pilih provinsi untuk terbang ke ibu kotanya, atau gunakan menu tempat untuk melihat seluruh provinsi dan 154 kabupaten/kota. Coba **Gunung Kerinci**, **Ngarai Sianok**, **Pusuk Buhit**, **Anak Krakatau**, **Ranai**, dan **Tanjung Pandan**. Elevasi memakai Copernicus DEM GLO-30 dan GLO-90, dengan kisi 256 m dan detail 32 m di sebelas lokasi. Tutupan lahan berasal dari ESA WorldCover 2021. Kelengkapan bangunan dan fasilitas bergantung pada pemetaan OpenStreetMap. Tinggi bangunan tanpa data dan bentuk atap merupakan perkiraan.
 
 Pilih **Bali → Seluruh Bali** untuk melihat provinsi ini, atau langsung ke Denpasar, Ubud, Kuta, Nusa Penida, dan Nusa Lembongan. Cari **GWK**, **Ngurah Rai**, **Besakih**, atau **Pelabuhan Benoa** untuk melihat model 3D. Bentuk dan ukuran model merupakan perkiraan. Pintasan pantai, gunung, dan air terjun mengarahkan kamera ke bentang alam di peta.
@@ -181,6 +185,29 @@ Contoh tampilan Monas adalah `#view=-6.1754,106.8272,0,870,20,48&time=1200&weath
 
 - Tempat atau pilihan menu baru: tambahkan ke `places` dan `menu` di `city.json` kota itu.
 - Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/area/`: `plans` dan `rows`. Untuk tampilan lintas kota, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `regions/east-java/models-surabaya.js`).
+
+### Membuat ulang data Kalimantan
+
+Malinau membagi petak di kolom z14 `tileSplitX`. Petak mulai dari kolom itu masuk ke `map/tiles/east/` agar jumlah berkas per folder tetap di bawah 3.000. Pembagian ini tidak mengubah ID petak.
+
+Gunakan dependensi, batas wilayah, dan data WorldCover seperti pada bagian Sumatera. Simpan [ekstrak Kalimantan Geofabrik](https://download.geofabrik.de/asia/indonesia/kalimantan.html) di `raw/kalimantan.osm.pbf` dan mulai dengan direktori `raw/kalimantan/` kosong. Siapkan Copernicus GLO-30 untuk area detail sebelum membuat relief. Skrip berikut memakai shell POSIX. Di PowerShell, pilih ekstrak dengan `$env:MAP_EXTRACT="kalimantan"` dan hapus variabel itu setelah selesai.
+
+```sh
+export MAP_EXTRACT=kalimantan
+node tools/build-regions.mjs
+python tools/extract_sumatra.py
+python tools/build_sumatra.py partition tiles overview
+python tools/sumatra_lakes.py
+python tools/sumatra_places.py
+python tools/sumatra_infrastructure.py
+python tools/build_java.py
+python tools/build_relief.py --island westkalimantan centralkalimantan southkalimantan eastkalimantan northkalimantan
+python tools/build_relief.py klRaya klKelam klBawang klPalung klHalau klSebatung klIKN klKongKemul klTikung klApadRunan klTangkiling klBatuDaya
+python tools/build_cover.py --worldcover-only westkalimantan centralkalimantan southkalimantan eastkalimantan northkalimantan
+unset MAP_EXTRACT
+npm test
+```
+
 ### Membuat ulang data Sumatera
 
 Gunakan salinan kerja bersih untuk pembaruan data. Simpan batas geoBoundaries di `raw/adm1.json` dan `raw/adm2.json`. Unduh [ekstrak Sumatera Geofabrik](https://download.geofabrik.de/asia/indonesia/sumatra.html) ke `raw/sumatra.osm.pbf`. Siapkan petak ESA WorldCover 2021 di `raw/tutupan/` seperti pada petunjuk di alat pembuat tutupan lahan. Jalankan dari akar proyek dengan Python 3.12, osmium, Shapely 2.1, rasterio, dan dependensi pembuat peta. Gunakan direktori kerja sementara `raw/sumatra/` yang kosong untuk ekstrak baru. Berkas perantara pickle hanya boleh berasal dari proses lokal ini.

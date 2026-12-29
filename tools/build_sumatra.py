@@ -1,4 +1,4 @@
-"""Build Sumatra z14 scenery from the output of extract_sumatra.py."""
+"""Build regional z14 scenery from the output of extract_sumatra.py."""
 
 import itertools
 import json
@@ -16,21 +16,10 @@ import mercantile
 import shapely as sh
 from region_tiles import meters, parts, points
 
-ROOT = Path("raw/sumatra")
+from osm_region import EXTRACT, IDS, ROOT
+
 BUCKETS = ROOT / "buckets"
 X, Y, KX, KY = 106.83514670871315, -6.181184035345233, 110672.82753326274, 110540
-IDS = [
-    "aceh",
-    "northsumatra",
-    "westsumatra",
-    "riau",
-    "riauislands",
-    "jambi",
-    "southsumatra",
-    "bengkulu",
-    "lampung",
-    "bangkabelitung",
-]
 
 
 def rows(path):
@@ -184,7 +173,7 @@ def scenery(folder):
         if not (blocks or item["roads"] or item["green"] or item["water"] or labels):
             continue
         item["count"] = len(blocks) // 12
-        metro.maps.catalog()["tiles", name] = city / "map/tiles" / (name + ".bin.gz")
+        metro.maps.catalog()["tiles", name] = metro.maps.city_tile(city, name)
         entries.append((region, metro.pack(name, item, blocks)))
     return entries
 
@@ -202,16 +191,33 @@ if __name__ == "__main__" and "tiles" in sys.argv:
         print(k, len(v), sum(t["count"] for t in v))
 
 
+def derawan_islands():
+    """Recover small islands omitted from the simplified administrative coast."""
+    import rasterio
+    from rasterio.features import shapes
+
+    with rasterio.open("raw/tutupan/N00E117.tif") as src:
+        window = src.window(118.23, 2.06, 118.75, 2.33)
+        land = src.read(1, window=window) != 80
+        for geom, _ in shapes(land.astype("uint8"), mask=land, transform=src.window_transform(window)):
+            polygon = sh.geometry.shape(geom).buffer(0)
+            if polygon.area > 0.000003:
+                yield polygon
+
+
 def overviews():
     from build_region import grid_of
     from city_layers import features
 
     index = json.loads((ROOT / "index.json").read_bytes())
-    index.update(json.loads((ROOT / "bangka.json").read_bytes()))
+    if EXTRACT == "sumatra":
+        index.update(json.loads((ROOT / "bangka.json").read_bytes()))
     provinces = {
         f["properties"]["shapeName"].lower().replace(" ", "-"): sh.geometry.shape(f["geometry"]).buffer(0)
         for f in json.loads(Path("raw/adm1.json").read_bytes())["features"]
     }
+    if EXTRACT == "kalimantan":
+        provinces["east-kalimantan"] = sh.union_all([provinces["east-kalimantan"], *derawan_islands()])
     for view in json.loads(Path("src/regions.json").read_bytes()):
         k = view["id"]
         if k not in index:

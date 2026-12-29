@@ -1,0 +1,15 @@
+{
+  "name": "Kab. Kayong Utara",
+  "adm2": "Kayong Utara",
+  "coverage": ["westkalimantan"],
+  "places": {
+    "klGunungPalung": ["Gunung Palung", 110.01176, -1.21222, 4300],
+    "klGunungBatuDaya": ["Gunung Batu Daya", 110.32966, -1.01165, 4300],
+    "klAreaKayongUtara": ["Kab. Kayong Utara", 110.10438, -1.06146, 65000]
+  },
+  "menu": [
+    ["klGunungPalung", "Gunung Palung"],
+    ["klGunungBatuDaya", "Gunung Batu Daya"],
+    ["klAreaKayongUtara", "Kab. Kayong Utara"]
+  ]
+}

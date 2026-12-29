@@ -1,0 +1,7 @@
+{
+  "name": "Kota Banjarmasin",
+  "adm2": "Kota Banjarmasin",
+  "coverage": ["southkalimantan"],
+  "places": {"klBanjarmasin": ["Banjarmasin", 114.591, -3.319, 3500]},
+  "menu": [["klBanjarmasin", "Banjarmasin"]]
+}

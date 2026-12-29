@@ -1,0 +1,7 @@
+{
+  "name": "Kota Singkawang",
+  "adm2": "Kota Singkawang",
+  "coverage": ["westkalimantan"],
+  "places": {"klSingkawang": ["Singkawang", 108.984, 0.908, 3500]},
+  "menu": [["klSingkawang", "Singkawang"]]
+}

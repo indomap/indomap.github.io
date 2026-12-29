@@ -1,0 +1,15 @@
+{
+  "name": "Kab. Banjar",
+  "adm2": "Banjar",
+  "coverage": ["southkalimantan"],
+  "places": {
+    "klPasarTerapungLokBaintan": ["Desa Lok Baintan", 114.6623, -3.2906, 3500],
+    "klWadukRiamKanan": ["Waduk Riam Kanan", 115.08, -3.54, 9500],
+    "klAreaBanjar": ["Kab. Banjar", 115.0471, -3.28224, 65000]
+  },
+  "menu": [
+    ["klPasarTerapungLokBaintan", "Desa Lok Baintan"],
+    ["klWadukRiamKanan", "Waduk Riam Kanan"],
+    ["klAreaBanjar", "Kab. Banjar"]
+  ]
+}

@@ -1,5 +1,7 @@
 import { mapPath } from '../src/data-base.js';
-import test from 'node:test';
+import test, { before } from 'node:test';
+import { readFile } from 'node:fs/promises';
+import catalog from '../src/map-files.json' with {type:'json'};
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
@@ -10,6 +12,17 @@ import { stamps } from './version-app.mjs';
 
 const root=new URL('../',import.meta.url),site='https://indomap.github.io/';
 const read=file=>readFileSync(new URL(file,root),'utf8');
+// Keep one snapshot of the municipal tiles across simulated releases. Each
+// release still hashes every byte, including any explicit test replacements.
+const tiles=new Map();
+before(async()=>{
+  const paths=Object.entries(catalog).flatMap(([dir,ids])=>ids.split(' ').map(id=>dir+id+'.bin.gz'));
+  const queue=paths.values();
+  await Promise.all(Array.from({length:16},async()=>{
+    for(const path of queue)tiles.set(path,await readFile(new URL(path,root)));
+  }));
+});
+const snapshot=path=>tiles.get(path)??readFileSync(new URL(path,root));
 const size=file=>{
   const b=readFileSync(new URL(file,root));
   if(b.readUInt32BE(0)===0x89504e47)return b.readUInt32BE(16)+'x'+b.readUInt32BE(20);
@@ -44,7 +57,7 @@ test('search engines find the page and its description',()=>{
 test('the published site holds every root file, and sw.js belongs to this build',()=>{
   const copied=read('.github/workflows/pages.yml').match(/cp (.*) _site\//)[1].split(' ');
   for(const file of ['index.html','404.html','favicon.ico','visits.js','app.js','sw.js','robots.txt','sitemap.xml'])assert.ok(copied.includes(file),file);
-  assert.ok(read('sw.js').includes(stamps().lines));
+  assert.ok(read('sw.js').includes(stamps({read:snapshot}).lines));
 });
 
 test('only iPhones and iPads get the written instructions',()=>{
@@ -80,7 +93,7 @@ function worker(fetch,{stores=new Map(),source=read('sw.js')}={}){
 }
 
 test('the worker prefers the network and falls back to its copies',async()=>{
-  const app=stamps().app;
+  const app=stamps({read:snapshot}).app;
   let net='online';
   const sw=worker(url=>{
     if(net==='offline')throw TypeError('offline');
@@ -114,13 +127,13 @@ test('the worker prefers the network and falls back to its copies',async()=>{
 
 // sw.js as the build writes it when these files are different.
 const release=(changed,base)=>{
-  const {lines}=stamps({read:path=>changed[path]??readFileSync(new URL(path,root)),base});
+  const {lines}=stamps({read:path=>changed[path]??snapshot(path),base});
   return read('sw.js').replace(/^const VERSION=.*\n.*\n.*$/m,()=>lines);
 };
 
 test('one other tile of Cirebon keeps the copies of Jakarta and Bandung',async()=>{
   const tile=mapPath('assets/metro/metro-cb13134-8501.bin.gz'),others=['data/metro.bin.gz','assets/metro/metro-jk0.bin.gz','regions/special-capital-region-of-jakarta/landmarks.json','assets/metro/metro-bd13077-8516.bin.gz'].map(mapPath);
-  const page=url=>new Response(url===site?'<script src="'+stamps().app+'">':'isi '+url);
+  const page=url=>new Response(url===site?'<script src="'+stamps({read:snapshot}).app+'">':'isi '+url);
   const old=worker(page),kept=()=>[...old.stores.values()].flatMap(map=>[...map.keys()]);
   await old.run('install');await old.run('activate');
   for(const path of [tile,...others])await old.get(path);
@@ -135,7 +148,7 @@ test('one other tile of Cirebon keeps the copies of Jakarta and Bandung',async()
 });
 
 test('one value moves the map files to another host, offline copies included',async()=>{
-  const base='https://peta.example/v1/',page=stamps({base});
+  const base='https://peta.example/v1/',page=stamps({base,read:snapshot});
   assert.match(page.html,/href="https:\/\/peta\.example\/v1\/regions\/special-capital-region-of-jakarta\/jakarta-pusat\/map\/core\.bin\.gz"/);
   // The script in the page asks for the rest once all modules are here.
   const script=page.html.match(/<script>\s*(\{\s*const scripts=[\s\S]*?)<\/script>/)[1],asked=[],modules=[{},{}];
@@ -188,7 +201,7 @@ test('an upgrade keeps identical bytes inside a changed region and downloads the
   const old=worker(url=>new Response(url===site+a?readFileSync(new URL(a,root)):'old'));
   await old.get(a);await old.get(b);
   const changed={[b]:Buffer.from('new')};
-  const {maps,files}=stamps({read:path=>changed[path]??readFileSync(new URL(path,root))});
+  const {maps,files}=stamps({read:path=>changed[path]??snapshot(path)});
   let requests=0;
   const next=worker(url=>{
     if(url.startsWith(site+'assets/versions/'))return Response.json({version:maps[city],entries:files[city]});

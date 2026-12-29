@@ -1,0 +1,10 @@
+{
+  "name": "Kota Palangka Raya",
+  "adm2": "Kota Palangka Raya",
+  "coverage": ["centralkalimantan"],
+  "places": {
+    "klPalangkaRaya": ["Palangka Raya", 113.9213, -2.2052, 3500],
+    "klBukitTangkiling": ["Bukit Tangkiling", 113.75041, -1.9881, 2800]
+  },
+  "menu": [["klPalangkaRaya", "Palangka Raya"], ["klBukitTangkiling", "Bukit Tangkiling"]]
+}

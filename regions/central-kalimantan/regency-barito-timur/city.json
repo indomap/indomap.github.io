@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Barito Timur",
+  "adm2": "Barito Timur",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaBaritoTimur": ["Kab. Barito Timur", 115.17783, -2.00497, 65000]},
+  "menu": [["klAreaBaritoTimur", "Kab. Barito Timur"]]
+}

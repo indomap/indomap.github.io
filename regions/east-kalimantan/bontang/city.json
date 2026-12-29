@@ -1,0 +1,7 @@
+{
+  "name": "Kota Bontang",
+  "adm2": "Kota Bontang",
+  "coverage": ["eastkalimantan"],
+  "places": {"klBontang": ["Bontang", 117.49, 0.133, 3500]},
+  "menu": [["klBontang", "Bontang"]]
+}

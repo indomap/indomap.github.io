@@ -31,7 +31,7 @@ const types = {
 // Hanya berkas publik diorama. Jangan sajikan raw, kode sumber, atau metadata Git.
 const pages = new Set(['index.html', 'app.js', 'assets/transport.js', '404.html','favicon.ico', 'visits.js', 'embed.js', 'sw.js', 'robots.txt', 'sitemap.xml', 'THIRD_PARTY_NOTICES.txt']);
 const asset = /^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:svg|webp|png|jpg|json|webmanifest|txt|bin\.gz)$|^assets\/(?:model|modules)\/[\w-]+\.js$/;
-const cityMap = /^regions\/[a-z0-9-]+\/[a-z0-9-]+\/map\/(?:(?:tiles|small-houses|landmarks)\/[a-z0-9_-]+|core|overview|infra|city|village)\.bin\.gz$/;
+const cityMap = /^regions\/[a-z0-9-]+\/[a-z0-9-]+\/map\/(?:(?:tiles(?:\/east)?|small-houses|landmarks)\/[a-z0-9_-]+|core|overview|infra|city|village)\.bin\.gz$/;
 const dataset = /^data\/[\w-]+\.bin\.gz$/;
 
 const port=Number(process.env.PORT??8080);

@@ -1,0 +1,7 @@
+{
+  "name": "Kota Balikpapan",
+  "adm2": "Kota Balikpapan",
+  "coverage": ["eastkalimantan"],
+  "places": {"klBalikpapan": ["Balikpapan", 116.831, -1.272, 3500]},
+  "menu": [["klBalikpapan", "Balikpapan"]]
+}

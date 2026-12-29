@@ -1,0 +1,7 @@
+{
+  "name": "Kota Samarinda",
+  "adm2": "Kota Samarinda",
+  "coverage": ["eastkalimantan"],
+  "places": {"klSamarinda": ["Samarinda", 117.148, -0.502, 3500]},
+  "menu": [["klSamarinda", "Samarinda"]]
+}

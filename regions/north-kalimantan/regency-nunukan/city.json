@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Nunukan",
+  "adm2": "Nunukan",
+  "coverage": ["northkalimantan"],
+  "places": {
+    "klPulauNunukan": ["Pulau Nunukan", 117.659, 4.134, 18000],
+    "klPulauSebatik": ["Pulau Sebatik", 117.888, 4.102, 23000],
+    "klLongBawan": ["Long Bawan", 115.69, 3.9, 3500],
+    "klAreaNunukan": ["Kab. Nunukan", 116.9876, 3.90337, 65000]
+  },
+  "menu": [
+    ["klPulauNunukan", "Pulau Nunukan"],
+    ["klPulauSebatik", "Pulau Sebatik"],
+    ["klLongBawan", "Long Bawan"],
+    ["klAreaNunukan", "Kab. Nunukan"]
+  ]
+}

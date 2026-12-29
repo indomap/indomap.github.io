@@ -1,0 +1,25 @@
+{
+  "northkalimantan": {
+    "baloyTidung": {
+      "id": "Tangga lebar membawa pengunjung ke lantai panggung Baloy Mayo, rumah adat Tidung di Tarakan. Perhatikan kolong di antara tiang kayu dan ujung atap yang terangkat. Putar kamera ke belakang bangunan untuk menemukan jalan penghubung menuju pendopo kecil di atas kolam.",
+      "en": "Broad steps lead to the raised floor of this traditional Tidung house in Tarakan. Circle behind the timber posts and lifted roof ends to find a pavilion over the pond.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=3.33263&mlon=117.554521#map=18/3.33263/117.554521"
+      ]
+    },
+    "tamanBerlabuh": {
+      "id": "Di sisi selatan Kota Tarakan, ruang terbuka Taman Berlabuh menghadap perairan di antara pulau dan daratan Kalimantan. Jalur di tengah taman menghubungkan deretan pohon dengan pelataran tepi air. Dari sini, geser kamera ke barat laut untuk menemukan dermaga di kawasan Pelabuhan Tengkayu.",
+      "en": "This waterfront park looks out from southern Tarakan. Follow the central path between the trees to the water, then head northwest to find the piers of Tengkayu Port.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=3.286486&mlon=117.592159#map=18/3.286486/117.592159"
+      ]
+    },
+    "museumPerangTarakan": {
+      "id": "Museum sejarah Perang Dunia Kedua di Tarakan bertetangga dengan museum yang menceritakan sejarah perminyakan kota ini. Kedua bangunan itu berada di sisi timur pusat kota. Naikkan kamera sampai kompleks Islamic Centre di sebelah barat daya terlihat di antara jalan dan pepohonan.",
+      "en": "Tarakan?s Second World War museum stands next to the petroleum history museum. Zoom out to see the nearby Islamic Centre southwest of the pair.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=3.299078&mlon=117.620305#map=18/3.299078/117.620305"
+      ]
+    }
+  }
+}

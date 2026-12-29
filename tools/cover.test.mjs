@@ -42,8 +42,9 @@ test('files are small, complete and in one format',()=>{
   assert.equal(raw.length-end,meta.width*meta.height*4);
   const size=files.reduce((sum,f)=>sum+statSync('assets/cover/'+f).size,statSync('data/cover.bin.gz').size);
   assert.ok(size/files.length<13500,size+'');
-  // The initial grid now spans Sumatra through Timor. Keep it under 550 kB.
-  assert.ok(statSync('data/cover.bin.gz').size<550e3);
+  // Limit both the full download and the cost per mapped square.
+  const overview=statSync('data/cover.bin.gz').size;
+  assert.ok(overview<750e3&&overview/files.length<145,String(overview));
   for(const f of files.filter((f,i)=>i%60===0)){
     const kinds=decodeKinds(gunzipSync(readFileSync('assets/cover/'+f)));
     assert.equal(kinds.length,SIDE*SIDE);

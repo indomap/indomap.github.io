@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Gunung Mas",
+  "adm2": "Gunung Mas",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaGunungMas": ["Kab. Gunung Mas", 113.50643, -0.98451, 65000]},
+  "menu": [["klAreaGunungMas", "Kab. Gunung Mas"]]
+}

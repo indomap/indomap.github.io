@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pulang Pisau",
+  "adm2": "Pulang Pisau",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaPulangPisau": ["Kab. Pulang Pisau", 114.00957, -2.50631, 65000]},
+  "menu": [["klAreaPulangPisau", "Kab. Pulang Pisau"]]
+}

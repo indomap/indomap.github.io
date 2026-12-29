@@ -37,7 +37,7 @@ def catalog():
         descriptor = folder.parent/'area.json'
         prefix = json.loads(descriptor.read_bytes())['id'] if descriptor.exists() else None
         for kind in ('tiles', 'small-houses'):
-            for p in (folder/kind).glob('*.bin.gz'):
+            for p in (folder/kind).rglob('*.bin.gz'):
                 key = p.name[:-7]
                 if prefix:
                     if kind == 'tiles' and key[0].isdigit():
@@ -50,6 +50,20 @@ def catalog():
     return paths
 
 
+@cache
+def split_column(city):
+    return json.loads((city/'city.json').read_bytes()).get('tileSplitX')
+
+
+def city_tile(city, name):
+    # Large municipalities can split z14 columns without changing logical IDs.
+    folder = city/'map/tiles'
+    column = split_column(city)
+    if column is not None and int(name.lstrip('abcdefghijklmnopqrstuvwxyz').split('-')[0]) >= column:
+        folder /= 'east'
+    return folder/(name+'.bin.gz')
+
+
 def tile(folder, name, bounds=None):
     region = folder.removeprefix('metro-')
     if region in folders() and folder.startswith('metro-'):
@@ -58,7 +72,7 @@ def tile(folder, name, bounds=None):
     if key not in catalog():
         from city_layers import tile_owner
         city = tile_owner(dict(id=name,bounds=bounds))
-        catalog()[key] = city/'map/tiles'/(name+'.bin.gz')
+        catalog()[key] = city_tile(city, name)
     return catalog()[key]
 
 

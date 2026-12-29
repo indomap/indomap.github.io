@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Murung Raya",
+  "adm2": "Murung Raya",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaMurungRaya": ["Kab. Murung Raya", 114.16037, -0.04605, 65000]},
+  "menu": [["klAreaMurungRaya", "Kab. Murung Raya"]]
+}

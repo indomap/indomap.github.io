@@ -1,0 +1,18 @@
+{
+  "name": "Kab. Malinau",
+  "adm2": "Malinau",
+  "tileSplitX": 13460,
+  "coverage": ["northkalimantan"],
+  "places": {
+    "klKongKemul": ["Kong Kemul", 116.1769, 1.86602, 4200],
+    "klMalinau": ["Malinau", 116.623, 3.588, 3500],
+    "klGunungTikung": ["Gunung Tikung", 115.63645, 2.37219, 4300],
+    "klGunungApadRunan": ["Gunung Apad Runan", 115.589, 3.449, 4300]
+  },
+  "menu": [
+    ["klKongKemul", "Kong Kemul"],
+    ["klMalinau", "Malinau"],
+    ["klGunungTikung", "Gunung Tikung"],
+    ["klGunungApadRunan", "Gunung Apad Runan"]
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "westkalimantan": {
+    "tuguEkuator": {
+      "id": "Di tepi utara Sungai Kapuas, empat tiang hitam menopang lingkaran dan anak panah Tugu Khatulistiwa. Putar kamera sampai kedua lingkaran tampak bersilangan. Dari atas, perhatikan betapa dekatnya halaman tugu dengan sungai yang membelah Pontianak. Di seberang air, permukiman mengikuti lekuk tepi Kapuas.",
+      "en": "Four dark pillars carry the rings and arrow of the Equator Monument. Rotate the view to see the rings cross, then follow the Kapuas past the neighbourhoods on its opposite bank.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=0.000907&mlon=109.322151#map=18/0.000907/109.322151"
+      ]
+    },
+    "digulisPontianak": {
+      "id": "Sebelas batang bambu runcing berdiri berkelompok di tengah arus kendaraan Pontianak. Ujung merahnya mencapai ketinggian yang berbeda. Coba lihat dari atas untuk menghitung jumlah batang, lalu ikuti jalan lebar ke arah tenggara. Dari bundaran ini jalan itu mengarah ke kawasan Universitas Tanjungpura.",
+      "en": "Eleven sharpened bamboo poles rise to different heights in this Pontianak roundabout. Count the red tips from above and trace the boulevard towards Tanjungpura University.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-0.055343&mlon=109.349489#map=18/-0.055343/109.349489"
+      ]
+    },
+    "betangPontianak": {
+      "id": "Di selatan pusat Pontianak, rumah panjang ini berdiri di atas deretan tiang. Tangga di tengah menghubungkan halaman dengan serambi yang memanjang di depan bangunan. Dari atas, perhatikan arah bubungan atap dan bandingkan panjangnya dengan lebar rumah di sekitar kawasan ini.",
+      "en": "South of central Pontianak, rows of posts support a long veranda. Follow the front stairs up to the sheltered gallery, then compare the ridge with nearby houses.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-0.047627&mlon=109.341325#map=18/-0.047627/109.341325"
+      ]
+    }
+  }
+}

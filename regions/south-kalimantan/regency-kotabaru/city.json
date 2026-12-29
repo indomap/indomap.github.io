@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Kotabaru",
+  "adm2": "Kota Baru",
+  "coverage": ["southkalimantan"],
+  "places": {
+    "klGunungSebatung": ["Gunung Sebatung", 116.21667, -3.36667, 4300],
+    "klPulauLaut": ["Pulau Laut", 116.21, -3.58, 55000],
+    "klPulauSebuku": ["Pulau Sebuku", 116.368, -3.498, 9500],
+    "klAreaKotaBaru": ["Kab. Kotabaru", 115.85622, -2.79423, 65000]
+  },
+  "menu": [
+    ["klGunungSebatung", "Gunung Sebatung"],
+    ["klPulauLaut", "Pulau Laut"],
+    ["klPulauSebuku", "Pulau Sebuku"],
+    ["klAreaKotaBaru", "Kab. Kotabaru"]
+  ]
+}

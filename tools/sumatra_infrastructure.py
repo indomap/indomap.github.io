@@ -8,15 +8,18 @@ from collections import defaultdict
 import build_metro as metro
 import build_region_infrastructure as infra
 from build_infrastructure import project
+from osm_region import EXTRACT
 from build_sumatra import IDS, ROOT, tile
 
 
 def main():
-    path = ROOT / "bangka-signals.json"
-    if not path.exists():
-        found = infra.ask("node[highway=traffic_signals](-3.5,105.1,-1.4,109);out;")
-        path.write_text(json.dumps([[q["lon"], q["lat"], "traffic_signals", ""] for q in found]))
-    nodes = json.loads((ROOT / "nodes.json").read_bytes()) + json.loads(path.read_bytes())
+    nodes = json.loads((ROOT / "nodes.json").read_bytes())
+    if EXTRACT == "sumatra":
+        path = ROOT / "bangka-signals.json"
+        if not path.exists():
+            found = infra.ask("node[highway=traffic_signals](-3.5,105.1,-1.4,109);out;")
+            path.write_text(json.dumps([[q["lon"], q["lat"], "traffic_signals", ""] for q in found]))
+        nodes.extend(json.loads(path.read_bytes()))
     points = defaultdict(list)
     for lon, lat, k, label in nodes:
         if k in ("traffic_signals", "toll_booth"):

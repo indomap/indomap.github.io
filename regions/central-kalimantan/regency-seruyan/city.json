@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Seruyan",
+  "adm2": "Seruyan",
+  "coverage": ["centralkalimantan"],
+  "places": {"klAreaSeruyan": ["Kab. Seruyan", 112.1543, -2.11251, 65000]},
+  "menu": [["klAreaSeruyan", "Kab. Seruyan"]]
+}
