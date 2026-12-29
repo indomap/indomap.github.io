@@ -134,12 +134,22 @@ test('the Losari mosque and its circular promenade stand on land',()=>{
   }
 });
 
+test('Piaynemo keeps the karst islets and the water between them',()=>{
+  const [map]=unpack('data/metro-southwestpapua.bin.gz');
+  const onLand=(x,n)=>map.land.some(r=>contains(r,x,n));
+  assert.ok(onLand(2593897,621048));
+  assert.ok(onLand(2594092,620537));
+  assert.ok(onLand(2593594,620449));
+  assert.ok(!onLand(2593900,620850));
+  assert.ok(!onLand(2593900,620450));
+});
+
 test('the coarse overview covers Java and agrees with every region',()=>{
   const [java,bytes]=unpack('data/java.bin.gz'),[w,h,x0,n0,step]=java.grid;
   assert.equal(w*h*2,bytes);
-  assert(w<=4096&&h<=4096&&step===896);
-  // Ujung Kulon to Banyuwangi, and the south coast to the Thousand Islands.
-  assert(x0<-1310000&&x0+w*step>2250000&&n0< -534000&&n0+h*step>1340000);
+  assert(w<=4096&&h<=4096&&step===1280);
+  // National limits from Aceh to Papua and Timor to the northern islands.
+  assert(x0<-1310000&&x0+w*step>3798000&&n0< -534000&&n0+h*step>1340000);
   const names=readdirSync(new URL('../data',import.meta.url)).filter(f=>/^metro-/.test(f)).map(f=>f.slice(6,-7));
   names.push(...regions.filter(r=>r.mapFolder).map(r=>r.id));
   names.sort();

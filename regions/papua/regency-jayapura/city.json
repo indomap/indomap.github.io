@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Jayapura",
+  "adm2": "Jayapura",
+  "coverage": ["papua"],
+  "places": {
+    "pmDanauSentani": ["Danau Sentani", 140.51, -2.61, 42000],
+    "pmAreaJayapura": ["Kab. Jayapura", 139.9248, -3.06304, 65000]
+  },
+  "menu": [["pmDanauSentani", "Danau Sentani"], ["pmAreaJayapura", "Kab. Jayapura"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Puncak Jaya",
+  "adm2": "Puncak Jaya",
+  "coverage": ["centralpapua"],
+  "places": {"pmAreaPuncakJaya": ["Kab. Puncak Jaya", 137.77024, -3.48821, 65000]},
+  "menu": [["pmAreaPuncakJaya", "Kab. Puncak Jaya"]]
+}

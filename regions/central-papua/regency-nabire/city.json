@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Nabire",
+  "adm2": "Nabire",
+  "coverage": ["centralpapua"],
+  "places": {"pmNabire": ["Nabire", 135.497, -3.365, 3500]},
+  "menu": [["pmNabire", "Nabire"]]
+}

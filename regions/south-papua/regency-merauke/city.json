@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Merauke",
+  "adm2": "Merauke",
+  "coverage": ["southpapua"],
+  "places": {"pmMerauke": ["Merauke", 140.398, -8.493, 3500]},
+  "menu": [["pmMerauke", "Merauke"]]
+}

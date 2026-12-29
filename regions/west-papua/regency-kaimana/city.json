@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kaimana",
+  "adm2": "Kaimana",
+  "coverage": ["westpapua"],
+  "places": {"pmKaimana": ["Kaimana", 133.75, -3.644, 3500]},
+  "menu": [["pmKaimana", "Kaimana"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tolikara",
+  "adm2": "Tolikara",
+  "coverage": ["highlandpapua"],
+  "places": {"pmAreaTolikara": ["Kab. Tolikara", 138.40038, -3.48799, 65000]},
+  "menu": [["pmAreaTolikara", "Kab. Tolikara"]]
+}

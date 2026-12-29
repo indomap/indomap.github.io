@@ -4,6 +4,7 @@
 // of that region change. The address of the map files comes from data-base.js.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { DATA_BASE } from '../src/data-base.js';
 import { writeMenu } from '../src/regions.js';
@@ -18,14 +19,14 @@ const digest=parts=>{
 };
 const stamped=/^const VERSION=.*\n.*\n.*$/m;
 
-export function stamps({read=fromDisk,base=DATA_BASE}={}){
+export function stamps({read=fromDisk,base=DATA_BASE,paths=siteFiles()}={}){
   const app='./app.js?v='+digest([read('app.js')]);
   const html=writeMenu(read('index.html').toString()).replace(/\.\/app\.js(\?v=\w+)?(?=["'])/g,app)
     .replace(/(<link rel="preload" href=")[^"]*(?=regions\/)/g,(_,tag)=>tag+base);
   const table=prefixes(),parts={shared:[]},files={};
   // Numeric filenames are not stable identifiers. Hash the actual bytes,
   // and only fetch a manifest when replacing an existing regional cache.
-  for(const [path] of siteFiles())if(/^(data|assets|regions)\/.*\.(gz|webp|json|js)$/.test(path)&&!path.startsWith('assets/versions/')){
+  for(const [path] of paths)if(/^(data|assets|regions)\/.*\.(gz|webp|json|js)$/.test(path)&&!path.startsWith('assets/versions/')){
     const name=regionOf(path,table),bytes=read(path);
     (parts[name]??=[]).push(path,bytes);
     (files[name]??={})[path]=digest([bytes]);
@@ -46,13 +47,21 @@ export function manifest(version,entries){
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const page=fromDisk('index.html').toString(),worker=fromDisk('src/sw.js').toString(),{app,html,lines,files,maps}=stamps();
-  mkdirSync(new URL('assets/versions/',root),{recursive:true});
+  // Pages compacts the copied tiles. Stamp exactly the bytes served to offline clients.
+  const target=process.argv[2]==='_site'?new URL('_site/',root):root;
+  // Read the many small city tiles concurrently, retaining the sorted hashing order.
+  const paths=siteFiles(),tiles=new Map(),queue=paths.filter(([path])=>path.includes('/map/tiles/')).values();
+  await Promise.all(Array.from({length:16},async()=>{
+    for(const [path] of queue)tiles.set(path,await readFile(new URL(path,target)));
+  }));
+  const read=name=>name==='src/sw.js'?fromDisk(name):tiles.get(name)??readFileSync(new URL(name,target));
+  const page=read('index.html').toString(),worker=read('src/sw.js').toString(),{app,html,lines,files,maps}=stamps({read,paths});
+  mkdirSync(new URL('assets/versions/',target),{recursive:true});
   for(const [name,entries] of Object.entries(files)){
-    writeFileSync(new URL('assets/versions/'+name+'.json',root),JSON.stringify(manifest(maps[name],entries))+'\n');
+    writeFileSync(new URL('assets/versions/'+name+'.json',target),JSON.stringify(manifest(maps[name],entries))+'\n');
   }
   if(html.split(app).length!==3)throw Error('Alamat app.js di index.html tidak sesuai');
   if(!stamped.test(worker))throw Error('Baris versi di sw.js tidak ditemukan');
-  if(html!==page)writeFileSync(new URL('index.html',root),html);
-  writeFileSync(new URL('sw.js',root),worker.replace(stamped,()=>lines));
+  if(html!==page)writeFileSync(new URL('index.html',target),html);
+  writeFileSync(new URL('sw.js',target),worker.replace(stamped,()=>lines));
 }

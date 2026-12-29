@@ -13,15 +13,16 @@ import { siteCatalog } from '../src/models/sites.js';
 const counts={aceh:23,northsumatra:33,westsumatra:19,riau:12,riauislands:7,jambi:11,
   southsumatra:17,bengkulu:10,lampung:15,bangkabelitung:7,
   westkalimantan:14,centralkalimantan:14,southkalimantan:13,eastkalimantan:10,northkalimantan:5,
-  northsulawesi:15,gorontalo:6,centralsulawesi:13,westsulawesi:6,southsulawesi:24,southeastsulawesi:17};
+  northsulawesi:15,gorontalo:6,centralsulawesi:13,westsulawesi:6,southsulawesi:24,southeastsulawesi:17,
+  maluku:11,northmaluku:10,papua:9,westpapua:7,southwestpapua:6,centralpapua:8,highlandpapua:8,southpapua:4};
 const areas=regions.filter(r=>counts[r.id]);
 
-for(const island of ['kalimantan','sulawesi'])test(island+' has a playable collection with model views and clues in every province',()=>{
+for(const island of ['kalimantan','sulawesi','malukupapua'])test(island+' has a playable collection with model views and clues in every province',()=>{
   const catalog=siteCatalog({stops:{},routes:[]});
   const collection=inArea(ordered(resolveLandmarks(registered(),catalog)),island);
   const targets=inArea(resolveLandmarks(hunt,catalog),island);
   assert.ok(new Set(collection.map(p=>p.id)).size>=20);
-  for(const {id} of areas.filter(r=>r.id.endsWith(island)||(island==='sulawesi'&&r.id==='gorontalo'))){
+  for(const {id} of areas.filter(r=>island==='malukupapua'?/papua$|maluku$/.test(r.id):r.id.endsWith(island)||(island==='sulawesi'&&r.id==='gorontalo'))){
     assert.ok(targets.some(p=>p.city===id&&p.clue),id);
   }
   for(const {id,city,view:[x,z,height]} of collection){
@@ -30,8 +31,8 @@ for(const island of ['kalimantan','sulawesi'])test(island+' has a playable colle
   }
 });
 
-test('Sumatra, Kalimantan and Sulawesi menus, shared views and About agree on both sides of the equator',()=>{
-  assert.equal(areas.length,21);
+test('Sumatra, Kalimantan, Sulawesi, Maluku and Papua menus, shared views and About agree on both sides of the equator',()=>{
+  assert.equal(areas.length,29);
   for(const area of areas){
     assert.equal(Object.keys(area.districts).length,counts[area.id]);
     const [x,z,h]=provinces.find(([name])=>name===area.name)[1];
@@ -48,7 +49,7 @@ test('Sumatra, Kalimantan and Sulawesi menus, shared views and About agree on bo
   }
 });
 
-test('all Sumatra, Kalimantan and Sulawesi municipalities own scenery and their provinces have settlement layers',()=>{
+test('all Sumatra, Kalimantan, Sulawesi, Maluku and Papua municipalities own scenery and their provinces have settlement layers',()=>{
   const owners=new Set();
   for(const area of areas){
     const raw=gunzipSync(readFileSync('data/'+area.overview+'.bin.gz'));
@@ -65,7 +66,7 @@ test('all Sumatra, Kalimantan and Sulawesi municipalities own scenery and their 
       assert.ok(Object.keys(JSON.parse(gunzipSync(readFileSync(file))).tiles).length,file);
     }
   }
-  assert.equal(owners.size,291);
+  assert.equal(owners.size,354);
 });
 
 function waterChannel(region){
@@ -78,8 +79,8 @@ function waterChannel(region){
   }
 }
 
-test('Kalimantan and Sulawesi lake destinations centre on water',()=>{
-  for(const area of areas.filter(a=>/kalimantan$|sulawesi$|^gorontalo$/.test(a.id))){
+test('Kalimantan, Sulawesi and Papua lake destinations centre on water',()=>{
+  for(const area of areas.filter(a=>/kalimantan$|sulawesi$|^gorontalo$|papua$/.test(a.id))){
     const channel=waterChannel(area.id);
     for(const [name,lon,lat] of Object.values(area.places)){
       if(/^(Danau|Waduk) /.test(name))assert.equal(channel(lon,lat),0,name);

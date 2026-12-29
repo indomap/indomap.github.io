@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Deiyai",
+  "adm2": "Deiyai",
+  "coverage": ["centralpapua"],
+  "places": {"pmAreaDeiyai": ["Kab. Deiyai", 136.40386, -4.16117, 65000]},
+  "menu": [["pmAreaDeiyai", "Kab. Deiyai"]]
+}

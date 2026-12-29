@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Biak Numfor",
+  "adm2": "Biak Numfor",
+  "coverage": ["papua"],
+  "places": {"pmBiak": ["Biak", 136.09, -1.18, 3500], "pmAreaBiakNumfor": ["Kab. Biak Numfor", 135.94194, -0.94167, 65000]},
+  "menu": [["pmBiak", "Biak"], ["pmAreaBiakNumfor", "Kab. Biak Numfor"]]
+}

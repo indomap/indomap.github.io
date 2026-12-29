@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Fakfak",
+  "adm2": "Fakfak",
+  "coverage": ["westpapua"],
+  "places": {"pmAreaFakfak": ["Kab. Fakfak", 133.0468, -3.20736, 65000]},
+  "menu": [["pmAreaFakfak", "Kab. Fakfak"]]
+}

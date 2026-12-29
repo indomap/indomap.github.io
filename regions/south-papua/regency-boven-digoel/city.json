@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Boven Digoel",
+  "adm2": "Boven Digoel",
+  "coverage": ["southpapua"],
+  "places": {"pmAreaBovenDigoel": ["Kab. Boven Digoel", 140.40571, -5.99706, 65000]},
+  "menu": [["pmAreaBovenDigoel", "Kab. Boven Digoel"]]
+}

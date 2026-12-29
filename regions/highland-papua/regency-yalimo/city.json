@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Yalimo",
+  "adm2": "Yalimo",
+  "coverage": ["highlandpapua"],
+  "places": {"pmAreaYalimo": ["Kab. Yalimo", 139.41666, -3.80034, 65000]},
+  "menu": [["pmAreaYalimo", "Kab. Yalimo"]]
+}

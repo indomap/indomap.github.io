@@ -1,11 +1,11 @@
-"""One coarse overview from Sumatra to Sulawesi and Timor.
+"""One coarse overview from Sumatra to Papua.
 
     python3 tools/build_java.py
 
 Reads data/metro.bin.gz and every data/metro-<name>.bin.gz and writes
 data/java.bin.gz. The app reads this small file after the first picture. It holds
 the outline of every later region, so the land is always complete, and a grid of
-896 m across the archipelago. The fine grid and the list of tiles of a region stay
+1,280 m across the archipelago. The fine grid and the list of tiles of a region stay
 in its own file and are only read when the camera comes near. The grid leaves unmapped land empty.
 """
 import gzip
@@ -17,9 +17,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 from squeeze import pack
 
-CELL = 896
-# Width, height, west, south and cell, from Aceh to Timor.
-GRID = 4096, 2280, -1515*CELL, -640*CELL, CELL
+CELL = 1280
+# Width, height, west, south and cell, from Aceh to Papua.
+GRID = 4096, 1616, -1062*CELL, -450*CELL, CELL
 
 
 def read(path):
@@ -72,7 +72,7 @@ def main():
     out[:,1] = 128
     known = cells>0
     out[known] = np.round(total[known]/cells[known,None])
-    # Only the 896 m preview travels with the first map. Use fewer shades
+    # Only the 1,280 m preview travels with the first map. Use fewer shades
     # at that scale, retaining faint roads and streams on either side of 128.
     density, transport = out.T
     density[:] = np.minimum(255,np.rint(density/16)*16)

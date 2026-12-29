@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Halmahera Utara",
+  "adm2": "Halmahera Utara",
+  "coverage": ["northmaluku"],
+  "places": {
+    "pmGunungDukono": ["Gunung Dukono", 127.894, 1.68, 9500],
+    "pmAreaHalmaheraUtara": ["Kab. Halmahera Utara", 127.87449, 1.51967, 65000]
+  },
+  "menu": [["pmGunungDukono", "Gunung Dukono"], ["pmAreaHalmaheraUtara", "Kab. Halmahera Utara"]]
+}

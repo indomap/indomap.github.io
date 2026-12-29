@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Keerom",
+  "adm2": "Keerom",
+  "coverage": ["papua"],
+  "places": {"pmAreaKeerom": ["Kab. Keerom", 140.6619, -3.3265, 65000]},
+  "menu": [["pmAreaKeerom", "Kab. Keerom"]]
+}

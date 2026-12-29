@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Halmahera Tengah",
+  "adm2": "Halmahera Tengah",
+  "coverage": ["northmaluku"],
+  "places": {"pmAreaHalmaheraTengah": ["Kab. Halmahera Tengah", 128.58265, 0.38911, 65000]},
+  "menu": [["pmAreaHalmaheraTengah", "Kab. Halmahera Tengah"]]
+}

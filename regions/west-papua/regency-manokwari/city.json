@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Manokwari",
+  "adm2": "Manokwari",
+  "coverage": ["westpapua"],
+  "places": {"pmManokwari": ["Manokwari", 134.065, -0.861, 3500]},
+  "menu": [["pmManokwari", "Manokwari"]]
+}

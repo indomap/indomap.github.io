@@ -65,9 +65,13 @@ export function streamCover(changed,load=download) {
   async function start() {
     const raw=await load(dataUrl('data/cover.bin.gz')),end=4+new DataView(raw.buffer,raw.byteOffset).getUint32(0,true);
     const meta=JSON.parse(new TextDecoder().decode(raw.subarray(4,end))),{width,height,cell,west,south}=meta,n=width*height;
-    const shares=new Uint8Array(n*4);
-    for(let k=0;k<4;k++)for(let i=0;i<n;i++)shares[i*4+k]=raw[end+k*n+i];
-    const t=texture(shares,width,height,THREE.RGBAFormat,THREE.UnsignedByteType);
+    // Average adjacent columns only in the distant preview to fit 4096-wide GPUs.
+    const stride=width>4096?2:1,shares=new Uint8Array(n*4/stride);
+    for(let k=0;k<4;k++)for(let i=0;i<n;i+=stride){
+      const at=end+k*n+i;
+      shares[i/stride*4+k]=stride===1?raw[at]:(raw[at]+raw[at+1]+1)>>1;
+    }
+    const t=texture(shares,width/stride,height,THREE.RGBAFormat,THREE.UnsignedByteType);
     t.magFilter=THREE.LinearFilter;
     t.minFilter=THREE.LinearMipmapLinearFilter;
     t.generateMipmaps=true;

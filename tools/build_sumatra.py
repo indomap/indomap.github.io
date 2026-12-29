@@ -137,6 +137,9 @@ def scenery(folder):
     for (i, j), features in sorted(tiles.items()):
         box = bounds(i, j)
         x, y = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+        # Geofabrik includes complete OSM ways crossing into Papua New Guinea.
+        if EXTRACT == "papua" and box[0] > (141.022 - X) * KX:
+            continue
         city = owner(x, y)
         region = ids[city]
         if region not in IDS:
@@ -205,7 +208,25 @@ def derawan_islands():
                 yield polygon
 
 
+def piaynemo():
+    """Keep the small karst islets beside the lookout, lost in the ADM2 shoreline."""
+    import rasterio
+    from rasterio.features import shapes
+
+    with rasterio.open("raw/tutupan/S03E129.tif") as src:
+        window = src.window(130.249, -0.586, 130.279, -0.545).round_offsets().round_lengths()
+        dry = src.read(1, window=window) != 80
+        for geom, _ in shapes(dry.astype("uint8"), mask=dry, transform=src.window_transform(window)):
+            for part in parts(meters(sh.geometry.shape(geom)).buffer(0)):
+                if part.area > 1000:
+                    yield part.simplify(6)
+
+
 def waterfront(land, region):
+    if region == "southwestpapua":
+        lookout = meters(sh.Point(130.2705962, -0.5641724))
+        return sh.union_all([g for g in parts(land) if not g.contains(lookout)] + list(piaynemo()))
+
     if region != "southsulawesi":
         return land
     # The administrative coast predates the mosque and the adjacent park.
@@ -233,7 +254,11 @@ def overviews():
         k = view["id"]
         if k not in index:
             continue
-        land = meters(provinces[next(Path("regions").glob("*/view-" + k + ".json")).parent.name])
+        if EXTRACT == "papua":
+            # ADM1 predates the split into six provinces.
+            land = meters(sh.union_all([features[a].buffer(0) for a in view["districts"]]))
+        else:
+            land = meters(provinces[next(Path("regions").glob("*/view-" + k + ".json")).parent.name])
         areas = {
             label: metro.rings(meters(features[a]).simplify(60)) for a, label in view["districts"].items()
         }

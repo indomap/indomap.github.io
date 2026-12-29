@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Paniai",
+  "adm2": "Paniai",
+  "coverage": ["centralpapua"],
+  "places": {
+    "pmDanauPaniai": ["Danau Paniai", 136.315, -3.915, 42000],
+    "pmAreaPaniai": ["Kab. Paniai", 136.38464, -3.77972, 65000]
+  },
+  "menu": [["pmDanauPaniai", "Danau Paniai"], ["pmAreaPaniai", "Kab. Paniai"]]
+}

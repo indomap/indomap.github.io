@@ -104,15 +104,17 @@ async function download(url) {
 
 const blank=()=>{const t=new THREE.DataTexture(new Int16Array(4),1,1,THREE.RGBAIntegerFormat,THREE.ShortType);t.internalFormat='RGBA16I';t.needsUpdate=true;return t;};
 const uniforms={uBridge:{value:false},uReliefFine:{value:blank()},uReliefWide:{value:blank()},uReliefSite:{value:blank()},uSiteAt:{value:new THREE.Vector4()},uFineAt:{value:new THREE.Vector4()},uWideAt:{value:new THREE.Vector4()},uReliefBase:{value:0}};
-// Height in eighths of a metre and the slope to the east and the north.
+// Match the quarter-metre DEM. Eighths overflow signed 16-bit heights above 4095 m.
 function picture(g,old) {
   const {width:w,height:h,heights:a,cell}=g,data=new Int16Array(w*h*4),k=8192/(2*cell);
   for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p++){
-    data[p*4]=a[p]*8;
+    data[p*4]=a[p]*4;
     data[p*4+1]=(a[j*w+Math.min(w-1,i+1)]-a[j*w+Math.max(0,i-1)])*k;
     data[p*4+2]=(a[Math.min(h-1,j+1)*w+i]-a[Math.max(0,j-1)*w+i])*k;
   }
-  const t=new THREE.DataTexture(data,w,h,THREE.RGBAIntegerFormat,THREE.ShortType);
+  // The national grid exceeds 4096 columns. Store each row as two texture rows.
+  const fold=w>4096?2:1;
+  const t=new THREE.DataTexture(data,w/fold,h*fold,THREE.RGBAIntegerFormat,THREE.ShortType);
   t.internalFormat='RGBA16I';
   t.needsUpdate=true;
   t.onUpdate=()=>{t.onUpdate=null;t.image.data=null;};
@@ -208,12 +210,19 @@ uniform highp isampler2D uReliefFine,uReliefWide,uReliefSite;
 uniform vec4 uFineAt,uWideAt,uSiteAt;
 uniform float uReliefBase;
 uniform bool uBridge;
-vec3 reliefIn(highp isampler2D grid,vec2 q){
+vec3 reliefNode(highp isampler2D grid,ivec2 c,bool folded){
+  if(folded){
+    int width=textureSize(grid,0).x;
+    c=ivec2(c.x%width,c.y*2+c.x/width);
+  }
+  return vec3(texelFetch(grid,c,0).xyz);
+}
+vec3 reliefIn(highp isampler2D grid,vec2 q,bool folded){
   ivec2 c=ivec2(floor(q));vec2 f=q-vec2(c);
-  vec3 o=vec3(texelFetch(grid,c,0).xyz),far=vec3(texelFetch(grid,c+1,0).xyz);
-  vec3 side=vec3(texelFetch(grid,c+(f.x>f.y?ivec2(1,0):ivec2(0,1)),0).xyz);
+  vec3 o=reliefNode(grid,c,folded),far=reliefNode(grid,c+1,folded);
+  vec3 side=reliefNode(grid,c+(f.x>f.y?ivec2(1,0):ivec2(0,1)),folded);
   vec3 h=f.x>f.y ? o+(side-o)*f.x+(far-side)*f.y : o+(side-o)*f.y+(far-side)*f.x;
-  return h*vec3(.125,1./8192.,1./8192.);
+  return h*vec3(.25,1./8192.,1./8192.);
 }
 // Height, slope to the east and slope to the north.
 vec3 reliefOf(vec2 p){
@@ -221,11 +230,11 @@ vec3 reliefOf(vec2 p){
   #ifdef RELIEF_RAIL
   if(!uBridge)
   #endif
-  if(q.x>=0.&&q.y>=0.&&q.x<uSiteAt.z-1.&&q.y<uSiteAt.w-1.)return reliefIn(uReliefSite,q);
+  if(q.x>=0.&&q.y>=0.&&q.x<uSiteAt.z-1.&&q.y<uSiteAt.w-1.)return reliefIn(uReliefSite,q,false);
   q=(at-uFineAt.xy)/${CELL}.;
-  if(q.x>=0.&&q.y>=0.&&q.x<uFineAt.z-1.&&q.y<uFineAt.w-1.)return reliefIn(uReliefFine,q);
+  if(q.x>=0.&&q.y>=0.&&q.x<uFineAt.z-1.&&q.y<uFineAt.w-1.)return reliefIn(uReliefFine,q,false);
   q=(at-uWideAt.xy)/${WIDE}.;
-  if(q.x>=0.&&q.y>=0.&&q.x<uWideAt.z-1.&&q.y<uWideAt.w-1.)return reliefIn(uReliefWide,q);
+  if(q.x>=0.&&q.y>=0.&&q.x<uWideAt.z-1.&&q.y<uWideAt.w-1.)return reliefIn(uReliefWide,q,uWideAt.z>4096.);
   return vec3(0.);
 }
 float reliefY;
@@ -546,7 +555,7 @@ export function squaresOf(rings,size,take) {
       if(half.length>5)for(const top of [0,1])divide(side(half,0,1,n+h,top?1:-1),x+right*h,n+top*h,h);
     }
   };
-  // Keep the root aligned with the terrain grid from Aceh through Talaud.
+  // Keep the root aligned with the terrain grid from Aceh to Papua and Talaud.
   const half=2**22;
   for(const ring of rings)divide(Array.from(ring),-half,-half,half*2);
 }

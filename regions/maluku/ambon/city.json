@@ -1,0 +1,7 @@
+{
+  "name": "Kota Ambon",
+  "adm2": "Kota Ambon",
+  "coverage": ["maluku"],
+  "places": {"pmAmbon": ["Ambon", 128.181, -3.696, 3500]},
+  "menu": [["pmAmbon", "Ambon"]]
+}

@@ -1,4 +1,4 @@
-// Available provinces open an existing mapped destination; the rest are non-interactive.
+// Each card opens a mapped destination.
 export const provinces=[
   ['DKI Jakarta',[-884,-640,340,48,25,62]],
   ['Banten',[-22332,-1605,128,190,30,7.9]],
@@ -30,7 +30,14 @@ export const provinces=[
   ['Sulawesi Barat',[1334145,-387131,4200,25,48,0]],
   ['Sulawesi Selatan',[1392027,-115203,4200,25,48,0]],
   ['Sulawesi Tenggara',[1735555,-242213,4200,25,48,0]],
-  ...['Maluku','Maluku Utara','Papua','Papua Barat','Papua Barat Daya','Papua Tengah','Papua Pegunungan','Papua Selatan'].map(name=>[name]),
+  ['Maluku',[2362406,-274712,4200,25,48,0]],
+  ['Maluku Utara',[2293457,-764736,4200,25,48,0]],
+  ['Papua',[3749911,-403270,4200,25,48,0]],
+  ['Papua Barat',[3013605,-588093,4200,25,48,0]],
+  ['Papua Barat Daya',[2704274,-586103,4200,25,48,0]],
+  ['Papua Tengah',[3172088,-311301,4200,25,48,0]],
+  ['Papua Pegunungan',[3553799,-230496,4200,25,48,0]],
+  ['Papua Selatan',[3714496,255548,4200,25,48,0]],
 ];
 
 export function createAbout({onOpen,go,guide}){

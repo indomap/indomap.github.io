@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pulau Taliabu",
+  "adm2": "Pulau Taliabu",
+  "coverage": ["northmaluku"],
+  "places": {"pmAreaPulauTaliabu": ["Kab. Pulau Taliabu", 124.82999, -1.83279, 65000]},
+  "menu": [["pmAreaPulauTaliabu", "Kab. Pulau Taliabu"]]
+}

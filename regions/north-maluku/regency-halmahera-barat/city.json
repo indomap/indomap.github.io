@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Halmahera Barat",
+  "adm2": "Halmahera Barat",
+  "coverage": ["northmaluku"],
+  "places": {"pmAreaHalmaheraBarat": ["Kab. Halmahera Barat", 127.5743, 1.35978, 65000]},
+  "menu": [["pmAreaHalmaheraBarat", "Kab. Halmahera Barat"]]
+}

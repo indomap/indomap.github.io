@@ -1,0 +1,7 @@
+{
+  "name": "Kota Jayapura",
+  "adm2": "Kota Jayapura",
+  "coverage": ["papua"],
+  "places": {"pmJayapura": ["Jayapura", 140.718, -2.533, 3500]},
+  "menu": [["pmJayapura", "Jayapura"]]
+}

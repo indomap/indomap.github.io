@@ -8,6 +8,10 @@ if EXTRACT == "kalimantan":
     IDS = ["westkalimantan", "centralkalimantan", "southkalimantan", "eastkalimantan", "northkalimantan"]
 elif EXTRACT == "sulawesi":
     IDS = ["northsulawesi", "gorontalo", "centralsulawesi", "westsulawesi", "southsulawesi", "southeastsulawesi"]
+elif EXTRACT == "papua":
+    IDS = ["papua", "westpapua", "southwestpapua", "centralpapua", "highlandpapua", "southpapua"]
+elif EXTRACT == "maluku":
+    IDS = ["maluku", "northmaluku"]
 elif EXTRACT == "sumatra":
     IDS = [
         "aceh",

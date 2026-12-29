@@ -21,6 +21,12 @@ from region_tiles import meters, parts, points
 
 # Inland windows only. Do not turn ocean, salt pans or paddy fields into lakes.
 WINDOWS = [
+    (140.34, -2.72, 140.64, -2.55),  # Sentani
+    (136.18, -4.09, 136.47, -3.82),  # Paniai and Tigi
+    (133.86, -1.44, 134.04, -1.26),  # Anggi
+] if EXTRACT == "papua" else [
+    (126.46, -3.89, 126.65, -3.75),  # Rana
+] if EXTRACT == "maluku" else [
     (120.46, -2.15, 120.76, -1.71),  # Poso
     (120.00, -1.42, 120.16, -1.25),  # Lindu
     (121.15, -2.94, 121.78, -2.37),  # Matano, Mahalona and Towuti

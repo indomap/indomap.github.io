@@ -44,7 +44,7 @@ test('files are small, complete and in one format',()=>{
   assert.ok(size/files.length<13500,size+'');
   // Limit both the full download and the cost per mapped square.
   const overview=statSync('data/cover.bin.gz').size;
-  assert.ok(overview<750e3&&overview/files.length<145,String(overview));
+  assert.ok(overview<1100e3&&overview/files.length<145,String(overview));
   for(const f of files.filter((f,i)=>i%60===0)){
     const kinds=decodeKinds(gunzipSync(readFileSync('assets/cover/'+f)));
     assert.equal(kinds.length,SIDE*SIDE);

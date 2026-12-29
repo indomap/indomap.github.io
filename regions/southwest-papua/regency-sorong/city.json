@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sorong",
+  "adm2": "Sorong",
+  "coverage": ["southwestpapua"],
+  "places": {"pmAreaSorong": ["Kab. Sorong", 131.55893, -1.05393, 65000]},
+  "menu": [["pmAreaSorong", "Kab. Sorong"]]
+}

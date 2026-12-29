@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kepulauan Yapen",
+  "adm2": "Kepulauan Yapen",
+  "coverage": ["papua"],
+  "places": {
+    "pmSerui": ["Serui", 136.23, -1.875, 3500],
+    "pmAreaKepulauanYapen": ["Kab. Kepulauan Yapen", 136.36576, -1.75611, 65000]
+  },
+  "menu": [["pmSerui", "Serui"], ["pmAreaKepulauanYapen", "Kab. Kepulauan Yapen"]]
+}

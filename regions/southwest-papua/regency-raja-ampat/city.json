@@ -1,0 +1,19 @@
+{
+  "name": "Kab. Raja Ampat",
+  "adm2": "Raja Ampat",
+  "coverage": ["southwestpapua"],
+  "places": {
+    "pmKarstPiaynemo": ["Gugusan Karst Piaynemo", 130.2705962, -0.5641724, 1600],
+    "pmWaisai": ["Waisai", 130.82, -0.424, 3500],
+    "pmPulauMisool": ["Pulau Misool", 130.15, -1.88, 9500],
+    "pmPulauWaigeo": ["Pulau Waigeo", 130.75, -0.12, 9500],
+    "pmAreaRajaAmpat": ["Kab. Raja Ampat", 131.03736, -0.22936, 65000]
+  },
+  "menu": [
+    ["pmKarstPiaynemo", "Gugusan Karst Piaynemo"],
+    ["pmWaisai", "Waisai"],
+    ["pmPulauMisool", "Pulau Misool"],
+    ["pmPulauWaigeo", "Pulau Waigeo"],
+    ["pmAreaRajaAmpat", "Kab. Raja Ampat"]
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pulau Morotai",
+  "adm2": "Pulau Morotai",
+  "coverage": ["northmaluku"],
+  "places": {"pmPulauMorotai": ["Pulau Morotai", 128.45, 2.3, 9500]},
+  "menu": [["pmPulauMorotai", "Pulau Morotai"]]
+}

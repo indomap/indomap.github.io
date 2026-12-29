@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mappi",
+  "adm2": "Mappi",
+  "coverage": ["southpapua"],
+  "places": {"pmAreaMappi": ["Kab. Mappi", 139.37622, -6.24822, 65000]},
+  "menu": [["pmAreaMappi", "Kab. Mappi"]]
+}

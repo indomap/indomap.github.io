@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Jayawijaya",
+  "adm2": "Jayawijaya",
+  "coverage": ["highlandpapua"],
+  "places": {
+    "pmWamena": ["Wamena", 138.946, -4.096, 3500],
+    "pmPuncakTrikora": ["Puncak Trikora", 138.68, -4.262, 9500],
+    "pmAreaJayawijaya": ["Kab. Jayawijaya", 138.95891, -4.12595, 65000]
+  },
+  "menu": [["pmWamena", "Wamena"], ["pmPuncakTrikora", "Puncak Trikora"], ["pmAreaJayawijaya", "Kab. Jayawijaya"]]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Pegunungan Bintang",
+  "adm2": "Pegunungan Bintang",
+  "coverage": ["highlandpapua"],
+  "places": {
+    "pmPuncakMandala": ["Puncak Mandala", 140.295, -4.709, 9500],
+    "pmAreaPegununganBintang": ["Kab. Pegunungan Bintang", 140.48799, -4.49877, 65000]
+  },
+  "menu": [["pmPuncakMandala", "Puncak Mandala"], ["pmAreaPegununganBintang", "Kab. Pegunungan Bintang"]]
+}

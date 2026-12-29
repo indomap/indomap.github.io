@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Mimika",
+  "adm2": "Mimika",
+  "coverage": ["centralpapua"],
+  "places": {
+    "pmTimika": ["Timika", 136.887, -4.548, 3500],
+    "pmPuncakJaya": ["Puncak Jaya", 137.158, -4.078, 9500],
+    "pmAreaMimika": ["Kab. Mimika", 136.81491, -4.5819, 65000]
+  },
+  "menu": [["pmTimika", "Timika"], ["pmPuncakJaya", "Puncak Jaya"], ["pmAreaMimika", "Kab. Mimika"]]
+}
