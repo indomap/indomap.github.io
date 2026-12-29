@@ -4,8 +4,26 @@ import * as THREE from 'three';
 import { encodeView, decodeView } from '../src/share.js';
 import { cropFrame, shotRatio } from '../src/photo.js';
 import { boxRing, inRing, extent, footprintIndex, blockAt, outlineGeometry } from '../src/footprints.js';
-import { pickMover, reaction } from '../src/interact.js';
+import { pickMover, reaction, tapZoom } from '../src/interact.js';
 import { createBirds } from '../src/models/birds.js';
+
+test('rapid clicks zoom in steps even before the previous move finishes',()=>{
+  const click=(last,time,distance)=>tapZoom(last,400,300,time,'mouse',distance,22);
+  const first=click(null,0,120),second=click(first,150,120),third=click(second,280,95);
+  assert.equal(first.target,null);
+  assert.equal(second.target,60);
+  assert.equal(third.target,30);
+  assert.equal(click(third,450,80).target,22);
+});
+
+test('double taps tolerate finger movement but reset after a pause, a new point or a device change',()=>{
+  const first=tapZoom(null,100,200,0,'touch',500,22);
+  const next=(x,time,type='touch')=>tapZoom(first,x,200,time,type,500,22).target;
+  assert.equal(next(118,240),250);
+  assert.equal(next(140,240),null);
+  assert.equal(next(100,600),null);
+  assert.equal(next(100,200,'mouse'),null);
+});
 
 test('a link can hold every view from Banten to Banyuwangi and Madura',()=>{
   for(const [x,z,height] of [[190645,58130,2000],[860000,240000,120],[345000,110000,1130000],[-170000,70000,500]]){
