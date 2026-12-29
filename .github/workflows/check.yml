@@ -35,4 +35,6 @@ jobs:
           cp -R assets data _site/
           find regions -path 'regions/*/*/map/*.bin.gz' -type f -exec cp --parents -t _site/ {} +
           cp --parents regions/special-capital-region-of-jakarta/coverage.bin.gz regions/special-capital-region-of-jakarta/landmarks.json _site/
+          node tools/compact-tiles.mjs
+          node tools/version-app.mjs _site
           node tools/site-size.mjs _site

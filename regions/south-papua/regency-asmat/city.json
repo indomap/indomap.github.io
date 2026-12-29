@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Asmat",
+  "adm2": "Asmat",
+  "coverage": ["southpapua"],
+  "places": {"pmAgats": ["Agats", 138.137, -5.54, 3500], "pmAreaAsmat": ["Kab. Asmat", 138.62043, -5.58507, 65000]},
+  "menu": [["pmAgats", "Agats"], ["pmAreaAsmat", "Kab. Asmat"]]
+}

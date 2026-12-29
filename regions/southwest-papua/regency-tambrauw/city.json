@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tambrauw",
+  "adm2": "Tambrauw",
+  "coverage": ["southwestpapua"],
+  "places": {"pmAreaTambrauw": ["Kab. Tambrauw", 132.77696, -0.79552, 65000]},
+  "menu": [["pmAreaTambrauw", "Kab. Tambrauw"]]
+}

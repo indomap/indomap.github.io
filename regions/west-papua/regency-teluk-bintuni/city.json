@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Teluk Bintuni",
+  "adm2": "Teluk Bintuni",
+  "coverage": ["westpapua"],
+  "places": {"pmAreaTelukBintuni": ["Kab. Teluk Bintuni", 133.2614, -2.08158, 65000]},
+  "menu": [["pmAreaTelukBintuni", "Kab. Teluk Bintuni"]]
+}

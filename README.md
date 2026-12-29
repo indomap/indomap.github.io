@@ -10,6 +10,10 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 |:---:|:---:|:---:|
 | ![Teka-teki berburu ikon dengan Monas di layar](docs/icon-hunt.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/place-objects.jpg) | ![Bundaran HI pada malam hari](docs/night.jpg) |
 
+Semua **38 provinsi dan 514 kabupaten/kota** tersedia di peta. Dari **Tentang**, buka Ambon, Sofifi, Jayapura, Manokwari, Sorong, Nabire, Wamena, atau Merauke. Menu tempat juga memuat Banda Neira, Raja Ampat, Danau Sentani, dan Puncak Jaya. Maluku dan Papua memakai kisi elevasi 256 m dengan 15 area detail 32 m, termasuk gugusan karst Piaynemo.
+
+Koleksi **Maluku dan Papua** memuat 20 miniatur dengan cerita dan petunjuk kuis dua bahasa. Coba **Benteng Belgica**, **Jembatan Youtefa**, **Kampung Honai Jiwika** atau **Museum Kebudayaan dan Kemajuan Asmat**. Untuk melihat Raja Ampat dari dua jarak, pilih **Gardu Pandang Piaynemo** atau **Gugusan Karst Piaynemo**.
+
 Enam provinsi di Sulawesi bisa dibuka dari **Tentang**. Menu tempat mencakup 81 kabupaten/kota, dari Kepulauan Talaud sampai Kepulauan Selayar. Coba **Pulau Bunaken**, **Danau Poso**, **Gunung Latimojong** atau **Pulau Wangi-Wangi**. Kisi elevasi 256 m dilengkapi 14 area beresolusi 32 m.
 
 Koleksi **Sulawesi** berisi 20 miniatur dengan cerita dan petunjuk dalam bahasa Indonesia dan Inggris. Coba **Benteng Rotterdam**, **Masjid 99 Kubah**, **Tongkonan Kalimbuang**, **Benteng Otanaha**, atau **Keraton Malige**. Beberapa kompleks dipadatkan agar seluruh kawasan terlihat dari satu sudut kamera.
@@ -143,6 +147,8 @@ Skrip mencatat ukuran per wilayah, unduhan dan memori saat pertama dibuka di Mon
 | Salinan offline peta setelah rilis satu petak Cirebon | habis | hanya Cirebon yang hilang |
 | Unduhan di Monas setelah rilis itu | 21,8 MB | 21,1 MB |
 
+Dalam salinan publikasi `_site/`, `node tools/compact-tiles.mjs` menyimpan selisih koordinat jalan serta mengelompokkan byte bangunan. Alat ini memeriksa bahwa setiap petak yang dipadatkan dapat dibaca kembali secara utuh. Jalankan `node tools/version-app.mjs _site` setelahnya agar versi cache mengikuti berkas yang diterbitkan. Untuk mengukur penghematan tanpa menulis berkas, gunakan `node tools/compact-tiles.mjs --measure`.
+
 Batas GitHub Pages adalah 1 GB. Rilis memberi peringatan mulai 700 MB dan gagal mulai 900 MB (`tools/site-size.mjs`).
 
 Salinan offline disimpan per wilayah: `sw.js` memuat satu versi untuk tiap wilayah, jadi rilis hanya menghapus salinan wilayah yang berubah. Alamat dasar data ada di `src/data-base.js`. Ubah satu nilai itu lalu jalankan `npm run build` untuk memindahkan `data/` dan petak ke tempat lain; `sw.js` dan pramuat di `index.html` ikut berubah. Tempat baru harus mengirim header `Access-Control-Allow-Origin`.
@@ -189,6 +195,19 @@ Contoh tampilan Monas adalah `#view=-6.1754,106.8272,0,870,20,48&time=1200&weath
 
 - Tempat atau pilihan menu baru: tambahkan ke `places` dan `menu` di `city.json` kota itu.
 - Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/area/`: `plans` dan `rows`. Untuk tampilan lintas kota, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `regions/east-java/models-surabaya.js`).
+
+### Membuat ulang data Maluku dan Papua
+
+Gunakan prosedur Sulawesi di bawah untuk masing-masing ekstrak Geofabrik `maluku` dan `papua`, dengan nama berkas dan `MAP_EXTRACT` sesuai ekstraknya. Mulai dari folder ekstraksi kosong. Batas enam provinsi Papua disusun dari ADM2 menurut daftar kabupaten/kota di `regions/` karena ADM1 lama hanya memuat dua provinsi. Setelah menjalankan langkah sampai `sumatra_infrastructure.py` untuk kedua ekstrak, buat peta nasional dan elevasi sekali saja.
+
+```sh
+areas="maluku northmaluku papua westpapua southwestpapua centralpapua highlandpapua southpapua"
+python tools/build_java.py
+python tools/build_relief.py --island $areas
+python tools/build_relief.py pmAmbon pmJayapura pmWamena pmGunungBandaApi pmGunungBinaiya pmGunungGamalama pmGunungDukono pmTidore pmDanauSentani pmGunungArfak pmPulauWaigeo pmPuncakJaya pmPuncakTrikora pmPuncakMandala pmKarstPiaynemo
+python tools/build_cover.py --worldcover-only $areas
+npm test
+```
 
 ### Membuat ulang data Sulawesi
 

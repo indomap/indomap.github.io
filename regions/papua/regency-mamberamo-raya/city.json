@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mamberamo Raya",
+  "adm2": "Mamberamo Raya",
+  "coverage": ["papua"],
+  "places": {"pmAreaMamberamoRaya": ["Kab. Mamberamo Raya", 137.88211, -2.44494, 65000]},
+  "menu": [["pmAreaMamberamoRaya", "Kab. Mamberamo Raya"]]
+}

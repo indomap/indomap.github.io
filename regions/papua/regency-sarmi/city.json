@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sarmi",
+  "adm2": "Sarmi",
+  "coverage": ["papua"],
+  "places": {"pmAreaSarmi": ["Kab. Sarmi", 139.05157, -2.56, 65000]},
+  "menu": [["pmAreaSarmi", "Kab. Sarmi"]]
+}

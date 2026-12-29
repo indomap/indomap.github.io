@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Teluk Wondama",
+  "adm2": "Teluk Wondama",
+  "coverage": ["westpapua"],
+  "places": {"pmAreaTelukWondama": ["Kab. Teluk Wondama", 134.2389, -2.65574, 65000]},
+  "menu": [["pmAreaTelukWondama", "Kab. Teluk Wondama"]]
+}

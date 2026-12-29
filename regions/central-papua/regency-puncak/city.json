@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Puncak",
+  "adm2": "Puncak",
+  "coverage": ["centralpapua"],
+  "places": {"pmAreaPuncak": ["Kab. Puncak", 137.32307, -3.5644, 65000]},
+  "menu": [["pmAreaPuncak", "Kab. Puncak"]]
+}

@@ -1,0 +1,18 @@
+{
+  "northmaluku": {
+    "kedatonTernate": {
+      "id": "Dua tangga naik dari halaman menuju serambi kedaton. Coba berdiri di antara keduanya dengan kamera rendah, lalu arahkan pandangan ke atap yang bertingkat. Dari atas, perhatikan letak halaman luas di sisi depan serta lereng Gunung Gamalama yang menjulang di belakang kota.",
+      "en": "Twin stairs climb to the palace veranda. From the front court, raise the camera above the tiered roof to see how the town climbs towards Gamalama.",
+      "sources": [
+        "https://www.openstreetmap.org/way/381591482"
+      ]
+    },
+    "oranjeTernate": {
+      "id": "Di tengah kota Ternate terdapat ruang terbuka yang dibatasi tembok tebal. Naikkan kamera sampai keempat sudut pertahanan terlihat sekaligus. Barisan bangunan beratap merah menghadap ke halaman dalam. Di luar gerbang, jalan kota melewati sisi benteng yang paling dekat dengan taman.",
+      "en": "Raise the camera to see the four corners of the fort. Red roofs face an open courtyard while a town street runs past the gate.",
+      "sources": [
+        "https://www.openstreetmap.org/node/12470644801"
+      ]
+    }
+  }
+}

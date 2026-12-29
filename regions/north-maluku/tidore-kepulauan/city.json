@@ -1,0 +1,11 @@
+{
+  "name": "Kota Tidore Kepulauan",
+  "adm2": "Kota Tidore Kepulauan",
+  "coverage": ["northmaluku"],
+  "places": {
+    "pmSofifi": ["Sofifi", 127.558, 0.737, 3500],
+    "pmTidore": ["Tidore", 127.44, 0.68, 3500],
+    "pmAreaKotaTidoreKepulauan": ["Kota Tidore Kepulauan", 127.70604, 0.3895, 16000]
+  },
+  "menu": [["pmSofifi", "Sofifi"], ["pmTidore", "Tidore"], ["pmAreaKotaTidoreKepulauan", "Kota Tidore Kepulauan"]]
+}

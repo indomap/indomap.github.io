@@ -42,5 +42,11 @@
   {"id": "centralsulawesi", "bounds": [1443441, 489250, 1540897, 584119], "counts": {"toll": 0, "rest": 0, "signals": 4, "junctions": 0, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
   {"id": "westsulawesi", "bounds": [1331792, 386064, 1331793, 386065], "counts": {"toll": 0, "rest": 0, "signals": 1, "junctions": 1, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
   {"id": "southsulawesi", "bounds": [1389320, 6674, 1508088, 352035], "counts": {"toll": 10, "rest": 0, "signals": 48, "junctions": 39, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
-  {"id": "southeastsulawesi", "bounds": [1682962, 78909, 1746572, 256418], "counts": {"toll": 0, "rest": 0, "signals": 12, "junctions": 8, "cross": 0, "towers": 0, "ranks": 0}, "rest": []}
+  {"id": "southeastsulawesi", "bounds": [1682962, 78909, 1746572, 256418], "counts": {"toll": 0, "rest": 0, "signals": 12, "junctions": 8, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "maluku", "bounds": [2362115, 274467, 2362325, 274642], "counts": {"toll": 0, "rest": 0, "signals": 2, "junctions": 1, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "northmaluku", "bounds": [2273336, 769088, 2274715, 772966], "counts": {"toll": 0, "rest": 0, "signals": 6, "junctions": 0, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "papua", "bounds": [3726406, 395913, 3740947, 399756], "counts": {"toll": 0, "rest": 0, "signals": 3, "junctions": 2, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "westpapua", "bounds": [2818195, 280206, 2978409, 359519], "counts": {"toll": 0, "rest": 0, "signals": 5, "junctions": 4, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "southwestpapua", "bounds": [2701601, 583486, 2710208, 587808], "counts": {"toll": 0, "rest": 0, "signals": 15, "junctions": 10, "cross": 0, "towers": 0, "ranks": 0}, "rest": []},
+  {"id": "highlandpapua", "bounds": [3553184, 230182, 3554039, 231244], "counts": {"toll": 0, "rest": 0, "signals": 5, "junctions": 5, "cross": 0, "towers": 0, "ranks": 0}, "rest": []}
 ]

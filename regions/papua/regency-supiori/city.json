@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Supiori",
+  "adm2": "Supiori",
+  "coverage": ["papua"],
+  "places": {"pmAreaSupiori": ["Kab. Supiori", 135.63574, -0.75246, 65000]},
+  "menu": [["pmAreaSupiori", "Kab. Supiori"]]
+}

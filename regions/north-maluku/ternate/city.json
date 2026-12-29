@@ -1,0 +1,7 @@
+{
+  "name": "Kota Ternate",
+  "adm2": "Kota Ternate",
+  "coverage": ["northmaluku"],
+  "places": {"pmTernate": ["Ternate", 127.382, 0.79, 3500], "pmGunungGamalama": ["Gunung Gamalama", 127.333, 0.81, 9500]},
+  "menu": [["pmTernate", "Ternate"], ["pmGunungGamalama", "Gunung Gamalama"]]
+}

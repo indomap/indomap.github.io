@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Maybrat",
+  "adm2": "Maybrat",
+  "coverage": ["southwestpapua"],
+  "places": {"pmAreaMaybrat": ["Kab. Maybrat", 132.35083, -1.42145, 65000]},
+  "menu": [["pmAreaMaybrat", "Kab. Maybrat"]]
+}

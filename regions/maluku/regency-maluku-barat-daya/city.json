@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Maluku Barat Daya",
+  "adm2": "Maluku Barat Daya",
+  "coverage": ["maluku"],
+  "places": {"pmAreaMalukuBaratDaya": ["Kab. Maluku Barat Daya", 126.24221, -7.78816, 65000]},
+  "menu": [["pmAreaMalukuBaratDaya", "Kab. Maluku Barat Daya"]]
+}

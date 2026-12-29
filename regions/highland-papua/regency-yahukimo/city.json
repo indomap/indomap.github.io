@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Yahukimo",
+  "adm2": "Yahukimo",
+  "coverage": ["highlandpapua"],
+  "places": {"pmAreaYahukimo": ["Kab. Yahukimo", 139.40717, -4.38677, 65000]},
+  "menu": [["pmAreaYahukimo", "Kab. Yahukimo"]]
+}

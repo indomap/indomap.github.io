@@ -1,0 +1,7 @@
+{
+  "name": "Kota Sorong",
+  "adm2": "Kota Sorong",
+  "coverage": ["southwestpapua"],
+  "places": {"pmSorong": ["Sorong", 131.27, -0.879, 3500]},
+  "menu": [["pmSorong", "Sorong"]]
+}

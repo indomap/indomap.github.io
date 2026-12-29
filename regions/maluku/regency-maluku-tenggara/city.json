@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Maluku Tenggara",
+  "adm2": "Maluku Tenggara",
+  "coverage": ["maluku"],
+  "places": {"pmAreaMalukuTenggara": ["Kab. Maluku Tenggara", 133.03248, -5.63546, 65000]},
+  "menu": [["pmAreaMalukuTenggara", "Kab. Maluku Tenggara"]]
+}

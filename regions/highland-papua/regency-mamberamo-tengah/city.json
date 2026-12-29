@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mamberamo Tengah",
+  "adm2": "Mamberamo Tengah",
+  "coverage": ["highlandpapua"],
+  "places": {"pmAreaMamberamoTengah": ["Kab. Mamberamo Tengah", 139.06798, -3.62078, 65000]},
+  "menu": [["pmAreaMamberamoTengah", "Kab. Mamberamo Tengah"]]
+}

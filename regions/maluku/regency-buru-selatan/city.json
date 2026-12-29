@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Buru Selatan",
+  "adm2": "Buru Selatan",
+  "coverage": ["maluku"],
+  "places": {"pmAreaBuruSelatan": ["Kab. Buru Selatan", 126.42484, -3.48614, 65000]},
+  "menu": [["pmAreaBuruSelatan", "Kab. Buru Selatan"]]
+}

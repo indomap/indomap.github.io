@@ -1,0 +1,19 @@
+{
+  "maluku": {
+    "belgica": {
+      "id": "Mulailah dari halaman terbuka di pusat benteng. Ikuti dinding bagian dalam hingga kembali ke titik semula, lalu hitung menara yang baru saja dilewati. Di luar cincin itu, sudut pertahanan menjorok keluar. Dari atas tampak dua garis segi lima yang mengelilingi halaman yang sama.",
+      "en": "Start in the open courtyard and count the towers along the inner circuit. The projecting outer bastions trace a second pentagon around the same court.",
+      "sources": [
+        "https://www.openstreetmap.org/way/301077549",
+        "https://dispar.malukuprov.go.id/destinasi/benteng-belgica-banda-neira-jejak-sejarah-rempah-dunia-di-maluku"
+      ]
+    },
+    "amsterdamHila": {
+      "id": "Bangunan pertahanan di Hila ini tampak seperti rumah tinggi dengan sedikit jendela. Perhatikan perbedaan antara bukaan sempit di lantai bawah dan deretan jendela di atasnya. Dari sudut rendah terlihat bagaimana atap merah melindungi keempat sisi bangunan yang denahnya hampir berbentuk persegi.",
+      "en": "This coastal blockhouse resembles a tall house. Compare the narrow openings below with the upper windows and follow the red eaves around its square plan.",
+      "sources": [
+        "https://www.openstreetmap.org/way/174490040"
+      ]
+    }
+  }
+}

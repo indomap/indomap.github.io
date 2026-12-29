@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Nduga",
+  "adm2": "Nduga",
+  "coverage": ["highlandpapua"],
+  "places": {"pmAreaNduga": ["Kab. Nduga", 138.13411, -4.43517, 65000]},
+  "menu": [["pmAreaNduga", "Kab. Nduga"]]
+}

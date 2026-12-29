@@ -170,8 +170,41 @@ export async function loadVenues(entry) {
 
 export async function loadTile(entry,signal) {
   const {meta,raw,offset}=await unpack(tileUrl(entry),signal);
-  if(meta.count!==entry.count || raw.byteLength!==offset+12*meta.count)throw Error('Ukuran petak salah');
-  meta.blocks=new Int16Array(raw,offset);
+  return decodeTile(meta,raw,offset,entry.count);
+}
+
+export function decodeTile(meta,raw,offset,count){
+  if(meta.packedRoads){
+    const bytes=new Uint8Array(raw),end=offset+meta.packedRoads;
+    delete meta.packedRoads;
+    const read=()=>{
+      let n=0;
+      for(let shift=0;shift<32;shift+=7){
+        if(offset>=end)throw Error('Data jalan terpotong');
+        const byte=bytes[offset++];
+        n|=(byte&127)<<shift;
+        if(byte<128)return n;
+      }
+      throw Error('Koordinat jalan salah');
+    };
+    meta.roads=[];
+    while(offset<end){
+      const kind=read(),length=read(),line=[];
+      for(let i=0;i<length;i++){
+        const n=read();
+        line.push((i>=2?line[i-2]:i?meta.y:meta.x)+((n>>>1)^-(n&1)));
+      }
+      meta.roads.push([kind,line]);
+    }
+  }
+  offset+=offset%2;
+  if(meta.count!==count || raw.byteLength!==offset+12*meta.count)throw Error('Ukuran petak salah');
+  if(meta.planes){
+    delete meta.planes;
+    const source=new Uint8Array(raw,offset),blocks=new Uint8Array(source.length);
+    for(let i=0;i<12;i++)for(let j=0;j<count;j++)blocks[j*12+i]=source[i*count+j];
+    meta.blocks=new Int16Array(blocks.buffer);
+  }else meta.blocks=new Int16Array(raw,offset);
   return meta;
 }
 

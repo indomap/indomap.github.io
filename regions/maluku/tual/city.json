@@ -1,0 +1,7 @@
+{
+  "name": "Kota Tual",
+  "adm2": "Kota Tual",
+  "coverage": ["maluku"],
+  "places": {"pmTual": ["Tual", 132.747, -5.628, 3500]},
+  "menu": [["pmTual", "Tual"]]
+}

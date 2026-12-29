@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Intan Jaya",
+  "adm2": "Intan Jaya",
+  "coverage": ["centralpapua"],
+  "places": {"pmAreaIntanJaya": ["Kab. Intan Jaya", 136.65973, -3.40607, 65000]},
+  "menu": [["pmAreaIntanJaya", "Kab. Intan Jaya"]]
+}

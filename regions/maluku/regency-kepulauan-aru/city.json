@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kepulauan Aru",
+  "adm2": "Kepulauan Aru",
+  "coverage": ["maluku"],
+  "places": {"pmDobo": ["Dobo", 134.213, -5.76, 3500], "pmAreaKepulauanAru": ["Kab. Kepulauan Aru", 134.35025, -6.55148, 65000]},
+  "menu": [["pmDobo", "Dobo"], ["pmAreaKepulauanAru", "Kab. Kepulauan Aru"]]
+}

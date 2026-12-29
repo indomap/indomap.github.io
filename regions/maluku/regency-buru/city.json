@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Buru",
+  "adm2": "Buru",
+  "coverage": ["maluku"],
+  "places": {"pmNamlea": ["Namlea", 127.1, -3.26, 3500], "pmAreaBuru": ["Kab. Buru", 126.66537, -3.345, 65000]},
+  "menu": [["pmNamlea", "Namlea"], ["pmAreaBuru", "Kab. Buru"]]
+}

@@ -35,7 +35,7 @@ test('the guard counts a prepared folder and fails the workflow',()=>{
 
 test('the workflow checks the size of what it publishes, before it uploads',()=>{
   const flow=readFileSync(new URL('../.github/workflows/pages.yml',import.meta.url),'utf8');
-  const steps=['cp -R assets data _site/','node tools/site-size.mjs _site','upload-pages-artifact'].map(s=>flow.indexOf(s));
+  const steps=['cp -R assets data _site/','node tools/compact-tiles.mjs','node tools/version-app.mjs _site','node tools/site-size.mjs _site','upload-pages-artifact'].map(s=>flow.indexOf(s));
   assert.ok(steps.every((n,i)=>n>(steps[i-1]??0)),steps.join());
 });
 

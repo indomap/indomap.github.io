@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kepulauan Tanimbar",
+  "adm2": "Maluku Tenggara Barat",
+  "coverage": ["maluku"],
+  "places": {
+    "pmSaumlaki": ["Saumlaki", 131.297, -7.981, 3500],
+    "pmAreaMalukuTenggaraBarat": ["Kab. Kepulauan Tanimbar", 131.41965, -7.57825, 65000]
+  },
+  "menu": [["pmSaumlaki", "Saumlaki"], ["pmAreaMalukuTenggaraBarat", "Kab. Kepulauan Tanimbar"]]
+}

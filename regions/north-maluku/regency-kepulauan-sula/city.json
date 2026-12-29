@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kepulauan Sula",
+  "adm2": "Kepulauan Sula",
+  "coverage": ["northmaluku"],
+  "places": {"pmAreaKepulauanSula": ["Kab. Kepulauan Sula", 125.83078, -1.86293, 65000]},
+  "menu": [["pmAreaKepulauanSula", "Kab. Kepulauan Sula"]]
+}

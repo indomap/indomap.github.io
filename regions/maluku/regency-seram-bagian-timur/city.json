@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Seram Bagian Timur",
+  "adm2": "Seram Bagian Timur",
+  "coverage": ["maluku"],
+  "places": {"pmAreaSeramBagianTimur": ["Kab. Seram Bagian Timur", 130.39118, -3.41768, 65000]},
+  "menu": [["pmAreaSeramBagianTimur", "Kab. Seram Bagian Timur"]]
+}

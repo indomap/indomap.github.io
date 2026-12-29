@@ -1,0 +1,19 @@
+{
+  "papua": {
+    "youtefa": {
+      "id": "Dua lengkung baja merah bertemu di atas penyangga tengah. Ikuti batang tegak dari lengkung menuju lantai jembatan, lalu putar kamera ke sisi lain untuk mencari pola silang di atas jalur kendaraan. Miniatur ini menampilkan bagian utama penyeberangan di atas Teluk Youtefa.",
+      "en": "Two red steel arches meet above a central pier. Follow the vertical hangers down to the road deck, then look for cross bracing overhead. The model focuses on the main spans.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1473429444",
+        "https://repository.pnj.ac.id/id/eprint/9522/7/BAB%201%20%26%205%20-%20Pelaksanaan%20Erection%20Jembatan%20Holtekamp.pdf"
+      ]
+    },
+    "kristusRajaJayapura": {
+      "id": "Di antara jalan kecil kawasan Mandala, cari bangunan dengan salib di atas pintu masuk. Miniatur ini memperlihatkan ruang utama dengan sayap pendek di kedua sisi. Putar kamera ke belakang untuk membandingkan ukuran bangunan gereja dengan lapangan Stadion Mandala di sebelahnya.",
+      "en": "Look for a cross above the entrance in the Mandala neighbourhood. The short side wings flank a central nave close to the much larger stadium.",
+      "sources": [
+        "https://www.openstreetmap.org/way/895524541"
+      ]
+    }
+  }
+}

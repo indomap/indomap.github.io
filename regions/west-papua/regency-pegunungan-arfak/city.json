@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Pegunungan Arfak",
+  "adm2": "Pegunungan Arfak",
+  "coverage": ["westpapua"],
+  "places": {
+    "pmGunungArfak": ["Gunung Arfak", 133.94, -1.15, 9500],
+    "pmAreaPegununganArfak": ["Kab. Pegunungan Arfak", 133.70609, -1.20381, 65000]
+  },
+  "menu": [["pmGunungArfak", "Gunung Arfak"], ["pmAreaPegununganArfak", "Kab. Pegunungan Arfak"]]
+}

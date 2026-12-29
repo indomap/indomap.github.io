@@ -65,5 +65,20 @@
 "slLatimojong":{"at": [1459675, 309103], "size": 28},
 "slBawakaraeng":{"at": [1450794, 95494], "size": 22},
 "slMekongga":{"at": [1595886, 281013], "size": 26},
-"slBantimurung":{"at": [1421908, 128799], "size": 16}
+"slBantimurung":{"at": [1421908, 128799], "size": 16},
+"pmAmbon":{"at": [2362406, 274712], "size": 22},
+"pmJayapura":{"at": [3749911, 403270], "size": 22},
+"pmWamena":{"at": [3553799, 230496], "size": 22},
+"pmGunungBandaApi":{"at": [2550439, 183296], "size": 22},
+"pmGunungBinaiya":{"at": [2503403, 332525], "size": 22},
+"pmGunungGamalama":{"at": [2268555, 772805], "size": 22},
+"pmGunungDukono":{"at": [2330643, 868975], "size": 22},
+"pmTidore":{"at": [2280397, 758435], "size": 22},
+"pmDanauSentani":{"at": [3726891, 394759], "size": 22},
+"pmGunungArfak":{"at": [2999771, 556147], "size": 22},
+"pmPulauWaigeo":{"at": [2646724, 670003], "size": 22},
+"pmPuncakJaya":{"at": [3355916, 232486], "size": 22},
+"pmPuncakTrikora":{"at": [3524360, 212147], "size": 22},
+"pmPuncakMandala":{"at": [3703097, 162735], "size": 22},
+"pmKarstPiaynemo":{"at": [2593667, 620904], "size": 22}
 }

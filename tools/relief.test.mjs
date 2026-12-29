@@ -7,7 +7,7 @@ import { siteCatalog } from '../src/models/sites.js';
 import { destination } from '../src/models/destinations.js';
 import { regional } from './all-models.mjs';
 import { CELL, DETAIL, SQUARE, WIDE, clearance, crossing, decodeHeights, drape, heightAt, inUse, isFine, landGeometry, levelRay, liftAt, lookFrom,
-  overBridges, patchAt, patches, projectOn, relief, spanOf, squaresOf, streamRelief, summits, buried } from '../src/relief.js';
+  overBridges, patchAt, patchOf, patches, projectOn, relief, spanOf, squaresOf, streamRelief, summits, buried } from '../src/relief.js';
 import { createMountains } from '../src/hills.js';
 import { mountains } from '../src/regions.js';
 
@@ -32,6 +32,9 @@ test('Talaud land is assigned to the same grid squares as its roads',()=>{
 });
 
 const towns={
+  PuncakJaya:[137.158,-4.078,4500,4900],Trikora:[138.68,-4.262,4200,4800],
+  Wamena:[138.946,-4.096,1500,1800],Gamalama:[127.333,.81,1450,1800],
+  Binaiya:[129.455,-3.173,2500,3100],Merauke:[140.398,-8.493,0,50],
   Klabat:[125.03121,1.45304,1650,2100],Biawu:[122.1154,.9034,1100,2050],
   Tompotika:[123.1012,-.6848,1150,1650],GandangDewata:[119.3781,-2.742,2600,3150],
   Latimojong:[120.024245,-3.384885,3100,3550],Mekongga:[121.255,-3.639,1800,2800],
@@ -58,6 +61,24 @@ test('towns lie at their true height above the sea',async()=>{
     assert.ok(Math.abs(liftAt(p.x,p.z))<1e-9,'the target stays at zero');
   }
   assert.equal(heightAt(0,-60000),0,'the open sea');
+});
+
+test('Papua summit heights fit the GPU texture without wrapping below sea level',async()=>{
+  const previous=globalThis.document;
+  try{
+    globalThis.document={};
+    await go(at(137.158,-4.078));
+    const shader={uniforms:{}};
+    new THREE.MeshBasicMaterial().onBeforeCompile(shader);
+    const {uReliefWide,uReliefSite}=shader.uniforms;
+    assert.ok(uReliefWide.value.image.width<=4096&&uReliefWide.value.image.height<=4096);
+    const {data}=uReliefSite.value.image,site=patchOf('pmPuncakJaya');
+    assert.equal(data.length,site.heights.length*4);
+    for(let i=0;i<site.heights.length;i++)assert.equal(data[i*4]/4,site.heights[i]);
+  }finally{
+    if(previous===undefined)delete globalThis.document;
+    else globalThis.document=previous;
+  }
 });
 
 test('the fine window meets the wide grid without a crack',async()=>{

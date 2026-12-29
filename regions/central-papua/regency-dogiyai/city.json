@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Dogiyai",
+  "adm2": "Dogiyai",
+  "coverage": ["centralpapua"],
+  "places": {"pmAreaDogiyai": ["Kab. Dogiyai", 135.64901, -3.99872, 65000]},
+  "menu": [["pmAreaDogiyai", "Kab. Dogiyai"]]
+}

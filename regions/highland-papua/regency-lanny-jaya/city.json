@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Lanny Jaya",
+  "adm2": "Lanny Jaya",
+  "coverage": ["highlandpapua"],
+  "places": {"pmAreaLannyJaya": ["Kab. Lanny Jaya", 138.31999, -3.95285, 65000]},
+  "menu": [["pmAreaLannyJaya", "Kab. Lanny Jaya"]]
+}

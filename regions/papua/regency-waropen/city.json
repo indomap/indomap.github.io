@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Waropen",
+  "adm2": "Waropen",
+  "coverage": ["papua"],
+  "places": {"pmAreaWaropen": ["Kab. Waropen", 136.64465, -2.73505, 65000]},
+  "menu": [["pmAreaWaropen", "Kab. Waropen"]]
+}

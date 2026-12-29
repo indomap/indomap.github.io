@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sorong Selatan",
+  "adm2": "Sorong Selatan",
+  "coverage": ["southwestpapua"],
+  "places": {"pmAreaSorongSelatan": ["Kab. Sorong Selatan", 132.16137, -1.66464, 65000]},
+  "menu": [["pmAreaSorongSelatan", "Kab. Sorong Selatan"]]
+}

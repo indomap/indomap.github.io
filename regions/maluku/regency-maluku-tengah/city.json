@@ -1,0 +1,17 @@
+{
+  "name": "Kab. Maluku Tengah",
+  "adm2": "Maluku Tengah",
+  "coverage": ["maluku"],
+  "places": {
+    "pmBandaNeira": ["Banda Neira", 129.898, -4.526, 3500],
+    "pmGunungBandaApi": ["Gunung Banda Api", 129.88, -4.523, 9500],
+    "pmGunungBinaiya": ["Gunung Binaiya", 129.455, -3.173, 9500],
+    "pmAreaMalukuTengah": ["Kab. Maluku Tengah", 129.45388, -3.13095, 65000]
+  },
+  "menu": [
+    ["pmBandaNeira", "Banda Neira"],
+    ["pmGunungBandaApi", "Gunung Banda Api"],
+    ["pmGunungBinaiya", "Gunung Binaiya"],
+    ["pmAreaMalukuTengah", "Kab. Maluku Tengah"]
+  ]
+}

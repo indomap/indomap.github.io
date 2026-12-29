@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Manokwari Selatan",
+  "adm2": "Manokwari Selatan",
+  "coverage": ["westpapua"],
+  "places": {"pmAreaManokwariSelatan": ["Kab. Manokwari Selatan", 134.00243, -1.61181, 65000]},
+  "menu": [["pmAreaManokwariSelatan", "Kab. Manokwari Selatan"]]
+}
