@@ -21,6 +21,29 @@
       "sources": [
         "https://www.openstreetmap.org/way/298119410"
       ]
+    },
+    "naniWartabone": {
+      "id": "Monumen Nani Wartabone berada di Kota Gorontalo, Gorontalo. Patung pahlawan di lapangan pusat Gorontalo. Susunan pelataran menyempit ke arah alas patung. Di tengah sisi depan ada bidang prasasti yang warnanya lebih gelap. Lihat dari samping untuk mengenali sikap tangan dan kaki tokoh di atasnya.",
+      "en": "Monumen Nani Wartabone is in Kota Gorontalo, Gorontalo. A bronze figure stands above a stepped plinth in the civic square. From the front, look for the raised hand and the dark plaque.",
+      "sources": [
+        "https://www.openstreetmap.org/node/3033848944"
+      ]
+    },
+    "hunto": {
+      "id": "Masjid Hunto Sultan Amai berada di Kota Gorontalo, Gorontalo. Kubah keemasan di kawasan bersejarah Gorontalo. Atap bangunan ini pernah mengalami perubahan dari bentuk bertumpang menjadi berkubah. Dekati sisi depan untuk melihat peralihan dari deret kolom serambi ke bagian melingkar yang menyangga kubah utama.",
+      "en": "Masjid Hunto Sultan Amai is in Kota Gorontalo, Gorontalo. Golden trim outlines the central dome above a compact prayer hall. A row of columns wraps around the shaded entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/way/593029772",
+        "https://elibrary.unikom.ac.id/id/eprint/1281/"
+      ]
+    },
+    "talumolo": {
+      "id": "Jembatan Talumolo II berada di Kota Gorontalo, Gorontalo. Lengkung merah di atas Sungai Bone. Lihat jembatan dari tengah sungai untuk mengenali dua lengkung yang sejajar. Batang gantung di bagian tengah lebih panjang daripada yang berada di dekat kaki lengkung. Di atas jalan, deretan pengikat menyatukan sisi kanan dan kiri.",
+      "en": "Jembatan Talumolo II is in Kota Gorontalo, Gorontalo. A red arch crosses the Bone River. Slim vertical hangers link both curves to the road deck while crossbars connect the tops.",
+      "sources": [
+        "https://www.openstreetmap.org/way/178410119",
+        "https://peraturan.bpk.go.id/Download/209068/PERWAKO%20NOMOR%2015%20TAHUN%202022.pdf#page=36"
+      ]
     }
   }
 }

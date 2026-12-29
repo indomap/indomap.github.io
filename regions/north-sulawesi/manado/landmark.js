@@ -1,3 +1,4 @@
+import * as S from '../../sulawesi-architecture.js';
 import { wood, red, gold, globe, roof } from '../../province-kit.js';
 import { stadium } from '../../sulawesi.js';
 
@@ -29,5 +30,24 @@ export const sites=[
         }
       }
       k.text('BERSEHATI',0,8,46,36);
-    }}
+    }},
+  S.site("yesusManado","Monumen Yesus Memberkati",124.847767,1.438155,-0.8,38,36,50,88,k=>{
+    S.blessing(k,true);
+  },17),
+  S.site("sentrumManado","Gereja Sentrum Manado",124.841183,1.489957,1.34,19,64,24,101,k=>{
+    S.church(k,19,62,24,S.white,S.red,false);
+  },26),
+  S.site("katedralManado","Katedral Hati Tersuci Maria",124.837237,1.483308,1.49,26,44,35,83,k=>{
+    S.church(k,25,43,35,S.white,S.slate,true);
+  },23),
+  S.site("museumSulut","Museum Negeri Sulawesi Utara",124.844691,1.488049,-0.03,83,53,19,131,k=>{
+    S.stilt(k,0,0,61,21,7,S.cream,S.red,4);
+    S.hall(k,0,9,22,14,4,8,S.white,S.red,5);
+    S.tier(k,0,7,13,19,14,6,S.red,S.white);
+    S.stairs(k,0,16,12,4,14);
+    for(const s of S.sides)S.hall(k,s*34,-4,13,32,0,7,S.cream,S.red,3);
+  },30),
+  S.site("soekarnoManado","Jembatan Ir. Soekarno Manado",124.83974,1.49618,1.304,636,18,63,390,k=>{
+    S.crossing(k,636,16,120,15,'port');
+  },22)
 ];

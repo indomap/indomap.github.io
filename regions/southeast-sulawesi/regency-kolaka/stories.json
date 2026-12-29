@@ -1,0 +1,25 @@
+{
+  "southeastsulawesi": {
+    "agungKolaka": {
+      "id": "Masjid Agung Kolaka berada di Kabupaten Kolaka, Sulawesi Tenggara. Kubah kuning keemasan dekat pesisir Kolaka. Dari atas terlihat perbedaan ukuran kubah utama dan kubah yang berada di tepi. Dari arah jalan, deretan tiang mengikuti serambi sampai ke bagian sudut tempat menara menjulang.",
+      "en": "Masjid Agung Kolaka is in Kabupaten Kolaka, Sulawesi Tenggara. A large golden dome crowns a square prayer hall near the Kolaka waterfront. The smaller domes sit above the corners of the veranda.",
+      "sources": [
+        "https://www.openstreetmap.org/way/519015279"
+      ]
+    },
+    "kakaoKolaka": {
+      "id": "Tugu Kakao Kolaka berada di Kabupaten Kolaka, Sulawesi Tenggara. Buah beralur besar di tepi Pantai Ria. Lihat bentuk buah yang membulat di tengah dan meruncing di kedua ujung. Garis memanjang membagi permukaannya menjadi beberapa bagian. Di bawah tangkai, daun hijau melebar ke arah tepian pantai.",
+      "en": "Tugu Kakao Kolaka is in Kabupaten Kolaka, Sulawesi Tenggara. A ribbed cocoa pod rises from a circular base on the Kolaka seafront. Leaves spread out where the green stem meets the fruit.",
+      "sources": [
+        "https://www.openstreetmap.org/node/9880130341"
+      ]
+    },
+    "geloraKolaka": {
+      "id": "Stadion Gelora Kolaka berada di Kabupaten Kolaka, Sulawesi Tenggara. Lapangan besar di sebelah tenggara pusat Kolaka. Coba telusuri garis lapangan yang berakhir di sisi pendek, lalu bandingkan dengan jalur lintasan di luarnya. Atap tribun berhenti sebelum tikungan sehingga kedua ujung stadion terbuka ke arah langit.",
+      "en": "Stadion Gelora Kolaka is in Kabupaten Kolaka, Sulawesi Tenggara. A running track encloses a football field southeast of central Kolaka. From above, compare the two roof segments with the open curved ends.",
+      "sources": [
+        "https://www.openstreetmap.org/way/594842784"
+      ]
+    }
+  }
+}

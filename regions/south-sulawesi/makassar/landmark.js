@@ -1,3 +1,4 @@
+import * as S from '../../sulawesi-architecture.js';
 import { circle, slate, wood, white, red, gold, poles } from '../../province-kit.js';
 import { mosque } from './kubah.js';
 
@@ -48,5 +49,50 @@ export const sites=[
       }
     }},
   {id:'kubahMakassar',name:'Masjid 99 Kubah',lon:119.404045,lat:-5.143772,h:36,zoom:126,pitch:24,bearing:11,
-    outline:[[-43,-43,43,-43,43,43,-43,43]],draw:mosque}
+    outline:[[-43,-43,43,-43,43,43,-43,43]],draw:mosque},
+  S.site("phinisiUnm","Menara Phinisi UNM",119.4349,-5.168487,-1.47,128,81,76,202,k=>{
+    for(let i=0;i<3;i++)S.hall(k,0,0,105,51,i*4.5,4.5,S.white,null,22);
+    for(let i=0;i<15;i++){
+      const t=i/14,w=54-12*t,x=9*t*t,y=13.5+3.8*i;
+      k.box(S.ink,x,y+1.9,0,w,3.8,24);
+      k.box(S.white,x,y,0,w+1,.52,26);
+      for(const s of S.sides){
+        const bays=k.detail?15:8;
+        for(let j=0;j<=bays;j++){
+          const u=j/bays,ridge=3.5*Math.sin(Math.PI*(u+t*.6));
+          if(k.detail)k.box(j%5===0?S.white:S.sea,x+w*(u-.5),y+1.9,s*12.1,.36,3.8,.31);
+          k.box(S.white,x+w*(u-.5),y+ridge*.6+1.9,s*(13+ridge*.22),w/bays+.1,.55,1.4);
+        }
+        k.box(S.white,x+s*w/2,y+1.9,0,1,3.8,27);
+      }
+    }
+    k.box(S.white,9,71,0,45,1,27);
+    k.box(S.slate,8,73,0,24,4,16);
+    S.stairs(k,0,25,35,2,8);
+  },21),
+  S.site("markazMakassar","Masjid Al-Markaz Al-Islami",119.42634,-5.13,1.26,112,76,65,177,k=>{
+    S.arcade(k,86,62,14,S.green);
+    S.tier(k,0,0,15,78,60,27,0x286d60,S.gold);
+    S.tier(k,0,0,31,39,30,19,0x286d60,S.gold);
+    S.minaret(k,50,26,65,S.green,7);
+    for(const s of S.sides)for(let i=-4;i<=4;i++)k.box(S.cream,i*9,9,s*32,1,17,1);
+  },30),
+  S.site("rayaMakassar","Masjid Raya Makassar",119.419701,-5.130566,-0.38,64,60,68,161,k=>{
+    S.hall(k,0,0,57,53,0,8,S.white,null,13);
+    S.arcade(k,56,50,17,S.green);
+    S.cupola(k,0,0,18,30,15,S.green);
+    for(const s of S.sides)for(const t of S.sides)S.cupola(k,s*21,t*18,18,11,6,S.green);
+    S.minaret(k,-30,27,68,S.green,6);
+    S.minaret(k,30,27,35,S.green,4);
+  },30),
+  S.site("museumKotaMakassar","Museum Kota Makassar",119.408611,-5.13462,1.55,27,17,15,43,k=>{
+    for(let i=0;i<2;i++)S.hall(k,0,0,25,14,i*5,5,S.white,i?0x843c30:null,7);
+    k.box(S.white,0,6,7.5,8,12,2);
+    for(let i=-1;i<=1;i++)k.box(S.ink,i*2.3,7,8.6,1.4,3,.22);
+    S.gable(k,0,6,11,9,7,3,S.white,0x843c30);
+    S.stairs(k,0,8,6,.9,4);
+  },30),
+  S.site("katedralMakassar","Gereja Katedral Makassar",119.409988,-5.136102,1.54,31,43,33,78,k=>{
+    S.church(k,29,40,33,S.cream,S.red,false);
+  },23)
 ];

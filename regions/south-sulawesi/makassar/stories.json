@@ -30,6 +30,46 @@
         "https://hut.makassarkota.go.id/hut-souvenir/ikon/masjid-99-kubah",
         "https://www.medcom.id/foto/gaya/Rb1mWw2b-potret-megahnya-masjid-99-kubah-di-makassar"
       ]
+    },
+    "phinisiUnm": {
+      "id": "Menara Phinisi UNM berada di Kota Makassar, Sulawesi Selatan. Menara kampus berfasad seperti layar di Jalan AP Pettarani. Dari samping tampak perbedaan antara bagian dasar yang lebar dan menara yang tinggi. Ikuti garis pelindung matahari dari lantai terbawah ke puncak. Lekukannya memberi kesan layar yang sedang mengembang.",
+      "en": "Menara Phinisi UNM is in Kota Makassar, Sulawesi Selatan. A sail-like tower rises over a broad three-level podium. Watch how the horizontal sunshades shift across the glass as the building climbs.",
+      "sources": [
+        "https://www.openstreetmap.org/way/286693441",
+        "https://www.skyscrapercenter.com/building/menara-phinisi-unm/20743"
+      ]
+    },
+    "markazMakassar": {
+      "id": "Masjid Al-Markaz Al-Islami berada di Kota Makassar, Sulawesi Selatan. Atap kuncup hijau dan menara ramping di Makassar. Bangunan utama bertumpu pada bidang persegi panjang. Di atas serambi, atapnya menyempit ke arah puncak. Turunkan kamera untuk membandingkan tinggi puncak itu dengan menara di ujung halaman.",
+      "en": "Masjid Al-Markaz Al-Islami is in Kota Makassar, Sulawesi Selatan. A pointed four-sided roof rises over the main hall. The tall minaret stands off to one side, separated from the roofline by an open gap.",
+      "sources": [
+        "https://www.openstreetmap.org/way/828600291",
+        "https://dm.islamic-center.or.id/885/masjid-al-markaz-al-islami-makassar/"
+      ]
+    },
+    "rayaMakassar": {
+      "id": "Masjid Raya Makassar berada di Kota Makassar, Sulawesi Selatan. Kubah hijau besar di sebelah barat Al-Markaz. Coba lihat dari atas untuk membandingkan lingkar kubah utama dengan kubah kecil di sudutnya. Dari depan terlihat dua tingkat jendela dan menara ramping yang menjulang jauh di atas atap.",
+      "en": "Masjid Raya Makassar is in Kota Makassar, Sulawesi Selatan. Look west of Al-Markaz for a cluster of green domes. The tallest minaret sits close to one corner of the main prayer hall.",
+      "sources": [
+        "https://www.openstreetmap.org/way/186428592",
+        "https://kemenhub.go.id/files/uploads/posts/posts/postbody/transmedia-edisi-4_2019.pdf#page=46"
+      ]
+    },
+    "museumKotaMakassar": {
+      "id": "Museum Kota Makassar berada di Kota Makassar, Sulawesi Selatan. Gedung putih beratap merah marun dekat Benteng Rotterdam. Jika dilihat dari ujung jalan, dua deret jendela terlihat di bawah atap yang sama. Bagian tengah menonjol ke arah halaman. Jaraknya hanya beberapa blok dari benteng di tepi laut.",
+      "en": "Museum Kota Makassar is in Kota Makassar, Sulawesi Selatan. Two storeys of pale walls and tall windows sit under a maroon roof. The middle bay projects slightly beyond the upper facade.",
+      "sources": [
+        "https://www.openstreetmap.org/way/192915978",
+        "https://eprints.unm.ac.id/16699/1/PERANCANGAN%20PANDUAN%20WISATA%20KOTA%20MAKASSAR.pdf#page=58"
+      ]
+    },
+    "katedralMakassar": {
+      "id": "Gereja Katedral Makassar berada di Kota Makassar, Sulawesi Selatan. Menara tunggal di atas pintu gereja pusat Makassar. Lihat dari depan untuk menemukan pintu tepat di bawah menara. Di kiri dan kanan terlihat dua sisi atap yang miring. Dari samping tampak barisan bukaan tinggi pada dinding ruang utama.",
+      "en": "Gereja Katedral Makassar is in Kota Makassar, Sulawesi Selatan. One square tower stands on the axis of the main entrance. The nave stretches away beneath a steep red roof behind the spire.",
+      "sources": [
+        "https://www.openstreetmap.org/way/195030762",
+        "https://upload.wikimedia.org/wikipedia/commons/f/fb/Gema_Genta_400_Tahun_Gereja_Warisan_Budaya_di_Indonesia.pdf#page=234"
+      ]
     }
   }
 }

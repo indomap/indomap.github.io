@@ -6,6 +6,36 @@
       "sources": [
         "https://www.openstreetmap.org/node/5296440223"
       ]
+    },
+    "telukKendari": {
+      "id": "Jembatan Teluk Kendari berada di Kota Kendari, Sulawesi Tenggara. Kipas kabel kuning menghubungkan dua sisi teluk. Ikuti garis jalan dari daratan ke arah tengah teluk. Jarak antarpilar melebar pada bentang utama. Di sana, kabel menyalurkan beban dari tepi jalan ke dua pasang tiang yang tinggi.",
+      "en": "Jembatan Teluk Kendari is in Kota Kendari, Sulawesi Tenggara. Yellow stays fan out from paired pylons. The longer middle span crosses the channel while shorter piers carry the approaches towards each bank.",
+      "sources": [
+        "https://www.openstreetmap.org/way/856352134",
+        "https://binamarga.pu.go.id/index.php/berita/kementerian-pupr-segera-tuntaskan-jembatan-teluk-kendari-sebagai-ikon-baru-dan-kebanggaan-warga-sulawesi-tenggara"
+      ]
+    },
+    "alamKendari": {
+      "id": "Masjid Al-Alam Kendari berada di Kota Kendari, Sulawesi Tenggara. Kubah emas dan empat menara di tengah teluk. Platform persegi di bawah bangunan ditopang deretan tiang. Dekati dari arah teluk untuk melihat keempat menara di sudutnya. Kubah utama berwarna emas tampak lebih lebar daripada lingkar dasar menara.",
+      "en": "Masjid Al-Alam Kendari is in Kota Kendari, Sulawesi Tenggara. Four blue and white towers frame a golden dome in Kendari Bay. From the water, look for the piers under the broad platform.",
+      "sources": [
+        "https://www.openstreetmap.org/way/877352662",
+        "https://www.atourin.com/destination/kendari/masjid-al-alam"
+      ]
+    },
+    "kautsarKendari": {
+      "id": "Masjid Agung Al-Kautsar Kendari berada di Kota Kendari, Sulawesi Tenggara. Kubah berhias di utara kawasan MTQ Kendari. Dari atas terlihat pola simetris di sekitar kubah tengah. Turunkan kamera untuk mengikuti garis kolom yang membentuk serambi. Di belakangnya tampak bagian dasar kubah dengan hiasan berwarna kontras.",
+      "en": "Masjid Agung Al-Kautsar Kendari is in Kota Kendari, Sulawesi Tenggara. A decorated dome rises above a square arcade north of the city monument. Four small corner domes surround the main one.",
+      "sources": [
+        "https://www.openstreetmap.org/way/325665419"
+      ]
+    },
+    "museumSultra": {
+      "id": "Museum Negeri Sulawesi Tenggara berada di Kota Kendari, Sulawesi Tenggara. Galeri budaya di selatan Tugu Religi. Perhatikan tangga yang naik menuju pintu di bawah bidang segitiga. Dari samping terlihat ruang kosong di bawah lantai. Di sebelah utara, puncak tugu menjadi penanda kawasan tempat museum ini berada.",
+      "en": "Museum Negeri Sulawesi Tenggara is in Kota Kendari, Sulawesi Tenggara. A timber gallery stands south of the MTQ monument. The raised floor and tall triangular front frame a central flight of stairs.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1124389902"
+      ]
     }
   }
 }
