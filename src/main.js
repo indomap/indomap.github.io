@@ -69,6 +69,7 @@ import { hunt, inArea, ordered, peaks, registered, resolveLandmarks } from './la
 import { createAbout } from './about.js';
 import { createInstall } from './pwa.js';
 import { createGlide, glideButton } from './glide.js';
+import { setupRotation } from './rotation.js';
 import { createPhoto } from './photo.js';
 import { encodeView, decodeView, shareLink, toast } from './share.js';
 import { decodeChallenge } from './challenge.js';
@@ -1711,6 +1712,7 @@ function ui() {
   };
   controls.addEventListener('start', () => { manualCamera(); glide.stop(); interacting = true; });
   controls.addEventListener('end', () => { interacting = false; });
+  setupRotation(canvas,controls,()=>{manualCamera();glide.stop();});
   const areasForHud = labels.slice();
   for(const m of mountains)areasForHud.push(['Gunung '+m.name,new THREE.Vector3(m.x,m.rise,-m.n)]);
   areasForHud.push(['Jakarta Utara · Ancol',new THREE.Vector3(540,0,-6400)]);
@@ -1721,7 +1723,14 @@ function ui() {
   }
   updateMap = navigation({ ...region, roads:D.roads, inPoly }, areasForHud, controls, state,
     p => (LAT0 - p.z / KY).toFixed(5) + '°  ' + (LON0 + p.x / KX).toFixed(5) + '°',
-    p => flyTo(p, Math.min(2400, viewDistance())));
+    (p,drag) => {
+      if(!drag)return flyTo(p,Math.min(2400,viewDistance()));
+      manualCamera();
+      glide.stop();
+      transit.track(null);
+      camera.position.sub(controls.target).add(p);
+      controls.target.copy(p);
+    });
 }
 
 // ------------------------------------------------------------------ loop

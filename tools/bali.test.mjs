@@ -31,3 +31,16 @@ test('Bali detail tiles belong to the nine city folders, including the Nusa isla
   assert.ok(tiles.length>1000);
   assert.ok(tiles.reduce((n,t)=>n+t.count,0)>1000000);
 });
+
+test('the wide island view includes Bali and the Nusa islands in both orientations',()=>{
+  const raw=gunzipSync(readFileSync('data/java.bin.gz'));
+  const overview=JSON.parse(raw.toString('utf8',4,4+raw.readUInt32LE()));
+  assert.ok(overview.regions.some(part=>part.id==='bali'));
+  for(const portrait of [false,true]){
+    const {x,z,height,width}=regionView('jawa',portrait);
+    for(const [,lon,lat] of Object.values(bali.places)){
+      assert.ok(Math.abs((lon-106.83514670871315)*110672.82753326274-x)<(portrait?height:width)/2);
+      assert.ok(Math.abs((-6.181184035345233-lat)*110540-z)<(portrait?width:height)/2);
+    }
+  }
+});

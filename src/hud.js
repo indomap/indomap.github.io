@@ -64,7 +64,7 @@ export function setupPanel(state, stopFollowing) {
     mapSize(!atlas.classList.contains('expanded'));
   };
   atlas.addEventListener('click',e=>{
-    if($('mapToggle').contains(e.target)) return;
+    if($('mapToggle').contains(e.target)||e.target===$('mapRing')||e.target===$('mapNorth'))return;
     sheet(null);
     if(atlas.classList.contains('expanded')) mapSize(false);
   });
@@ -295,11 +295,23 @@ export function navigation(data, labels, controls, state, coordinates, go) {
     }
     ctx.resetTransform();
   }
-  map.onclick = e => {
-    const r = map.getBoundingClientRect();
-    go(new THREE.Vector3(((e.clientX - r.left) / r.width - .5) * W / scale + cx, 0,
-      ((e.clientY - r.top) / r.height - .5) * H / scale + cz));
+  // Freeze the projection for a drag, even when crossing a region boundary.
+  let drag=null;
+  map.onpointerdown=e=>{
+    if(e.button!==0||drag||!scale)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,r:map.getBoundingClientRect(),cx,cz,scale};
+    map.setPointerCapture(e.pointerId);
   };
+  map.onpointermove=map.onpointerup=e=>{
+    if(e.pointerId!==drag?.id)return;
+    const {r,scale,cx,cz}=drag;
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true;
+    if(!drag.moved&&e.type==='pointermove')return;
+    const fraction=v=>Math.max(0,Math.min(1,v))-.5;
+    go(new THREE.Vector3(fraction((e.clientX-r.left)/r.width)*W/scale+cx,0,
+      fraction((e.clientY-r.top)/r.height)*H/scale+cz),drag.moved);
+  };
+  map.onlostpointercapture=e=>{if(e.pointerId===drag?.id)drag=null;};
   const cursor = new THREE.Vector2(), ray = new THREE.Raycaster();
   $('c').addEventListener('pointermove', e => cursor.set(2 * e.clientX * size.zoom / size.w - 1, 1 - 2 * e.clientY * size.zoom / size.h));
   let last = '';

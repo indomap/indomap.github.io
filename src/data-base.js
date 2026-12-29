@@ -34,4 +34,8 @@ export function mapPath(path){
   }
   return path;
 }
-export const dataUrl=path=>DATA_BASE+mapPath(path);
+const versions=typeof __TERRAIN_VERSIONS__==='undefined'?{}:__TERRAIN_VERSIONS__;
+export const dataUrl=path=>{
+  const version=versions[path];
+  return DATA_BASE+mapPath(path)+(version?'?v='+version:'');
+};
