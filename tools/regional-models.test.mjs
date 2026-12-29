@@ -33,16 +33,16 @@ test('the files of the models are up to date and named after their content',asyn
   assert.ok(siteFiles().some(([path])=>path==='assets/model/cirebon.js'));
 });
 
-test('app.js holds the names of regional landmarks, not their models',()=>{
+test('app.js holds the names of regional landmarks, not their models',async()=>{
   // esbuild escapes both Latin-1 and Unicode punctuation.
   const app=['app.js',...readdirSync(new URL('assets/modules/',root)).filter(f=>f.startsWith('chunk-')).map(f=>'assets/modules/'+f)]
     .map(f=>readFileSync(new URL(f,root),'utf8')).join('\n').replace(/\\(?:x([\da-f]{2})|u([\da-f]{4}))/gi,
     (_,latin,unicode)=>String.fromCharCode(parseInt(latin??unicode,16)));
   for(const {id,landmarks} of index){
-    const code=readFileSync(new URL('assets/model/'+id+'.js',root),'utf8');
+    const {plans}=(await import(new URL('assets/model/'+id+'.js',root))).default(name=>shared[name]);
     for(const l of landmarks)assert.ok(app.includes(l.name),l.name);
-    // The outlines on which they stand are only in the model.
-    const outlines=[...code.matchAll(/\[\[(-?[\d.]+(?:,-?[\d.]+){7,})/g)].map(m=>m[1]);
+    // Inspect the exported rings, including outlines computed from site dimensions.
+    const outlines=Object.values(plans).flatMap(plan=>plan[6]).filter(r=>r.length>=8).map(r=>r.join(','));
     assert.ok(outlines.length>=Math.min(5,landmarks.length),id);
     for(const ring of outlines)if(ring.length>60)assert.ok(!app.includes(ring),ring);
   }

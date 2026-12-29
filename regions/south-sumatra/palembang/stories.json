@@ -1,0 +1,39 @@
+{
+  "southsumatra": {
+    "ampera": {
+      "id": "Jembatan Ampera berada di Kota Palembang, Sumatera Selatan. Dua menara merah mengapit bentang tengah di atas Musi. Coba ikuti jalan dari satu tepi sungai ke tepi seberang. Di antara dua menara terlihat bagian yang dulu bisa diangkat agar kapal tinggi dapat melintas di bawah jembatan.",
+      "en": "Jembatan Ampera is in Kota Palembang, Sumatera Selatan. Two red towers frame the central span across the Musi River. The section between the two red towers was once raised for passing ships.",
+      "sources": [
+        "https://www.openstreetmap.org/way/516459094"
+      ]
+    },
+    "kutoBesak": {
+      "id": "Benteng Kuto Besak berada di Kota Palembang, Sumatera Selatan. Tembok panjang benteng menghadap Sungai Musi di Palembang. Cari gerbang di tengah sisi benteng yang menghadap sungai. Empat sudut menonjol melewati garis tembok utama. Dari atas, bangunan beratap merah tampak memanjang di sekeliling halaman dalam.",
+      "en": "Benteng Kuto Besak is in Kota Palembang, Sumatera Selatan. Long fortress walls face the Musi River in Palembang. Find the riverside gate and the four projecting corners around the central court.",
+      "sources": [
+        "https://www.openstreetmap.org/way/477083322"
+      ]
+    },
+    "badaruddin": {
+      "id": "Museum Sultan Mahmud Badaruddin II berada di Kota Palembang, Sumatera Selatan. Bangunan putih dua lantai dengan tangga lebar dekat Benteng Kuto Besak. Lihat deretan tiang yang menopang serambi depan. Sebuah tangga terbuka menghubungkan pelataran dengan lantai atas. Putar kamera ke arah sungai untuk melihat jaraknya dari jembatan dan benteng.",
+      "en": "Museum Sultan Mahmud Badaruddin II is in Kota Palembang, Sumatera Selatan. A two-storey white museum with a broad staircase near Kuto Besak. A wide stair leads to the upper floor behind the front colonnade.",
+      "sources": [
+        "https://www.openstreetmap.org/way/477081715"
+      ]
+    },
+    "monpera": {
+      "id": "Monpera Palembang berada di Kota Palembang, Sumatera Selatan. Monumen putih bercabang dengan lambang emas di muka bangunan. Dari atas, bagian yang menjorok ke luar tersusun seperti kelopak mengitari pusat bangunan. Turunkan kamera ke sisi tangga untuk menemukan lambang di atas pintu masuk dan garis tegak fasad.",
+      "en": "Monpera Palembang is in Kota Palembang, Sumatera Selatan. White angular walls carry a golden emblem on this Palembang monument. Radial projections surround a central core. Look above the entrance for the gold emblem.",
+      "sources": [
+        "https://www.openstreetmap.org/node/1364806736"
+      ]
+    },
+    "masjidPalembang": {
+      "id": "Masjid Agung Sultan Mahmud Badaruddin I berada di Kota Palembang, Sumatera Selatan. Atap limas bertumpuk dekat ujung utara Jembatan Ampera. Setiap tingkat atap semakin kecil ke arah puncak. Di dua sisi bangunan utama terdapat menara dengan ketinggian berbeda. Coba lihat bagaimana garis atapnya membingkai halaman dari arah jalan.",
+      "en": "Masjid Agung Sultan Mahmud Badaruddin I is in Kota Palembang, Sumatera Selatan. Stacked pyramidal roofs near the northern end of Ampera Bridge. The roof narrows towards its summit between towers of different heights.",
+      "sources": [
+        "https://www.openstreetmap.org/way/605193974"
+      ]
+    }
+  }
+}

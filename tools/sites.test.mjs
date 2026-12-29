@@ -35,7 +35,7 @@ test('camera presets cover each site and match regional venue data',()=>{
       if(designs[name])names.add(name);
     }
   }
-  assert.equal([...jumps.values()].filter(j=>j.group!=='Bandara Indonesia').length,1509);
+  assert.equal([...jumps.values()].filter(j=>j.group!=='Bandara Indonesia').length,1554);
   assert.equal(names.size,16);
   for(const s of sites)if(s.name)assert.ok(jumps.has(s.id),s.id);
   for(const [id,{name,view,strip}] of jumps){
