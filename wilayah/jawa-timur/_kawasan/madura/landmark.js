@@ -1,3 +1,8 @@
+import * as areaSurabaya from '../../surabaya/landmark-madura.js';
+import * as areaKabBangkalan from '../../kab-bangkalan/landmark.js';
+import * as areaKabSampang from '../../kab-sampang/landmark.js';
+import * as areaKabPamekasan from '../../kab-pamekasan/landmark.js';
+import * as areaKabSumenep from '../../kab-sumenep/landmark-madura.js';
 import * as THREE from 'three';
 import { footprints } from '../../../../src/models/district-plans.js';
 import { portals } from '../../../../src/models/suramadu.js';
@@ -10,19 +15,11 @@ const group='Madura',pi=Math.PI,white=0xf6f1de,stone=0xb8b9af,steel=0x495967,gol
 const sides=[-1,1],drum=new THREE.CylinderGeometry(.5,.5,1,24),cone=new THREE.ConeGeometry(.5,1,12);
 
 export const plans={
-  suramadu:[x0,z0,angle,5450,30,146,[[-2725,-15,2725,-15,2725,15,-2725,15]]],
-  kamal:[651485,109876,0,180,209,16,[[-46,-98,67,-98,67,-32,110,-16,149,54,149,111,130,111,96,52,89,9,35,3,42,31,26,31,18,0,9,0,9,35,-12,35,-12,-11,-46,-18]]],
-  ujung:[652966,112466,pi,141,246,16,[[-8,-46,15,-86,79,-90,94,-8,127,162,51,162,40,106,24,81,17,22,-8,2]]],
-  // Keep roadside vegetation out of the water across the coastal seam.
-  ujungMouth:[652956,112166,0,150,86,1,[[-75,-43,75,-43,75,43,-75,43]]],
-  agungBangkalan:[654194,93728,1.2105,41,51,32,[[-16,-16,16,-16,16,15,20,15,20,35,-20,35,-20,15,-16,15]]],
-  trunojoyo:[651548.46,104777.51,-.0378,57.83,53.43,43,[[-20.1,-26.7,-28.9,-20.4,-28.9,20,-20.6,26.7,17.7,25.8,27.9,18.4,28.9,-22.6,19.7,-26.7]]],
-  alunSampang:[708939.1,111336.1,1.0723,174.3,173.1,25,[[86.4,-86.6,87.2,86.6,-87.2,86.6,-85,-85.3]]],
-  alunPamekasan:[735695,108261.14,-.0949,181,177,21,[[-80.8,-84.8,-71.8,-88.5,70.5,-88.5,82.9,-83.5,86.9,-77.1,90.5,-44.1,89.3,61,86.9,72,81.4,82.1,62.8,88.5,-81.8,84.1,-90.4,80.3]]],
-  pamelingan:[735517.48,112005.08,1.1977,232.5,135.2,35,[[49,59,77,55,98,41,112,20,116,-4,111,-28,98,-49,77,-63,51,-68,-52,-68,-78,-62,-99,-49,-113,-27,-116,-3,-111,20,-98,41,-77,55,-51,59]]],
-  keratonSumenep:[777777.63,91426.81,-.155,114.23,92.95,18,[[-53.5,40.1,-57.1,-38,31.1,-46.5,57.1,-25.7,55.8,46.5,15.4,46.5]]],
-  agungSumenep:[777328.84,91395.98,1.3987,71.07,51.07,25,[[35.4,-23,35.5,12.3,17.3,12.3,17.3,25.5,-18,25.5,-18.1,13,-35.4,13,-35.5,-22.6,-17.3,-22.6,-17.3,-25.5,18.5,-25.5,18.5,-23]]],
-  kalianget:[786842,96680,.81,224,60,16,[[-112,-28,112,-28,112,2,62,2,57,13,27,13,27,4,-112,4]]]
+  ...areaSurabaya.plans({ x0, z0, angle, pi }),
+  ...areaKabBangkalan.plans(),
+  ...areaKabSampang.plans(),
+  ...areaKabPamekasan.plans(),
+  ...areaKabSumenep.plans()
 };
 Object.assign(footprints,plans);
 
@@ -60,61 +57,6 @@ export const crossing={
     return {cls:i<2?1:3,flow:'+',pts:Float32Array.from([from,...pts,to].flat())};
   })
 };
-
-function bridge(k){
-  const {box,beam,detail}=k;
-  k.m.group.userData.crossing=crossing;
-  const surface=u=>rise(u)+1.2;
-  function strip(a,b,z,w,y,color){
-    const h=surface(a)+y,j=surface(b)+y;
-    facet(k,color,[[a,h,z-w/2],[b,j,z-w/2],[b,j,z+w/2],[a,h,z+w/2]]);
-  }
-  for(let i=1;i<profile.length;i++){
-    const a=profile[i-1][0],b=profile[i][0];
-    strip(a,b,0,30,0,0x505862);
-    strip(a,b,0,1,.04,stone);
-    for(const s of sides){
-      const z=s*15;
-      facet(k,stone,[[a,surface(a)-2,z],[b,surface(b)-2,z],[b,surface(b)+.75,z],[a,surface(a)+.75,z]],[0,0,s]);
-      strip(a,b,s*14.75,.52,.76,white);
-      strip(a,b,s*10,.23,.04,white);
-      strip(a,b,s*.77,.18,.04,gold);
-      if(detail)for(let u=a;u<b;u+=14)strip(u,Math.min(u+6,b),s*5,.17,.05,white);
-    }
-  }
-  for(const s of sides){
-    for(let i=0;i<=9;i++){
-      const u=centre+s*(409+i*672/9),h=surface(u)-1;
-      box(stone,u,h/2,0,5,h,16);
-      box(white,u,h-1,0,7,2,28);
-    }
-    for(let u=centre+s*1121;Math.abs(u)<half-95;u+=40*s){
-      const h=surface(u)-1;
-      if(detail)for(const t of sides)box(stone,u,h/2,t*8,2.1,h,3);
-      else box(stone,u,h/2,0,2.5,h,16);
-      box(stone,u,h-.5,0,3,1,27);
-    }
-    const u=centre+s*span;
-    box(stone,u,3,0,22,6,53);
-    for(const t of sides){
-      const foot=t*20,neck=t*12;
-      beam(white,[u,5,foot],[u,88,neck],3.6);
-      beam(white,[u,88,neck],[u,145,neck],3.4);
-      box(red,u,145,neck,6,2,6);
-      for(const side of sides)for(let j=1;j<=18;j+=detail?1:2){
-        const end=u+side*(24+j*(side===s?9:10.5));
-        beam(0xd95235,[u,88+3*j,neck],[end,surface(end)+.3,t*14.6],detail?.22:.45);
-      }
-    }
-    for(const y of [35,86,142])box(white,u,y,0,7,5,y===35?36:24);
-  }
-  if(detail)for(let u=-half+25;u<half;u+=48){
-    const y=surface(u);
-    box(steel,u,y+4,0,.21,8,.21);
-    box(steel,u,y+8,0,.22,.2,5.6);
-    for(const s of sides)k.light(white,u,y+7.9,s*2.6,.6,.21,1);
-  }
-}
 
 function ferryTerminal(k,p,{id}){
   const {box,beam,building,text}=k,kamal=id==='kamal';
@@ -230,43 +172,6 @@ function ferryTerminal(k,p,{id}){
   }
 }
 
-function port(k){
-  const {box,building,text}=k,w=215;
-  box(stone,0,1,-12,w,2,30);
-  const x=37;
-  building(-55,-19,60,15,6,white,0x4880a1,0,2);
-  text('PELABUHAN KALIANGET',-55,6.4,-11,24);
-  for(let i=-w/2+3;i<w/2;i+=7){
-    box(steel,i,1,3.2,1.6,2.3,.8);
-    box(gold,i,2.6,2,.27,1.3,.27);
-  }
-  const end=6;
-  box(steel,x,2,end-3,12,.6,14);
-  for(const s of sides){
-    box(gold,x+s*5,8,end,.9,14,.9);
-    box(steel,x+s*5,15,end,2,1.6,2);
-    k.beam(gold,[x+s*5,2,end-9],[x+s*5,12,end],.23);
-    box(gold,x+s*5,3.1,end-6,.24,.25,11);
-  }
-  box(gold,x,14,end,10,1,.9);
-  // Roll-on ramp, open vehicle deck and raised wheelhouse.
-  const ship=k.frame(x,end+26,0);
-  ship(0x263e56,0,1,0,13,2,48);
-  ship(red,0,.45,0,13.2,.7,48.3);
-  ship(white,0,6.5,0,13,.9,45);
-  for(const s of sides){
-    for(let i=-4;i<=4;i++)ship(white,6*s,4,i*5,.7,4,.8);
-    ship(white,s*6,7.4,0,.4,1.1,45);
-    ship(0x347eba,s*6,5.8,0,.8,1.2,42);
-  }
-  ship(white,0,8.4,3,11,3,29);
-  ship(glass,0,9,3,11.1,1.2,29.2);
-  ship(white,0,10.8,12,12,2.2,8);
-  ship(glass,0,11.3,12,12.2,1,8.1);
-  ship(steel,0,13,10,.4,6,.4);
-  if(k.detail)for(let i=-2;i<=2;i++)ship(i%2?steel:gold,2,3.3,i*6,3,2.5,5);
-}
-
 function mosque(k,p,{id}){
   const {box,shape}=k,sum=id==='agungSumenep',paint=sum?0xf6ce56:white;
   box(white,0,1,0,33,2,32);
@@ -315,53 +220,6 @@ function mosque(k,p,{id}){
   k.text('MASJID AGUNG SUMENEP',0,10,25.1,8);
 }
 
-function university(k){
-  const {box}=k;
-  box(white,0,3,0,54,6,42);
-  hipped(k,0,0,54,42,6,4,clay,{cut:.42});
-  box(glass,0,22,-2,36,30,32);
-  for(const s of sides){
-    box(white,s*19,22,-2,6,30,35);
-    for(const z of [-18,14])for(const x of [9,16])box(white,s*x,22,z,1.4,30,2);
-    box(steel,s*21,22,16,2,30,1);
-  }
-  for(let i=0;i<8;i++)box(stone,0,8+4*i,-2,37,.45,33);
-  box(white,0,36,-2,46,2,37);
-  hipped(k,0,-2,30,26,37,6,clay);
-  box(white,0,36,16,18,5,2);
-  k.text('UNIVERSITAS TRUNOJOYO MADURA',0,36,17.2,16);
-  for(let i=-3;i<=3;i++)box(white,i*3.7,3.4,24,.85,6.8,.85);
-  hipped(k,0,23,25,8,6.8,3,clay);
-}
-
-function palace(k){
-  const {box}=k;
-  box(0xddd1ad,0,.4,0,101,.7,77);
-  for(const s of sides){
-    k.building(s*38,-8,15,49,5,white,clay);
-    box(white,26*s,2,38,42,4,1.5);
-    box(clay,26*s,4,38,43,.8,2.3);
-    for(let i=0;i<5;i++)k.tree(27*s,10+i*6,7+i%2);
-  }
-  k.building(0,-28,51,17,6,white,clay);
-  box(white,0,1,0,45,1,33);
-  box(red,0,1.6,0,12,.15,30);
-  for(const s of sides)for(let i=-4;i<=4;i++){
-    const x=i*5,z=14*s;
-    box(wood,x,4.7,z,.75,6.8,.75);
-    for(const y of [2,7.3])box(gold,x,y,z,1.2,.9,1.2);
-  }
-  hipped(k,0,0,46,33,8,5,clay,{cut:.57});
-  hipped(k,0,0,25,15,13,5,clay);
-  for(const s of sides){
-    box(white,s*6,3,38,5,6,4);
-    hipped(k,s*6,38,5,4,6,2,clay);
-  }
-  box(wood,0,6,38,9,1,4);
-  hipped(k,0,38,9,4,7,3,clay);
-}
-
-
 function square(k,p,{id}){
   const {box,shape,tree}=k,sampang=id==='alunSampang';
   box(0xdac59e,0,.45,0,164,.3,164);
@@ -403,47 +261,14 @@ function square(k,p,{id}){
   }
 }
 
-function stadium(k){
-  const {box,beam}=k;
-  const point=(i,r,h)=>[Math.sign(Math.cos(i))*49+r*Math.cos(i),h,r*Math.sin(i)-3];
-  const n=k.detail?80:32;
-  for(let i=0;i<n;i++){
-    const a=(i+.5)*2*pi/n,b=(i+1.5)*2*pi/n;
-    for(const [r,h,q,y,color] of [[.1,1,47,1,0xb05b42],[47,1,51,4,stone],[51,4,56,7,red],
-      [56,7,61,10,white],[61,10,66,13,red],[66,13,67,13,stone],[67,13,67,0,0xc3bcae]])
-      facet(k,color,[point(a,r,h),point(b,r,h),point(b,q,y),point(a,q,y)],
-        q===r?[Math.cos(a),0,Math.sin(a)]:[0,1,0]);
-  }
-  box(0xb05b42,0,.8,-3,99,.38,92);
-  for(let i=-5;i<=5;i++)box(i%2?0x4c9949:0x65a151,i*9.57,1.1,-3,9.58,.15,68);
-  for(const s of sides){
-    box(white,0,1.2,-3+s*34,105,.1,.3);
-    box(white,s*52.5,1.2,-3,.3,.1,68);
-    box(white,s*36,1.2,-3,.3,.1,40);
-    for(const t of sides){
-      box(white,44*s,1.2,-3+t*20,16,.1,.3);
-      beam(steel,[s*82,0,t*56],[s*82,32,t*56],.8);
-      box(steel,s*82,32,t*56,10,5,1);
-      k.light(white,s*82,32,t*55.4,9,4,.4);
-    }
-  }
-  box(white,0,1.2,-3,.3,.1,68);
-  box(glass,0,8,-65,86,16,10);
-  for(let i=-6;i<=6;i++)box(stone,i*7,8,-70,1,16,1);
-  box(0xe0e3df,0,18,-58,92,1.4,28);
-  k.text('GELORA RATU PAMELINGAN',0,13,-70.6,54,pi);
-}
-
+const areaSurabayaRows=areaSurabaya.rows({ half, group, white, stone, steel, gold, red, sides, centre, span, profile, rise, crossing, ferryTerminal });
+const areaKabBangkalanRows=areaKabBangkalan.rows({ group, white, stone, steel, clay, glass, sides, ferryTerminal, mosque });
 export const rows=[
-  {group,id:'suramadu',name:'Jembatan Suramadu',kind:'landmark',h:146,draw:bridge,view:{zoom:675,bearing:48,pitch:17,portrait:[980,21,25],scaled:false}},
-  {group,id:'kamal',name:'Pelabuhan Kamal',alias:['Feri Kamal','KMP Jokotole'],kind:'transit',h:16,draw:ferryTerminal,view:{zoom:184,bearing:49,pitch:30,scaled:false,minY:-7}},
-  {group,id:'ujung',name:'Pelabuhan Ujung Surabaya',alias:['Feri Ujung'],kind:'transit',h:16,parts:['ujungMouth'],draw:ferryTerminal,view:{zoom:188,bearing:119,pitch:33,scaled:false,minY:-7}},
-  {group,id:'agungBangkalan',name:'Masjid Agung Bangkalan',kind:'culture',h:32,draw:mosque,view:{zoom:78,bearing:86,pitch:25}},
-  {group,id:'trunojoyo',name:'Universitas Trunojoyo Madura',alias:['Rektorat UTM'],kind:'campus',h:43,draw:university,view:{zoom:92,bearing:17,pitch:24}},
-  {group,id:'alunSampang',name:'Alun-Alun Sampang',alias:['Alun-Alun Trunojoyo','Lapangan Wijaya Kusuma'],kind:'park',h:25,draw:square,view:{zoom:185,bearing:105,pitch:24}},
-  {group,id:'alunPamekasan',name:'Alun-Alun Pamekasan',alias:['Arek Lancor','Monumen Arek Lancor Pamekasan'],kind:'park',h:21,draw:square,view:{zoom:108,bearing:24,pitch:36}},
-  {group,id:'pamelingan',name:'Stadion Gelora Ratu Pamelingan',alias:['Stadion Gelora Madura Ratu Pamelingan'],kind:'landmark',h:35,draw:stadium,view:{zoom:228,bearing:33,pitch:40}},
-  {group,id:'keratonSumenep',name:'Keraton Sumenep',kind:'culture',h:18,draw:palace,view:{zoom:108,bearing:10,pitch:30}},
-  {group,id:'agungSumenep',name:'Masjid Agung Sumenep',alias:["Masjid Agung Jami' Sumenep"],kind:'culture',h:25,draw:mosque,view:{zoom:84,bearing:92,pitch:24}},
-  {group,id:'kalianget',name:'Pelabuhan Kalianget',kind:'transit',h:16,draw:port,pad:65,view:{zoom:183,bearing:18,pitch:28,scaled:false}}
+  ...areaSurabayaRows[0],
+  ...areaKabBangkalanRows[0],
+  ...areaSurabayaRows[1],
+  ...areaKabBangkalanRows[1],
+  ...areaKabSampang.rows({ group, square }),
+  ...areaKabPamekasan.rows({ group, pi, white, stone, steel, red, glass, sides, square }),
+  ...areaKabSumenep.rows({ group, white, stone, steel, gold, clay, red, glass, wood, sides, mosque })
 ];

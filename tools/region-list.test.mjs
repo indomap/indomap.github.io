@@ -5,7 +5,8 @@ import { gunzipSync } from 'node:zlib';
 import { mapOf, regions, regionView, writeMenu } from '../src/regions.js';
 import { KX, KY, LAT0, LON0 } from '../src/jakpus.js';
 
-const file=name=>readFileSync(new URL('../'+name,import.meta.url));
+import { mapPath } from '../src/data-base.js';
+const file=name=>readFileSync(new URL('../'+mapPath(name),import.meta.url));
 function meta(name){const raw=gunzipSync(file('data/'+name+'.bin.gz'));return JSON.parse(raw.subarray(4,4+raw.readUInt32LE(0)));}
 
 test('index.html shows the regions of the list, once each',()=>{
@@ -30,7 +31,7 @@ test('every region lies where its data, camera and small map say',()=>{
       assert.ok(r.area.some(([w,s,e,t])=>x>w&&x<e&&n>s&&n<t),name);
     }
     if(!r.overview||r.id==='bandung')continue;
-    assert.ok(existsSync(new URL('../data/'+r.overview+'.bin.gz',import.meta.url)),r.overview);
+    assert.ok(existsSync(new URL('../'+mapPath('data/'+r.overview+'.bin.gz'),import.meta.url)),r.overview);
     const index=meta(r.overview);
     assert.equal(index.grid[4],r.cell,r.id);
     if(r.districts)assert.deepEqual(Object.keys(index.areas).sort(),Object.values(r.districts).sort());

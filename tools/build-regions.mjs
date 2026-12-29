@@ -4,6 +4,8 @@
 //
 //   wilayah/<provinsi>/provinsi.json           name and place in the menu
 //   wilayah/<provinsi>/<kota>/kota.json        a kota by name, a kabupaten as kab-<name>
+//     cerita.json, locales/{id,en}.json        source for the story chunks and translations
+//     kawasan.json, peta/                     city map descriptor and its published data
 //   wilayah/<provinsi>/_kawasan/<id>/          an area that was built as one region,
 //     kawasan.json                             its map files, camera and small map
 //     landmark.js                              its landmark models, see build-models.mjs
@@ -19,7 +21,7 @@
 // kawasan.json holds the fields of src/regions.js. `districts` and `places` come
 // from the kota of the area, `urutan` is its place in the list, `pilihan` the name
 // of its own choice in the menu, under the heading of `provinsi`.
-import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
+import { mkdirSync, unlinkSync, readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,7 +36,18 @@ export function readWilayah(at=join(root,'wilayah')){
   for(const p of folders(at).filter(name=>!name.startsWith('_'))){
     provinces.push({id:p,...json(join(at,p,'provinsi.json'))});
     for(const id of folders(join(at,p,'_kawasan')))kawasan.push({folder:p+'/_kawasan/'+id,...json(join(at,p,'_kawasan',id,'kawasan.json'))});
-    for(const k of folders(join(at,p)).filter(name=>!name.startsWith('_')))kota.push({provinsi:p,slug:k,...json(join(at,p,k,'kota.json'))});
+    for(const k of folders(join(at,p)).filter(name=>!name.startsWith('_'))){
+      const folder=p+'/'+k,city=json(join(at,folder,'kota.json')),file=join(at,folder,'kawasan.json');
+      if(existsSync(file)){
+        const area=json(file);
+        if(typeof area.id!=='string'||!/^[a-z]+$/.test(area.id)||area.tiles)throw Error(file+': id peta harus berupa huruf kecil');
+        if(area.overview&&area.overview!=='metro-'+area.id)throw Error(file+': ikhtisar tidak cocok');
+        kawasan.push({...area,folder,provinsi:p,districts:{},peta:'wilayah/'+folder+'/peta/'});
+        city.warisan??=[];
+        if(!city.warisan.includes(area.id))city.warisan.push(area.id);
+      }
+      kota.push({provinsi:p,slug:k,...city});
+    }
   }
   return {provinces,kota,kawasan};
 }
@@ -66,7 +79,10 @@ export function combine({provinces,kota,kawasan}){
     }
   }
   const choices=new Set();
-  for(const a of kawasan)if(a.option)choices.add(a.option);
+  for(const a of kawasan)if(a.option){
+    if(choices.has(a.option))problems.push(a.folder+': pilihan menu '+a.option+' ganda');
+    choices.add(a.option);
+  }
   for(const k of kota)for(const [id] of k.menu??[]){
     if(choices.has(id))problems.push(k.provinsi+'/'+k.slug+': pilihan menu '+id+' ganda');
     choices.add(id);
@@ -100,13 +116,51 @@ export function dump(value,indent=0){
   return (Array.isArray(value)?'[':'{')+'\n'+inner.join(',\n')+'\n'+' '.repeat(indent)+(Array.isArray(value)?']':'}');
 }
 
+export function content(kota,base=root){
+  const stories=Object.create(null),owners=new Map(),locales={id:{},en:{}};
+  function add(folder,suffix=''){
+    const read=lang=>{
+      const file=join(folder,'locales',lang+suffix+'.json');
+      return existsSync(file)?json(file):{};
+    };
+    const id=read('id'),en=read('en');
+    for(const key of new Set([...Object.keys(id),...Object.keys(en)])){
+      if(!id[key]||!en[key]||Object.hasOwn(locales.id,key))throw Error(folder+': terjemahan ganda atau tidak lengkap '+key);
+      locales.id[key]=id[key];
+      locales.en[key]=en[key];
+    }
+  }
+  add(join(base,'src'),'-umum');
+  for(const k of kota){
+    const folder=join(base,'wilayah',k.provinsi,k.slug),file=join(folder,'cerita.json');
+    add(folder);
+    if(!existsSync(file))continue;
+    for(const [area,rows] of Object.entries(json(file))){
+      if(!/^[a-z0-9-]+$/.test(area))throw Error(file+': kawasan tidak valid');
+      for(const [id,row] of Object.entries(rows)){
+        if(owners.has(id))throw Error(file+': cerita '+id+' juga ada di '+owners.get(id));
+        owners.set(id,file);
+        (stories[area]??=Object.create(null))[id]=row;
+      }
+    }
+  }
+  return {stories,locales};
+}
+
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const {regions,groups}=combine(readWilayah());
+  const source=readWilayah();
+  const {regions,groups}=combine(source);
   const write=(name,text)=>{
     const path=join(root,name);
     if(!existsSync(path)||readFileSync(path,'utf8')!==text)writeFileSync(path,text);
   };
   write('src/regions.json',dump(regions)+'\n');
+  const {stories,locales}=content(source.kota);
+  const dir=join(root,'src/cerita');
+  mkdirSync(dir,{recursive:true});
+  for(const file of readdirSync(dir))if(file.endsWith('.json')&&!Object.hasOwn(stories,file.slice(0,-5)))unlinkSync(join(dir,file));
+  for(const [name,rows] of Object.entries(stories))write('src/cerita/'+name+'.json',dump(rows)+'\n');
+  for(const [lang,rows] of Object.entries(locales))write('src/locales/'+lang+'.json',dump(rows)+'\n');
   write('src/menu.json',dump(groups)+'\n');
 }
 

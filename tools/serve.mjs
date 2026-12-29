@@ -30,8 +30,10 @@ const types = {
 // Hanya berkas publik diorama. Jangan sajikan raw, kode sumber, atau metadata Git.
 const pages = new Set(['index.html', 'app.js', 'assets/angkutan.js', 'v1-canvas.html', '404.html', 'kunjungan.js', 'embed.js', 'sw.js', 'robots.txt', 'sitemap.xml', 'THIRD_PARTY_NOTICES.txt']);
 const asset = /^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:svg|webp|png|jpg|json|webmanifest|txt|bin\.gz)$|^assets\/(?:model|modules)\/[\w-]+\.js$/;
+const cityMap = /^wilayah\/[a-z0-9-]+\/[a-z0-9-]+\/peta\/(?:(?:petak|kecil)\/[-\d_]+|ikhtisar|infra|kota|desa)\.bin\.gz$/;
 const dataset = /^data\/[\w-]+\.bin\.gz$/;
 
+const port=Number(process.env.PORT??8080);
 createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return res.writeHead(405, { Allow: 'GET, HEAD' }).end();
@@ -42,7 +44,7 @@ createServer((req, res) => {
     return aviation(path.split('/').pop(),res);
   }
   const file = path === '/' ? 'index.html' : path.slice(1);
-  if (!pages.has(file) && !asset.test(file) && !dataset.test(file)) {
+  if (!pages.has(file) && !asset.test(file) && !dataset.test(file) && !cityMap.test(file)) {
     return res.writeHead(404).end();
   }
   const stream = createReadStream(new URL(file, root));
@@ -57,4 +59,4 @@ createServer((req, res) => {
     if (req.method === 'HEAD') res.end();
     else stream.pipe(res);
   });
-}).listen(8080, '127.0.0.1', () => console.log('INDOMAP http://127.0.0.1:8080/'));
+}).listen(port, '127.0.0.1', () => console.log('INDOMAP http://127.0.0.1:'+port+'/'));

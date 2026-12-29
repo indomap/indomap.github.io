@@ -2,7 +2,11 @@
 
     python3 -u tools/build_wilayah.py <id>
 
-The area is wilayah/<provinsi>/_kawasan/<id>/kawasan.json with `id`, `name`, `cell`
+A city uses wilayah/<provinsi>/<kota>/kawasan.json. Its tile directory is
+peta/petak/ and its overview is peta/ikhtisar.bin.gz. Shared tiles go to the
+district at the centre. Existing area data keeps its coverage.
+
+The legacy area is wilayah/<provinsi>/_kawasan/<id>/kawasan.json with `id`, `name`, `cell`
 and `"districts": {}`. Its kab/kota are the folders whose kota.json names <id> in
 `warisan`; their `adm2` is the name in raw/adm2.json and `nama` the one the app
 shows (see tools/build-regions.mjs). A camera, small map or area that is missing
@@ -28,6 +32,7 @@ Running this again gives the same files.
 import gzip, json, math, os, shutil, struct, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+import map_paths as maps
 
 LIST = Path('src/regions.json')
 MOST = 3000                                 # files in a folder, see tools/regions.mjs
@@ -36,7 +41,11 @@ ISLET = 2e4                                 # m2, in a group of islands
 if __name__=='__main__':
     if len(sys.argv)!=2:
         sys.exit(__doc__)
-    os.environ['METRO_OUT'] = 'assets/metro-'+sys.argv[1]
+    name = sys.argv[1]
+    if name in maps.folders():
+        os.environ['METRO_OUT'] = str(maps.folders()[name]/'petak')
+    else:
+        os.environ['METRO_OUT'] = 'assets/metro-'+name
 
 import mercantile
 import numpy as np
@@ -65,7 +74,7 @@ def dump(value, indent=0):
 
 
 def outline(name):
-    raw = gzip.decompress(Path(f'data/{name}.bin.gz').read_bytes())
+    raw = gzip.decompress(maps.dataset(name).read_bytes())
     land = json.loads(raw[4:4+struct.unpack_from('<I',raw)[0]])['land']
     return sh.union_all([sh.Polygon(list(zip(r[::2],r[1::2]))).buffer(0) for r in land])
 
@@ -86,6 +95,24 @@ def isles(entry, before):
     assert not land.intersects(sh.union_all([outline(name) for name in before]))
     assert len(entry['districts'])==1
     return {k:land for k in entry['districts']}, land, metro.rings(land.simplify(10))
+
+
+def city(entry, regions):
+    from city_tiles import partition
+    rows = json.loads(metro.fetch(metro.ADM2,Path('raw/adm2.json')).read_bytes())['features']
+    names = {next(iter(r['districts'])):r['id'] for r in regions if r.get('peta') and not r.get('isles')}
+    polygons = {names[f['properties']['shapeName']]:meters(sh.geometry.shape(f['geometry'])).buffer(0)
+                for f in rows if f['properties']['shapeName'] in names}
+    if missing := set(names.values()) - polygons.keys():
+        sys.exit('Tidak ada di raw/adm2.json: '+', '.join(sorted(missing)))
+    own = polygons[entry['id']]
+    # Only neighbours within one tile diagonal can share a tile.
+    near = {key:p for key,p in polygons.items() if own.distance(p)<4000}
+    legacy = {r['overview'] for r in regions if r.get('overview') and not r.get('peta')}
+    land = partition(near, sh.union_all([outline(name) for name in sorted(legacy)]))[entry['id']]
+    if land.is_empty:
+        sys.exit('Tidak ada petak baru di luar cakupan peta lama')
+    return {next(iter(entry['districts'])):own}, land, metro.rings(land)
 
 
 def region(entry, before):
@@ -282,10 +309,10 @@ def complete(entry, land):
 
 def save(entry):
     """Write what complete() found back to the kawasan.json of the area."""
-    path = next(Path('wilayah').glob(f"**/{entry['id']}/kawasan.json"))
+    path = Path(entry['peta']).parent/'kawasan.json' if entry.get('peta') else next(Path('wilayah').glob(f"**/{entry['id']}/kawasan.json"))
     own = json.loads(path.read_text('utf-8'))
     for k,v in entry.items():
-        if k not in ('places','districts'):
+        if k not in ('places','districts','peta'):
             own[k] = v
     own.setdefault('pilihan', entry['name'])
     path.write_text(dump(own)+'\n','utf-8')
@@ -302,7 +329,10 @@ def main(name):
     if entry.get('tiles'):
         sys.exit(f'Petak {name} ada di assets/metro dan punya skrip sendiri')
     before = list(dict.fromkeys(r['overview'] for r in regions[:at] if r.get('overview')))
-    adm, land, border = (isles if 'isles' in entry else region)(entry,before)
+    if entry.get('peta') and 'isles' not in entry:
+        adm, land, border = city(entry, regions)
+    else:
+        adm, land, border = (isles if 'isles' in entry else region)(entry,before)
     if 'isles' in entry:
         entry['towns'] = [[math.floor(v) if i<2 else math.ceil(v) for i,v in enumerate(land.bounds)]]
     grid = grid_of(land,entry['cell'])
@@ -316,8 +346,7 @@ def main(name):
     from building_heights import correct
     blocks = correct(name,buildings(entry,adm,land,Palette()),Palette())
     metro.OUT.mkdir(parents=True,exist_ok=True)
-    for f in metro.OUT.glob('metro-*.bin.gz'):
-        f.unlink()
+    previous = set(metro.OUT.glob('*.bin.gz' if entry.get('peta') else 'metro-*.bin.gz'))
     with ProcessPoolExecutor(4) as pool:
         tasks = ((name,t,clip,blocks.get((t.x,t.y))) for t,clip in jobs)
         made = list(pool.map(tile,tasks,chunksize=3))
@@ -325,11 +354,13 @@ def main(name):
     index = dict(land=border,tiles=made,
                  areas={label:metro.rings(adm[k].intersection(land.buffer(30)).simplify(40)) for k,label in entry['districts'].items()})
     metro.overview(index,grid,'metro-'+name)
+    for stale in previous-{metro.tile_path(t['id']) for t in made}:
+        stale.unlink()
     complete(entry,land)
     save(entry)
     build_java.main()
     subprocess.run([shutil.which('npm.cmd' if os.name=='nt' else 'npm'),'run','-s','build'],check=True)
-    size = sum(f.stat().st_size for f in metro.OUT.iterdir())+Path(f'data/metro-{name}.bin.gz').stat().st_size
+    size = sum(f.stat().st_size for f in metro.OUT.iterdir())+maps.dataset('metro-'+name).stat().st_size
     print('petak',len(made),'bangunan',sum(t['count'] for t in made),'ukuran MB',round(size/1e6,1))
 
 

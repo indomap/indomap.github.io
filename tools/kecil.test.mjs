@@ -9,7 +9,11 @@ import { prefixes, regionOf } from './regions.mjs';
 import { overviews } from './kecil-tiles.mjs';
 
 const folder=new URL('../assets/kecil/',import.meta.url),files=readdirSync(folder);
-const read=name=>new Uint8Array(gunzipSync(readFileSync(new URL(name+'.bin.gz',folder))));
+import { mapPath } from '../src/data-base.js';
+import regions from '../src/regions.json' with {type:'json'};
+const location=f=>new URL('../'+mapPath('assets/kecil/'+f),import.meta.url);
+for(const r of regions.filter(r=>r.peta))files.push(...readdirSync(new URL('../'+r.peta+'kecil/',import.meta.url)).map(f=>r.id+'-'+f));
+const read=name=>new Uint8Array(gunzipSync(readFileSync(location(name+'.bin.gz'))));
 const entries=overviews().filter(e=>lookOf(e)&&kotaRegion(e));
 
 test('every tile of the countryside finds its file, and every file its region',()=>{
@@ -21,15 +25,15 @@ test('every tile of the countryside finds its file, and every file its region',(
   }
   assert.equal(used.size,names.size);
   assert.ok(files.length<3000);
-  for(const f of files)assert.equal(regionOf('assets/kecil/'+f,table),f.split('-')[0]);
-  const sizes=files.map(f=>readFileSync(new URL(f,folder)).length),total=sizes.reduce((a,b)=>a+b);
+  for(const f of files)assert.equal(regionOf(mapPath('assets/kecil/'+f),table),f.split('-')[0]);
+  const sizes=files.map(f=>readFileSync(location(f)).length),total=sizes.reduce((a,b)=>a+b);
   assert.ok(total<60e6&&Math.max(...sizes)<400000,total+' '+Math.max(...sizes));
 });
 
 test('small houses stand in their tile, off the buildings that were there',()=>{
   let count=0,shown=0;
   for(const e of entries.filter((_,i)=>i%60===0)){
-    const raw=gunzipSync(readFileSync(new URL('../assets/'+(e.folder??'metro')+'/metro-'+e.id+'.bin.gz',import.meta.url))),end=4+raw.readUInt32LE(),tile=JSON.parse(raw.toString('utf8',4,end));
+    const raw=gunzipSync(readFileSync(new URL('../'+mapPath('assets/'+(e.folder??'metro')+'/metro-'+e.id+'.bin.gz'),import.meta.url))),end=4+raw.readUInt32LE(),tile=JSON.parse(raw.toString('utf8',4,end));
     const small=smallBlocks(read(smallFile(e)),e,tile);
     count+=small.length/6;
     const old=[];

@@ -27,6 +27,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
+import map_paths as maps
 
 import numpy as np
 import shapely as sh
@@ -78,15 +79,15 @@ def meta(path):
 def tile_folders():
     """Every map tile as (region, id, folder), and the outline and districts of its overview."""
     grades = {k: unpack_grades(v) for k, v in json.load(gzip.open('data/grades.bin.gz')).items()}
-    for path in sorted(Path('data').glob('metro*.bin.gz')):
-        name = path.name[:-7]
+    for overview, path in maps.datasets('metro'):
+        name = overview
         index = meta(path)[0]
         own = name[6:] or None
         for t in index['tiles']:
             letters = re.match('[a-z]*', t['id'])[0]
             region = own or {'bd': 'bandung', 'jk': None}.get(letters, 'jabodetabek')
             folder = 'metro' if own in (None, 'cirebon') else name
-            yield region, t['id'], Path(f'assets/{folder}/metro-{t["id"]}.bin.gz'), t['bounds'], unpack_grades(t.get('grades') or grades.get(t['id'], {}))
+            yield region, t['id'], maps.tile(folder, t['id']), t['bounds'], unpack_grades(t.get('grades') or grades.get(t['id'], {}))
 
 
 def read(path):
@@ -112,14 +113,14 @@ def read(path):
     return found
 
 
-def fetch():
+def fetch(region=None):
     import requests
     import pyarrow.compute as pc
     import pyarrow.parquet as pq
     import fetch_overture as o
     head = {'User-Agent': 'diorama-builder'}
     paths = {p.stem: p for d in ('raw/metro', 'raw/dki', TILES) for p in Path(d).glob('*.pbf')}
-    names = {re.search(r'\d{5}-\d+$', i)[0]+'-14' for _, i, *_ in tile_folders() if re.search(r'\d{5}-\d+$', i)}
+    names = {re.search(r'\d{5}-\d+$', i)[0]+'-14' for owner, i, *_ in tile_folders() if (not region or owner == region) and re.search(r'\d{5}-\d+$', i)}
     TILES.mkdir(exist_ok=True)
     template = requests.get('https://tiles.openfreemap.org/planet', timeout=30, headers=head).json()['tiles'][0]
 
@@ -139,7 +140,7 @@ def fetch():
         list(pool.map(tile, sorted(names-paths.keys())))
     paths = {p.stem: p for d in ('raw/metro', 'raw/dki', TILES) for p in Path(d).glob('*.pbf')}
     with ProcessPoolExecutor(2) as pool:
-        rows = [r for group in pool.map(read, [paths[k] for k in sorted(paths)], chunksize=60) for r in group]
+        rows = [r for group in pool.map(read, [paths[k] for k in sorted(names if region else paths)], chunksize=60) for r in group]
     OSM.write_text(json.dumps(rows, ensure_ascii=False))
     print(len(rows), 'OSM', Counter(r[2] for r in rows))
 
@@ -299,6 +300,8 @@ def build(job):
     region, tiles, lands, rows, sites, old = job
     pumps, shops, markets, food = rows
     everything = [(p['x'], p['y']) for p in pumps]+[r[:2] for r in [*shops, *markets, *food]]
+    if not everything:
+        return region, {}, Counter()
     lines, cls, high, rails, water, streams, boxes, heights = load(tiles, everything)
     streets, rail, lakes, brooks, blocks = map(sh.STRtree, (lines, rails, water, streams, boxes))
     area = sh.area(boxes) if len(boxes) else np.array([])
@@ -411,10 +414,10 @@ def build(job):
 def main(only=()):
     tiles = [r for r in tile_folders() if r[2].exists()]
     lands, areas = {}, {}
-    for path in sorted(Path('data').glob('metro*.bin.gz')):
+    for overview, path in maps.datasets('metro'):
         index = meta(path)[0]
         ring = lambda r: sh.Polygon(list(zip(r[::2], r[1::2]))).buffer(0)
-        name = path.name[6:-7] or 'metro'
+        name = overview.removeprefix('metro-')
         lands[name] = [ring(r) for r in index['land']]
         areas[name] = {k: sh.union_all([ring(r) for r in v]) for k, v in index['areas'].items()}
     # Every place belongs to one map tile.
@@ -432,6 +435,9 @@ def main(only=()):
             if x0 <= x <= x1 and y0 <= y <= y1 and len(trees[of(region)].query(sh.Point(x, y), 'intersects')):
                 return i
     groups = defaultdict(lambda: ([], [], [], []))
+    for region in maps.folders():
+        if any(t[0] == region for t in own):
+            groups[region] = ([], [], [], [])
     for k, rows in enumerate(sources()):
         for r in rows:
             i = tile_at(*((r['x'], r['y']) if k == 0 else r[:2]))
@@ -470,7 +476,7 @@ def main(only=()):
                     where = next((n for n, p in areas[of(region)].items() if p.contains(sh.Point(x, y))), region)
                     districts.setdefault((region, where), Counter())[kind if kind != 'dining' or row[1] < 3 else 'names'] += 1
                     total[kind] += 1
-            path = Path(f'data/kota-{region}.bin.gz')
+            path = maps.dataset('kota-'+region)
             path.write_bytes(pack(json.dumps(dict(keys=keys, tiles=dict(sorted(table.items()))), ensure_ascii=False, separators=(',', ':')).encode()))
             print(region, {k: len(v) for k, v in found.items()}, dict(report), path.stat().st_size, flush=True)
     for (region, where), n in sorted(districts.items()):
@@ -479,7 +485,14 @@ def main(only=()):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['fetch']:
-        fetch()
-    else:
-        main(sys.argv[1:])
+    download = sys.argv[1:2] == ['fetch']
+    names = sys.argv[2:] if download else sys.argv[1:]
+    region = names[0] if len(names) == 1 and names[0] in maps.folders() else None
+    if download and names and not region:
+        sys.exit('Gunakan fetch <id peta kota> atau fetch tanpa argumen')
+    if region:
+        AREA = maps.source_area(region)
+        folder = Path('raw', region)
+        folder.mkdir(parents=True, exist_ok=True)
+        OSM, OVERTURE = folder/'kota-osm.json', folder/'kota-places.json'
+    fetch(region) if download else main(names)

@@ -19,10 +19,12 @@ import { createOjol, doorsteps, pickTrip } from '../src/arcade/ojol.js';
 import { decodeChallenge, encodeChallenge } from '../src/challenge.js';
 import { release } from '../src/viewport.js';
 
-const root=new URL('../',import.meta.url),bytes=file=>gunzipSync(readFileSync(new URL(file,root)));
+import { mapPath } from '../src/data-base.js';
+import maps from '../src/regions.json' with {type:'json'};
+const root=new URL('../',import.meta.url),bytes=file=>gunzipSync(readFileSync(new URL(mapPath(file),root)));
 const json=file=>JSON.parse(bytes(file));
 const meta=file=>{const b=bytes(file),end=4+b.readUInt32LE();return {...JSON.parse(b.toString('utf8',4,end)),raw:b,end};};
-const files=readdirSync(new URL('data/',root)).filter(f=>f.startsWith('kota-')),data=Object.fromEntries(files.map(f=>[f.slice(5,-7),json('data/'+f)]));
+const files=readdirSync(new URL('data/',root)).filter(f=>f.startsWith('kota-')).concat(maps.filter(r=>r.peta).map(r=>'kota-'+r.id+'.bin.gz')),data=Object.fromEntries(files.map(f=>[f.slice(5,-7),json('data/'+f)]));
 const {sites}=siteCatalog(prepareNetwork(json('data/transit.bin.gz')));
 await regional(sites);
 const index=file=>meta('data/'+file+'.bin.gz').tiles;
@@ -52,7 +54,7 @@ function gap([x,n,a,w,d],[x0,n0,x1,n1]){
 
 test('every region on the map has its own small file, and its rows can be drawn',()=>{
   let total=0;
-  for(const f of files)total+=readFileSync(new URL('data/'+f,root)).length;
+  for(const f of files)total+=readFileSync(new URL(mapPath('data/'+f),root)).length;
   assert.ok(total<3.2e6,'bytes '+total);
   for(const region of Object.keys(data))assert.ok(region==='jabodetabek'||regions.some(r=>r.id===region),region);
   for(const {id} of regions)if(id==='bandung'||existsSync(new URL('data/metro-'+id+'.bin.gz',root)))assert.ok(data[id],id);

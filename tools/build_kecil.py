@@ -23,6 +23,7 @@ import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
+import map_paths as maps
 
 import numpy as np
 import shapely as sh
@@ -74,6 +75,10 @@ def looks():
     process.stdout.write(JSON.stringify(JSON.parse(text).filter(t=>lookOf(t)&&kotaRegion(t)).map(t=>[t.id,kotaRegion(t)])));"""
     rows = [dict(id=name, bounds=list(bounds)) for _, name, _, bounds, _ in tile_folders()]
     return dict(json.loads(subprocess.run(['node', '--input-type=module', '-e', code], input=json.dumps(rows), capture_output=True, check=True, text=True).stdout))
+
+
+def prepare_tiles(bounds):
+    PLACES['tree'] = sh.STRtree([sh.box(*b) for b in bounds])
 
 
 def outlines(path):
@@ -153,9 +158,12 @@ def main(only=None):
     look = looks()
     # A new region of the app reads its own tiles only.
     tiles = [(name, look[name], path, bounds) for _, name, path, bounds, _ in tile_folders() if look.get(name) and only in (None, look[name])]
-    PLACES['tree'] = sh.STRtree([sh.box(*t[3]) for t in tiles])
+    if not tiles:
+        sys.exit('Tidak ada petak rumah kecil untuk wilayah ini')
     files = {p.name: p for p in sorted(Path('raw').glob('*/release/*/*.parquet'))}
-    with ProcessPoolExecutor(4) as pool:
+    if only in maps.folders():
+        files = {p.name:p for p in Path('raw',only).glob('release/*/*.parquet')}
+    with ProcessPoolExecutor(4, initializer=prepare_tiles, initargs=([t[3] for t in tiles],)) as pool:
         rows = np.vstack(list(pool.map(outlines, [files[k] for k in sorted(files)], chunksize=4)))
         rows = np.unique(np.round(rows, 2), axis=0)
         print(len(tiles), 'petak', len(rows), 'rumah', flush=True)
@@ -165,15 +173,23 @@ def main(only=None):
         for (name, region, _, (x0, y0, x1, y1)), table in zip(tiles, pool.map(free, jobs, chunksize=16)):
             groups[f'{region}-{math.floor((x0+x1)/2/AREA)}_{math.floor((y0+y1)/2/AREA)}'].append((name, table))
     OUT.mkdir(parents=True, exist_ok=True)
-    for old in OUT.glob(f'{only or ""}*.bin.gz'):
-        old.unlink()
+    for region in maps.folders():
+        if only in (None, region):
+            maps.small(region+'-0_0').parent.mkdir(parents=True, exist_ok=True)
+    stale = set(OUT.glob((only+'-' if only else '')+'*.bin.gz'))
+    for region, folder in maps.folders().items():
+        if only in (None, region):
+            stale.update((folder/'kecil').glob('*.bin.gz'))
     total = Counter()
     with ProcessPoolExecutor(4) as pool:
         for name, count, packed in pool.map(bundle, sorted(groups.items()), chunksize=4):
-            (OUT/(name+'.bin.gz')).write_bytes(packed)
+            maps.small(name).write_bytes(packed)
+            stale.discard(maps.small(name))
             total[name.split('-')[0]] += len(packed)
             total['rumah'] += count
             total['berkas'] += 1
+    for old in stale:
+        old.unlink()
     print(dict(total))
 
 

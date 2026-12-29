@@ -1,0 +1,50 @@
+{
+  "gunung": {
+    "gunung-semeru": {
+      "id": "Semeru adalah gunung tertinggi di Pulau Jawa, dengan puncak Mahameru setinggi 3.676 meter. Kepulan asap sering muncul dari kawahnya. Dalam cerita lama, para dewa memindahkan Gunung Meru dari India untuk memaku Pulau Jawa agar tidak goyah. Soe Hok Gie, aktivis dan pencinta alam, meninggal di gunung ini pada 1969.",
+      "en": "Semeru is Java's highest mountain; its summit, Mahameru, stands at 3,676 metres. An old story says the gods brought Mount Meru from India to pin Java down and keep it from shaking.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Gunung_Semeru"
+      ]
+    }
+  },
+  "malang": {
+    "candiSingosari": {
+      "id": "Candi Singosari menghormati Kertanegara, raja terakhir Singhasari yang gugur pada 1292. Puncaknya tidak pernah selesai: ukiran bagian atas halus, sedangkan bagian bawah masih polos, sehingga orang bisa melihat cara candi dipahat dari atas ke bawah. Prasasti dari 1351 yang menyebut Gajah Mada ditemukan di dekatnya. Dua arca penjaga raksasa berdiri tak jauh.",
+      "en": "This temple honours Kertanegara, the last king of Singhasari, who fell in 1292. It was never finished: carved above and plain below, it shows how temples were sculpted from the top down.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Candi_Singasari"
+      ]
+    },
+    "cobanRondo": {
+      "id": "Di Kecamatan Pujon, Kabupaten Malang, air terjun Coban Rondo jatuh dari tebing setinggi 84 meter. Kawasan ini berada sekitar 1.135 meter di atas permukaan laut. Dari tempat parkir, pengunjung menyusuri jalan yang relatif datar sekitar lima menit untuk sampai di dekat air terjun.",
+      "en": "Coban Rondo drops 84 metres down a cliff in Pujon, Malang Regency. A short, mostly level walk leads from the parking area to the waterfall.",
+      "sumber": [
+        "https://econique.co.id/2025/03/11/rahasia-ngabuburit-seru-di-coban-rondo-yang-bikin-menunggu-waktu-berbuka-tak-terasa/"
+      ]
+    },
+    "labirinRondo": {
+      "id": "Di sebelah utara air terjun Coban Rondo, deretan pagar hidup membentuk lorong-lorong sempit. Dari atas, jalur Taman Labirin terlihat seperti pola geometris. Coba telusuri jalan dari pintu masuk ke tengah, lalu putar sudut pandang diorama untuk melihat jalur yang semula tersembunyi.",
+      "en": "North of Coban Rondo waterfall, hedges form narrow passages. Trace a route to the centre and rotate the diorama to see how the paths connect.",
+      "sumber": [
+        "https://econique.co.id/2025/03/11/rahasia-ngabuburit-seru-di-coban-rondo-yang-bikin-menunggu-waktu-berbuka-tak-terasa/",
+        "https://www.openstreetmap.org/way/1376419270"
+      ]
+    },
+    "kemahRondo": {
+      "id": "Bumi perkemahan berada di bagian utara kawasan wisata Coban Rondo, dekat Taman Labirin. Lihat deretan tenda di sela pepohonan, lalu perkecil tampilan peta. Dari sini terlihat bahwa lokasi berkemah terpisah dari tebing air terjun yang berada lebih jauh ke arah selatan.",
+      "en": "The campsite lies near the hedge maze in the northern part of Coban Rondo. Zoom out to see the distance between the tents and the waterfall farther south.",
+      "sumber": [
+        "https://www.openstreetmap.org/way/1220221787",
+        "https://www.openstreetmap.org/way/1376419270"
+      ]
+    },
+    "sutami": {
+      "id": "Bendungan Sutami, juga dikenal sebagai Karangkates, membendung Sungai Brantas di Kabupaten Malang. Pembangunannya dimulai pada 1962 dan selesai pada akhir 1973. Tingginya sekitar 100 meter dan waduknya menampung ratusan juta meter kubik air untuk listrik, sawah, dan pengendali banjir. Namanya menghormati Sutami, menteri pekerjaan umum pada masa itu.",
+      "en": "Sutami Dam holds back the Brantas in Malang regency. Built from 1962 to 1973 and about 100 metres high, it provides power, irrigation and flood control. It is named after a public works minister.",
+      "sumber": [
+        "https://id.wikipedia.org/wiki/Bendungan_Sutami"
+      ]
+    }
+  }
+}

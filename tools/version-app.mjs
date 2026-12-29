@@ -25,7 +25,7 @@ export function stamps({read=fromDisk,base=DATA_BASE}={}){
   const table=prefixes(),parts={umum:[]},files={};
   // Numeric filenames are not stable identifiers. Hash the actual bytes,
   // and only fetch a manifest when replacing an existing regional cache.
-  for(const [path] of siteFiles())if(/^(data|assets)\/.*\.(gz|webp|json|js)$/.test(path)&&!path.startsWith('assets/versions/')){
+  for(const [path] of siteFiles())if(/^(data|assets|wilayah)\/.*\.(gz|webp|json|js)$/.test(path)&&!path.startsWith('assets/versions/')){
     const name=regionOf(path,table),bytes=read(path);
     (parts[name]??=[]).push(path,bytes);
     (files[name]??={})[path]=digest([bytes]);

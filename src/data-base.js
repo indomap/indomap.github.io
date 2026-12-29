@@ -2,5 +2,18 @@
 // Change this one value and build to move them: version-app.mjs copies it to
 // sw.js and to the preloads in index.html. Another host must send the header
 // Access-Control-Allow-Origin.
+import regions from './regions.json' with {type:'json'};
 export const DATA_BASE='./';
-export const dataUrl=path=>DATA_BASE+path;
+
+const folders=new Map(regions.filter(r=>r.peta).map(r=>[r.id,r.peta]));
+// Keep logical names stable for saved trips, tile IDs and the island index.
+export function mapPath(path){
+  let m=/^data\/(metro|desa|kota|infra)-([a-z]+)\.bin\.gz$/.exec(path);
+  if(m&&folders.has(m[2]))return folders.get(m[2])+(m[1]==='metro'?'ikhtisar':m[1])+'.bin.gz';
+  m=/^assets\/metro-([a-z]+)\/metro-\1(\d+-\d+\.bin\.gz)$/.exec(path);
+  if(m&&folders.has(m[1]))return folders.get(m[1])+'petak/'+m[2];
+  m=/^assets\/kecil\/([a-z]+)-(-?\d+_-?\d+\.bin\.gz)$/.exec(path);
+  if(m&&folders.has(m[1]))return folders.get(m[1])+'kecil/'+m[2];
+  return path;
+}
+export const dataUrl=path=>DATA_BASE+mapPath(path);

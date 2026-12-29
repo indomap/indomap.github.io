@@ -9,7 +9,8 @@ import { ll } from '../src/jakpus.js';
 import { mapOf, mountains, regions } from '../src/regions.js';
 import { islandAt, islandPose, islands } from '../src/feri.js';
 
-const file=p=>new URL('../'+p,import.meta.url);
+import { mapPath } from '../src/data-base.js';
+const file=p=>new URL('../'+mapPath(p),import.meta.url);
 const read=name=>{const raw=gunzipSync(readFileSync(file(`data/${name}.bin.gz`)));return JSON.parse(raw.toString('utf8',4,4+raw.readUInt32LE()));};
 const names=['karimunjawa','bawean','kangean','masalembu'],maps=Object.fromEntries(names.map(n=>[n,read('metro-'+n)]));
 const inside=(land,x,n)=>land.some(r=>{
@@ -23,7 +24,8 @@ test('every island group is complete, on land and finds its own small map',()=>{
     const area=regions.find(r=>r.id===name),map=maps[name];
     assert.equal(map.land.length,isles,name);
     assert.ok(map.tiles.length<3000);
-    assert.deepEqual(readdirSync(file(`assets/metro-${name}/`)).sort(),map.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
+    const paths=map.tiles.map(t=>file('assets/metro-'+name+'/metro-'+t.id+'.bin.gz'));
+    assert.deepEqual(readdirSync(new URL('.',paths[0])).sort(),paths.map(p=>p.pathname.split('/').pop()).sort());
     assert.ok(map.tiles.reduce((n,t)=>n+t.count,0)>buildings,name);
     for(const [id,[label,lon,lat]] of Object.entries(area.places)){
       const [x,n]=ll(lon,lat);

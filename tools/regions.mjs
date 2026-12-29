@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { regions } from '../src/regions.js';
 
 export const root=fileURLToPath(new URL('../',import.meta.url));
+const maps=regions.filter(r=>r.peta).map(r=>[r.peta,r.id]);
 const first=[
+  ...maps,
   ['assets/model/acara-','acara'],
   // The coarse overview of the whole island changes with every region.
   ['data/java.','java'],
@@ -47,7 +49,7 @@ export const PRIVATE=['data/dki.bin.gz'];
 // What the published site holds, as [path, bytes]. A prepared site has no src.
 // Before the build is done, the pages it makes are not there yet.
 export function siteFiles(at=root){
-  const files=existsSync(join(at,'src'))?[...pages.filter(path=>existsSync(join(at,path))),...walk(at,'assets'),...walk(at,'data')].filter(path=>!PRIVATE.includes(path)):walk(at,'');
+  const files=existsSync(join(at,'src'))?[...pages.filter(path=>existsSync(join(at,path))),...walk(at,'assets'),...walk(at,'data'),...maps.flatMap(([dir])=>existsSync(join(at,dir))?walk(at,dir.slice(0,-1)).filter(f=>f.endsWith('.bin.gz')):[])].filter(path=>!PRIVATE.includes(path)):walk(at,'');
   return files.map(path=>[path,statSync(join(at,path)).size]);
 }
 

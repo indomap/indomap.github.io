@@ -24,6 +24,7 @@ import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
+import map_paths as maps
 
 import numpy as np
 import shapely as sh
@@ -34,6 +35,7 @@ from squeeze import pack
 
 KINDS = ['masjid', 'musala', 'sekolah', 'balai', 'makam', 'lapangan', 'ronda', 'gula', 'nelayan', 'pabrik']
 WALKS = ['sekolah', 'sawah', 'pasardesa']
+LAND_USE = Path('raw/tutupan/ov/land_use.parquet')
 AREA, PLACES = (105.0, -8.9, 116.4, -5.0), Path('raw/desa-places.json')
 RICE = 1
 NAMES = dict(
@@ -56,7 +58,7 @@ BEACHES = [(113.319, -7.213), (113.505, -7.226), (113.660, -6.888), (112.873, -6
 BELTS = [(107.12, -6.48, 107.52, -6.22), (112.50, -7.25, 112.70, -6.98)]
 
 
-def fetch():
+def fetch(region=None):
     import pyarrow.parquet as pq
     import fetch_overture as o
 
@@ -110,7 +112,7 @@ def sources():
     points['nelayan'] += [project(*p) for p in BEACHES]
     points['gula'] = [project(*p) for p in MILLS]
     import pyarrow.parquet as pq
-    table = pq.read_table('raw/tutupan/ov/land_use.parquet', columns=['class', 'geometry'])
+    table = pq.read_table(LAND_USE, columns=['class', 'geometry'])
     areas = defaultdict(list)
     wanted = dict(cemetery='makam', grave_yard='makam', pitch='lapangan', recreation_ground='lapangan', village_green='lapangan', industrial='pabrik', works='pabrik')
     for name, shape in zip(table['class'].to_pylist(), table['geometry'].to_pylist()):
@@ -373,7 +375,7 @@ def main(only=()):
     points, areas = sources()
     print({k: len(v) for k, v in points.items()}, {k: len(v) for k, v in areas.items()})
     lands = []
-    for path in sorted(Path('data').glob('metro*.bin.gz')):
+    for overview, path in maps.datasets('metro'):
         lands += [sh.Polygon(list(zip(r[::2], r[1::2]))).buffer(0) for r in meta(path)[0]['land']]
     ground = sh.STRtree(lands)
     dry = lambda x, y: len(ground.query(sh.Point(x, y), 'intersects')) > 0
@@ -397,7 +399,7 @@ def main(only=()):
     sites, kota = sh.STRtree(rings), {}
     import build_dining as dining
     import build_fuel as fuel
-    for path in Path('data').glob('kota-*.bin.gz'):
+    for _, path in maps.datasets('kota'):
         for name, (ox, on, pumps, shops, markets, food) in json.load(gzip.open(path))['tiles'].items():
             lots = []
             for rows, step, size in ((pumps, 7, lambda r: fuel.PLOTS[r[4]]), (shops, 4, lambda r: (7, 6)), (markets, 3, lambda r: MARKET), (food, 6, lambda r: dining.SIZES[r[4]] if r[4] < 3 else None)):
@@ -433,11 +435,27 @@ def main(only=()):
             total += report
             if row[2] or row[3]:
                 files[region][name] = row
+    for region in maps.folders():
+        if not only or region in only:
+            files.setdefault(region, {})
     for region, tiles in sorted(files.items()):
-        path = Path(f'data/desa-{region}.bin.gz')
+        path = maps.dataset('desa-'+region)
         path.write_bytes(pack(json.dumps(dict(tiles=dict(sorted(tiles.items()))), separators=(',', ':')).encode()))
     print(dict(total), sum(p.stat().st_size for p in Path('data').glob('desa-*.bin.gz')))
 
 
 if __name__ == '__main__':
-    fetch() if sys.argv[1:] == ['fetch'] else main(sys.argv[1:])
+    download = sys.argv[1:2] == ['fetch']
+    names = sys.argv[2:] if download else sys.argv[1:]
+    region = names[0] if len(names) == 1 and names[0] in maps.folders() else None
+    if download and names and not region:
+        sys.exit('Gunakan fetch <id peta kota> atau fetch tanpa argumen')
+    if region:
+        AREA = maps.source_area(region)
+        folder = Path('raw', region)
+        folder.mkdir(parents=True, exist_ok=True)
+        PLACES, LAND_USE = folder/'desa-places.json', folder/'land_use.parquet'
+        if download:
+            import fetch_overture
+            fetch_overture.fetch('base', 'land_use', AREA, ['class','geometry'], str(LAND_USE))
+    fetch(region) if download else main(names)

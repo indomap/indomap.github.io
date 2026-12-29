@@ -1,0 +1,17 @@
+{
+  "id": "masalembu",
+  "name": "Masalembu",
+  "cell": 32,
+  "rumah": "madura",
+  "isles": [[114.33, -5.65, 114.7, -5.0]],
+  "option": "masalembuRaya",
+  "towns": [[836474, 65337, 860727, 125829]],
+  "overview": "metro-masalembu",
+  "area": [[836000, 65000, 861000, 126000]],
+  "view": {"x": 848600, "z": -95600, "height": 70000, "width": 28000, "elevation": 78},
+  "map": {"width": 79000, "x": 848600, "z": -95600},
+  "urutan": 23,
+  "districts": {},
+  "pilihan": "Masalembu",
+  "provinsi": "jawa-timur"
+}

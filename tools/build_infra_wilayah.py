@@ -17,6 +17,7 @@ import gzip, json, math, subprocess, sys, time
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+import map_paths as maps
 
 import numpy as np
 import requests
@@ -54,15 +55,16 @@ def ask(query):
     sys.exit('Overpass tidak menjawab')
 
 
-def extract(name):
-    path = Path(f'raw/java-{name}.json')
+def extract(name, region=None):
+    path = Path('raw',region,'infra-'+name+'.json') if region else Path(f'raw/java-{name}.json')
+    path.parent.mkdir(parents=True,exist_ok=True)
     if not path.exists():
         # The power lines of the whole island are too much for one answer.
         step = .75 if name=='power' else 12
         found = {}
-        west = 105
-        while west<116.5:
-            for o in ask(QUERIES[name].replace('{b}',f'(-9.0,{west},-5.0,{min(west+step,116.5)})')):
+        west, south, east, north = maps.source_area(region) if region else (105,-9,116.5,-5)
+        while west<east:
+            for o in ask(QUERIES[name].replace('{b}',f'({south},{west},{north},{min(west+step,east)})')):
                 found[o['type'],o['id']] = o
             west += step
         path.write_text(json.dumps({'elements':list(found.values())}))
@@ -91,13 +93,13 @@ def catalogue():
     for r in json.loads(Path('src/regions.json').read_text()):
         if not r.get('overview') or r['id']=='metro':
             continue
-        for t in meta(f"data/{r['overview']}.bin.gz")[0]['tiles']:
+        for t in meta(maps.dataset(r['overview']))[0]['tiles']:
             name = t['id']
             if r['overview']=='metro' and not name.startswith(r['tiles']):
                 continue
             folder = 'metro' if r.get('tiles') else 'metro-'+r['id']
             old = r['overview']=='metro'
-            rows.append(dict(region=r['id'],id=name,file=f'assets/{folder}/metro-{name}.bin.gz',bounds=t['bounds'],
+            rows.append(dict(region=r['id'],id=name,file=maps.tile(folder, name),bounds=t['bounds'],
                              grades=unpack_grades(grades.get(name,{})) if old else t.get('grades',{}),
                              flow=(flows.get(name,'') if old else t.get('flow',''))))
     return rows
@@ -477,7 +479,8 @@ def near(rows, others, r):
 
 def main(names):
     tiles = catalogue()
-    found = {k:extract(k) for k in QUERIES}
+    selected = names[0] if len(names)==1 and names[0] in maps.folders() else None
+    found = {k:extract(k, selected) for k in QUERIES}
     points = {k:list(located(found[k])) for k in ('signals','crossing','toll','rest')}
     works = [[project(q['lon'],q['lat']) for q in w['geometry']] for w in found['works']]
     seen, rails = set(), []
@@ -529,7 +532,7 @@ def main(names):
             counts = dict(toll=len(out['toll']),rest=len(out['rest']),signals=len(out['signals']),
                           junctions=sum(len(r[2])>2 for r in out['signals']),cross=len(out['cross']),
                           towers=len({q for _,p in out['power'] for q in p}),ranks=len(out['ranks']))
-            path = Path(f'data/infra-{region}.bin.gz')
+            path = maps.dataset('infra-'+region)
             index.pop(region,None)
             if not spots:
                 path.unlink(missing_ok=True)
