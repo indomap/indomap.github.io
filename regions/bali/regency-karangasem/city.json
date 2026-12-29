@@ -1,0 +1,31 @@
+{
+  "name": "Kab. Karangasem",
+  "adm2": "Karang Asem",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliAmlapura": [
+      "Amlapura",
+      115.616,
+      -8.448,
+      3600
+    ],
+    "baliCandidasa": [
+      "Candidasa",
+      115.566,
+      -8.506,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliAmlapura",
+      "Amlapura"
+    ],
+    [
+      "baliCandidasa",
+      "Candidasa"
+    ]
+  ]
+}

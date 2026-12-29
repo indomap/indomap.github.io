@@ -4,10 +4,10 @@ import { readRegions, combine, landmarkFiles } from './build-regions.mjs';
 
 const all=readRegions();
 
-test('every city or regency of Java has one folder in its province',()=>{
-  assert.equal(all.provinces.length,6);
-  assert.equal(all.municipalities.length,119);
-  assert.equal(new Set(all.municipalities.map(k=>k.adm2)).size,119);
+test('every city or regency of Java and Bali has one folder in its province',()=>{
+  assert.equal(all.provinces.length,7);
+  assert.equal(all.municipalities.length,128);
+  assert.equal(new Set(all.municipalities.map(k=>k.adm2)).size,128);
   for(const k of all.municipalities){
     assert.equal(k.slug.startsWith('regency-'),k.name.startsWith('Kab. '),k.slug);
     assert.ok(k.coverage.length>0,k.slug);

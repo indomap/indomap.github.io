@@ -1,0 +1,31 @@
+{
+  "name": "Kab. Gianyar",
+  "adm2": "Gianyar",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliGianyar": [
+      "Gianyar",
+      115.325,
+      -8.541,
+      3600
+    ],
+    "baliUbud": [
+      "Ubud",
+      115.2625,
+      -8.5069,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliGianyar",
+      "Gianyar"
+    ],
+    [
+      "baliUbud",
+      "Ubud"
+    ]
+  ]
+}

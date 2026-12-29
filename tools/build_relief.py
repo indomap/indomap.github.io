@@ -291,9 +291,8 @@ def add(ident):
     x,n = item['at']
     for cx,cy in meta['squares']:
         if abs((cx+.5)*SIDE*CELL-x)<SIDE*CELL and abs((cy+.5)*SIDE*CELL-n)<SIDE*CELL:
-            z = np.frombuffer(gzip.decompress(Path(f'assets/relief/{cx}_{cy}.bin.gz').read_bytes()),'u1').astype(np.int32)
-            z = (z[:SIDE*SIDE]+256*z[SIDE*SIDE:]).reshape(SIDE,SIDE)
-            grid[(cy-SOUTH)*SIDE:(cy-SOUTH+1)*SIDE,(cx-WEST)*SIDE:(cx-WEST+1)*SIDE] = np.where(z&1,-(z+1)//2,z//2).cumsum(0).cumsum(1)
+            data = gzip.decompress(Path(f'assets/relief/{cx}_{cy}.bin.gz').read_bytes())
+            grid[(cy-SOUTH)*SIDE:(cy-SOUTH+1)*SIDE,(cx-WEST)*SIDE:(cx-WEST+1)*SIDE] = decode(data,SIDE,SIDE)
     known = json.loads(subprocess.check_output([shutil.which('node'),'tools/relief_sites.mjs'],text=True))
     box = shapely.box(*(v+e*item['size']*CELL/2 for e in (-1,1) for v in item['at'])).buffer(200)
     if any(box.intersects(shapely.LineString(np.reshape(r['points'],(-1,2)))) for r in known['rails']):
@@ -309,11 +308,7 @@ def add(ident):
     return w,s,fine
 
 
-def build():
-    files = sorted(Path('data').glob('metro*.bin.gz'))
-    areas = [read(f)[0] for f in files]
-    tiles = [(f.name,a['tiles']) for f,a in zip(files,areas)]
-    places = json.loads(Path('src/patches.json').read_text('utf8'))
+def terrain(areas,peaks):
     land = [shapely.make_valid(shapely.Polygon(np.reshape(r,(-1,2)))) for a in areas for r in a['land']]
     shape = (ROWS*SIDE,COLS*SIDE)
     # Row by row from the south: node (i,j) is the centre of its pixel.
@@ -326,11 +321,6 @@ def build():
             box = shapely.box((a-X0)*KX,(b-Y0)*KY,(a+1-X0)*KX,(b+1-Y0)*KY)
             if not path.exists() and any(p.intersects(box) for p in land):
                 fetch(f'https://copernicus-dem-30m.s3.amazonaws.com/{key}/{key}.tif',path)
-    raw = np.frombuffer(gzip.decompress(Path('data/mountains.bin.gz').read_bytes()),'u1')
-    peaks = []
-    for m in json.loads(Path('src/mountains.json').read_text('utf8')):
-        on = raw[m['offset']:m['offset']+m['width']*m['height']].reshape(m['height'],m['width'])>0
-        peaks.append((m,ndimage.binary_dilation(on)))
     grid = np.zeros(shape,np.float32)
     jobs = [(WEST+i,SOUTH+j,peaks) for j in range(ROWS) for i in range(COLS) if dry[j*SIDE:(j+1)*SIDE,i*SIDE:(i+1)*SIDE].any()]
     with ProcessPoolExecutor(4) as pool:
@@ -340,6 +330,63 @@ def build():
     # Do not let the sea pull the coast down any further than the last node.
     weight = ndimage.gaussian_filter(dry.astype(np.float32),.7)
     grid = np.where(dry,ndimage.gaussian_filter(np.where(dry,grid,0),.7)/np.maximum(weight,.01),0)
+    return grid,dry
+
+
+def decode(data,width,height):
+    n = width*height
+    z = np.frombuffer(data,'u1',count=2*n).astype(np.int32)
+    z = (z[:n]+256*z[n:]).reshape(height,width)
+    return np.where(z&1,-(z+1)//2,z//2).cumsum(0).cumsum(1)
+
+
+def island(ident):
+    """Update a detached island with no graded railways or custom summits."""
+    path = Path('data/relief.bin.gz')
+    meta,body = read(path)
+    view = next((v for v in json.loads(Path('src/regions.json').read_bytes()) if v['id']==ident),None)
+    if not view or not view.get('keepIslands'):
+        raise ValueError('Expected a detached island view with keepIslands')
+    grid,dry = terrain([read(Path('data',f'metro-{ident}.bin.gz'))[0]],[])
+    width,height = meta['width'],meta['height']
+    if (meta['west'],meta['south'],width,height)!=(OX*CELL,OY*CELL,COLS*SIDE//WIDE,ROWS*SIDE//WIDE):
+        raise ValueError('Relief grid changed, run a full build')
+    folder = Path('assets/relief')
+    for j,i in np.argwhere(dry.reshape(ROWS,SIDE,COLS,SIDE).any(axis=(1,3))):
+        cx,cy = WEST+int(i),SOUTH+int(j)
+        file = folder/f'{cx}_{cy}.bin.gz'
+        at = np.s_[j*SIDE:(j+1)*SIDE,i*SIDE:(i+1)*SIDE]
+        part = np.rint(grid[at]).astype(np.int16)
+        if file.exists():
+            old = decode(gzip.decompress(file.read_bytes()),SIDE,SIDE)
+            part[~dry[at]] = old[~dry[at]]
+        if part.any():
+            file.write_bytes(pack(encode(part)))
+            if [cx,cy] not in meta['squares']:
+                meta['squares'].append([cx,cy])
+    meta['squares'].sort(key=lambda p:(p[1],p[0]))
+    wide = decode(body,width,height)
+    mask = dry[::WIDE,::WIDE]
+    wide[mask] = np.rint(ndimage.gaussian_filter(grid,1.4)[::WIDE,::WIDE][mask])
+    head = json.dumps(meta,separators=(',',':')).encode()
+    head += b' '*(-len(head)%4)
+    path.write_bytes(pack(len(head).to_bytes(4,'little')+head+encode(wide)+body[2*width*height:]))
+    print(ident,'highest node',round(grid.max()),'m')
+
+
+def build():
+    files = sorted(Path('data').glob('metro*.bin.gz'))
+    areas = [read(f)[0] for f in files]
+    tiles = [(f.name,a['tiles']) for f,a in zip(files,areas)]
+    places = json.loads(Path('src/patches.json').read_text('utf8'))
+    raw = np.frombuffer(gzip.decompress(Path('data/mountains.bin.gz').read_bytes()),'u1')
+    peaks = []
+    for m in json.loads(Path('src/mountains.json').read_text('utf8')):
+        on = raw[m['offset']:m['offset']+m['width']*m['height']].reshape(m['height'],m['width'])>0
+        peaks.append((m,ndimage.binary_dilation(on)))
+    grid,dry = terrain(areas,peaks)
+    shape = grid.shape
+    turn = Affine(CELL,0,(OX-.5)*CELL,0,CELL,(OY-.5)*CELL)
     # Summits are cut again: smoothing brings back a little of the slope inside.
     yy,xx = np.indices(shape)
     east,north = (xx+OX)*CELL,(yy+OY)*CELL
@@ -407,6 +454,9 @@ def build():
 
 
 if __name__=='__main__':
+    if sys.argv[1:2]==['--island']:
+        island(sys.argv[2])
+        sys.exit()
     # With names, only those places of src/patches.json are made again.
     for name in sys.argv[1:]:
         add(name)

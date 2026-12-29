@@ -1,0 +1,31 @@
+{
+  "name": "Kab. Jembrana",
+  "adm2": "Jembrana",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliNegara": [
+      "Negara",
+      114.617,
+      -8.358,
+      3600
+    ],
+    "baliGilimanuk": [
+      "Gilimanuk",
+      114.437,
+      -8.167,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliNegara",
+      "Negara"
+    ],
+    [
+      "baliGilimanuk",
+      "Gilimanuk"
+    ]
+  ]
+}

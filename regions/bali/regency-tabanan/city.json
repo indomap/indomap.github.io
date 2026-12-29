@@ -1,0 +1,31 @@
+{
+  "name": "Kab. Tabanan",
+  "adm2": "Tabanan",
+  "coverage": [
+    "bali"
+  ],
+  "places": {
+    "baliTabanan": [
+      "Tabanan",
+      115.125,
+      -8.541,
+      3600
+    ],
+    "baliTanahLot": [
+      "Tanah Lot",
+      115.087,
+      -8.617,
+      3600
+    ]
+  },
+  "menu": [
+    [
+      "baliTabanan",
+      "Tabanan"
+    ],
+    [
+      "baliTanahLot",
+      "Tanah Lot"
+    ]
+  ]
+}

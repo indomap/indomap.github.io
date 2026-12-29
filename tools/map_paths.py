@@ -94,6 +94,13 @@ def publish(path):
         split(path)
 
 
+@cache
+def local_sources():
+    # A province-wide view can share a single download across its cities.
+    views = (json.loads(p.read_bytes()) for p in Path('regions').glob('*/view-*.json'))
+    return set(folders()) | {v['id'] for v in views if v.get('localSources')}
+
+
 def source_area(region):
     """Bound optional downloads to the selected city's tiles, including edges."""
     import gzip

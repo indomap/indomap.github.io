@@ -127,6 +127,11 @@ def region(entry, before):
     for district, ring in entry.get('districtClips',{}).items():
         adm[district] = adm[district].intersection(meters(sh.Polygon(ring)))
     own = sh.union_all([*adm.values()])
+    if entry.get('keepIslands'):
+        # Keep the separate Nusa islands and narrow straits intact.
+        if any(own.intersection(outline(name)).area>0 for name in before):
+            raise ValueError('Island view overlaps an existing map')
+        return adm, own, metro.rings(own.simplify(6))
     # Close the slivers between simplified borders, also those towards older regions.
     old = sh.union_all([outline(name) for name in before]) if before else sh.Polygon()
     if entry['id']=='madura':
