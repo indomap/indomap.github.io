@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mesuji",
+  "adm2": "Mesuji",
+  "coverage": ["lampung"],
+  "places": {"smAreaMesuji": ["Kab. Mesuji", 105.37579, -3.97528, 65000]},
+  "menu": [["smAreaMesuji", "Kab. Mesuji"]]
+}

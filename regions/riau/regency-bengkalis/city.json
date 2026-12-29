@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bengkalis",
+  "adm2": "Bengkalis",
+  "coverage": ["riau"],
+  "places": {"smAreaBengkalis": ["Kab. Bengkalis", 101.54665, 1.31013, 65000]},
+  "menu": [["smAreaBengkalis", "Kab. Bengkalis"]]
+}

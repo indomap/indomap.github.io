@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Muaro Jambi",
+  "adm2": "Muaro Jambi",
+  "coverage": ["jambi"],
+  "places": {
+    "smCandiMuaroJambi": ["Candi Muaro Jambi", 103.668, -1.477, 3500],
+    "smAreaMuaroJambi": ["Kab. Muaro Jambi", 103.81333, -1.70693, 65000]
+  },
+  "menu": [["smCandiMuaroJambi", "Candi Muaro Jambi"], ["smAreaMuaroJambi", "Kab. Muaro Jambi"]]
+}

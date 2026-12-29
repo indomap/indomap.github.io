@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sarolangun",
+  "adm2": "Sarolangun",
+  "coverage": ["jambi"],
+  "places": {"smAreaSarolangun": ["Kab. Sarolangun", 102.62441, -2.33244, 65000]},
+  "menu": [["smAreaSarolangun", "Kab. Sarolangun"]]
+}

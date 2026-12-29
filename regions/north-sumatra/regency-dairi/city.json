@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Dairi",
+  "adm2": "Dairi",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaDairi": ["Kab. Dairi", 98.2848, 2.83569, 65000]},
+  "menu": [["smAreaDairi", "Kab. Dairi"]]
+}

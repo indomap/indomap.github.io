@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Lampung Selatan",
+  "adm2": "Lampung Selatan",
+  "coverage": ["lampung"],
+  "places": {
+    "smAnakKrakatau": ["Anak Krakatau", 105.423, -6.102, 3500],
+    "smBakauheni": ["Bakauheni", 105.753, -5.868, 3500],
+    "smAreaLampungSelatan": ["Kab. Lampung Selatan", 105.49685, -5.5389, 65000]
+  },
+  "menu": [["smAnakKrakatau", "Anak Krakatau"], ["smBakauheni", "Bakauheni"], ["smAreaLampungSelatan", "Kab. Lampung Selatan"]]
+}

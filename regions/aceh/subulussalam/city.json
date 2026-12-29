@@ -1,0 +1,7 @@
+{
+  "name": "Kota Subulussalam",
+  "adm2": "Kota Subulussalam",
+  "coverage": ["aceh"],
+  "places": {"smAreaKotaSubulussalam": ["Subulussalam", 97.92784, 2.75427, 16000]},
+  "menu": [["smAreaKotaSubulussalam", "Subulussalam"]]
+}

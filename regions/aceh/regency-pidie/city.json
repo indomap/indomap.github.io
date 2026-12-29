@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pidie",
+  "adm2": "Pidie",
+  "coverage": ["aceh"],
+  "places": {"smAreaPidie": ["Kab. Pidie", 95.94229, 5.11204, 65000]},
+  "menu": [["smAreaPidie", "Kab. Pidie"]]
+}

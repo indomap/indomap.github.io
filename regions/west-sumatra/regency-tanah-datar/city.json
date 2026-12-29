@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tanah Datar",
+  "adm2": "Tanah Datar",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaTanahDatar": ["Kab. Tanah Datar", 100.62879, -0.47039, 65000]},
+  "menu": [["smAreaTanahDatar", "Kab. Tanah Datar"]]
+}

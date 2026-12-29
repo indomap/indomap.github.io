@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bireuen",
+  "adm2": "Bireuen",
+  "coverage": ["aceh"],
+  "places": {"smAreaBireuen": ["Kab. Bireuen", 96.59803, 5.08319, 65000]},
+  "menu": [["smAreaBireuen", "Kab. Bireuen"]]
+}

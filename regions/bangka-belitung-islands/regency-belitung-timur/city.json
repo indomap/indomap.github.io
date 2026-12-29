@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Belitung Timur",
+  "adm2": "Belitung Timur",
+  "coverage": ["bangkabelitung"],
+  "places": {"smAreaBelitungTimur": ["Kab. Belitung Timur", 108.01699, -2.91879, 65000]},
+  "menu": [["smAreaBelitungTimur", "Kab. Belitung Timur"]]
+}

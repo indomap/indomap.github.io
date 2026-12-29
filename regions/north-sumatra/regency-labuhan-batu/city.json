@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Labuhan Batu",
+  "adm2": "Labuhan Batu",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaLabuhanBatu": ["Kab. Labuhan Batu", 100.1339, 2.26993, 65000]},
+  "menu": [["smAreaLabuhanBatu", "Kab. Labuhan Batu"]]
+}

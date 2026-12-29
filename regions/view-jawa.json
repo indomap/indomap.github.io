@@ -1,9 +1,9 @@
 {
   "id": "jawa",
-  "name": "Jawa, Madura, Bali, dan Nusa Tenggara",
-  "menu": "Jawa, Madura, Bali, dan Nusa Tenggara",
-  "view": {"x": 920000, "z": 216000, "height": 740000, "width": 2390000, "elevation": 80},
-  "upright": {"x": 920000, "z": 216000, "height": 2390000, "width": 740000, "bearing": 90, "elevation": 86},
-  "map": {"width": 2490000, "x": 920000, "z": 216000},
+  "name": "Sumatera, Jawa, Madura, Bali, dan Nusa Tenggara",
+  "menu": "Sumatera, Jawa, Madura, Bali, dan Nusa Tenggara",
+  "view": {"x": 360000, "z": -398000, "height": 2040000, "width": 3640000, "elevation": 80},
+  "upright": {"x": 360000, "z": -398000, "height": 3640000, "width": 2040000, "bearing": 90, "elevation": 86},
+  "map": {"width": 3860000, "x": 360000, "z": -398000},
   "order": 1
 }

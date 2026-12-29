@@ -1,0 +1,7 @@
+{
+  "name": "Kota Pekanbaru",
+  "adm2": "Kota Pekanbaru",
+  "coverage": ["riau"],
+  "places": {"smPekanbaru": ["Pekanbaru", 101.447, 0.534, 3500]},
+  "menu": [["smPekanbaru", "Pekanbaru"]]
+}

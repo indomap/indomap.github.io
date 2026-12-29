@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Indragiri Hilir",
+  "adm2": "Indragiri Hilir",
+  "coverage": ["riau"],
+  "places": {"smAreaIndragiriHilir": ["Kab. Indragiri Hilir", 102.98115, -0.29651, 65000]},
+  "menu": [["smAreaIndragiriHilir", "Kab. Indragiri Hilir"]]
+}

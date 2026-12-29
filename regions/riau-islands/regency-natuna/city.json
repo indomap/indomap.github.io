@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Natuna",
+  "adm2": "Natuna",
+  "coverage": ["riauislands"],
+  "places": {"smRanai": ["Ranai", 108.383, 3.937, 3500], "smAreaNatuna": ["Kab. Natuna", 108.18997, 3.92955, 65000]},
+  "menu": [["smRanai", "Ranai"], ["smAreaNatuna", "Kab. Natuna"]]
+}

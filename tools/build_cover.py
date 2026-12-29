@@ -101,7 +101,7 @@ def world(x, n):
     third = CELL/3
     for a in np.unique(np.floor(lon/3)*3).astype(int):
         for b in np.unique(np.floor(lat/3)*3).astype(int):
-            path = RAW/f'S{-b:02}E{a:03}.tif'
+            path = RAW/f'{"S" if b<0 else "N"}{abs(b):02}E{a:03}.tif'
             i, j = np.where(np.floor(lon/3)*3==a)[0], np.where(np.floor(lat/3)*3==b)[0]
             if not path.exists() or not len(i) or not len(j):
                 continue
@@ -197,6 +197,9 @@ def build(islands=(), land_use=None):
         if not all(views[k].get('keepIslands') for k in islands):
             raise ValueError('Expected detached island views')
         land = lands([Path('data',views[k]['overview']+'.bin.gz') for k in islands])
+        if not land_use:
+            # WorldCover only, where no regional land use extract is available.
+            return render(land, np.array([],dtype=object), np.array([],dtype=int), islands)
         table = pq.read_table(land_use,columns=['class','geometry'])
         g = shapely.from_wkb(table['geometry'].to_numpy())
         codes = [kind_of(c,{}) for c in table['class'].to_pylist()]
@@ -208,6 +211,10 @@ def build(islands=(), land_use=None):
     else:
         land = lands()
         areas, kinds = mapped()
+    return render(land, areas, kinds, islands)
+
+
+def render(land, areas, kinds, islands):
     tree = shapely.STRtree(areas)
     west, south, east, north = land.bounds
     jobs = []
@@ -222,6 +229,7 @@ def build(islands=(), land_use=None):
     if not islands:
         shutil.rmtree(out,ignore_errors=True)
     out.mkdir(exist_ok=True)
+    (out/'north').mkdir(exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         done = [r for r in pool.map(square,jobs,chunksize=4) if r[2]]
     step = SIDE//WIDE
@@ -241,7 +249,8 @@ def build(islands=(), land_use=None):
     shares, total, size = np.zeros((rows,cols,4),np.float32), np.zeros(10), 0
     for cx,cy,data,(share,count) in done:
         if data is not None:
-            (out/f'{cx}_{cy}.bin.gz').write_bytes(data)
+            folder = out/'north' if cy>=6 else out
+            (folder/f'{cx}_{cy}.bin.gz').write_bytes(data)
         shares[(cy-oy)*step:(cy-oy+1)*step,(cx-ox)*step:(cx-ox+1)*step] = share
         total += count
         size += len(data or b"")
@@ -256,7 +265,9 @@ def build(islands=(), land_use=None):
 
 
 if __name__=='__main__':
-    if sys.argv[1:2]==['--island']:
+    if sys.argv[1:2]==['--worldcover-only'] and sys.argv[2:]:
+        build(sys.argv[2:])
+    elif sys.argv[1:2]==['--island']:
         if len(sys.argv)<4:
             sys.exit('Usage: build_cover.py --island land_use.parquet region [region ...]')
         build(sys.argv[3:],Path(sys.argv[2]))

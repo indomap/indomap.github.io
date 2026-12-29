@@ -1,0 +1,10 @@
+{
+  "name": "Kota Pangkal Pinang",
+  "adm2": "Kota Pangkal Pinang",
+  "coverage": ["bangkabelitung"],
+  "places": {
+    "smPangkalpinang": ["Pangkalpinang", 106.107, -2.13, 3500],
+    "smAreaKotaPangkalPinang": ["Pangkal Pinang", 106.10609, -2.10824, 16000]
+  },
+  "menu": [["smPangkalpinang", "Pangkalpinang"], ["smAreaKotaPangkalPinang", "Pangkal Pinang"]]
+}

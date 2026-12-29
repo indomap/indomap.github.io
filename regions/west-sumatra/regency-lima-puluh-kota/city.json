@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Lima Puluh Kota",
+  "adm2": "Lima Puluh Kota",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaLimaPuluhKota": ["Kab. Lima Puluh Kota", 100.58473, 0.03092, 65000]},
+  "menu": [["smAreaLimaPuluhKota", "Kab. Lima Puluh Kota"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kaur",
+  "adm2": "Kaur",
+  "coverage": ["bengkulu"],
+  "places": {"smAreaKaur": ["Kab. Kaur", 103.36506, -4.59132, 65000]},
+  "menu": [["smAreaKaur", "Kab. Kaur"]]
+}

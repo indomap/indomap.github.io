@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bener Meriah",
+  "adm2": "Bener Meriah",
+  "coverage": ["aceh"],
+  "places": {"smAreaBenerMeriah": ["Kab. Bener Meriah", 96.97624, 4.77353, 65000]},
+  "menu": [["smAreaBenerMeriah", "Kab. Bener Meriah"]]
+}

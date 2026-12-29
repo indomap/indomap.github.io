@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Tulangbawang",
+  "adm2": "Tulangbawang",
+  "coverage": ["lampung"],
+  "places": {"smAreaTulangbawang": ["Kab. Tulangbawang", 105.5499, -4.39488, 65000]},
+  "menu": [["smAreaTulangbawang", "Kab. Tulangbawang"]]
+}

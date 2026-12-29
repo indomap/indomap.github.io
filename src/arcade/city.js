@@ -1,6 +1,6 @@
 import { loadOverview, loadTile } from '../metro.js';
 import { deckIndex, regionalDeck } from '../flyovers.js';
-import { regions } from '../regions.js';
+import { containsRegion, regions } from '../regions.js';
 import { urbanDataFor, urbanRows } from '../city.js';
 import { roadGraph } from './roads.js';
 
@@ -88,10 +88,9 @@ export const around=({x,n},tiles,reach=REACH)=>tiles.filter(({bounds:[x0,n0,x1,n
 export function roadsOf(tiles,toll){
   return cityOf({x:0,n:0},tiles,null,toll).graph;
 }
-const holds=(boxes,x,n)=>boxes?.some(([w,s,e,t])=>x>w&&x<=e&&n>=s&&n<t);
 // Which overview has the tiles of a place. The first map also covers Bandung.
 export function fileAt({x,n}){
-  const part=regions.filter(r=>r.area&&r.id!=='bandung').findLast(r=>holds(r.area,x,n));
+  const part=regions.filter(r=>r.area&&r.id!=='bandung').findLast(r=>containsRegion(r,x,n));
   return part?'metro-'+part.id:'metro';
 }
 export async function loadRoads(place,toll,reach,first,overviews=new Map()){

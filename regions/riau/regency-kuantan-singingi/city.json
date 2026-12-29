@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kuantan Singingi",
+  "adm2": "Kuantan Singingi",
+  "coverage": ["riau"],
+  "places": {"smAreaKuantanSingingi": ["Kab. Kuantan Singingi", 101.48911, -0.49105, 65000]},
+  "menu": [["smAreaKuantanSingingi", "Kab. Kuantan Singingi"]]
+}

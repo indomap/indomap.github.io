@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Padang Lawas Utara",
+  "adm2": "Padang Lawas Utara",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaPadangLawasUtara": ["Kab. Padang Lawas Utara", 99.6921, 1.63457, 65000]},
+  "menu": [["smAreaPadangLawasUtara", "Kab. Padang Lawas Utara"]]
+}

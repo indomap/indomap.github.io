@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Sijunjung",
+  "adm2": "Sijunjung",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaSijunjung": ["Kab. Sijunjung", 101.06383, -0.64072, 65000]},
+  "menu": [["smAreaSijunjung", "Kab. Sijunjung"]]
+}

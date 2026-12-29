@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Mukomuko",
+  "adm2": "Mukomuko",
+  "coverage": ["bengkulu"],
+  "places": {"smAreaMukomuko": ["Kab. Mukomuko", 101.58834, -2.73393, 65000]},
+  "menu": [["smAreaMukomuko", "Kab. Mukomuko"]]
+}

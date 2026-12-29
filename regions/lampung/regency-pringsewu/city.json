@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pringsewu",
+  "adm2": "Pringsewu",
+  "coverage": ["lampung"],
+  "places": {"smAreaPringsewu": ["Kab. Pringsewu", 104.96679, -5.36925, 65000]},
+  "menu": [["smAreaPringsewu", "Kab. Pringsewu"]]
+}

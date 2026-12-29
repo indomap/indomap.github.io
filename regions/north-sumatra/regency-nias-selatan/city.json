@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Nias Selatan",
+  "adm2": "Nias Selatan",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaNiasSelatan": ["Kab. Nias Selatan", 97.76835, 0.78463, 65000]},
+  "menu": [["smAreaNiasSelatan", "Kab. Nias Selatan"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kota Pariaman",
+  "adm2": "Kota Pariaman",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaKotaPariaman": ["Pariaman", 100.14717, -0.61085, 16000]},
+  "menu": [["smAreaKotaPariaman", "Pariaman"]]
+}

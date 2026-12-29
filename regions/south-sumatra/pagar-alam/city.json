@@ -1,0 +1,10 @@
+{
+  "name": "Kota Pagar Alam",
+  "adm2": "Kota Pagar Alam",
+  "coverage": ["southsumatra"],
+  "places": {
+    "smGunungDempo": ["Gunung Dempo", 103.13, -4.016, 14000],
+    "smAreaKotaPagarAlam": ["Pagar Alam", 103.261, -4.12159, 16000]
+  },
+  "menu": [["smGunungDempo", "Gunung Dempo"], ["smAreaKotaPagarAlam", "Pagar Alam"]]
+}

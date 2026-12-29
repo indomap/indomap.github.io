@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Nagan Raya",
+  "adm2": "Nagan Raya",
+  "coverage": ["aceh"],
+  "places": {"smAreaNaganRaya": ["Kab. Nagan Raya", 96.51589, 4.17668, 65000]},
+  "menu": [["smAreaNaganRaya", "Kab. Nagan Raya"]]
+}

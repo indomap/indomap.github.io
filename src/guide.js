@@ -4,7 +4,7 @@ import { label } from './icons.js';
 // Opened from the About dialog. The map keeps working underneath.
 const $=id=>document.getElementById(id);
 export const steps=touch=>[
-  {title:'Jelajahi Jawa, Bali, dan Nusa Tenggara',text:touch?
+  {title:'Jelajahi Sumatera, Jawa, Bali, dan Nusa Tenggara',text:touch?
     'Cubit untuk zoom. Seret kompas atau tepi peta kecil untuk memutar kamera. Ketuk kompas untuk menghadap utara.':
     'Gulir untuk zoom. Tahan Shift dan gulir ke samping untuk memutar atau ke atas dan bawah untuk memiringkan kamera. Seret kompas atau tepi peta kecil untuk memutar. Klik kompas untuk menghadap utara.'},
   {title:'Ikuti perjalanan',text:'Buka Transport untuk mengikuti kereta, pesawat, atau kapal. Geser jam untuk melihat suasana malam.',at:'ui'},

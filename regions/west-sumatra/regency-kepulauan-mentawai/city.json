@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kepulauan Mentawai",
+  "adm2": "Kepulauan Mentawai",
+  "coverage": ["westsumatra"],
+  "places": {
+    "smTuapejat": ["Tuapejat", 99.5885, -2.0279, 3500],
+    "smAreaKepulauanMentawai": ["Kab. Kepulauan Mentawai", 98.89485, -1.35781, 65000]
+  },
+  "menu": [["smTuapejat", "Tuapejat"], ["smAreaKepulauanMentawai", "Kab. Kepulauan Mentawai"]]
+}

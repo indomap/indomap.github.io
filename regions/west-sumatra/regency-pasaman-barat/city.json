@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pasaman Barat",
+  "adm2": "Pasaman Barat",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaPasamanBarat": ["Kab. Pasaman Barat", 99.6987, 0.18815, 65000]},
+  "menu": [["smAreaPasamanBarat", "Kab. Pasaman Barat"]]
+}

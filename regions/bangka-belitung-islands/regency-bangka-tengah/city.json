@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bangka Tengah",
+  "adm2": "Bangka Tengah",
+  "coverage": ["bangkabelitung"],
+  "places": {"smAreaBangkaTengah": ["Kab. Bangka Tengah", 106.10382, -2.43296, 65000]},
+  "menu": [["smAreaBangkaTengah", "Kab. Bangka Tengah"]]
+}

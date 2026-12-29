@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Aceh Barat Daya",
+  "adm2": "Aceh Barat Daya",
+  "coverage": ["aceh"],
+  "places": {"smAreaAcehBaratDaya": ["Kab. Aceh Barat Daya", 96.85067, 3.83317, 65000]},
+  "menu": [["smAreaAcehBaratDaya", "Kab. Aceh Barat Daya"]]
+}

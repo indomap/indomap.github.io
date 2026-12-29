@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Batang Hari",
+  "adm2": "Batang Hari",
+  "coverage": ["jambi"],
+  "places": {"smAreaBatangHari": ["Kab. Batang Hari", 103.01041, -1.84927, 65000]},
+  "menu": [["smAreaBatangHari", "Kab. Batang Hari"]]
+}

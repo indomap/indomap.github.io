@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Ogan Komering Ulu Selatan",
+  "adm2": "Ogan Komering Ulu Selatan",
+  "coverage": ["southsumatra"],
+  "places": {
+    "smDanauRanau": ["Danau Ranau", 103.93, -4.87, 42000],
+    "smAreaOganKomeringUluSelatan": ["Kab. Ogan Komering Ulu Selatan", 103.97443, -4.56726, 65000]
+  },
+  "menu": [["smDanauRanau", "Danau Ranau"], ["smAreaOganKomeringUluSelatan", "Kab. Ogan Komering Ulu Selatan"]]
+}

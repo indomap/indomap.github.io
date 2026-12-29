@@ -155,7 +155,8 @@ def kinds_at(x, y, squares={}):
     i, j = math.floor(x/cell), math.floor(y/cell)
     key = i//side, j//side
     if key not in squares:
-        path = Path(f'assets/cover/{key[0]}_{key[1]}.bin.gz')
+        folder = Path('assets/cover/north' if key[1]>=6 else 'assets/cover')
+        path = folder/f'{key[0]}_{key[1]}.bin.gz'
         squares[key] = np.bitwise_xor.accumulate(np.frombuffer(gzip.decompress(path.read_bytes()), np.uint8).reshape(side, side), axis=0) if path.exists() else None
     square = squares[key]
     return 0 if square is None else int(square[j % side, i % side])

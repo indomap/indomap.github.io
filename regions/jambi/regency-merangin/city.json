@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Merangin",
+  "adm2": "Merangin",
+  "coverage": ["jambi"],
+  "places": {"smAreaMerangin": ["Kab. Merangin", 102.11453, -2.21164, 65000]},
+  "menu": [["smAreaMerangin", "Kab. Merangin"]]
+}

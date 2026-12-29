@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Simalungun",
+  "adm2": "Simalungun",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaSimalungun": ["Kab. Simalungun", 98.7837, 2.95093, 65000]},
+  "menu": [["smAreaSimalungun", "Kab. Simalungun"]]
+}

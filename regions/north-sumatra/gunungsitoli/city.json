@@ -1,0 +1,7 @@
+{
+  "name": "Kota Gunungsitoli",
+  "adm2": "Kota Gunungsitoli",
+  "coverage": ["northsumatra"],
+  "places": {"smGunungsitoli": ["Gunungsitoli", 97.615, 1.29, 14000]},
+  "menu": [["smGunungsitoli", "Gunungsitoli"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kota Sabang",
+  "adm2": "Kota Sabang",
+  "coverage": ["aceh"],
+  "places": {"smSabang": ["Sabang", 95.319, 5.894, 3500]},
+  "menu": [["smSabang", "Sabang"]]
+}

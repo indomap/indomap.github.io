@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Aceh Tengah",
+  "adm2": "Aceh Tengah",
+  "coverage": ["aceh"],
+  "places": {
+    "smDanauLautTawar": ["Danau Laut Tawar", 96.915, 4.62, 42000],
+    "smAreaAcehTengah": ["Kab. Aceh Tengah", 96.95254, 4.56359, 65000]
+  },
+  "menu": [["smDanauLautTawar", "Danau Laut Tawar"], ["smAreaAcehTengah", "Kab. Aceh Tengah"]]
+}

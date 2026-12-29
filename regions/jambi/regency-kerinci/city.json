@@ -1,0 +1,11 @@
+{
+  "name": "Kab. Kerinci",
+  "adm2": "Kerinci",
+  "coverage": ["jambi"],
+  "places": {
+    "smGunungKerinci": ["Gunung Kerinci", 101.264, -1.697, 14000],
+    "smDanauKerinci": ["Danau Kerinci", 101.51, -2.15, 42000],
+    "smAreaKerinci": ["Kab. Kerinci", 101.60061, -2.06305, 65000]
+  },
+  "menu": [["smGunungKerinci", "Gunung Kerinci"], ["smDanauKerinci", "Danau Kerinci"], ["smAreaKerinci", "Kab. Kerinci"]]
+}

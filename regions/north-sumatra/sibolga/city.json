@@ -1,0 +1,7 @@
+{
+  "name": "Kota Sibolga",
+  "adm2": "Kota Sibolga",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaKotaSibolga": ["Sibolga", 98.79005, 1.73748, 16000]},
+  "menu": [["smAreaKotaSibolga", "Sibolga"]]
+}

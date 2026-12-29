@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Empat Lawang",
+  "adm2": "Empat Lawang",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaEmpatLawang": ["Kab. Empat Lawang", 102.94526, -3.71563, 65000]},
+  "menu": [["smAreaEmpatLawang", "Kab. Empat Lawang"]]
+}

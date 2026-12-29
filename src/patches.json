@@ -28,5 +28,16 @@
 "ntMutis":{"at": [1924031, -374047], "size": 16},
 "ntPadar":{"at": [1408849, -273013], "size": 14},
 "ntLewotolok":{"at": [1845342, -231340], "size": 16},
-"ntWairinding":{"at": [1469940, -387533], "size": 12}
+"ntWairinding":{"at": [1469940, -387533], "size": 12},
+"smKerinci":{"at": [-616575, 495682], "size": 32},
+"smSinabung":{"at": [-934427, 1033680], "size": 24},
+"smSibayak":{"at": [-922032, 1041197], "size": 20},
+"smMarapi":{"at": [-704117, 641152], "size": 26},
+"smSinggalang":{"at": [-719832, 640157], "size": 22},
+"smDempo":{"at": [-410059, 239339], "size": 28},
+"smPesagi":{"at": [-299165, 138638], "size": 20},
+"smKrakatau":{"at": [-156286, 8753], "size": 16},
+"smLeuser":{"at": [-1064357, 1096798], "size": 24},
+"smSianok":{"at": [-716512, 649885], "size": 12},
+"smPusukBuhit":{"at": [-906205, 972109], "size": 26}
 }

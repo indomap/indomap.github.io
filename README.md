@@ -10,6 +10,8 @@ Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan.
 |:---:|:---:|:---:|
 | ![Teka-teki berburu ikon dengan Monas di layar](docs/icon-hunt.jpg) | ![Papan nama Warung Bu Tini di antara rumah](docs/place-objects.jpg) | ![Bundaran HI pada malam hari](docs/night.jpg) |
 
+Sepuluh provinsi di Sumatera dan kepulauan sekitarnya bisa dibuka dari **Tentang**. Pilih provinsi untuk terbang ke ibu kotanya, atau gunakan menu tempat untuk melihat seluruh provinsi dan 154 kabupaten/kota. Coba **Gunung Kerinci**, **Ngarai Sianok**, **Pusuk Buhit**, **Anak Krakatau**, **Ranai**, dan **Tanjung Pandan**. Elevasi memakai Copernicus DEM GLO-30 dan GLO-90, dengan kisi 256 m dan detail 32 m di sebelas lokasi. Tutupan lahan berasal dari ESA WorldCover 2021. Kelengkapan bangunan dan fasilitas bergantung pada pemetaan OpenStreetMap. Tinggi bangunan tanpa data dan bentuk atap merupakan perkiraan.
+
 Pilih **Bali → Seluruh Bali** untuk melihat provinsi ini, atau langsung ke Denpasar, Ubud, Kuta, Nusa Penida, dan Nusa Lembongan. Cari **GWK**, **Ngurah Rai**, **Besakih**, atau **Pelabuhan Benoa** untuk melihat model 3D. Bentuk dan ukuran model merupakan perkiraan. Pintasan pantai, gunung, dan air terjun mengarahkan kamera ke bentang alam di peta.
 
 Pilih **Nusa Tenggara Barat** atau **Nusa Tenggara Timur** untuk melihat seluruh provinsi. Enam tampilan kawasan mencakup 32 kabupaten/kota. Cari **Gunung Rinjani**, **Segara Anak**, **Gunung Tambora**, **Pulau Padar**, **Danau Kelimutu**, **Gunung Mutis**, atau **Pulau Ndana** untuk langsung membuka bentang alamnya. Ketinggian berasal dari Copernicus DEM GLO-30. Tutupan lahan memakai ESA WorldCover 2021 dan Overture. Jenis tanaman dan bentuk atap merupakan perkiraan. Tiga warna danau Kelimutu bersifat ilustratif dan tidak mengikuti perubahan warna di lapangan.
@@ -179,6 +181,28 @@ Contoh tampilan Monas adalah `#view=-6.1754,106.8272,0,870,20,48&time=1200&weath
 
 - Tempat atau pilihan menu baru: tambahkan ke `places` dan `menu` di `city.json` kota itu.
 - Landmark baru: tulis di `landmark.js` kota itu, dengan susunan yang sama seperti `src/models/area/`: `plans` dan `rows`. Untuk tampilan lintas kota, `landmark.js` kawasannya mengimpor dan menggabungkannya (lihat `regions/east-java/models-surabaya.js`).
+### Membuat ulang data Sumatera
+
+Gunakan salinan kerja bersih untuk pembaruan data. Simpan batas geoBoundaries di `raw/adm1.json` dan `raw/adm2.json`. Unduh [ekstrak Sumatera Geofabrik](https://download.geofabrik.de/asia/indonesia/sumatra.html) ke `raw/sumatra.osm.pbf`. Siapkan petak ESA WorldCover 2021 di `raw/tutupan/` seperti pada petunjuk di alat pembuat tutupan lahan. Jalankan dari akar proyek dengan Python 3.12, osmium, Shapely 2.1, rasterio, dan dependensi pembuat peta. Gunakan direktori kerja sementara `raw/sumatra/` yang kosong untuk ekstrak baru. Berkas perantara pickle hanya boleh berasal dari proses lokal ini.
+
+```sh
+node tools/build-regions.mjs
+python tools/extract_sumatra.py
+python tools/build_sumatra.py partition tiles
+python tools/build_bangka.py
+python tools/build_sumatra.py overview
+python tools/sumatra_lakes.py
+python tools/sumatra_places.py
+python tools/sumatra_infrastructure.py
+python tools/build_java.py
+python tools/build_relief.py --island aceh northsumatra westsumatra riau riauislands jambi southsumatra bengkulu lampung bangkabelitung
+python tools/build_relief.py smKerinci smSinabung smSibayak smMarapi smSinggalang smDempo smPesagi smKrakatau smLeuser smSianok smPusukBuhit
+python tools/build_cover.py --worldcover-only aceh northsumatra westsumatra riau riauislands jambi southsumatra bengkulu lampung bangkabelitung
+npm test
+```
+
+Bangka Belitung memakai petak OpenFreeMap dan simpang dari Overpass karena ekstrak Geofabrik Sumatera tidak mencakup kedua pulau. Pembuat relief mengutamakan Copernicus GLO-30, dapat membaca GLO-90 lokal, dan mengunduh GLO-30 untuk petak yang belum ada. Untuk detail puncak, sediakan GLO-30 sebelum menjalankan pembuat relief. Periksa perubahan data, termasuk petak yang sudah tidak terpakai, sebelum publikasi.
+
 ### Membuat peta kota dari nol
 
 Gunakan Node.js 22 dan lingkungan Python untuk pembuat peta. Jalankan `npm ci` dan `npm run build` dahulu. Di Windows gunakan Python dengan mode UTF-8. Contoh berikut untuk wilayah yang belum dicakup peta lama, di dalam kisi Jawa.

@@ -1,7 +1,7 @@
 // Only explicit submissions leave the browser. Never send device coordinates.
 export async function searchPlaces(query,signal){
   const url=new URL('https://photon.komoot.io/api/');
-  url.search=new URLSearchParams({q:query.trim(),bbox:'104.5,-11.2,125.5,-4.8',limit:'25'});
+  url.search=new URLSearchParams({q:query.trim(),bbox:'94.5,-11.2,125.5,6.3',limit:'25'});
   const response=await fetch(url,{signal,referrerPolicy:'no-referrer',credentials:'omit'});
   if(!response.ok)throw Error('Search failed');
   const {features}=await response.json();

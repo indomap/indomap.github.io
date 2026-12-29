@@ -85,6 +85,12 @@ test('stations and minimarkets are there in every regency with data, brands and 
     if(['jabodetabek','bawean','kangean','masalembu','karimunjawa'].includes(region))continue;
     const {areas}=meta('data/'+(region==='bandung'?'metro':'metro-'+region)+'.bin.gz');
     const rows=Object.values(file.tiles).map(p=>urbanRows(file,p));
+    // Sumatra uses OSM alone. A rural district may have no tagged shops.
+    // Require all four kinds in each provincial file and check their positions above.
+    if(['aceh','northsumatra','westsumatra','riau','riauislands','jambi','southsumatra','bengkulu','lampung','bangkabelitung'].includes(region)){
+      for(const kind of kinds)assert.ok(rows.some(t=>t[kind].length),region+' '+kind);
+      continue;
+    }
     for(const [name,rings] of Object.entries(areas)){
       const has=kind=>rows.some(t=>t[kind].some(r=>rings.some(ring=>inPoly(ring,r[0],r[1]))));
       if(region==='bandung'&&!has('dining'))continue;

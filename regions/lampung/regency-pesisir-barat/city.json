@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Pesisir Barat",
+  "adm2": "Pesisir Barat",
+  "coverage": ["lampung"],
+  "places": {"smAreaPesisirBarat": ["Kab. Pesisir Barat", 104.22697, -5.41005, 65000]},
+  "menu": [["smAreaPesisirBarat", "Kab. Pesisir Barat"]]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Kota Bengkulu",
+  "adm2": "Kota Bengkulu",
+  "coverage": ["bengkulu"],
+  "places": {
+    "smBengkulu": ["Bengkulu", 102.26, -3.79, 3500],
+    "smBentengMarlborough": ["Benteng Marlborough", 102.252, -3.787, 3500]
+  },
+  "menu": [["smBengkulu", "Bengkulu"], ["smBentengMarlborough", "Benteng Marlborough"]]
+}

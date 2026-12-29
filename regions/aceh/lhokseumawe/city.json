@@ -1,0 +1,7 @@
+{
+  "name": "Kota Lhokseumawe",
+  "adm2": "Kota Lhokseumawe",
+  "coverage": ["aceh"],
+  "places": {"smLhokseumawe": ["Lhokseumawe", 97.15, 5.18, 3500]},
+  "menu": [["smLhokseumawe", "Lhokseumawe"]]
+}

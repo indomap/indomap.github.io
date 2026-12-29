@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Kepulauan Anambas",
+  "adm2": "Kepulauan Anambas",
+  "coverage": ["riauislands"],
+  "places": {
+    "smTarempa": ["Tarempa", 106.216, 3.215, 3500],
+    "smAreaKepulauanAnambas": ["Kab. Kepulauan Anambas", 105.76082, 2.93895, 65000]
+  },
+  "menu": [["smTarempa", "Tarempa"], ["smAreaKepulauanAnambas", "Kab. Kepulauan Anambas"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kota Metro",
+  "adm2": "Kota Metro",
+  "coverage": ["lampung"],
+  "places": {"smAreaKotaMetro": ["Metro", 105.30888, -5.11533, 16000]},
+  "menu": [["smAreaKotaMetro", "Metro"]]
+}

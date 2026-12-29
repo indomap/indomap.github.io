@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Bangka Barat",
+  "adm2": "Bangka Barat",
+  "coverage": ["bangkabelitung"],
+  "places": {"smAreaBangkaBarat": ["Kab. Bangka Barat", 105.55287, -1.8406, 65000]},
+  "menu": [["smAreaBangkaBarat", "Kab. Bangka Barat"]]
+}

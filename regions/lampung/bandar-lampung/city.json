@@ -1,0 +1,7 @@
+{
+  "name": "Kota Bandar Lampung",
+  "adm2": "Kota Bandar Lampung",
+  "coverage": ["lampung"],
+  "places": {"smBandarLampung": ["Bandar Lampung", 105.267, -5.427, 3500]},
+  "menu": [["smBandarLampung", "Bandar Lampung"]]
+}

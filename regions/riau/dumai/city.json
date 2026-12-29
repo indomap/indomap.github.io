@@ -1,0 +1,7 @@
+{
+  "name": "Kota Dumai",
+  "adm2": "Kota Dumai",
+  "coverage": ["riau"],
+  "places": {"smDumai": ["Dumai", 101.45, 1.666, 3500]},
+  "menu": [["smDumai", "Dumai"]]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Gayo Lues",
+  "adm2": "Gayo Lues",
+  "coverage": ["aceh"],
+  "places": {
+    "smGunungLeuser": ["Gunung Leuser", 97.218, 3.741, 14000],
+    "smAreaGayoLues": ["Kab. Gayo Lues", 97.31945, 3.9778, 65000]
+  },
+  "menu": [["smGunungLeuser", "Gunung Leuser"], ["smAreaGayoLues", "Kab. Gayo Lues"]]
+}

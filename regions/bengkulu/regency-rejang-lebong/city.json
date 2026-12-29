@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Rejang Lebong",
+  "adm2": "Rejang Lebong",
+  "coverage": ["bengkulu"],
+  "places": {"smAreaRejangLebong": ["Kab. Rejang Lebong", 102.69663, -3.43796, 65000]},
+  "menu": [["smAreaRejangLebong", "Kab. Rejang Lebong"]]
+}

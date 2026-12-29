@@ -1,0 +1,7 @@
+{
+  "name": "Kota Sungai Penuh",
+  "adm2": "Kota Sungai Penuh",
+  "coverage": ["jambi"],
+  "places": {"smAreaKotaSungaiPenuh": ["Sungai Penuh", 101.34033, -2.13389, 16000]},
+  "menu": [["smAreaKotaSungaiPenuh", "Sungai Penuh"]]
+}

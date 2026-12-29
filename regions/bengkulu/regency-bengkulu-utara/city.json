@@ -1,0 +1,10 @@
+{
+  "name": "Kab. Bengkulu Utara",
+  "adm2": "Bengkulu Utara",
+  "coverage": ["bengkulu"],
+  "places": {
+    "smPulauEnggano": ["Pulau Enggano", 102.25, -5.38, 42000],
+    "smAreaBengkuluUtara": ["Kab. Bengkulu Utara", 101.85437, -3.18515, 65000]
+  },
+  "menu": [["smPulauEnggano", "Pulau Enggano"], ["smAreaBengkuluUtara", "Kab. Bengkulu Utara"]]
+}

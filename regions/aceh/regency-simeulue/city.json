@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Simeulue",
+  "adm2": "Simeulue",
+  "coverage": ["aceh"],
+  "places": {"smAreaSimeulue": ["Kab. Simeulue", 96.02122, 2.62983, 65000]},
+  "menu": [["smAreaSimeulue", "Kab. Simeulue"]]
+}

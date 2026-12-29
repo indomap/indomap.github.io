@@ -1,0 +1,10 @@
+{
+  "name": "Kota Banda Aceh",
+  "adm2": "Kota Banda Aceh",
+  "coverage": ["aceh"],
+  "places": {
+    "smBandaAceh": ["Banda Aceh", 95.317, 5.553, 3500],
+    "smMasjidRayaBaiturrahman": ["Masjid Raya Baiturrahman", 95.3173, 5.5536, 3500]
+  },
+  "menu": [["smBandaAceh", "Banda Aceh"], ["smMasjidRayaBaiturrahman", "Masjid Raya Baiturrahman"]]
+}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gunzipSync } from 'node:zlib';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { CELL, KIND, SIDE, SQUARE, covers, decodeKinds, kindAt, monthOf, streamCover } from '../src/cover.js';
+import { CELL, KIND, SIDE, SQUARE, coverPath, covers, decodeKinds, kindAt, monthOf, streamCover } from '../src/cover.js';
 import { groveTrees } from '../src/dki.js';
 
 const KX=110672.82753326274,at=(lon,lat)=>({x:(lon-106.83514670871315)*KX,z:-(lat+6.181184035345233)*110540});
@@ -36,14 +36,14 @@ test('known rice land, tea, salt and forest are what they are',async()=>{
 });
 
 test('files are small, complete and in one format',()=>{
-  const files=readdirSync('assets/cover'),raw=gunzipSync(readFileSync('data/cover.bin.gz')),end=4+raw.readUInt32LE(0);
+  const files=readdirSync('assets/cover',{recursive:true}).filter(f=>f.endsWith('.bin.gz')).map(f=>f.replaceAll('\\','/')),raw=gunzipSync(readFileSync('data/cover.bin.gz')),end=4+raw.readUInt32LE(0);
   const meta=JSON.parse(raw.subarray(4,end));
-  assert.deepEqual(files.sort(),meta.squares.map(s=>s.join('_')+'.bin.gz').sort());
+  assert.deepEqual(files.sort(),meta.squares.map(s=>coverPath(s.join('_'))).sort());
   assert.equal(raw.length-end,meta.width*meta.height*4);
   const size=files.reduce((sum,f)=>sum+statSync('assets/cover/'+f).size,statSync('data/cover.bin.gz').size);
-  assert.ok(size<15e6,size+'');
-  // The initial grid now spans Java through Timor. Keep it under 180 kB.
-  assert.ok(statSync('data/cover.bin.gz').size<180e3);
+  assert.ok(size/files.length<13500,size+'');
+  // The initial grid now spans Sumatra through Timor. Keep it under 550 kB.
+  assert.ok(statSync('data/cover.bin.gz').size<550e3);
   for(const f of files.filter((f,i)=>i%60===0)){
     const kinds=decodeKinds(gunzipSync(readFileSync('assets/cover/'+f)));
     assert.equal(kinds.length,SIDE*SIDE);

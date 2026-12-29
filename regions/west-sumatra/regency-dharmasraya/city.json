@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Dharmasraya",
+  "adm2": "Dharmasraya",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaDharmasraya": ["Kab. Dharmasraya", 101.58645, -1.2506, 65000]},
+  "menu": [["smAreaDharmasraya", "Kab. Dharmasraya"]]
+}

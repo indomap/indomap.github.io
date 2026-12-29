@@ -41,14 +41,15 @@ test('no sand on a border between two regions and water at the mouth of a river'
   assert.ok(at(1000,3000));
 });
 
-test('the whole coast of Java has light pieces, quick to make',()=>{
+test('the coast from Sumatra to Timor has light pieces, quick to make',()=>{
   const root=new URL('../data/',import.meta.url),rings=[];
   for(const f of readdirSync(root).filter(f=>/^metro.*\.gz$/.test(f))){
     const b=gunzipSync(readFileSync(new URL(f,root)));
     rings.push(...JSON.parse(b.toString('utf8',4,4+b.readUInt32LE())).land);
   }
   const coast=coastSquares(rings),keys=[...coast.squares.keys()];
-  assert.ok(keys.length<3000,keys.length);
+  // Keep the combined coastline below twice the former 3,000-square budget.
+  assert.ok(keys.length<6000,keys.length);
   let most=0,sandy=0,slowest=0;
   for(const key of keys.filter((_,i)=>i%6===0)){
     const start=performance.now(),made=beachGeometry(coast,key);

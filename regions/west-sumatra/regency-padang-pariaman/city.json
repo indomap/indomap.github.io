@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Padang Pariaman",
+  "adm2": "Padang Pariaman",
+  "coverage": ["westsumatra"],
+  "places": {"smAreaPadangPariaman": ["Kab. Padang Pariaman", 100.27242, -0.56707, 65000]},
+  "menu": [["smAreaPadangPariaman", "Kab. Padang Pariaman"]]
+}

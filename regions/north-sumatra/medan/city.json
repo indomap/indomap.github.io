@@ -1,0 +1,7 @@
+{
+  "name": "Kota Medan",
+  "adm2": "Kota Medan",
+  "coverage": ["northsumatra"],
+  "places": {"smMedan": ["Medan", 98.678, 3.586, 3500], "smIstanaMaimun": ["Istana Maimun", 98.6834, 3.5752, 3500]},
+  "menu": [["smMedan", "Medan"], ["smIstanaMaimun", "Istana Maimun"]]
+}

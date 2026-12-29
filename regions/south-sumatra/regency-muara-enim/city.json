@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Muara Enim",
+  "adm2": "Muara Enim",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaMuaraEnim": ["Kab. Muara Enim", 103.95286, -3.84675, 65000]},
+  "menu": [["smAreaMuaraEnim", "Kab. Muara Enim"]]
+}

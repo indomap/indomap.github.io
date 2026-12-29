@@ -1,0 +1,7 @@
+{
+  "name": "Kota Prabumulih",
+  "adm2": "Kota Prabumulih",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaKotaPrabumulih": ["Prabumulih", 104.22311, -3.45679, 16000]},
+  "menu": [["smAreaKotaPrabumulih", "Prabumulih"]]
+}

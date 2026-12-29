@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Nias Barat",
+  "adm2": "Nias Barat",
+  "coverage": ["northsumatra"],
+  "places": {"smAreaNiasBarat": ["Kab. Nias Barat", 97.49519, 1.02056, 65000]},
+  "menu": [["smAreaNiasBarat", "Kab. Nias Barat"]]
+}

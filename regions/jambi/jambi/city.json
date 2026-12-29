@@ -1,0 +1,7 @@
+{
+  "name": "Kota Jambi",
+  "adm2": "Kota Jambi",
+  "coverage": ["jambi"],
+  "places": {"smJambi": ["Jambi", 103.61, -1.594, 3500]},
+  "menu": [["smJambi", "Jambi"]]
+}

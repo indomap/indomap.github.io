@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Rokan Hilir",
+  "adm2": "Rokan Hilir",
+  "coverage": ["riau"],
+  "places": {"smAreaRokanHilir": ["Kab. Rokan Hilir", 100.70554, 1.88715, 65000]},
+  "menu": [["smAreaRokanHilir", "Kab. Rokan Hilir"]]
+}

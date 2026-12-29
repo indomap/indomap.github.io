@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Aceh Singkil",
+  "adm2": "Aceh Singkil",
+  "coverage": ["aceh"],
+  "places": {"smAreaAcehSingkil": ["Kab. Aceh Singkil", 97.92501, 2.3754, 65000]},
+  "menu": [["smAreaAcehSingkil", "Kab. Aceh Singkil"]]
+}

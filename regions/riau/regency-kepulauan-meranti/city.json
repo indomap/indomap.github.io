@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Kepulauan Meranti",
+  "adm2": "Kepulauan Meranti",
+  "coverage": ["riau"],
+  "places": {"smAreaKepulauanMeranti": ["Kab. Kepulauan Meranti", 102.71698, 0.84752, 65000]},
+  "menu": [["smAreaKepulauanMeranti", "Kab. Kepulauan Meranti"]]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Kab. Banyu Asin",
+  "adm2": "Banyu Asin",
+  "coverage": ["southsumatra"],
+  "places": {"smAreaBanyuAsin": ["Kab. Banyu Asin", 105.24532, -2.39929, 65000]},
+  "menu": [["smAreaBanyuAsin", "Kab. Banyu Asin"]]
+}
