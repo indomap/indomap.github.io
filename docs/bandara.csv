@@ -1,8 +1,8 @@
 ID,IATA,Nama,Wilayah,Terjadwal,Landasan,Terminal
-AXO,AXO,Pantar Kabir Airport,ID-NT,no,OSM,belum
+AXO,AXO,Pantar Kabir Airport,ID-NT,no,OSM,perkiraan citra
 DEX,DEX,Nop Goliat Dekai Airport,ID-PP,yes,OSM,denah OSM
 ID-0003,PPJ,Pulau Panjang Airport,ID-JB,no,OSM,belum
-ID-0004,,Okpahik Airstrip,ID-PP,yes,OSM,belum
+ID-0004,,Okpahik Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0008,,Berau Airport,ID-KI,no,belum,belum
 ID-0010,,Jatiwangi Airport,ID-JB,no,OSM,belum
 ID-0012,,Lasondre Airport,ID-SU,yes,OSM,denah OSM
@@ -15,10 +15,10 @@ ID-0027,,Arsbol Airstrip,ID-PP,no,OSM,belum
 ID-0028,,Bentiang Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0029,,Beoga Airport,ID-PT,no,OSM,belum
 ID-0030,,Bime Airstrip,ID-PP,no,OSM,belum
-ID-0031,,Diphikin Airstrip,ID-PP,yes,OSM,belum
+ID-0031,,Diphikin Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0032,,Binuang Airstrip,ID-KU,no,OSM,belum
 ID-0033,,Biri Airstrip,ID-PA,no,OSM,belum
-ID-0034,,Bomela Airport,ID-PP,no,OSM,belum
+ID-0034,,Bomela Airport,ID-PP,no,OSM,bangunan tepi
 ID-0035,,Bomomani Airstrip,ID-PT,no,perkiraan batas,belum
 ID-0036,,Borme Airstrip,ID-PP,no,OSM,belum
 ID-0037,,Kurid  Airstrip,ID-KU,no,OSM,belum
@@ -32,7 +32,7 @@ ID-0044,,Derapos Airstrip,ID-PT,no,OSM,belum
 ID-0045,,Dou Airstrip,ID-PA,no,OSM,belum
 ID-0046,,Doyo Baru Airport,ID-PA,no,OSM,belum
 ID-0047,,Eaopoto Airstrip,ID-PT,no,perkiraan batas,belum
-ID-0048,,Engkadik Airstrip,ID-KB,no,belum,belum
+ID-0048,,Engkadik Airstrip,ID-KB,no,perkiraan citra,belum
 ID-0049,,Eri Airstrip,ID-PA,no,OSM,belum
 ID-0050,,Faowi Airstrip,ID-PT,no,OSM,belum
 ID-0052,,Foao Airstrip,ID-PA,no,perkiraan nomor,belum
@@ -52,17 +52,17 @@ ID-0066,,Illaga III Airport,ID-PT,no,perkiraan nomor,belum
 ID-0067,,Ilugwa/Antara Airport,ID-PP,no,perkiraan batas,belum
 ID-0068,,Iratoi Airstrip,ID-PT,no,OSM,belum
 ID-0069,,Iray Airstrip,ID-PB,no,OSM,belum
-ID-0070,,Iwur Airstrip,ID-PP,yes,OSM,belum
-ID-0071,,Jila Airstrip,ID-PT,no,OSM,belum
+ID-0070,,Iwur Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0071,,Jila Airstrip,ID-PT,no,OSM,bangunan tepi
 ID-0072,,Jita Airstrip,ID-PT,no,OSM,belum
-ID-0073,,Kanggime Airstrip,ID-PP,no,OSM,belum
-ID-0074,,Kasonaweja Airstrip,ID-PA,no,OSM,belum
+ID-0073,,Kanggime Airstrip,ID-PP,no,OSM,bangunan tepi
+ID-0074,,Kasonaweja Airstrip,ID-PA,no,OSM,perkiraan citra
 ID-0075,,Kaure  Airstrip,ID-PA,no,perkiraan nomor,belum
 ID-0076,,Kedembak Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0077,,Kelansam Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0078,,Keneyan Airstrip,ID-PP,no,OSM,belum
 ID-0079,,Kerapak Airstrip,ID-KB,no,perkiraan nomor,belum
-ID-0080,,Kiwi Airstrip,ID-PP,yes,OSM,belum
+ID-0080,,Kiwi Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0081,,Kobagma Airport,ID-PP,no,OSM,belum
 ID-0082,,Komopa Airstrip,ID-PT,no,perkiraan batas,belum
 ID-0083,,Koropun Airstrip,ID-PP,no,OSM,belum
@@ -76,15 +76,15 @@ ID-0090,,Landikma Airstrip,ID-PP,no,OSM,belum
 ID-0091,,Langda Airstrip,ID-PP,no,OSM,belum
 ID-0092,,Lokok Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0093,,Long Alango Airstrip,ID-KU,no,OSM,belum
-ID-0094,,Long Rungan Airport,ID-KU,yes,OSM,belum
+ID-0094,,Long Rungan Airport,ID-KU,yes,OSM,bangunan tepi
 ID-0095,,Long Segar Airstrip,ID-KI,no,perkiraan nomor,belum
 ID-0096,,Luban Airstrip,ID-PP,no,OSM,belum
 ID-0097,,Lumbis Airstrip,ID-KU,no,OSM,belum
 ID-0098,,Madya Raya Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0099,,Magoda Airstrip,ID-PT,no,OSM,belum
-ID-0100,,Oklip Airstrip,ID-PP,yes,OSM,belum
+ID-0100,,Oklip Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0101,,Nalca Airstrip,ID-PP,no,OSM,belum
-ID-0102,,Nanga Labang Airstrip,ID-KB,no,belum,belum
+ID-0102,,Nanga Labang Airstrip,ID-KB,no,perkiraan citra,belum
 ID-0103,,Nanga Mawong Airstrip,ID-KB,no,belum,belum
 ID-0104,,Nanga Merakai Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0105,,Nanga Nyabu Airstrip,ID-KB,no,perkiraan nomor,belum
@@ -92,12 +92,12 @@ ID-0106,,Nanga Ruan Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0107,,Nenei Airstrip,ID-PB,no,OSM,belum
 ID-0109,,Nania Airstrip,ID-PP,no,OSM,belum
 ID-0110,,Nipsan Airstrip,ID-PP,no,OSM,belum
-ID-0111,,Okyap Airstrip,ID-PP,yes,OSM,belum
+ID-0111,,Okyap Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0112,,Omban Airstrip,ID-PP,no,OSM,belum
 ID-0113,,Onondowa/Rampi Airport,ID-SN,no,OSM,belum
 ID-0114,,Pagai Lumber Airstrip,ID-SB,no,perkiraan nomor,belum
 ID-0115,,Pagai Airstrip,ID-PA,no,OSM,belum
-ID-0116,,Panggema/Hasan Airport,ID-PP,no,OSM,belum
+ID-0116,,Panggema/Hasan Airport,ID-PP,no,OSM,bangunan tepi
 ID-0117,,Papasena Airstrip,ID-PA,no,perkiraan nomor,belum
 ID-0118,,Pass Valley Airstrip,ID-PP,no,OSM,belum
 ID-0119,,Piramid Airstrip,ID-PP,no,perkiraan batas,belum
@@ -110,12 +110,12 @@ ID-0126,,Puldamat Airport,ID-PP,no,OSM,belum
 ID-0128,,Riam Sejawak Airstrip,ID-KB,no,perkiraan nomor,belum
 ID-0129,,Ros Bori Airstrip,ID-PA,no,perkiraan nomor,belum
 ID-0130,,Samboka Airstrip,ID-PP,no,OSM,belum
-ID-0131,,Sape Airstrip,ID-PP,yes,OSM,belum
+ID-0131,,Sape Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0133,,Sela Airstrip,ID-PP,no,OSM,belum
 ID-0134,,Seradala Airstrip,ID-PP,no,OSM,belum
 ID-0135,,Serimbu Airstrip,ID-KB,no,belum,belum
 ID-0136,,Serukam,ID-KB,no,perkiraan nomor,belum
-ID-0137,,Sikari Airstrip,ID-PA,no,belum,belum
+ID-0137,,Sikari Airstrip,ID-PA,no,perkiraan citra,belum
 ID-0138,,Silimo Airstrip,ID-PP,no,perkiraan batas,belum
 ID-0139,FSH,Syekh Hamzah Fansyuri Airport,ID-AC,yes,OSM,denah OSM
 ID-0141,,Siriwo Airstrip,ID-PT,no,perkiraan batas,belum
@@ -142,47 +142,47 @@ ID-0161,,Wanggemalu Airstrip,ID-PS,no,OSM,belum
 ID-0162,,Wolo Airstrip,ID-PP,no,perkiraan batas,belum
 ID-0163,,Wunin Airstrip,ID-PP,no,OSM,belum
 ID-0164,,Yaniruma Airstrip,ID-PS,no,perkiraan batas,belum
-ID-0165,,Yapil Airstrip,ID-PP,yes,OSM,belum
+ID-0165,,Yapil Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0166,,Yigi Airstrip,ID-PP,no,OSM,belum
 ID-0167,,Yogosem Airstrip,ID-PP,no,perkiraan batas,belum
 ID-0168,,Alama Airstrip,ID-PP,no,OSM,belum
 ID-0171,,Aideralma Airstrip,ID-PP,no,belum,belum
-ID-0172,ENG,Enggano Airport,ID-BE,no,OSM,belum
+ID-0172,ENG,Enggano Airport,ID-BE,no,OSM,perkiraan citra
 ID-0173,,Apouwo Airstrip,ID-PT,no,OSM,belum
 ID-0174,,Aurimi Wzil Airstrip,ID-PA,no,OSM,belum
 ID-0175,,Bareri Airport,ID-PA,no,perkiraan nomor,belum
 ID-0176,,Bari Airport,ID-PP,no,OSM,belum
 ID-0177,,Basiem Airport,ID-PS,no,OSM,belum
-ID-0178,,Awimbon Airstrip,ID-PP,yes,OSM,belum
+ID-0178,,Awimbon Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0179,,Anik Airstrip,ID-KB,no,belum,belum
 ID-0180,,Yaosakor Airstrip,ID-PS,no,belum,belum
 ID-0181,WDB,Weda Bay Airport,ID-MU,no,OSM,denah OSM
 ID-0186,,Salakanagara Tanjun Lesung Airport,ID-BT,no,OSM,belum
 ID-0190,,Sorake Airport,ID-SU,no,OSM,belum
 ID-0191,,Tambling Airport,ID-LA,no,OSM,belum
-ID-0193,,Kubibkop Airport,ID-PP,yes,OSM,belum
+ID-0193,,Kubibkop Airport,ID-PP,yes,OSM,bangunan tepi
 ID-0194,,Korowai Batu Danowage Airport,ID-PS,no,OSM,belum
 ID-0195,,Molding Airstrip,ID-PP,yes,OSM,belum
-ID-0196,,Tarup Airstrip,ID-PP,yes,OSM,belum
-ID-0197,,Tinibil Airstrip,ID-PP,yes,OSM,belum
+ID-0196,,Tarup Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0197,,Tinibil Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0198,,Denom Airstrip,ID-PP,no,perkiraan batas,belum
-ID-0199,,Okbab Airstrip,ID-PP,yes,OSM,belum
-ID-0200,,Alemson Airstrip,ID-PP,yes,OSM,belum
-ID-0201,,Kotyobakon Airstrip,ID-PP,yes,OSM,belum
-ID-0202,,Mipol Airstrip,ID-PP,yes,OSM,belum
-ID-0203,,Binban Airstrip,ID-PP,yes,OSM,belum
-ID-0204,,Kaklup Airstrip,ID-PP,yes,OSM,belum
-ID-0205,,Maksum Airstrip,ID-PP,yes,OSM,belum
+ID-0199,,Okbab Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0200,,Alemson Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0201,,Kotyobakon Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0202,,Mipol Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0203,,Binban Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0204,,Kaklup Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0205,,Maksum Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0206,,Maksum Airstrip,ID-PP,no,OSM,belum
-ID-0207,,Pedam Airstrip,ID-PP,yes,OSM,belum
+ID-0207,,Pedam Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0208,,Dumpasik Airstrip,ID-PP,yes,OSM,belum
-ID-0209,,Bordamban Airport,ID-PP,yes,OSM,belum
-ID-0210,,Kirimu Airstrip,ID-PP,yes,OSM,belum
-ID-0211,,Hangmata Airstrip,ID-PP,yes,OSM,belum
+ID-0209,,Bordamban Airport,ID-PP,yes,OSM,bangunan tepi
+ID-0210,,Kirimu Airstrip,ID-PP,yes,OSM,bangunan tepi
+ID-0211,,Hangmata Airstrip,ID-PP,yes,OSM,bangunan tepi
 ID-0214,GYO,Blangkejeren Airport,ID-AC,no,OSM,denah OSM
 ID-0215,,Bobkamu Airstrip,ID-PP,no,OSM,belum
 ID-0216,,Weime Airstrip,ID-PP,no,OSM,belum
-ID-0217,,Tumdungbon Airstrip,ID-PP,no,OSM,belum
+ID-0217,,Tumdungbon Airstrip,ID-PP,no,OSM,bangunan tepi
 ID-0218,,Kawor Airstrip,ID-PS,no,OSM,belum
 ID-0219,,Dewok Airport,ID-PS,no,OSM,belum
 ID-0220,,Manggelum Airport,ID-PS,no,OSM,belum
@@ -195,37 +195,37 @@ ID-0227,,Dadou Airstrip,ID-PT,no,perkiraan batas,belum
 ID-0228,,Daboto Airstrip,ID-PT,no,OSM,belum
 ID-0229,,Zotadi Airstrip,ID-PT,no,OSM,belum
 ID-0230,,Pagamba Airstrip,ID-PT,no,OSM,belum
-ID-0233,,Supugi Airstrip,ID-PP,no,OSM,belum
+ID-0233,,Supugi Airstrip,ID-PP,no,OSM,bangunan tepi
 ID-0237,,Grati Airport,ID-JI,no,OSM,denah OSM
 ID-0242,,Citeurup Paraglider Airport,ID-JB,no,OSM,belum
 ID-0243,,Lido Airstrip,ID-JB,no,belum,belum
-ID-0244,,Cikembar Airport,ID-JB,no,belum,belum
+ID-0244,,Cikembar Airport,ID-JB,no,perkiraan citra,belum
 ID-0246,,Asua Airport,ID-PP,no,OSM,belum
 ID-0247,,Mewengde Airstrip,ID-PP,no,OSM,belum
 ID-0248,,Eragayam Airport,ID-PP,no,OSM,belum
 ID-0249,,Mamit Airstrip,ID-PP,no,OSM,belum
 ID-0250,,Yobesorum Airstrip,ID-PP,no,OSM,belum
 ID-0251,,Bolakna Airstrip,ID-PP,no,OSM,belum
-ID-0255,,Baya Biru Airport,ID-PT,no,belum,belum
+ID-0255,,Baya Biru Airport,ID-PT,no,perkiraan citra,belum
 ID-0256,,Supleyu Airstrip,ID-PP,no,OSM,belum
 ID-0257,,Tanime Airstrip,ID-PP,no,OSM,belum
 ID-0258,,Suaka Airstrip,ID-PP,no,OSM,belum
 ID-0259,,Eipomek Airstrip,ID-PP,no,OSM,belum
 ID-0260,,Famek Airstrip,ID-PP,no,OSM,belum
-ID-0261,,Soya Airstrip,ID-PP,no,OSM,belum
+ID-0261,,Soya Airstrip,ID-PP,no,OSM,bangunan tepi
 ID-0262,,Aksal Airstrip,ID-PP,no,OSM,belum
 ID-0263,,Kalbok Airstrip,ID-PP,no,OSM,belum
-ID-0264,,Kono Airstrip,ID-PP,no,OSM,belum
-ID-0265,,Trison Airstrip,ID-PP,no,OSM,belum
+ID-0264,,Kono Airstrip,ID-PP,no,OSM,bangunan tepi
+ID-0265,,Trison Airstrip,ID-PP,no,OSM,bangunan tepi
 ID-0266,,Fenteheik Airstrip,ID-PP,no,OSM,belum
 ID-0267,,Pasikni Airstrip,ID-PP,no,OSM,belum
 ID-0268,,Asotipo Airstrip,ID-PP,no,OSM,belum
 ID-0269,,Basir Airstrip,ID-PP,no,OSM,belum
-ID-0270,,Milki Airstrip,ID-PP,no,OSM,belum
+ID-0270,,Milki Airstrip,ID-PP,no,OSM,bangunan tepi
 ID-0271,,Dulis Airstrip,ID-PP,no,OSM,belum
 ID-0273,,Marimoi Airport,ID-MU,no,OSM,denah OSM
 ID-0277,DHX,Dhoho International Airport,ID-JI,yes,model lama,model lama
-ID-0278,,Yabirik Airstripe,ID-PP,no,belum,belum
+ID-0278,,Yabirik Airstripe,ID-PP,no,perkiraan citra,belum
 ID-0279,,Helariki Airstrip,ID-PP,no,OSM,belum
 ID-0280,,Samenage Airstrip,ID-PP,no,OSM,belum
 ID-0281,,Wakbisik Airstrip,ID-PP,no,OSM,belum
@@ -235,12 +235,12 @@ ID-0285,,Tempuling Airport,ID-RI,no,OSM,denah OSM
 ID-0288,,Siboru Airport,ID-PB,no,OSM,denah OSM
 ID-0290,SKJ,Singkawang Airport,ID-KB,no,OSM,denah OSM
 ID-0292,,Bela Airstrip,ID-PT,no,belum,belum
-ID-0295,,Sungai Nusa Airstrip,ID-KT,no,belum,belum
-ID-0296,,Kantor Besar Lengadang Estate Airstrip,ID-KT,no,belum,belum
-ID-0297,,Nahiyang Estate Airstrip,ID-KT,no,belum,belum
-ID-0298,,Batu Manangis Airport,ID-KT,no,belum,belum
+ID-0295,,Sungai Nusa Airstrip,ID-KT,no,perkiraan citra,belum
+ID-0296,,Kantor Besar Lengadang Estate Airstrip,ID-KT,no,perkiraan citra,belum
+ID-0297,,Nahiyang Estate Airstrip,ID-KT,no,perkiraan citra,belum
+ID-0298,,Batu Manangis Airport,ID-KT,no,perkiraan citra,belum
 ID-0299,,Tembelina Airstrip,ID-KB,no,belum,belum
-ID-0300,,Manis Mata Airstrip,ID-KB,no,belum,belum
+ID-0300,,Manis Mata Airstrip,ID-KB,no,perkiraan citra,belum
 ID-0303,,Mbugulo Airstrip,ID-PA,no,OSM,belum
 ID-0317,,Jati Papak Airstrip,ID-JI,no,OSM,belum
 ID-0324,RUF,Yuruf Airport [UNUSABLE],ID-PA,no,belum,belum
@@ -257,11 +257,11 @@ ID-0361,,Menou Airstrip,ID-PT,no,OSM,belum
 ID-0362,,Apogomakida Airstrip,ID-PT,no,OSM,belum
 ID-0364,,Uetangko Airstrip,ID-ST,no,belum,belum
 ID-0369,,Wari Airport,ID-PP,no,OSM,belum
-ID-0370,,Balinggama Airstrip,ID-PP,no,belum,belum
+ID-0370,,Balinggama Airstrip,ID-PP,no,perkiraan citra,belum
 ID-0371,,Kweapbel Airstrip,ID-PP,no,OSM,belum
-ID-0372,,Gingginem Airstrip,ID-PP,no,belum,belum
-ID-0373,,Bikgunulingge Airstrip,ID-PP,no,belum,belum
-ID-0374,,Bina Airstrip,ID-PT,no,OSM,belum
+ID-0372,,Gingginem Airstrip,ID-PP,no,perkiraan citra,bangunan tepi
+ID-0373,,Bikgunulingge Airstrip,ID-PP,no,perkiraan citra,belum
+ID-0374,,Bina Airstrip,ID-PT,no,OSM,bangunan tepi
 ID-0375,,Ipdeheik Airstrip,ID-PP,no,OSM,belum
 ID-0376,,Eyub Airstrip,ID-PP,no,OSM,belum
 ID-0377,,Paima Airstrip,ID-PP,no,OSM,belum
@@ -269,20 +269,20 @@ ID-0378,,Amuma Airstrip,ID-PP,no,perkiraan batas,belum
 ID-0379,,Lolat Airport,ID-PP,no,OSM,belum
 ID-0380,,Aniek Airstrip,ID-PP,no,OSM,belum
 ID-0381,,Molof Airstrip,ID-PA,no,perkiraan batas,belum
-ID-0382,,Wetar Island Airport,ID-MA,no,belum,belum
+ID-0382,,Wetar Island Airport,ID-MA,no,perkiraan citra,belum
 ID-0383,,Langsa Airstrip,ID-AC,no,OSM,belum
 ID-0385,,Dagi Baru Airstrip,ID-PP,no,OSM,belum
 ID-0386,,Hogio Airstrip,ID-PP,no,perkiraan batas,belum
-ID-0387,,Kemligin Airstrip,ID-PP,no,belum,belum
+ID-0387,,Kemligin Airstrip,ID-PP,no,perkiraan citra,belum
 ID-0388,,Duram Airport,ID-PP,no,OSM,belum
 ID-0389,,Scholuna Airstrip,ID-PP,no,OSM,denah OSM
 ID-0390,,Bisek Airstrip,ID-PP,no,perkiraan batas,belum
-ID-0391,,Una Airstrip,ID-PP,no,belum,belum
+ID-0391,,Una Airstrip,ID-PP,no,perkiraan citra,bangunan tepi
 ID-0392,,Liruk Airstrip,ID-PP,no,perkiraan batas,belum
 ID-0393,,Kosorek Airport,ID-PP,no,OSM,belum
-ID-0394,,Burumeso Airstrip,ID-PA,no,belum,belum
+ID-0394,,Burumeso Airstrip,ID-PA,no,perkiraan citra,belum
 ID-0395,,Beoga Airstrip,ID-PT,no,OSM,belum
-ID-0397,,Kabare Airport,ID-PD,no,OSM,belum
+ID-0397,,Kabare Airport,ID-PD,no,OSM,bangunan tepi
 ID-0404,,Tsinga Airstrip,ID-PT,no,OSM,belum
 ID-0405,,Mugi Airstrip,ID-PP,no,OSM,belum
 ID-0406,,Teraplu Airport,ID-PP,no,OSM,belum
@@ -295,58 +295,58 @@ ID-AGD,AGD,Anggi Airport,ID-PB,no,OSM,belum
 ID-AHI,,Mina Wanam Airport,ID-PS,no,OSM,belum
 ID-AKQ,AKQ,Astra Ksetra Airport,ID-LA,no,OSM,belum
 ID-BJG,,Boalang Airport,ID-ST,no,belum,belum
-ID-ELR,ELR,Elelim Airport,ID-PP,no,OSM,belum
+ID-ELR,ELR,Elelim Airport,ID-PP,no,OSM,perkiraan citra
 ID-EWE,EWE,Ewer Asmat Airport,ID-PS,no,OSM,denah OSM
 ID-GAV,GAV,Gag Island Airport,ID-PB,no,OSM,belum
-ID-IUL,IUL,Ilu Airport,ID-PT,no,OSM,belum
+ID-IUL,IUL,Ilu Airport,ID-PT,no,OSM,perkiraan citra
 ID-KOD,KOD,Kotabangun Airport,ID-KI,no,belum,belum
 ID-KRC,KRC,Departi Parbo Airport,ID-JA,yes,OSM,denah OSM
 ID-LLN,LLN,Kelila Airport,ID-PP,no,perkiraan batas,belum
-ID-MSI,MSI,Masalembo Airport,ID-JI,no,belum,belum
+ID-MSI,MSI,Masalembo Airport,ID-JI,no,perkiraan citra,belum
 ID-NAF,NAF,Banaina Airport,ID-KU,no,belum,belum
 ID-OBD,OBD,Obano Airport,ID-PT,no,perkiraan batas,belum
 ID-PPJ,,Unknown Airport,ID-RI,no,belum,belum
 ID-PUM,,Pomala Airport,ID-SG,no,OSM,belum
 ID-RKI,RKI,Mentawai Airport,ID-SB,yes,OSM,denah OSM
 ID-TMY,TMY,Tiom Airport,ID-PP,no,OSM,denah OSM
-ID-ZGP,UGU,Bilorai Airport,ID-PT,yes,OSM,belum
-JIO,JIO,Jos Orno Imsula Airport,ID-MA,yes,OSM,belum
+ID-ZGP,UGU,Bilorai Airport,ID-PT,yes,OSM,perkiraan citra
+JIO,JIO,Jos Orno Imsula Airport,ID-MA,yes,OSM,perkiraan citra
 KJX,KJX,Kuala Batu Airport,ID-AC,no,OSM,denah OSM
 KMM,KMM,Kimaam Airport,ID-PS,no,OSM,denah OSM
 MOH,MOH,Maleo Airport,ID-ST,yes,OSM,denah OSM
 NKD,NKD,Sinak Airport,ID-PT,no,OSM,belum
-WA1B,,Aru Airport,ID-MA,no,OSM,belum
+WA1B,,Aru Airport,ID-MA,no,perkiraan citra,perkiraan citra
 WA44,TQQ,Maranggo Airport,ID-SG,no,OSM,denah OSM
 WAAA,UPG,Sultan Hasanuddin International Airport,ID-SN,yes,OSM,denah OSM
 WAAG,,Malimpung Airport,ID-SN,no,belum,belum
 WAAT,,Makale Airport,ID-SN,no,perkiraan nomor,belum
 WABB,BIK,Frans Kaisiepo Airport,ID-PA,yes,OSM,denah OSM
-WABC,IMU,Akimuga Airstrip,ID-PP,no,OSM,belum
-WABD,ONI,Moanamani Airport,ID-PT,no,OSM,belum
+WABC,IMU,Akimuga Airstrip,ID-PP,no,OSM,perkiraan citra
+WABD,ONI,Moanamani Airport,ID-PT,no,OSM,perkiraan citra
 WABF,FOO,Kornasoren Airport,ID-PA,no,OSM,denah OSM
-WABG,WET,Deiyai / Waghete Baru Airport,ID-PT,no,OSM,belum
+WABG,WET,Deiyai / Waghete Baru Airport,ID-PT,no,OSM,perkiraan citra
 WABI,NBX,Douw Aturure Airport,ID-PT,no,OSM,denah OSM
-WABK,KBF,Karubaga Airport,ID-PP,no,OSM,belum
-WABL,ILA,Ilaga Airport,ID-PT,no,OSM,belum
-WABN,KOX,Kokonao Airport,ID-PT,no,OSM,belum
-WABO,ZRI,Stevanus Rumbewas Airport,ID-PA,no,OSM,belum
+WABK,KBF,Karubaga Airport,ID-PP,no,OSM,perkiraan citra
+WABL,ILA,Ilaga Airport,ID-PT,no,OSM,perkiraan citra
+WABN,KOX,Kokonao Airport,ID-PT,no,OSM,perkiraan citra
+WABO,ZRI,Stevanus Rumbewas Airport,ID-PA,no,OSM,perkiraan citra
 WABP,TIM,Mozes Kilangin Airport,ID-PT,yes,OSM,denah OSM
-WABT,EWI,Enarotali Airport,ID-PT,no,OSM,belum
+WABT,EWI,Enarotali Airport,ID-PT,no,OSM,perkiraan citra
 WABW,,Waren Airport,ID-PB,no,OSM,belum
 WABY,,Kebo Airstrip,ID-PT,no,OSM,belum
 WADB,BMU,Sultan Muhammad Salahuddin Airport,ID-NB,yes,OSM,denah OSM
 WADD,DPS,Denpasar I Gusti Ngurah Rai International Airport,ID-BA,yes,model lama,model lama
-WADE,,Lieutenant Colonel Wisnu Airfield,ID-BA,yes,OSM,belum
+WADE,,Lieutenant Colonel Wisnu Airfield,ID-BA,yes,OSM,bangunan tepi
 WADL,LOP,Lombok International Airport,ID-NB,yes,OSM,perkiraan
 WADS,SWQ,Sultan Muhammad Kaharuddin III Airport,ID-NB,yes,OSM,denah OSM
 WADT,TMC,Tambolaka Airport,ID-NT,yes,OSM,perkiraan
-WADU,LYK,Lunyuk Airport,ID-NB,no,belum,belum
+WADU,LYK,Lunyuk Airport,ID-NB,no,perkiraan citra,belum
 WADW,WGP,Umbu Mehang Kunda Airport,ID-NT,yes,OSM,denah OSM
 WADY,BWX,Banyuwangi Airport,ID-JI,yes,model lama,model lama
 WAEA,,Mahak Baru Airport,ID-KU,no,OSM,belum
 WAEE,TTE,Sultan Babullah Airport,ID-MU,yes,OSM,denah OSM
 WAEF,,Lebone Airstrip,ID-ST,no,belum,belum
-WAES,SQN,Emalamo Airport,ID-MU,no,OSM,belum
+WAES,SQN,Emalamo Airport,ID-MU,no,OSM,perkiraan citra
 WAEW,OTI,Pitu Airport,ID-MU,no,OSM,denah OSM
 WAFB,TRT,Toraja Airport,ID-SN,yes,OSM,denah OSM
 WAFD,LLO,Bua - Palopo Lagaligo Airport,ID-SN,yes,OSM,denah OSM
@@ -354,7 +354,7 @@ WAFF,PLW,Mutiara - SIS Al-Jufrie Airport,ID-ST,yes,OSM,denah OSM
 WAFJ,MJU,Tampa Padang Airport,ID-SR,no,OSM,denah OSM
 WAFL,TLI,Sultan Bantilan Airport,ID-ST,yes,OSM,perkiraan
 WAFM,MXB,Andi Jemma Airport,ID-SN,no,OSM,denah OSM
-WAFN,,Seko Airport,ID-SN,no,OSM,belum
+WAFN,,Seko Airport,ID-SN,no,OSM,perkiraan citra
 WAFP,PSJ,Kasiguncu Airport,ID-ST,no,OSM,denah OSM
 WAFQ,BQR,Maulana Prins Mandapar Airstrip,ID-ST,no,OSM,denah OSM
 WAFS,,Sumarorong Airport,ID-SR,no,OSM,denah OSM
@@ -365,39 +365,39 @@ WAGB,HMS,Haji Muhammad Sidik Airport,ID-KT,yes,OSM,denah OSM
 WAGF,KLP,Seruyan Kuala Pembuang Airport,ID-KT,yes,OSM,denah OSM
 WAGG,PKY,Tjilik Riwut Airport,ID-KT,yes,OSM,denah OSM
 WAGL,,Long Apari Airport,ID-KI,no,perkiraan nomor,belum
-WAGP,,Purukcahu Airport,ID-KT,no,OSM,belum
+WAGP,,Purukcahu Airport,ID-KT,no,OSM,bangunan tepi
 WAHI,YIA,Yogyakarta International Airport,ID-YO,yes,model lama,model lama
 WAHL,CXP,Tunggul Wulung Airport,ID-JT,yes,OSM,perkiraan
 WAHP,PWL,Jenderal Besar Soedirman Airport,ID-JT,no,OSM,denah OSM
 WAHU,KWB,Dewadaru Airport,ID-JT,yes,model lama,model lama
-WAJB,BUI,Bokondini Airport,ID-PP,yes,OSM,belum
+WAJB,BUI,Bokondini Airport,ID-PP,yes,OSM,perkiraan citra
 WAJC,DRH,Dabra Airport,ID-PA,no,OSM,belum
-WAJD,,Wakde Airport,ID-PA,no,belum,belum
-WAJG,BXM,Batom Airport,ID-PP,no,OSM,belum
-WAJI,ZRM,Mararena Sarmi Airport,ID-PA,no,OSM,belum
+WAJD,,Wakde Airport,ID-PA,no,perkiraan citra,belum
+WAJG,BXM,Batom Airport,ID-PP,no,OSM,perkiraan citra
+WAJI,ZRM,Mararena Sarmi Airport,ID-PA,no,OSM,perkiraan citra
 WAJJ,DJJ,Dortheys Hiyo Eluay International Airport,ID-PA,yes,OSM,denah OSM
-WAJK,,Kiwirok Airstrip,ID-PP,yes,OSM,belum
+WAJK,,Kiwirok Airstrip,ID-PP,yes,OSM,perkiraan citra
 WAJL,LHI,Lereh Airport,ID-PA,no,perkiraan nomor,belum
-WAJM,LII,Mulia Airport,ID-PT,no,OSM,belum
+WAJM,LII,Mulia Airport,ID-PT,no,OSM,perkiraan citra
 WAJO,OKL,Oksibil Airport,ID-PP,yes,OSM,denah OSM
-WAJS,SEH,Senggeh Airport,ID-PA,no,OSM,belum
-WAJY,,Werur Airport,ID-PD,no,OSM,belum
+WAJS,SEH,Senggeh Airport,ID-PA,no,OSM,perkiraan citra
+WAJY,,Werur Airport,ID-PD,no,OSM,perkiraan citra
 WAKD,MDP,Mindiptana Airport,ID-PS,no,OSM,belum
 WAKE,BXD,Bade Airport,ID-PS,no,OSM,belum
 WAKG,,Agats Airport,ID-PS,no,belum,belum
 WAKK,MKQ,Mopah International Airport,ID-PS,yes,OSM,denah OSM
-WAKL,,Bomakia Airport,ID-PS,no,OSM,belum
-WAKM,KCD,Kamur Airport,ID-PS,no,OSM,belum
-WAKO,OKQ,Okaba Airport,ID-PS,no,OSM,belum
-WAKP,KEI,Kepi Airport,ID-PS,no,OSM,belum
+WAKL,,Bomakia Airport,ID-PS,no,OSM,perkiraan citra
+WAKM,KCD,Kamur Airport,ID-PS,no,OSM,perkiraan citra
+WAKO,OKQ,Okaba Airport,ID-PS,no,OSM,perkiraan citra
+WAKP,KEI,Kepi Airport,ID-PS,no,OSM,perkiraan citra
 WAKQ,ZEG,Senggo Airport,ID-PS,no,OSM,belum
 WAKT,TMH,Tanah Merah Airport,ID-PS,yes,OSM,denah OSM
-WALE,GHS,Melalan Airport,ID-KI,no,OSM,belum
+WALE,GHS,Melalan Airport,ID-KI,no,OSM,perkiraan citra
 WALG,TJS,Tanjung Harapan Airport,ID-KU,yes,OSM,denah OSM
 WALJ,DTD,Datadawai Airport,ID-KI,yes,OSM,denah OSM
 WALK,IVD,Nusantara International Airport,ID-KI,no,OSM,denah OSM
 WALL,BPN,Sultan Aji Muhammad Sulaiman Sepinggan International Airport,ID-KI,yes,OSM,denah OSM
-WALQ,,Muara Badak Pujangan Airport,ID-KI,no,OSM,belum
+WALQ,,Muara Badak Pujangan Airport,ID-KI,no,OSM,perkiraan citra
 WALR,TRK,Juwata International Airport / Suharnoko Harbani AFB,ID-KU,yes,OSM,denah OSM
 WALS,AAP,Aji Pangeran Tumenggung Pranoto International Airport,ID-KI,yes,OSM,denah OSM
 WALT,,Tanjung Santan Airport,ID-KI,no,OSM,denah OSM
@@ -405,9 +405,9 @@ WALV,,Bunyu Airport,ID-KU,no,OSM,denah OSM
 WALX,,Mangkajang Airport,ID-KI,no,OSM,denah OSM
 WAMA,GLX,Gamarmalamo Airport,ID-MU,no,OSM,denah OSM
 WAMD,,Jailolo/Kuripasai Airport,ID-MU,no,OSM,belum
-WAME,PGQ,Buli Airport,ID-MU,no,OSM,belum
+WAME,PGQ,Buli Airport,ID-MU,no,OSM,perkiraan citra
 WAMG,GTO,Jalaluddin Airport,ID-GO,yes,OSM,denah OSM
-WAMH,NAH,Naha Airport,ID-SA,yes,OSM,belum
+WAMH,NAH,Naha Airport,ID-SA,yes,OSM,perkiraan citra
 WAMI,LKM,Bolaang Mongondow Airport,ID-SA,yes,OSM,denah OSM
 WAMJ,GEB,Gebe Airport,ID-MU,no,OSM,belum
 WAMK,KAZ,Kuabang Airport,ID-MU,no,OSM,denah OSM
@@ -415,38 +415,38 @@ WAMM,MDC,Sam Ratulangi International Airport,ID-SA,yes,OSM,denah OSM
 WAMN,MNA,Melangguane Airport,ID-SA,no,OSM,denah OSM
 WAMO,BRG,Siau/Sitaro Airport,ID-SA,no,OSM,denah OSM
 WAMP,MWS,Indonesia Morowali Industrial Park (IMIP) Airport,ID-ST,no,OSM,denah OSM
-WAMS,IAX,Miangas Airport,ID-SA,no,OSM,belum
+WAMS,IAX,Miangas Airport,ID-SA,no,OSM,perkiraan citra
 WAMU,,Wuasa Airport,ID-ST,no,belum,belum
 WAMY,UOL,Buol - Pogogul Airport,ID-ST,yes,OSM,denah OSM
 WAOC,BTW,Bersujud Airport,ID-KS,yes,OSM,denah OSM
 WAOG,,Sebuku Airport,ID-KS,no,OSM,belum
-WAOH,,Kota Baru Airport,ID-KS,no,OSM,belum
+WAOH,,Kota Baru Airport,ID-KS,no,OSM,bangunan tepi
 WAOI,PKN,Iskandar Airport,ID-KT,yes,OSM,denah OSM
 WAOK,KBU,Gusti Syamsir Alam Airport,ID-KS,yes,OSM,denah OSM
 WAON,TJG,Warukin Airport,ID-KS,yes,OSM,denah OSM
 WAOO,BDJ,Syamsudin Noor International Airport,ID-KS,yes,OSM,perkiraan
 WAOS,SMQ,Sampit (H.Asan) Airport,ID-KT,yes,OSM,denah OSM
 WAOT,,Teluk Kepayang Airport,ID-KS,no,perkiraan nomor,belum
-WAOU,,Sanggu Airport,ID-KT,no,OSM,belum
-WAOW,TBM,Tumbang Samba Airport,ID-KT,yes,OSM,belum
+WAOU,,Sanggu Airport,ID-KT,no,OSM,perkiraan citra
+WAOW,TBM,Tumbang Samba Airport,ID-KT,yes,OSM,perkiraan citra
 WAPA,AHI,Amahai Airport,ID-MA,no,OSM,denah OSM
 WAPB,,Bula Airport,ID-MA,no,OSM,belum
 WAPC,NDA,Bandanaira Airport,ID-MA,no,OSM,denah OSM
 WAPD,DOB,Rar Gwamar Airport,ID-MA,no,OSM,denah OSM
 WAPE,MAL,"Mangole Airport, Falabisahaya",ID-MU,no,OSM,belum
 WAPF,LUV,Karel Sadsuitubun Airport,ID-MA,yes,OSM,denah OSM
-WAPG,NRE,Namrole Airport,ID-MA,no,OSM,belum
+WAPG,NRE,Namrole Airport,ID-MA,no,OSM,perkiraan citra
 WAPH,LAH,Oesman Sadik Airport,ID-MU,no,OSM,denah OSM
 WAPI,,Saumlaki/Olilit Airport,ID-MA,no,OurAirports,denah OSM
 WAPK,BJK,Benjina Airport,ID-MA,no,OSM,belum
 WAPL,,Dumatubin Airport,ID-MA,no,OSM,belum
 WAPN,NAM,Namniwel Airport,ID-MA,yes,OSM,denah OSM
-WAPO,,Larat Airport,ID-MA,no,OSM,belum
+WAPO,,Larat Airport,ID-MA,no,OSM,perkiraan citra
 WAPP,AMQ,Pattimura International Airport,ID-MA,yes,OSM,denah OSM
-WAPR,,Namlea Airport,ID-MA,no,OSM,belum
-WAPT,TAX,Taliabu Island Airport,ID-MU,no,belum,belum
+WAPR,,Namlea Airport,ID-MA,no,OSM,perkiraan citra
+WAPT,TAX,Taliabu Island Airport,ID-MU,no,perkiraan citra,belum
 WAPU,,Kufar Airport,ID-MA,no,OSM,denah OSM
-WAPV,WBA,Wahai Airport,ID-MA,no,OSM,belum
+WAPV,WBA,Wahai Airport,ID-MA,no,OSM,perkiraan citra
 WAQC,RTU,Maratua Airport,ID-KI,no,OSM,denah OSM
 WAQG,,Binuang Airport,ID-KU,no,OSM,belum
 WAQM,LNU,Robert Atty Bessing,ID-KU,yes,OSM,denah OSM
@@ -457,7 +457,7 @@ WAQV,,Long Pujungan Airstrip,ID-KU,no,OSM,belum
 WAQW,,Long Sule Airstrip,ID-KU,no,OSM,denah OSM
 WAQX,,Pulau Sapi Airstrip,ID-KU,no,belum,belum
 WARA,MLG,Abdul Rachman Saleh Airport,ID-JI,yes,model lama,denah OSM
-WARC,CPF,Ngloram Airport,ID-JT,no,OSM,belum
+WARC,CPF,Ngloram Airport,ID-JT,no,OSM,perkiraan citra
 WARE,JBB,Notohadinegoro Airport,ID-JI,yes,model lama,denah OSM
 WARI,,Iswahjudi Air Base,ID-JI,no,OSM,belum
 WARJ,JOG,Adisutjipto International Airport,ID-YO,yes,model lama,denah OSM
@@ -468,20 +468,20 @@ WARS,SRG,Jenderal Ahmad Yani Airport,ID-JT,yes,OSM,model lama
 WART,SUP,Trunojoyo Airport,ID-JI,no,OSM,denah OSM
 WARW,BXW,Harun Thohir Airport,ID-JI,no,model lama,model lama
 WASA,AYW,Ayawasi Airport,ID-PD,no,OSM,belum
-WASB,NTI,Stenkol Airport,ID-PB,no,OSM,belum
+WASB,NTI,Stenkol Airport,ID-PB,no,OSM,perkiraan citra
 WASC,RSK,Abresso Airport,ID-PB,no,OSM,belum
-WASE,KEQ,Kebar Airport,ID-PD,no,OSM,belum
+WASE,KEQ,Kebar Airport,ID-PD,no,OSM,perkiraan citra
 WASF,FKQ,Fakfak Airport,ID-PB,yes,OSM,denah OSM
-WASI,INX,Inanwatan Airport,ID-PD,no,OSM,belum
+WASI,INX,Inanwatan Airport,ID-PD,no,OSM,perkiraan citra
 WASK,KNG,Utarom Airport,ID-PB,yes,OSM,denah OSM
-WASM,RDE,Merdey Airport,ID-PB,no,OSM,belum
+WASM,RDE,Merdey Airport,ID-PB,no,OSM,perkiraan citra
 WASN,RJM,Marinda Airport,ID-PD,yes,OSM,denah OSM
 WASO,BXB,Babo Airport,ID-PB,no,OSM,denah OSM
 WASR,MKW,Rendani Airport,ID-PB,yes,OSM,denah OSM
 WASS,SOQ,Domine Eduard Osok Airport,ID-PB,yes,OSM,denah OSM
 WAST,TXM,Teminabuan Airport,ID-PD,no,OSM,denah OSM
-WASU,KBX,Kambuaya Airport,ID-PD,no,OSM,belum
-WASW,WSR,Wasior Airport,ID-PB,no,OSM,belum
+WASU,KBX,Kambuaya Airport,ID-PD,no,OSM,perkiraan citra
+WASW,WSR,Wasior Airport,ID-PB,no,OSM,perkiraan citra
 WATA,ABU,AA Bere Tallo (Haliwen) Airport,ID-NT,yes,OSM,denah OSM
 WATB,BJW,Bajawa Soa (Turelelo) Airport,ID-NT,no,OSM,denah OSM
 WATC,MOF,Frans Xavier Seda Airport,ID-NT,yes,OSM,denah OSM
@@ -490,20 +490,20 @@ WATG,RTG,Frans Sales Lega Airport,ID-NT,yes,OSM,denah OSM
 WATL,LKA,Larantuka Gewayentana Airport,ID-NT,yes,OSM,denah OSM
 WATM,ARD,Alor Island - Mali Airport,ID-NT,yes,OSM,denah OSM
 WATO,LBJ,Komodo Airport,ID-NT,yes,OSM,denah OSM
-WATQ,,John Becker Airport,ID-NT,no,OSM,belum
+WATQ,,John Becker Airport,ID-NT,no,OSM,perkiraan citra
 WATR,RTI,David Constantijn Saudale Airport,ID-NT,yes,OSM,denah OSM
 WATS,SAU,Sabu-Tardanu Airport,ID-NT,no,OSM,denah OSM
 WATT,KOE,El Tari Airport,ID-NT,yes,OSM,denah OSM
 WATW,LWE,Wonopito Airport,ID-NT,no,OSM,denah OSM
 WAVV,WMX,Wamena Airport,ID-PP,yes,OSM,denah OSM
 WAWB,BUW,Betoambari Airport,ID-SG,no,OSM,denah OSM
-WAWD,WNI,Matahora Airport,ID-SG,yes,OSM,belum
+WAWD,WNI,Matahora Airport,ID-SG,yes,OSM,perkiraan citra
 WAWH,KSR,Selayar - Haji Aroeppala Airport,ID-SN,yes,OSM,denah OSM
 WAWN,APD,Arung Palakka Airport,ID-SN,no,OSM,denah OSM
 WAWP,KXB,Sangia Nibandera Airport,ID-SG,yes,OSM,denah OSM
 WAWR,RAQ,Sugimanuru Airport,ID-SG,no,OSM,denah OSM
 WAWS,SQR,Soroako Airport,ID-SN,no,OSM,denah OSM
-WAWT,TTR,Pongtiku Airport,ID-SN,no,OSM,belum
+WAWT,TTR,Pongtiku Airport,ID-SN,no,OSM,bangunan tepi
 WAWW,KDI,Haluoleo Airport,ID-SG,yes,OSM,denah OSM
 WAYH,,Mapenduma Airstrip,ID-PP,no,OSM,belum
 WAYI,,Bilai Airstrip,ID-PT,no,OSM,belum
@@ -538,8 +538,8 @@ WIDL,LMU,Letung Airport,ID-KR,no,OSM,denah OSM
 WIDM,MWK,Matak Airport,ID-KR,no,OSM,denah OSM
 WIDN,TNJ,Raja Haji Fisabilillah International Airport,ID-KR,yes,OSM,perkiraan
 WIDS,SIQ,Dabo Airport,ID-KR,no,OSM,denah OSM
-WIFL,,Riam Batu Airstrip.,ID-KB,no,belum,belum
-WIGM,MPC,Muko Muko Airport,ID-BE,yes,OSM,belum
+WIFL,,Riam Batu Airstrip.,ID-KB,no,perkiraan citra,belum
+WIGM,MPC,Muko Muko Airport,ID-BE,yes,OSM,perkiraan citra
 WIHC,,Wiladatika Airport,ID-JK,no,OSM,belum
 WIHH,HLP,Halim Perdanakusuma International Airport,ID-JK,yes,model lama,model lama
 WIHP,PCB,Pondok Cabe Air Base,ID-JK,no,OSM,belum
@@ -548,7 +548,7 @@ WIIK,,Kalijati Airport,ID-JB,no,OSM,belum
 WILG,,Gunung Batin Airport,ID-LA,no,belum,belum
 WILL,TKG,Radin Inten II International Airport,ID-LA,yes,OSM,denah OSM
 WILP,TFY,Muhammad Taufiq Kiemas Airport,ID-LA,no,OSM,denah OSM
-WILW,,Way Jepara Airport,ID-LA,no,belum,belum
+WILW,,Way Jepara Airport,ID-LA,no,perkiraan citra,belum
 WIMA,LSW,Malikus Saleh Airport,ID-AC,yes,OSM,denah OSM
 WIMB,GNS,Binaka Airport,ID-SU,yes,OSM,denah OSM
 WIME,AEG,Aek Godang Airport,ID-SU,no,OSM,denah OSM
@@ -561,15 +561,15 @@ WIMS,FLZ,Dr. Ferdinand Lumban Tobing Airport,ID-SU,yes,OSM,denah OSM
 WIMU,LSR,Alas Leuser Airport,ID-AC,yes,OSM,denah OSM
 WIOB,,Bengkayang Airport,ID-KB,no,belum,belum
 WIOD,TJQ,H A S Hanandjoeddin International Airport,ID-BB,yes,OSM,denah OSM
-WIOG,NPO,Nanga Pinoh Airport,ID-KB,yes,OSM,belum
+WIOG,NPO,Nanga Pinoh Airport,ID-KB,yes,OSM,perkiraan citra
 WIOH,,Liku Airport,ID-KB,no,OSM,belum
 WIOI,,Singkawang Airport,ID-KB,no,OSM,belum
 WIOK,KTG,Rahadi Osman Airport,ID-KB,yes,OSM,denah OSM
 WION,NTX,Ranai Airport,ID-KR,yes,OSM,denah OSM
 WIOO,PNK,Supadio International Airport,ID-KB,yes,OSM,denah OSM
 WIOP,PSU,Pangsuma Airport,ID-KB,yes,OSM,denah OSM
-WIOS,SQG,Tebelian Airport,ID-KB,yes,OSM,belum
-WIOV,,Babang Airstrip,ID-KB,no,belum,belum
+WIOS,SQG,Tebelian Airport,ID-KB,yes,OSM,perkiraan citra
+WIOV,,Babang Airstrip,ID-KB,no,perkiraan citra,belum
 WIPA,DJB,Sultan Thaha Airport,ID-JA,yes,OSM,denah OSM
 WIPB,LLJ,Silampari Airport,ID-SS,no,OSM,denah OSM
 WIPD,,Banding Agung Airport,ID-SS,no,OSM,denah OSM
@@ -588,7 +588,7 @@ WITA,TPK,Teuku Cut Ali Airport,ID-AC,no,OSM,denah OSM
 WITC,MEQ,Cut Nyak Dhien Airport,ID-AC,yes,OSM,denah OSM
 WITG,LKI,Lasikin Airport,ID-AC,yes,OSM,denah OSM
 WITK,TXE,Rembele Airport,ID-AC,yes,OSM,denah OSM
-WITL,LSX,Lhok Sukon Airport,ID-AC,no,OSM,belum
+WITL,LSX,Lhok Sukon Airport,ID-AC,no,OSM,bangunan tepi
 WITN,SBG,Maimun Saleh Airport,ID-AC,no,OSM,denah OSM
 WITS,,Seumayam Airport,ID-AC,no,belum,belum
 WITT,BTJ,Sultan Iskandar Muda International Airport,ID-AC,yes,OSM,denah OSM
@@ -598,7 +598,7 @@ WREP,,Yugwa Airstrip,ID-PP,no,belum,belum
 WRFC,,Endomen Airstrip,ID-PP,no,OSM,belum
 WRFE,,Proyam Airstrip,ID-PP,no,belum,belum
 WRGS,,Kwelamdua Airstrip,ID-PP,no,OSM,belum
-WRHC,,Makki Airstrip,ID-PP,no,belum,belum
+WRHC,,Makki Airstrip,ID-PP,no,perkiraan citra,bangunan tepi
 WRHD,,Mbuwa Airstrip,ID-PP,no,OSM,belum
 WRIQ,,Somanente Airstrip,ID-PA,no,OSM,belum
 WRJG,,Ures Airstrip,ID-PA,no,belum,belum
@@ -612,7 +612,7 @@ WRLH,TNB,Tanah Grogot Airport,ID-KI,no,OSM,belum
 WRLJ,,Tanjung Bara Airport,ID-KI,no,OSM,belum
 WRLM,,Kegata Airstrip,ID-PT,no,OSM,belum
 WRLN,,Long Mawang Airport,ID-KU,no,OSM,belum
-WRLP,LPU,Long Apung Airport,ID-KU,yes,OSM,belum
+WRLP,LPU,Long Apung Airport,ID-KU,yes,OSM,perkiraan citra
 WRLR,,Modio Airstrip,ID-PT,no,OSM,belum
 WRLS,,Obogwy Airstrip,ID-PA,no,OSM,belum
 WRLU,,Sangkulirang Airport,ID-KI,no,belum,belum
