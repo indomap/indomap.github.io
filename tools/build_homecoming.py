@@ -4,6 +4,7 @@ tiles, so that they lie exactly where the traffic drives.
 
 python3 tools/build_homecoming.py   writes src/homecoming-routes.json
 """
+import map_paths as maps
 import gzip
 import heapq
 import json
@@ -37,9 +38,7 @@ def roads():
     for file in sorted(Path('data').glob('metro*.bin.gz')):
         folder = Path('assets', file.name[:-7])
         for tile in read(file)['tiles']:
-            path = folder/f'metro-{tile["id"]}.bin.gz'
-            if not path.exists():
-                path = Path('assets/metro', path.name)
+            path = maps.tile(folder.name,tile['id'])
             flow = tile.get('flow') or {}
             for i, row in enumerate(read(path)['roads']):
                 if row[0] <= 1:

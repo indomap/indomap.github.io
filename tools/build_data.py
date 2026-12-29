@@ -1,6 +1,6 @@
-"""Ubah data Overture Maps (turunan OpenStreetMap) Jakarta Pusat jadi data/jakpus.bin.gz.
+"""Ubah data Overture Maps (turunan OpenStreetMap) Jakarta Pusat jadi regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz.
 
-Pakai:  python3 tools/build_data.py <folder-parquet> data/jakpus.bin.gz
+Pakai:  python3 tools/build_data.py <folder-parquet> regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz
 Folder berisi: div, bld, seg, water, landuse, land (.parquet) dari tools/fetch_overture.py
 Format: aliran integer varint zigzag, koordinat meter*2 (0.5 m), delta terhadap titik sebelumnya.
 """

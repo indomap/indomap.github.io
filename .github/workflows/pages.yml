@@ -29,11 +29,10 @@ jobs:
       - name: Prepare public site
         run: |
           mkdir _site
-          cp index.html 404.html visits.js embed.js app.js sw.js robots.txt sitemap.xml v1-canvas.html THIRD_PARTY_NOTICES.txt _site/
+          cp index.html 404.html favicon.ico visits.js embed.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
           cp -R assets data _site/
           find regions -path 'regions/*/*/map/*.bin.gz' -type f -exec cp --parents -t _site/ {} +
-          # Only the build scripts read this one.
-          rm _site/data/dki.bin.gz
+          cp --parents regions/special-capital-region-of-jakarta/coverage.bin.gz regions/special-capital-region-of-jakarta/landmarks.json _site/
       - name: Check the size of the site
         run: node tools/site-size.mjs _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5

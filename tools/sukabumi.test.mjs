@@ -1,6 +1,8 @@
+import { mapPath } from '../src/data-base.js';
+import { tileNames } from './regions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { Group, Line3, PerspectiveCamera, ShaderLib, Vector3 } from 'three';
 import { ll, monasView } from '../src/jakpus.js';
@@ -9,9 +11,9 @@ import { createMountains, mountainGeometry, slopeOf } from '../src/hills.js';
 import { texGroundMaterial } from '../src/shaders.js';
 import { mapBounds, Viewport } from '../src/viewport.js';
 import { selectTiles, streamOverviews } from '../src/metro.js';
-import { plans, rows } from '../regions/west-java/_areas/sukabumi/landmark.js';
+import { plans, rows } from '../regions/west-java/models-sukabumi.js';
 
-const file=path=>new URL('../'+path,import.meta.url);
+const file=path=>new URL('../'+mapPath(path),import.meta.url);
 const read=path=>gunzipSync(readFileSync(file(path)));
 function unpack(path,count){
   const bytes=read(path),end=4+bytes.readUInt32LE();
@@ -24,7 +26,7 @@ const heights=read('data/mountains.bin.gz');
 test('Sukabumi covers both districts, four landmarks and the south coast',()=>{
   assert.equal(Object.keys(south.areas).length,2);
   assert.ok(south.tiles.length<3000);
-  assert.deepEqual(readdirSync(file('assets/metro-sukabumi/')).sort(),south.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
+  assert.deepEqual(tileNames('sukabumi').sort(),south.tiles.map(t=>'metro-'+t.id+'.bin.gz').sort());
   assert.ok(south.tiles.reduce((total,t)=>total+t.count,0)>480000);
   assert.deepEqual(rows.map(r=>r.id).sort(),['agungRatu','juangSmi','stasiunSmi','situGunung'].sort());
   const area=regions.find(r=>r.id==='sukabumi');

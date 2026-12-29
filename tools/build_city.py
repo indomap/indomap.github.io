@@ -478,6 +478,7 @@ def main(only=()):
                     total[kind] += 1
             path = maps.dataset('city-'+region)
             path.write_bytes(pack(json.dumps(dict(keys=keys, tiles=dict(sorted(table.items()))), ensure_ascii=False, separators=(',', ':')).encode()))
+            maps.publish(path)
             print(region, {k: len(v) for k, v in found.items()}, dict(report), path.stat().st_size, flush=True)
     for (region, where), n in sorted(districts.items()):
         print(f'  {region} · {where}: {n["fuel"]} SPBU, {n["shops"]} minimarket, {n["markets"]} pasar, {n["dining"]} tempat makan, {n["names"]} nama saja')

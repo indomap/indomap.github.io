@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,7 +13,7 @@ test('the detailed tile gives up the old Graha Pertamina and the houses on its f
   await MeshoptDecoder.ready;
   const [x,n]=ll(106.82752125,-6.1836195),center=new THREE.Vector3(x+768,0,-n-768);
   for(const layer of 'mbd'){
-    const bytes=gunzipSync(readFileSync(new URL('../assets/landmarks/'+layer+'1_-1.bin.gz',import.meta.url)));
+    const bytes=gunzipSync(readFileSync(new URL('../'+mapPath('assets/landmarks/'+layer+'1_-1.bin.gz'),import.meta.url)));
     const geometry=decodeTile(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),layer==='b');
     const pos=geometry.attributes.position,total=geometry.index.count;
     clearGrounds(geometry,center,tileScale,layer==='b');

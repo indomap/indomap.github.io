@@ -13,6 +13,7 @@ ground: nodes of 32 m in quarters of a metre, which meet the lattice at their ed
 data/relief.bin.gz has every fourth node of the whole island, assets/relief/ has
 squares of 128 x 128 nodes, named after their column and row from Monas.
 """
+import map_paths as maps
 import gzip
 import json
 import math
@@ -209,7 +210,7 @@ def lakes(areas,box):
     for name,tiles in areas:
         for t in tiles:
             if box.intersects(shapely.box(*t['bounds'])):
-                meta,_ = read(next(Path('assets').glob(f"metro*/metro-{t['id']}.bin.gz")))
+                meta,_ = read(maps.tile('metro',t['id']))
                 out += [shapely.make_valid(shapely.Polygon(np.reshape(w,(-1,2)))) for w in meta['water']]
     return [p for p in out if p.area>5000 and p.intersects(box)]
 

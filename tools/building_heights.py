@@ -105,7 +105,7 @@ def patch(region):
     for r in rows(region):
         x, n = metres(r['lon'],r['lat'])
         for t in {tile_at(x+i*REACH,n+j*REACH) for i in (-1,0,1) for j in (-1,0,1)}&names.keys()-items.keys():
-            full = gzip.decompress((metro.OUT/f"metro-{names[t]['id']}.bin.gz").read_bytes())
+            full = gzip.decompress(metro.tile_path(names[t]['id']).read_bytes())
             end = 4+struct.unpack_from('<I',full)[0]
             items[t], data[t] = json.loads(full[4:end]), np.frombuffer(full,'<i2',offset=end).reshape(-1,6).copy()
             blocks[t] = data[t]/SCALE+[items[t]['x'],items[t]['y'],0,0,0,0]

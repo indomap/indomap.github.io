@@ -1,10 +1,11 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 import { mapOf,regions } from '../src/regions.js';
-import { crossing,rows } from '../regions/east-java/_areas/madura/landmark.js';
+import { crossing,rows } from '../regions/east-java/models-madura.js';
 import { roadCells } from '../src/traffic.js';
 import { junctionCurve,sampleLane } from '../src/traffic-routes.js';
 import { connect } from '../src/road-graph.js';
@@ -12,7 +13,7 @@ import { arrive,position } from '../src/driving.js';
 import { baliAt, baliPose, crossing as strait, ferryAt, interval, latest, sailings, vesselPose } from '../src/ferry.js';
 
 function read(path){
-  const raw=gunzipSync(readFileSync(new URL('../'+path+'.bin.gz',import.meta.url)));
+  const raw=gunzipSync(readFileSync(new URL('../'+mapPath(path+'.bin.gz'),import.meta.url)));
   return JSON.parse(raw.toString('utf8',4,4+raw.readUInt32LE()));
 }
 const region=regions.find(r=>r.id==='madura'),index=read('data/metro-madura');

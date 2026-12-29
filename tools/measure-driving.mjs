@@ -9,7 +9,7 @@ import { createTraffic } from '../src/traffic.js';
 import { TrafficSpace } from '../src/traffic-space.js';
 import { Viewport } from '../src/viewport.js';
 
-const read=name=>gunzipSync(readFileSync(new URL('../data/'+name+'.bin.gz',import.meta.url)));
+const read=name=>gunzipSync(readFileSync(new URL(name==='jakpus'?'../regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz':'../data/'+name+'.bin.gz',import.meta.url)));
 const {roads}=decodeJakpus(read('jakpus'));
 const flow=JSON.parse(read('traffic')).core,decks=decodeFlyovers(JSON.parse(read('flyovers')));
 roads.forEach((r,i)=>r.flow=flow[i]);

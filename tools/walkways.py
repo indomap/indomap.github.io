@@ -9,7 +9,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 
 
 def core():
-    buf = iter(gzip.decompress(Path("data/jakpus.bin.gz").read_bytes()))
+    buf = iter(gzip.decompress(Path("regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz").read_bytes()))
     x = y = 0
 
     def number():

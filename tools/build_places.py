@@ -101,7 +101,7 @@ def tile_places(files=None):
 
 
 def build():
-    data = gzip.decompress(Path("data/dki.bin.gz").read_bytes())
+    data = gzip.decompress(Path("regions/special-capital-region-of-jakarta/buildings.bin.gz").read_bytes())
     end = 4 + int.from_bytes(data[:4], "little")
     region = json.loads(data[4:end])
     city = sh.union_all([Polygon(zip(p[::2], p[1::2])).buffer(0) for p in region["land"] if len(p) >= 6])

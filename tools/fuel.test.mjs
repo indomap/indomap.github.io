@@ -118,7 +118,7 @@ test('a building in a detailed tile goes as a whole, with what stands on its roo
 });
 
 test('no building of Central Jakarta cuts into a forecourt or a shop',()=>{
-  const {buildings}=decodeJakpus(gunzipSync(readFileSync(new URL('../data/jakpus.bin.gz',import.meta.url))));
+  const {buildings}=decodeJakpus(gunzipSync(readFileSync(new URL('../regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz',import.meta.url))));
   const razed=new Set(fixed.razed),grid=new Map();
   assert(razed.size>50);
   buildings.forEach((b,i)=>{

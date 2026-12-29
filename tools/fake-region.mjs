@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 // A small region 860 km east of Monas, to test the far end of Java before it is
 // on the map. It is the middle of Cirebon, moved by whole metres.
 //
@@ -48,7 +49,7 @@ export function fakeRegion(dir,root='.') {
   rmSync(dir+'/assets/'+folder,{recursive:true,force:true});
   mkdirSync(dir+'/assets/'+folder,{recursive:true});
   const tiles=meta.tiles.filter(inside).map(entry=>{
-    const {meta:tile,rest:blocks}=read(root+'/assets/metro/metro-'+entry.id+'.bin.gz');
+    const {meta:tile,rest:blocks}=read(root+'/'+mapPath('assets/metro/metro-'+entry.id+'.bin.gz'));
     Object.assign(tile,{x:tile.x+dx,y:tile.y+dn,bounds:box(tile.bounds),
       roads:tile.roads.map(([cls,pts])=>[cls,moved(pts)]),water:tile.water.map(moved),green:tile.green.map(moved)});
     if(tile.places)tile.places=tile.places.map(([name,x,z,...more])=>[name,x+dx,z-dn,...more]);

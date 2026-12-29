@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -18,7 +19,7 @@ import { venueBuilding } from '../src/models/venues.js';
 import { designs } from '../src/models/retail.js';
 import { release } from '../src/viewport.js';
 
-const unpack=file=>gunzipSync(readFileSync(new URL('../'+file,import.meta.url)));
+const unpack=file=>gunzipSync(readFileSync(new URL('../'+mapPath(file),import.meta.url)));
 const json=file=>JSON.parse(unpack('data/'+file+'.bin.gz'));
 const network=prepareNetwork(json('transit'));
 const {sites,jumps}=siteCatalog(network);

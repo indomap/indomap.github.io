@@ -1,21 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halaman tidak ditemukan · INDOMAP</title>
 <meta name="robots" content="noindex">
+<title>404 · Halaman tidak ditemukan · INDOMAP</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/icon-180.png">
+<link rel="manifest" href="/assets/icons/site.webmanifest">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#0f2b2a;color:#f8f9f4;font:17px/1.6 system-ui,sans-serif;text-align:center}
-  h1,p{margin:0}h1{font-size:28px;line-height:1.2}
-  a{color:#d6ef57}.go{margin-top:8px;padding:12px 22px;border-radius:12px;background:#d6ef57;color:#102e2b;font-weight:700;text-decoration:none}
+*{box-sizing:border-box}
+body{margin:0;background:#0d302e;color:#fafbf3;font:1rem/1.55 system-ui,sans-serif}
+main{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;isolation:isolate;overflow:hidden}
+.copy{padding:clamp(32px,7vw,130px);padding-right:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.04em;font-size:20px}
+.brand img{border-radius:11px}
+.code{font-size:clamp(96px,14vw,240px);line-height:1;font-weight:850;letter-spacing:-.035em;color:#d6ef57;margin:clamp(40px,8vh,96px) 0 14px -.04em}
+h1{margin:0;font-size:clamp(24px,2.65vw,52px);line-height:1.15;letter-spacing:-.045em;text-wrap:balance}
+p{color:#c2d8d2;max-width:36ch;font-size:clamp(16px,1.25vw,22px);margin:18px 0 32px;text-wrap:pretty}
+a{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;border-radius:14px;color:#0d302e;background:#d6ef57;text-decoration:none;font-weight:750}
+a:hover{background:#edff91}
+a:focus-visible{outline:3px solid white;outline-offset:5px}
+.map{position:absolute;right:0;top:0;width:60%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+@media(max-width:760px){
+  main{grid-template-columns:100%;grid-template-rows:auto minmax(240px,1fr);height:100svh;overflow:visible;text-align:center}
+  .copy{padding:24px 22px 16px}
+  .brand{justify-content:center;font-size:17px}
+  .code{margin:24px 0 12px;font-size:clamp(88px,25vw,130px)}
+  p{margin:14px auto 24px}
+  .map{position:relative;width:100%;height:100%;min-height:0;mask-image:linear-gradient(transparent,#000 23%)}
+}
 </style>
 </head>
 <body>
-  <img src="/assets/icons/icon-192.png" width="112" height="112" alt="" style="border-radius:24px">
-  <h1>Halaman ini tidak ada</h1>
-  <p>Alamatnya mungkin salah ketik atau sudah berubah.</p>
-  <a class="go" href="/">Buka diorama</a>
+<main>
+  <div class="copy">
+    <div class="brand"><img src="/assets/icons/icon-192.png" width="40" height="40" alt="">INDOMAP</div>
+    <div class="code">404</div>
+    <h1>Halaman tidak ditemukan</h1>
+    <p>Alamatnya mungkin salah ketik atau tautannya sudah berubah.</p>
+    <a href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Kembali ke peta</a>
+  </div>
+  <svg class="map" viewBox="0 0 680 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="blocks" width="144" height="104" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
+        <rect width="144" height="104" fill="#143b38"/>
+        <path d="M0 0H144V104H0ZM42 0V104M0 56H144M94 56V104" stroke="#27514b" fill="none" stroke-width="4"/>
+        <path d="M53 12H132V43H53ZM11 67H30V92H11Z" fill="#1c443e"/>
+      </pattern>
+      <path id="roads" d="M-80 179 250 309Q290 325 310 370L559 930M112 890 261 534Q282 480 333 458L800 260M0 640 257 531M136 -80 266 226Q294 286 366 254L850 50M461 210 698 752M-60 420 800 58"/>
+    </defs>
+    <path fill="url(#blocks)" d="M0 0H680V800H0Z"/>
+    <path fill="#285544" d="m366 114 110-47 33 78-110 47zM95 655l125-53-60 142-38 16zM444 488l96-41 61 144-96 41z"/>
+    <path d="M417 -60C230 58 596 143 405 308S117 356 189 493 543 565 348 864" stroke="#0b282b" stroke-width="54" fill="none"/>
+    <use href="#roads" stroke="#103431" stroke-width="19" fill="none"/>
+    <use href="#roads" stroke="#477069" stroke-width="10" fill="none"/>
+    <g fill="none" stroke="#d6ef57" stroke-width="7" stroke-linecap="round">
+      <path d="M113 592 249 534Q278 522 296 479L317 428Q330 399 358 387L426 358" stroke-dasharray="4 15"/>
+      <circle cx="113" cy="592" r="13" fill="#0d302e"/>
+      <path d="m448 335 24 24m0-24-24 24"/>
+    </g>
+    <g transform="translate(337 409)">
+      <ellipse rx="44" ry="12" fill="#071e20" opacity=".6"/>
+      <path d="M0 0C-12-15-70-78-70-120a70 70 0 1 1 140 0C70-78 12-15 0 0Z" fill="#d6ef57"/>
+      <circle cy="-120" r="38" fill="#0d302e"/>
+      <path d="M-12-130c1-17 29-16 26 1-1 9-14 10-14 17m0 11v1" stroke="#d6ef57" fill="none" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </svg>
+</main>
 </body>
 </html>

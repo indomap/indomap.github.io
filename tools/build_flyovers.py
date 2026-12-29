@@ -6,7 +6,7 @@ import shapely as sh
 from mapbox_vector_tile.decoder import TileData
 from squeeze import pack_flyovers
 
-data = gzip.decompress(Path("data/dki.bin.gz").read_bytes())
+data = gzip.decompress(Path("regions/special-capital-region-of-jakarta/buildings.bin.gz").read_bytes())
 meta = json.loads(data[4:4 + struct.unpack_from("<I", data)[0]])
 region = sh.union_all([sh.Polygon(list(zip(p[::2], p[1::2]))).buffer(0) for p in meta["land"]])
 sh.prepare(region)

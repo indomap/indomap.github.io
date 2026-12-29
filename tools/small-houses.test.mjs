@@ -8,11 +8,13 @@ import { urbanRegion } from '../src/city.js';
 import { prefixes, regionOf } from './regions.mjs';
 import { overviews } from './small-house-tiles.mjs';
 
-const folder=new URL('../assets/small-houses/',import.meta.url),files=readdirSync(folder);
+import catalog from '../src/map-files.json' with {type:'json'};
+const files=Object.entries(catalog).filter(([dir])=>dir.endsWith('/small-houses/'))
+  .flatMap(([,ids])=>ids.split(' ')).filter(id=>/^[a-z]+-/.test(id)).map(id=>id+'.bin.gz');
 import { mapPath } from '../src/data-base.js';
 import regions from '../src/regions.json' with {type:'json'};
 const location=f=>new URL('../'+mapPath('assets/small-houses/'+f),import.meta.url);
-for(const r of regions.filter(r=>r.mapFolder))files.push(...readdirSync(new URL('../'+r.mapFolder+'small-houses/',import.meta.url)).map(f=>r.id+'-'+f));
+for(const r of regions.filter(r=>r.mapFolder))files.push(...readdirSync(new URL('../'+r.mapFolder+'small-houses/',import.meta.url)).filter(f=>!/^([a-z]+)/.test(f)).map(f=>r.id+'-'+f));
 const read=name=>new Uint8Array(gunzipSync(readFileSync(location(name+'.bin.gz'))));
 const entries=overviews().filter(e=>lookOf(e)&&urbanRegion(e));
 
@@ -25,7 +27,10 @@ test('every tile of the countryside finds its file, and every file its region',(
   }
   assert.equal(used.size,names.size);
   assert.ok(files.length<3000);
-  for(const f of files)assert.equal(regionOf(mapPath('assets/small-houses/'+f),table),f.split('-')[0]);
+  for(const f of files){
+    const path=mapPath('assets/small-houses/'+f);
+    assert.equal(regionOf(path,table),'city-'+path.split('/')[2]);
+  }
   const sizes=files.map(f=>readFileSync(location(f)).length),total=sizes.reduce((a,b)=>a+b);
   assert.ok(total<60e6&&Math.max(...sizes)<400000,total+' '+Math.max(...sizes));
 });

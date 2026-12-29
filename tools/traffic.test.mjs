@@ -54,7 +54,7 @@ test('cross traffic yields across grid cells, clears after passage and ignores a
 });
 
 test('DPR interchange uses mapped directions and distinct vehicle footprints while moving and paused',()=>{
-  const read=name=>gunzipSync(readFileSync(new URL('../data/'+name+'.bin.gz',import.meta.url)));
+  const read=name=>gunzipSync(readFileSync(new URL(name==='jakpus'?'../regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz':'../data/'+name+'.bin.gz',import.meta.url)));
   const {roads}=decodeJakpus(read('jakpus'));
   const flow=JSON.parse(read('traffic')).core, decks=decodeFlyovers(JSON.parse(read('flyovers')));
   assert.equal(flow.length,roads.length);

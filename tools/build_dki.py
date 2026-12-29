@@ -1,6 +1,6 @@
 """Build extended Jakarta scenery from OpenFreeMap and geoBoundaries (OSM, ODbL).
 pip install numpy shapely mercantile mapbox-vector-tile requests
-Run from project root after building data/jakpus.bin.gz.
+Run from project root after building regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz.
 """
 import gzip
 import json
@@ -63,7 +63,7 @@ island_tiles = prepare(sh.union_all(islands).bounds, 14, sh.union_all(islands))
 
 # Keep the exact core boundary to avoid duplicate roads or facades in Central Jakarta.
 def core_boundary():
-    data = iter(gzip.decompress(Path("data/jakpus.bin.gz").read_bytes()))
+    data = iter(gzip.decompress(Path("regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz").read_bytes()))
     def vi():
         v = shift = 0
         while True:
@@ -99,7 +99,7 @@ for num, tile in enumerate(sorted(set(main_tiles + island_tiles))):
 
 meta = json.dumps(index, separators=(',', ':')).encode()
 meta += b' ' * (len(meta)%2)
-with gzip.GzipFile("data/dki.bin.gz", "wb", compresslevel=6, mtime=0) as f:
+with gzip.GzipFile("regions/special-capital-region-of-jakarta/buildings.bin.gz", "wb", compresslevel=6, mtime=0) as f:
     f.write(struct.pack("<I",len(meta)))
     f.write(meta)
     f.write(data)

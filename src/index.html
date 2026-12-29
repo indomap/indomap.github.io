@@ -3,26 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>INDOMAP — Diorama Interaktif Pulau Jawa</title>
+<title>INDOMAP — Peta 3D Interaktif Indonesia</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <link rel="manifest" href="assets/icons/site.webmanifest">
 <meta name="theme-color" content="#14403c">
-<meta name="description" content="Jelajahi Jakarta, Bogor, Depok, Tangerang, Bekasi, Bandung, dan Cirebon dalam peta 3D bergaya miniatur. Gratis di browser, dengan KRL dan Whoosh.">
+<meta name="description" content="Jelajahi kota dan kabupaten di Indonesia dalam peta 3D bergaya miniatur. Temukan landmark, ikuti perjalanan kereta, dan lihat suasana siang hingga malam.">
 <link rel="canonical" href="https://indomap.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="INDOMAP">
 <meta property="og:locale" content="id_ID">
 <meta property="og:url" content="https://indomap.github.io/">
-<meta property="og:title" content="INDOMAP — Diorama Interaktif Pulau Jawa">
-<meta property="og:description" content="Peta 3D interaktif Jabodetabek, Bandung, dan Cirebon bergaya miniatur: gedung, KRL, Whoosh, lalu lintas, cuaca, siang dan malam, plus permainan kecil.">
+<meta property="og:title" content="INDOMAP — Peta 3D Interaktif Indonesia">
+<meta property="og:description" content="Jelajahi kota dan kabupaten di Indonesia dalam peta 3D bergaya miniatur. Temukan landmark, ikuti perjalanan kereta, dan lihat suasana siang hingga malam.">
 <meta property="og:image" content="https://indomap.github.io/assets/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Diorama 3D Monas dan taman di sekelilingnya">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="INDOMAP — Peta 3D Interaktif Indonesia">
+<meta name="twitter:description" content="Jelajahi kota dan kabupaten di Indonesia dalam peta 3D bergaya miniatur. Temukan landmark, ikuti perjalanan kereta, dan lihat suasana siang hingga malam.">
+<meta name="twitter:image" content="https://indomap.github.io/assets/preview.jpg">
+<meta name="twitter:image:alt" content="Diorama 3D Monas dan taman di sekelilingnya">
 <meta name="robots" content="max-image-preview:large">
 <!-- Google Search Console checks this from time to time, so keep it. -->
 <meta name="google-site-verification" content="wZc2s4s77M9Z7VqRVGdbkL6I3zWFemOlnjq17ywr3-U" />
@@ -30,18 +35,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="INDOMAP">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://indomap.github.io/#situs","url":"https://indomap.github.io/","name":"INDOMAP","alternateName":["Indomap","DIJAWA","indomap.github.io"],"inLanguage":"id"},{"@type":"WebApplication","@id":"https://indomap.github.io/#aplikasi","url":"https://indomap.github.io/","name":"INDOMAP — Diorama Interaktif Pulau Jawa","description":"Jelajahi Jakarta, Bogor, Depok, Tangerang, Bekasi, Bandung, dan Cirebon dalam peta 3D interaktif bergaya miniatur. Gratis di browser, dengan KRL, Whoosh, dan cuaca.","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Membutuhkan JavaScript dan WebGL 2","inLanguage":"id","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"image":"https://indomap.github.io/assets/preview.jpg","screenshot":"https://indomap.github.io/assets/screens/bundaran-hi.jpg","isPartOf":{"@id":"https://indomap.github.io/#situs"},"spatialCoverage":{"@type":"Place","name":"Jabodetabek, Indonesia"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://indomap.github.io/#situs","url":"https://indomap.github.io/","name":"INDOMAP","alternateName":["Indomap","indomap.github.io"],"inLanguage":"id","description":"Jelajahi kota dan kabupaten di Indonesia dalam peta 3D bergaya miniatur. Temukan landmark, ikuti perjalanan kereta, dan lihat suasana siang hingga malam.","image":"https://indomap.github.io/assets/icons/icon-512.png"},{"@type":"WebApplication","@id":"https://indomap.github.io/#aplikasi","url":"https://indomap.github.io/","name":"INDOMAP — Peta 3D Interaktif Indonesia","description":"Jelajahi kota dan kabupaten di Indonesia dalam peta 3D bergaya miniatur. Temukan landmark, ikuti perjalanan kereta, dan lihat suasana siang hingga malam.","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"Membutuhkan JavaScript dan WebGL 2","inLanguage":["id","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"image":"https://indomap.github.io/assets/preview.jpg","screenshot":"https://indomap.github.io/assets/screens/bundaran-hi.jpg","isPartOf":{"@id":"https://indomap.github.io/#situs"},"spatialCoverage":{"@type":"Country","name":"Indonesia"}}]}</script>
 <script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installPrompt=e;dispatchEvent(new Event('installready'));});</script>
 <link rel="modulepreload" href="./app.js">
-<link rel="preload" href="./data/jakpus.bin.gz" as="fetch" crossorigin>
+<link rel="preload" href="./regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz" as="fetch" crossorigin>
 <!-- The rest of the first map follows as soon as the scripts are here, so that it neither delays them nor waits for them to run. -->
 <script>
 {
-  const scripts=[...document.querySelectorAll('link[rel=modulepreload]')],base=document.querySelector('link[rel=preload]').getAttribute('href').split('data/')[0];
+  const scripts=[...document.querySelectorAll('link[rel=modulepreload]')],base=document.querySelector('link[rel=preload]').getAttribute('href').split('regions/')[0];
   let left=scripts.length;
   const next=()=>{
     if(--left)return;
-    for(const path of ['data/infrastructure.bin.gz','data/flyovers.bin.gz','data/dining.bin.gz','data/fuel.bin.gz','data/transit.bin.gz?v=6','data/traffic.bin.gz','data/places.bin.gz','data/grades.bin.gz','assets/landmarks/tiles.json','assets/landmarks/coverage.bin.gz','data/metro.bin.gz']){
+    for(const path of ['data/infrastructure.bin.gz','data/flyovers.bin.gz','data/dining.bin.gz','data/fuel.bin.gz','data/transit.bin.gz?v=6','data/traffic.bin.gz','data/places.bin.gz','data/grades.bin.gz','regions/special-capital-region-of-jakarta/landmarks.json','regions/special-capital-region-of-jakarta/coverage.bin.gz','data/metro.bin.gz']){
       const link=document.createElement('link');
       Object.assign(link,{rel:'preload',as:'fetch',crossOrigin:'',href:base+path});
       if(path.includes('metro'))link.fetchPriority='low';

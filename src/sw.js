@@ -30,7 +30,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 // manifest or failed digest only loses the offline copy, never serves stale data.
 async function carry(name){
   const region=name.startsWith('indomap-files-')?'shared':
-    Object.keys(MAPS).find(id=>name.startsWith('indomap-peta-'+id+'-'));
+    Object.keys(MAPS).find(id=>name.slice(0,name.lastIndexOf('-'))==='indomap-peta-'+id);
   if(!region)return;
   const source=await caches.open(name),keys=await source.keys();
   if(!keys.length)return;
@@ -66,7 +66,9 @@ const wanted=url=>url.href.startsWith(home)?!url.pathname.startsWith('/api/')&&!
 // The regions share one limit. The oldest copies of the largest one go first.
 async function trim(){
   const kept=[];
-  for(const name of REGIONS){const cache=await caches.open(name);kept.push({cache,keys:await cache.keys()});}
+  for(const name of await caches.keys()){
+    if(!REGIONS.includes(name))continue;
+    const cache=await caches.open(name);kept.push({cache,keys:await cache.keys()});}
   for(let spare=kept.reduce((n,{keys})=>n+keys.length,0)-MOST_TILES;spare>0;spare--){
     const {cache,keys}=kept.reduce((a,b)=>b.keys.length>a.keys.length?b:a);
     await cache.delete(keys.shift());

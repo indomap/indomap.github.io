@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ import { grow, vec, within, worldRing } from '../src/models/state-companies/kit.
 import { roofOf } from '../src/dki.js';
 
 const {sites,jumps}=siteCatalog({stops:{}});
-const read=file=>gunzipSync(readFileSync(new URL('../'+file,import.meta.url)));
+const read=file=>gunzipSync(readFileSync(new URL('../'+mapPath(file),import.meta.url)));
 const index=(buf=>JSON.parse(buf.subarray(4,4+buf.readUInt32LE(0))))(read('data/metro.bin.gz'));
 function load({id}){
   const buf=read(`assets/metro/metro-${id}.bin.gz`),end=4+buf.readUInt32LE(0);

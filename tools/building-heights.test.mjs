@@ -1,10 +1,11 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 
-const file=path=>new URL('../'+path,import.meta.url);
+const file=path=>new URL('../'+mapPath(path),import.meta.url);
 const unpack=path=>{
   const bytes=gunzipSync(readFileSync(file(path+'.bin.gz'))),end=4+bytes.readUInt32LE();
   return {meta:JSON.parse(bytes.toString('utf8',4,end)),rows:new Int16Array(bytes.buffer.slice(bytes.byteOffset+end,bytes.byteOffset+bytes.length))};

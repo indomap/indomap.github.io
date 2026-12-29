@@ -3,7 +3,7 @@ import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { landmarkFile } from './build-regions.mjs';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 import { mapOf, mountains, regions } from '../src/regions.js';
@@ -25,7 +25,7 @@ test('every island group is complete, on land and finds its own small map',()=>{
     assert.equal(map.land.length,isles,name);
     assert.ok(map.tiles.length<3000);
     const paths=map.tiles.map(t=>file('assets/metro-'+name+'/metro-'+t.id+'.bin.gz'));
-    assert.deepEqual(readdirSync(new URL('.',paths[0])).sort(),paths.map(p=>p.pathname.split('/').pop()).sort());
+    for(const path of paths)assert.ok(existsSync(path),path.href);
     assert.ok(map.tiles.reduce((n,t)=>n+t.count,0)>buildings,name);
     for(const [id,[label,lon,lat]] of Object.entries(area.places)){
       const [x,n]=ll(lon,lat);

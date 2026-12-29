@@ -1,6 +1,7 @@
 """Restore selected Jabodetabek footprints from the cached OpenFreeMap tiles.
 Run after build_metro.py. The original quantized blocks remain a far-view fallback.
 """
+import map_paths as maps
 import gzip
 import json
 import re
@@ -34,7 +35,7 @@ def buildings(tile, raw):
 
 
 def read_tile(key):
-    raw = gzip.decompress(Path(f'assets/metro/metro-{key}.bin.gz').read_bytes())
+    raw = gzip.decompress(maps.tile('metro',key).read_bytes())
     end = 4 + struct.unpack_from('<I', raw)[0]
     meta = json.loads(raw[4:end])
     blocks = {(meta['x'] + x/2, meta['y'] + n/2): i
@@ -122,3 +123,4 @@ if __name__ == '__main__':
     assert any(r[1]=='walk' for rows in data.values() for r in rows)
     raw = json.dumps(data,separators=(',',':')).encode()
     Path('data/venues.bin.gz').write_bytes(pack(raw))
+    maps.publish(Path('data/venues.bin.gz'))

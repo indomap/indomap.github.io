@@ -1,4 +1,5 @@
 """Generate diorama props from cached OpenFreeMap z14 and rendered road/rail traces."""
+import map_paths as maps
 import gzip
 import json
 import math
@@ -103,10 +104,10 @@ def roads():
     for c,p in core()[1]:
         if c<=5 and len(p)>1:
             yield sh.LineString((x,-z) for x,z in p), c, None
-    for path in sorted(Path("assets/metro").glob("metro-*.bin.gz")):
+    for path in maps.capital_tiles():
         b = gzip.decompress(path.read_bytes())
         tile = json.loads(b[4:4+int.from_bytes(b[:4],"little")])
-        profiles = unpack_grades(grades.get(path.name[6:-7],{}))
+        profiles = unpack_grades(grades.get(path.name[:-7],{}))
         for i,(c,p) in enumerate(tile["roads"]):
             if c<=5 and len(p)>=4:
                 yield sh.LineString(zip(p[::2],p[1::2])), c, profiles.get(str(i))
@@ -375,4 +376,5 @@ if __name__=='__main__':
     result=build(features())
     print({k:len(rows) for k,rows in result.items()})
     Path('data/infrastructure.bin.gz').write_bytes(pack(json.dumps(result,separators=(',',':')).encode()))
+    maps.publish(Path('data/infrastructure.bin.gz'))
 

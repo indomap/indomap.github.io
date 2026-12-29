@@ -1,5 +1,5 @@
 // Make one file of landmark models for every area in regions/: the landmark.js
-// of regions/<provinsi>/_areas/<id>/, with the modules of its kota.
+// of regions/<province>/models-<id>.js and its city modules.
 //
 //   assets/model/<region>.js        the models, loaded near the region
 //   src/models/regions.json         their names and places, part of app.js

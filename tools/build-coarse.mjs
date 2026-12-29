@@ -4,13 +4,14 @@
 //
 //     node tools/build-coarse.mjs
 //
-// Run it again after a file assets/landmarks/d*.bin.gz changes.
+// Run it again after a file regions/*/*/map/landmarks/d*.bin.gz changes.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 
-const DIR=new URL('../assets/landmarks/',import.meta.url),STRIDE=16;
+import catalog from '../src/map-files.json' with {type:'json'};
+const STRIDE=16;
 export const LEAST=.4;
 // Metres of one step of the 16-bit coordinates, see tileScale in src/details.js.
 const STEP=[1/48,1/64,1/48];
@@ -45,10 +46,13 @@ export function coarse(raw){
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
   await Promise.all([MeshoptDecoder.ready,MeshoptEncoder.ready]);
   let before=0,after=0;
-  for(const name of readdirSync(DIR).filter(n=>/^d.*\.bin\.gz$/.test(n))){
+  for(const path of Object.keys(catalog).filter(path=>path.endsWith('/landmarks/'))){
+    const DIR=new URL('../'+path,import.meta.url);
+    for(const name of readdirSync(DIR).filter(n=>/^d.*\.bin\.gz$/.test(n))){
     const packed=readFileSync(new URL(name,DIR)),small=gzipSync(coarse(gunzipSync(packed)),{level:9});
     writeFileSync(new URL('c'+name.slice(1),DIR),small);
     before+=packed.length;after+=small.length;
+    }
   }
   console.log(`Versi ringkas petak kerinci: ${(after/1e6).toFixed(1)} dari ${(before/1e6).toFixed(1)} MB`);
 }

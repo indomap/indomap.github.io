@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "INDOMAP — Diorama Interaktif Pulau Jawa",
+  "name": "INDOMAP — Peta 3D Interaktif Indonesia",
   "short_name": "INDOMAP",
-  "description": "Jelajahi Jakarta, Bogor, Depok, Tangerang, dan Bekasi dalam peta 3D interaktif bergaya miniatur. Gratis di browser, lengkap dengan KRL, MRT, dan cuaca.",
+  "description": "Jelajahi kota dan kabupaten di Indonesia dalam peta 3D bergaya miniatur. Temukan landmark, ikuti perjalanan kereta, dan lihat suasana siang hingga malam.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "../../",

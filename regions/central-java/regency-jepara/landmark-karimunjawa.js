@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { footprints } from '../../../src/models/district-plans.js';
 import { local, sign } from '../../../src/models/bsd-landmarks.js';
 import { hipped, wall } from '../../../src/models/area/bogor.js';
-import { airstrip, band, boat, concrete, drum, glass, grey, jetty, joglo, kerb, pi, plane, quay, ship, sides, tile, white } from '../../_islands/shared.js';
+import { airstrip, band, boat, concrete, drum, glass, grey, jetty, joglo, kerb, pi, plane, quay, ship, sides, tile, white } from '../../island-models.js';
 
 export function plans(){
   return {

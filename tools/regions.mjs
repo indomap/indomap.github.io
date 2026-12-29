@@ -1,16 +1,24 @@
-// The region each map file belongs to. Tiles of the first three regions share
-// assets/metro. Every later region has a folder and an overview of its own:
-// assets/metro-<name>/ and data/metro-<name>.bin.gz.
+// Resolve city caches and shared indexes for the app, offline worker and Pages.
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import catalog from '../src/map-files.json' with {type:'json'};
 import { regions } from '../src/regions.js';
 
 export const root=fileURLToPath(new URL('../',import.meta.url));
-const maps=regions.filter(r=>r.mapFolder).map(r=>[r.mapFolder,r.id]);
+const cityFolders=new Set(Object.keys(catalog).map(path=>path.split('/').slice(0,4).join('/')+'/'));
+for(const region of regions)if(region.mapFolder)cityFolders.add(region.mapFolder);
+const maps=[...cityFolders].map(path=>[path,'city-'+path.split('/')[2]]);
+const jakarta=['regions/special-capital-region-of-jakarta/coverage.bin.gz','regions/special-capital-region-of-jakarta/landmarks.json'];
+export function tileNames(id){
+  return Object.entries(catalog).filter(([dir])=>dir.endsWith('/tiles/'))
+    .flatMap(([,ids])=>ids.split(' ')).filter(key=>key.match(/^[a-z]+/)?.[0]===id)
+    .map(key=>'metro-'+key+'.bin.gz');
+}
 const first=[
-  ...maps,
+  ...regions.filter(r=>r.overview?.startsWith('metro-')).map(r=>['data/'+r.overview+'.',r.id]),
+  ...maps,...jakarta.map(path=>[path,'jabodetabek']),
   ['assets/model/events-','events'],
   // The coarse overview of the whole island changes with every region.
   ['data/java.','java'],
@@ -36,7 +44,7 @@ export function prefixes(at=root){
 // Files of the page and data that every region needs are 'shared'.
 export const regionOf=(path,table)=>table.find(([prefix])=>path.startsWith(prefix))?.[1]??'shared';
 
-const pages=['index.html','404.html','visits.js','embed.js','app.js','sw.js','robots.txt','sitemap.xml','v1-canvas.html','THIRD_PARTY_NOTICES.txt'];
+const pages=['index.html','404.html','favicon.ico','visits.js','embed.js','app.js','sw.js','robots.txt','sitemap.xml','THIRD_PARTY_NOTICES.txt'];
 
 const walk=(at,dir)=>readdirSync(join(at,dir),{withFileTypes:true}).flatMap(f=>{
   const path=(dir?dir+'/':'')+f.name;
@@ -44,23 +52,25 @@ const walk=(at,dir)=>readdirSync(join(at,dir),{withFileTypes:true}).flatMap(f=>{
 }).sort();
 
 // Stays in the repository for the build scripts; the workflow leaves it out.
-export const PRIVATE=['data/dki.bin.gz'];
+export const PRIVATE=['regions/special-capital-region-of-jakarta/buildings.bin.gz'];
 
 // What the published site holds, as [path, bytes]. A prepared site has no src.
 // Before the build is done, the pages it makes are not there yet.
 export function siteFiles(at=root){
-  const files=existsSync(join(at,'src'))?[...pages.filter(path=>existsSync(join(at,path))),...walk(at,'assets'),...walk(at,'data'),...maps.flatMap(([dir])=>existsSync(join(at,dir))?walk(at,dir.slice(0,-1)).filter(f=>f.endsWith('.bin.gz')):[])].filter(path=>!PRIVATE.includes(path)):walk(at,'');
+  const cities=[...cityFolders].flatMap(path=>existsSync(join(at,path))?
+    walk(at,path.slice(0,-1)).filter(file=>file.endsWith('.bin.gz')):[]);
+  const files=existsSync(join(at,'src'))?[...pages.filter(path=>existsSync(join(at,path))),
+    ...walk(at,'assets'),...walk(at,'data'),...cities,...jakarta]:walk(at,'');
   return files.map(path=>[path,statSync(join(at,path)).size]);
 }
 
 // GitHub shows and checks out large folders slowly, so a folder has a limit.
-// assets/metro is older than this rule and keeps its tiles, but takes no more.
-export const MOST=3000,FROZEN={'assets/metro':5023};
+export const MOST=3000;
 
 export function crowded(files){
   const count={};
   for(const [path] of files){const dir=path.slice(0,Math.max(0,path.lastIndexOf('/')));count[dir]=(count[dir]??0)+1;}
-  return Object.entries(count).filter(([dir,n])=>n>(FROZEN[dir]??MOST)).map(([dir,n])=>`${dir}: ${n} berkas, paling banyak ${FROZEN[dir]??MOST}`);
+  return Object.entries(count).filter(([dir,n])=>n>MOST).map(([dir,n])=>`${dir}: ${n} berkas, paling banyak ${MOST}`);
 }
 
 export function summary(files,table){

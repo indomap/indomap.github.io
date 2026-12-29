@@ -1,3 +1,4 @@
+import { mapPath } from '../src/data-base.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,12 +7,12 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { decodeTile } from '../src/details.js';
 import { LEAST, thickness } from './build-coarse.mjs';
 
-const read=name=>new Uint8Array(gunzipSync(readFileSync(new URL('../assets/landmarks/'+name+'.bin.gz',import.meta.url))));
+const read=name=>new Uint8Array(gunzipSync(readFileSync(new URL('../'+mapPath('assets/landmarks/'+name+'.bin.gz'),import.meta.url))));
 const size=raw=>new DataView(raw.buffer).getUint32(4,true);
 
 test('every detail tile has a coarse version with fewer triangles',()=>{
   let fine=0,rough=0;
-  for(const [x,z,layers] of JSON.parse(readFileSync(new URL('../assets/landmarks/tiles.json',import.meta.url))))if(layers.includes('d')){
+  for(const [x,z,layers] of JSON.parse(readFileSync(new URL('../regions/special-capital-region-of-jakarta/landmarks.json',import.meta.url))))if(layers.includes('d')){
     const d=size(read(`d${x}_${z}`)),c=size(read(`c${x}_${z}`));
     assert(c>0&&c<=d,`${x}_${z}`);
     fine+=d;rough+=c;

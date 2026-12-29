@@ -2,21 +2,21 @@
 
     python3 -u tools/build_region.py <id>
 
-A city uses regions/<provinsi>/<kota>/area.json. Its tile directory is
+A city uses regions/<province>/<city>/area.json. Its tile directory is
 map/tiles/ and its overview is map/overview.bin.gz. Shared tiles go to the
 district at the centre. Existing area data keeps its coverage.
 
-The legacy area is regions/<provinsi>/_areas/<id>/area.json with `id`, `name`, `cell`
+A cross-city view is regions/<province>/view-<id>.json with `id`, `name`, `cell`
 and `"districts": {}`. Its kab/kota are the folders whose city.json names <id> in
-`warisan`; their `adm2` is the name in raw/adm2.json and `nama` the one the app
+`coverage`; their `adm2` is the name in raw/adm2.json and `name` the one the app
 shows (see tools/build-regions.mjs). A camera, small map or area that is missing
 is filled in from the land and written back to area.json. Then this writes
 
-    assets/metro-<id>/          tiles with roads, water, parks, buildings, places
+    regions/<province>/<city>/map/tiles/          tiles with roads, water, parks, buildings, places
     data/metro-<id>.bin.gz      outline, list of tiles, bridges, one-way streets, grid
     data/java.bin.gz            the overview of the whole island
 
-and runs `npm run build`. An area with a smaller `urutan` keeps its land, a later
+and runs `npm run build`. An area with a smaller `order` keeps its land, a later
 one fills what is left, so build them in that order. Islands of 1 km2 and more
 come along up to 25 km from the main land, or `islands` kilometres.
 
@@ -251,7 +251,7 @@ def bocimi(jobs, made):
         if not lines:
             continue
         name = entry['id']
-        raw = gzip.decompress((metro.OUT/f'metro-{name}.bin.gz').read_bytes())
+        raw = gzip.decompress(metro.tile_path(name).read_bytes())
         end = 4+int.from_bytes(raw[:4],'little')
         tile = json.loads(raw[4:end])
         extra[name] = {}
@@ -309,7 +309,7 @@ def complete(entry, land):
 
 def save(entry):
     """Write what complete() found back to the area.json of the area."""
-    path = Path(entry['mapFolder']).parent/'area.json' if entry.get('mapFolder') else next(Path('regions').glob(f"**/{entry['id']}/area.json"))
+    path = Path(entry['mapFolder']).parent/'area.json' if entry.get('mapFolder') else next(Path('regions').glob(f"*/view-{entry['id']}.json"))
     own = json.loads(path.read_text('utf-8'))
     for k,v in entry.items():
         if k not in ('places','districts','mapFolder'):
@@ -327,7 +327,7 @@ def main(name):
         sys.exit(f'{name} belum ada di {LIST}, atau belum punya `districts`')
     entry = regions[at]
     if entry.get('tiles'):
-        sys.exit(f'Petak {name} ada di assets/metro dan punya skrip sendiri')
+        sys.exit(f'Petak {name} punya skrip sendiri')
     before = list(dict.fromkeys(r['overview'] for r in regions[:at] if r.get('overview')))
     if entry.get('mapFolder') and 'isles' not in entry:
         adm, land, border = city(entry, regions)
@@ -338,15 +338,14 @@ def main(name):
     grid = grid_of(land,entry['cell'])
     jobs = list(metro.tile_list(land))
     print('luas km2',round(land.area/1e6),'bagian',len(sh.get_parts(land)),'tiles',len(jobs),'kisi',grid,flush=True)
-    if len(jobs)>MOST:
+    if entry.get('mapFolder') and len(jobs)>MOST:
         sys.exit(f'{len(jobs)} petak, paling banyak {MOST}. Pecah wilayahnya menjadi dua nama.')
     metro.CACHE.mkdir(parents=True,exist_ok=True)
     metro.download(jobs)
     from region_buildings import buildings
     from building_heights import correct
     blocks = correct(name,buildings(entry,adm,land,Palette()),Palette())
-    metro.OUT.mkdir(parents=True,exist_ok=True)
-    previous = set(metro.OUT.glob('*.bin.gz' if entry.get('mapFolder') else 'metro-*.bin.gz'))
+    previous = set(maps.matching_tiles(name))
     with ProcessPoolExecutor(4) as pool:
         tasks = ((name,t,clip,blocks.get((t.x,t.y))) for t,clip in jobs)
         made = list(pool.map(tile,tasks,chunksize=3))
@@ -360,7 +359,7 @@ def main(name):
     save(entry)
     build_java.main()
     subprocess.run([shutil.which('npm.cmd' if os.name=='nt' else 'npm'),'run','-s','build'],check=True)
-    size = sum(f.stat().st_size for f in metro.OUT.iterdir())+maps.dataset('metro-'+name).stat().st_size
+    size = sum(metro.tile_path(t['id']).stat().st_size for t in made)+maps.dataset('metro-'+name).stat().st_size
     print('tiles',len(made),'bangunan',sum(t['count'] for t in made),'ukuran MB',round(size/1e6,1))
 
 

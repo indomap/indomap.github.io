@@ -7,7 +7,7 @@ import { replaced } from './models/state-companies/index.js';
 import { clearBasin, roundabout } from './models/bundaran-hi.js';
 import { dataUrl } from './data-base.js';
 
-const BASE = dataUrl('assets/landmarks/');
+const BASE = dataUrl('regions/special-capital-region-of-jakarta/');
 const SIZE = 768;
 const resident = new THREE.DataTexture(new Uint8Array(32*32),32,32,THREE.RedFormat);
 const occupancy = new THREE.DataTexture(null,512,4096,THREE.RedFormat);
@@ -150,7 +150,7 @@ export function officeSteps(geometry,center,scale,buildings=false){
 }
 
 async function binary(name,signal) {
-  const response = await fetch(BASE + name + '.bin.gz',{signal});
+  const response = await fetch(name==='coverage'?BASE+'coverage.bin.gz':dataUrl('assets/landmarks/'+name+'.bin.gz'),{signal});
   if (!response.ok) throw Error('Gagal memuat petak ' + name);
   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
@@ -357,7 +357,7 @@ export function lightenTile(mesh,buffer,parcel,center,wait=setTimeout){
 
 export async function cityDetails(parent, at, refresh) {
   const [manifest,mask] = await Promise.all([
-    fetch(BASE+'tiles.json').then(r=>r.json()),binary('coverage'),MeshoptDecoder.ready
+    fetch(BASE+'landmarks.json').then(r=>r.json()),binary('coverage'),MeshoptDecoder.ready
   ]);
   if(mask.byteLength!==4096*4096)throw Error('Ukuran peta tapak salah');
   // Satu bit per sel, tanpa mengubah resolusi tapak 6 meter.

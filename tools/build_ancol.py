@@ -2,6 +2,7 @@
 Run after build_metro.py. Only the coastal arc, ground cover and water change
 in the original tiles. Building indices are shared with the venue catalogue.
 """
+import map_paths as maps
 import gzip
 import json
 import random
@@ -12,7 +13,6 @@ import mercantile
 import shapely as sh
 from region_tiles import layers, meters, parts, points
 
-ROOT = Path('assets/metro')
 INDEX = Path('data/metro.bin.gz')
 
 
@@ -122,7 +122,7 @@ def build():
     for entry in index['tiles']:
         if entry['id']=='ancol' or not old_cover.intersects(sh.box(*entry['bounds'])):
             continue
-        path = ROOT / ('metro-'+entry['id']+'.bin.gz')
+        path = maps.tile('metro',entry['id'])
         tile, data = unpack(path)
         dirty = False
         for key, area in [('green',old_cover),('water',old_water)]:
@@ -136,10 +136,11 @@ def build():
             tile[key]=keep
         if dirty:
             pack(path,tile,data)
-    pack(ROOT/'metro-ancol.bin.gz',overlay,b'')
+    pack(maps.tile('metro','ancol',overlay['bounds']),overlay,b'')
     if not any(t['id']=='ancol' for t in index['tiles']):
         index['tiles'].append(dict(id='ancol',bounds=overlay['bounds'],count=0,roads=0))
     pack(INDEX,index,mask)
+    maps.publish(INDEX)
     print({k:len(v) for k,v in overlay['ancol'].items()})
 
 

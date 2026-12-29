@@ -6,6 +6,7 @@ Needs raw/bandung/whoosh.json (see bandung_area.py) and raw/adm2.json. The new
 tiles are called bd*, all others keep their files, apart from the few that the
 high-speed line crosses. Running this again gives the same tiles.
 """
+import map_paths as maps
 import gzip, json, struct
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -110,7 +111,7 @@ def tile(job):
 
 
 def read(name):
-    raw = gzip.decompress((metro.OUT/f'metro-{name}.bin.gz').read_bytes())
+    raw = gzip.decompress(metro.tile_path(name).read_bytes())
     end = 4+struct.unpack_from('<I',raw)[0]
     return json.loads(raw[4:end]), raw[end:]
 
@@ -165,7 +166,8 @@ def main():
         print('dibersihkan',entry['id'],before,'->',item['count'],len(item['roads']),flush=True)
 
     save('venues',venues)
-    for f in metro.OUT.glob('metro-bd*.bin.gz'):
+    maps.publish(Path('data/venues.bin.gz'))
+    for f in maps.matching_tiles('bd'):
         f.unlink()
     mounds = hills()
     jobs = list(metro.tile_list(land))

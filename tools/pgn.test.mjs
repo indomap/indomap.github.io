@@ -8,7 +8,7 @@ import { letter, pgnSign } from '../src/models/pgn-sign.js';
 import { Viewport } from '../src/viewport.js';
 
 test('PGN replaces six footprints in the DKI dataset without dropping neighbours',()=>{
-  const data=gunzipSync(readFileSync(new URL('../data/dki.bin.gz',import.meta.url)));
+  const data=gunzipSync(readFileSync(new URL('../regions/special-capital-region-of-jakarta/buildings.bin.gz',import.meta.url)));
   const size=data.readUInt32LE(0);
   const {tiles}=JSON.parse(data.toString('utf8',4,4+size));
   let offset=4+size, removed=0;

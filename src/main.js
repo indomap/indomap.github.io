@@ -588,7 +588,7 @@ let rain, sea, updateNature;
 
 async function buildStreets() {
   $('stage').textContent = 'Memuat jalan dan sungai…';
-  D = await loadData(dataUrl('data/jakpus.bin.gz'));
+  D = await loadData(dataUrl('regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz'));
   mats.water = waterMaterial(2,'#123444',.40,1);
   mats.river = waterMaterial(2,'#284239',.35,0);
   mats.pond = waterMaterial(2,'#183828',.32,2);
