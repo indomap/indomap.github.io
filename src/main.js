@@ -1780,7 +1780,7 @@ function ui() {
 // ------------------------------------------------------------------ loop
 const fpsEl = $('fps');
 let last = performance.now(), fN = 0, fT = 0;
-let displayedMinute=-1, shadowTime=-Infinity, nextFrame=0;
+let displayedMinute=-1, displayedSecond=-1, shadowTime=-Infinity, nextFrame=0;
 function shadowCam(now,riding) {
   // While driving or flying something enters the view in almost every frame.
   if(!shadows || (eco || riding) && now-shadowTime<(eco ? 180 : 120))return;
@@ -2102,8 +2102,13 @@ function loop(now, first=false) {
   const m = Math.floor(minutes);
   if(m!==displayedMinute){
     displayedMinute=m;
-    $('clock').textContent = String((m / 60) | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    $('clockMinute').textContent = String((m / 60) | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
     $('time').value=m;
+  }
+  const second=Math.floor(minutes*60)%60;
+  if(second!==displayedSecond){
+    displayedSecond=second;
+    $('clockSeconds').textContent=String(second).padStart(2,'0');
   }
   const phase=reading?.name==='Gerimis' ? 'Gerimis' : storm ? 'Badai' : raining ? 'Hujan' :
     haze ? 'Polusi' : weather==='cloud' ? 'Berawan' : phaseAt(minutes / 60);

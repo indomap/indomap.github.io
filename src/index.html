@@ -115,8 +115,9 @@
   .transport{gap:12px}
   #play{background:var(--text);width:46px;height:46px;border-radius:14px;color:var(--lime);flex:none}
   #play svg{width:18px;stroke-width:1.2}
-  .time-display{width:62px}
-  #clock{font-size:calc(23px * var(--type,1));line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+  .time-display{width:84px;flex:none}
+  #clock{font-size:calc(23px * var(--type,1));line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap}
+  #clockSeconds{font-size:.55em;font-weight:500;letter-spacing:0;margin-left:2px;color:var(--muted)}
   #phase{color:var(--muted);font-size:calc(12px * var(--type,1));margin-top:2px}
   .timeline{width:clamp(112px,calc(12*var(--vw)),190px)}
   .timeline div{display:flex;justify-content:space-between;color:var(--muted);font-size:calc(11px * var(--type,1));line-height:1;font-variant-numeric:tabular-nums}
@@ -412,7 +413,7 @@
   @media(max-width:375px){
     header div{max-width:calc(100*var(--vw) - 204px)}#coords{font-size:calc(9px * var(--type,1))}
     .transport{gap:7px;padding-right:33px}#play{width:38px;height:38px}
-    #clock{font-size:calc(18px * var(--type,1))}.time-display{width:48px}#live{min-width:46px}
+    #clock{font-size:calc(18px * var(--type,1))}.time-display{width:68px}#live{min-width:46px}
     .timeline div{font-size:calc(9px * var(--type,1))}.timeline div span:nth-child(even){display:none}
     #body button{font-size:calc(10.5px * var(--type,1))}#collapse{top:12px}#ui.min #collapse{top:10px}
   }
@@ -1159,7 +1160,7 @@
     <div class="transport">
       <button id="play" data-icon="pause" title="Jeda waktu"></button>
       <div class="time-display">
-        <div id="clock">07:41</div>
+        <div id="clock"><span id="clockMinute">07:41</span><small id="clockSeconds">00</small></div>
         <div id="phase">Pagi</div>
       </div>
       <div class="timeline">
