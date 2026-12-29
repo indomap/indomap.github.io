@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import layouts from './airfields.json' with { type: 'json' };
+export { layouts };
 import { threshold } from './airfield.js';
 
 const white=0xf8f6eb,yellow=0xf6c641;
