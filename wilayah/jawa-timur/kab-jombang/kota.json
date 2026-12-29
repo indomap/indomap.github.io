@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Jombang",
+  "adm2": "Jombang",
+  "warisan": ["surabaya"],
+  "tempat": {"jombang": ["Jombang", 112.231, -7.546, 2200]},
+  "menu": [["jombang", "Jombang"]]
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rows } from '../src/models/wilayah/malang.js';
+import { rows } from '../wilayah/jawa-timur/_kawasan/malang/landmark.js';
 import { siteCatalog } from '../src/models/sites.js';
 import { attach } from '../src/models/regional-models.js';
 import { destination } from '../src/models/destinations.js';

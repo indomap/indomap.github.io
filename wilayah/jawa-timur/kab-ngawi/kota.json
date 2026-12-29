@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Ngawi",
+  "adm2": "Ngawi",
+  "warisan": ["madiun"],
+  "tempat": {"ngawi": ["Ngawi", 111.446, -7.403, 1900]},
+  "menu": [["ngawi", "Ngawi"]]
+}

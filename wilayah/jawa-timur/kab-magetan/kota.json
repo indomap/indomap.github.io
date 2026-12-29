@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Magetan",
+  "adm2": "Magetan",
+  "warisan": ["madiun"],
+  "tempat": {"magetan": ["Magetan", 111.326, -7.654, 1900]},
+  "menu": [["magetan", "Magetan"]]
+}

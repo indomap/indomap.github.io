@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Madiun",
+  "adm2": "Kota Madiun",
+  "warisan": ["madiun"],
+  "tempat": {"madiun": ["Madiun", 111.523, -7.629, 2300]},
+  "menu": [["madiun", "Madiun"]]
+}

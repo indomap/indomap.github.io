@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Tegal",
+  "adm2": "Kota Tegal",
+  "warisan": ["jatengbarat"],
+  "tempat": {"tegal": ["Tegal", 109.14, -6.866, 2300]},
+  "menu": [["tegal", "Tegal"]]
+}

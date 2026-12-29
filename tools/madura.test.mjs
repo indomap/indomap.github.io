@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { ll } from '../src/jakpus.js';
 import { mapOf,regions } from '../src/regions.js';
-import { crossing,rows } from '../src/models/wilayah/madura.js';
+import { crossing,rows } from '../wilayah/jawa-timur/_kawasan/madura/landmark.js';
 import { roadCells } from '../src/traffic.js';
 import { junctionCurve,sampleLane } from '../src/traffic-routes.js';
 import { connect } from '../src/road-graph.js';

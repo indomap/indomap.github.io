@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Sidoarjo",
+  "adm2": "Sidoarjo",
+  "warisan": ["surabaya"],
+  "tempat": {"sidoarjo": ["Sidoarjo", 112.718, -7.446, 2500], "krian": ["Krian", 112.578, -7.41, 1700]},
+  "menu": [["sidoarjo", "Sidoarjo"], ["krian", "Krian"]]
+}

@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Cirebon",
+  "adm2": "Kota Cirebon",
+  "warisan": ["cirebon"],
+  "tempat": {"cirebon": ["Kota Cirebon", 108.562, -6.714, 2000]},
+  "menu": [["cirebon", "Kota Cirebon"]]
+}

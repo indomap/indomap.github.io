@@ -1,0 +1,11 @@
+{
+  "id": "metro",
+  "name": "Jabodetabek",
+  "menu": "Jabodetabek · Daratan",
+  "overview": "metro",
+  "cell": 48,
+  "view": {"x": -7000, "z": 20600, "height": 116000, "width": 140000, "elevation": 80},
+  "map": {"width": 145000, "x": -7200, "z": 19000},
+  "urutan": 3,
+  "provinsi": "dki-jakarta"
+}

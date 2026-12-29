@@ -1,0 +1,11 @@
+{
+  "nama": "Kab. Bandung Barat",
+  "adm2": "Bandung Barat",
+  "warisan": ["bandung"],
+  "tempat": {"lembang": ["Lembang", 107.6176, -6.8117, 1500]},
+  "menu": [
+    ["lembang", "Lembang"],
+    ["tangkuban", "Gunung Tangkuban Parahu"],
+    ["cikalong", "Terowongan Whoosh · Bandung Barat"]
+  ]
+}

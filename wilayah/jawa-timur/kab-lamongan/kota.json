@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Lamongan",
+  "adm2": "Lamongan",
+  "warisan": ["surabaya"],
+  "tempat": {"lamongan": ["Lamongan", 112.416, -7.119, 2000]},
+  "menu": [["lamongan", "Lamongan"]]
+}

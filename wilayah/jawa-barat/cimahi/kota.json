@@ -1,0 +1,7 @@
+{
+  "nama": "Kota Cimahi",
+  "adm2": "Kota Cimahi",
+  "warisan": ["bandung"],
+  "tempat": {"cimahi": ["Kota Cimahi", 107.5422, -6.8722, 1700]},
+  "menu": [["cimahi", "Kota Cimahi"]]
+}

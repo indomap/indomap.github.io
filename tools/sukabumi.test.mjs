@@ -9,7 +9,7 @@ import { createMountains, mountainGeometry, slopeOf } from '../src/hills.js';
 import { texGroundMaterial } from '../src/shaders.js';
 import { mapBounds, Viewport } from '../src/viewport.js';
 import { selectTiles, streamOverviews } from '../src/metro.js';
-import { plans, rows } from '../src/models/wilayah/sukabumi.js';
+import { plans, rows } from '../wilayah/jawa-barat/_kawasan/sukabumi/landmark.js';
 
 const file=path=>new URL('../'+path,import.meta.url);
 const read=path=>gunzipSync(readFileSync(file(path)));

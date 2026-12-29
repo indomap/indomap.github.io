@@ -1,10 +1,12 @@
-// The one list of regions: names, areas, grids, camera, small maps, menu and
-// labels. The app, index.html and the scripts in tools/ all read regions.json.
+// The list of regions: names, areas, grids, camera, small maps, menu and labels.
+// The app, index.html and the scripts in tools/ all read regions.json, which
+// `npm run build` makes from the folders in wilayah/ (tools/build-regions.mjs),
+// together with menu.json, the headings and choices of the menu by province.
 //
 //   id        also the name of the files: assets/metro-<id>/, data/metro-<id>.bin.gz
 //   name      above the map, and the heading of its small map
 //   menu      the choice in the list of regions, at the top
-//   option    or: the id of its own choice inside `groups`
+//   option    or: the id of its own choice in the menu, see menu.json
 //   overview  file in data/ with its outline, tiles and grid of `cell` metres
 //   tiles     first letters of its tiles, when they lie in assets/metro
 //   area      boxes of west, south, east, north where its small map shows
@@ -13,10 +15,10 @@
 //   view      camera: centre x and z, and the metres that must fit on screen
 //   upright   another camera for a tall screen
 //   map       width and centre of the small map
-//   groups    headings and choices of the menu
 //   places    labels: name, longitude, latitude and the height of the view
 import regions from './regions.json' with { type: 'json' };
 import mountains from './mountains.json' with { type: 'json' };
+import groups from './menu.json' with { type: 'json' };
 
 export { regions, mountains };
 
@@ -56,7 +58,7 @@ const text=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const option=([id,name],indent)=>`${indent}<option value="${id}">${text(name)}</option>\n`;
 export const menu={
   utama:()=>regions.filter(r=>r.menu).map(r=>option([r.id,r.menu],'    ')).join(''),
-  kelompok:()=>[...regions.flatMap(r=>r.groups??[]),{title:'Gunung',options:mountains.map(m=>
+  kelompok:()=>[...groups,{title:'Gunung',options:mountains.map(m=>
     [m.id,'Gunung '+m.name+(m.id==='ciremai'?' · dari Cirebon':'')])}].map(g=>
     `    <optgroup label="${text(g.title)}">\n${g.options.map(o=>option(o,'      ')).join('')}    </optgroup>\n`).join('')
 };

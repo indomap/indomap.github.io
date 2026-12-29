@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Tuban",
+  "adm2": "Tuban",
+  "warisan": ["surabaya"],
+  "tempat": {"tuban": ["Tuban", 112.066, -6.895, 2400]},
+  "menu": [["tuban", "Tuban"]]
+}

@@ -1,0 +1,7 @@
+{
+  "nama": "Kab. Demak",
+  "adm2": "Demak",
+  "warisan": ["muria"],
+  "tempat": {"demak": ["Demak", 110.638, -6.893, 1900]},
+  "menu": [["demak", "Demak"]]
+}

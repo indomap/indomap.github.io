@@ -1,0 +1,16 @@
+{
+  "id": "kangean",
+  "name": "Sapudi, Raas dan Kangean",
+  "cell": 64,
+  "isles": [[114.22, -7.25, 116.32, -6.8]],
+  "option": "kangeanRaya",
+  "towns": [[822982, -113360, 1044176, -71370]],
+  "overview": "metro-kangean",
+  "area": [[822000, -114000, 1045000, -71000]],
+  "view": {"x": 933600, "z": 92400, "height": 48000, "width": 254000, "elevation": 78},
+  "map": {"width": 243000, "x": 933600, "z": 92400},
+  "urutan": 22,
+  "districts": {},
+  "pilihan": "Sapudi, Raas dan Kangean",
+  "provinsi": "jawa-timur"
+}

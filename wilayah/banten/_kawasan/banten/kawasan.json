@@ -1,0 +1,14 @@
+{
+  "id": "banten",
+  "name": "Banten",
+  "cell": 48,
+  "overview": "metro-banten",
+  "area": [[-193000, -94000, -49400, 43000], [-49400, -94000, -34000, -24000]],
+  "view": {"x": -113200, "z": 25500, "height": 154000, "width": 181000, "elevation": 78},
+  "map": {"width": 174000, "x": -113200, "z": 25500},
+  "option": "bantenRaya",
+  "urutan": 7,
+  "districts": {},
+  "pilihan": "Banten",
+  "provinsi": "banten"
+}
