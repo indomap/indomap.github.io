@@ -1330,7 +1330,19 @@ function ui() {
     const targetHeight=site.kind==='ceremony'?3.9:site.kind==='birthday'?2.35:1.35;
     move(vista(x,z,height,bearing,elevation,base*tall.scale.y+targetHeight-(compact?1.35:0)));
   });
-  cityAudio = setupPanel(state, () => transit.track(null));
+  const onLand=p=>region.land.some(r=>inPoly(r,p.x,-p.z));
+  cityAudio = setupPanel(state, () => transit.track(null), {
+    async covered(results){
+      await extended;
+      if(!overviews)throw Error('Map unavailable');
+      return results.filter(({lon,lat})=>onLand(at(lon,lat)));
+    },
+    go({lon,lat}){
+      explore.exit();
+      const p=at(lon,lat);
+      move(vista(p.x,p.z,420,0,58,0,false));
+    }
+  });
   setupTransitPanel(transit,move,vista);
   let pending, retry=0;
   loadTransport=()=>pending??=import(new URL(transportUrl+(retry?'&r='+retry:''),document.baseURI).href)
@@ -1626,6 +1638,38 @@ function ui() {
     explore.exit();
     move(sharedView(v));
   });
+  const locate=$('myLocation');
+  locate.onclick=async()=>{
+    if(locate.disabled)return;
+    if(!navigator.geolocation){
+      toast('Lokasi tidak tersedia. Gunakan HTTPS dan periksa pengaturan browser.',5000);
+      return;
+    }
+    locate.disabled=true;
+    locate.setAttribute('aria-busy','true');
+    try{
+      const {coords}=await new Promise((resolve,reject)=>
+        navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:true,timeout:15000}));
+      const p=at(coords.longitude,coords.latitude);
+      // The first map is interactive before the other islands finish loading.
+      if(!onLand(p)){
+        await extended;
+        if(!onLand(p)){
+          toast(overviews?'Lokasi Anda di luar cakupan peta.':'Peta belum tersedia. Periksa koneksi dan coba lagi.',4500);
+          return;
+        }
+      }
+      explore.exit();
+      move(vista(p.x,p.z,Math.min(2400,Math.max(350,coords.accuracy*3)),0,65,0,false));
+    }catch(error){
+      if(error.code===1)toast('Izinkan akses lokasi di pengaturan situs, lalu coba lagi.',5000);
+      else if(error.code===3)toast('Pencarian lokasi terlalu lama. Coba lagi.',4000);
+      else toast('Lokasi tidak ditemukan. Aktifkan layanan lokasi dan coba lagi.',4500);
+    }finally{
+      locate.disabled=false;
+      locate.removeAttribute('aria-busy');
+    }
+  };
   $('home').onclick = () => move(homeView());
   $('hi').onclick = () => move(thamrin());
   $('overview').onclick = () => move(overview());
@@ -2092,6 +2136,7 @@ function countCity() {
 }
 
 holdFleets();
+let extended;
 export const ready = build().finally(() => { building=false; }).then(async () => {
   ui();
   countCity();
@@ -2099,7 +2144,7 @@ export const ready = build().finally(() => { building=false; }).then(async () =>
   last=performance.now();
   loop(await raf(), true);
   // What the first picture can do without comes in steps, with frames in between.
-  (async()=>{
+  extended=(async()=>{
     await raf(); await raf();
     open();
     await releaseFleets(raf);

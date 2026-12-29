@@ -31,9 +31,9 @@ export function updateDay(selected,minutes,holidays,now) {
   return selected==='today' ? mode : selected;
 }
 
-export function setupPanel(state, stopFollowing) {
+export function setupPanel(state, stopFollowing, places) {
   document.querySelectorAll('[data-icon]').forEach(b => icon(b, b.dataset.icon));
-  setupRegionPicker();
+  setupRegionPicker(places);
   const ui=$('ui'), atlas=$('mapbox');
   new ResizeObserver(()=>{
     document.body.style.setProperty('--dock-space',(ui.offsetHeight+14)+'px');

@@ -157,7 +157,12 @@
   #regionOptions [role=group]>span{display:block;padding:14px 11px 5px;color:var(--muted);font-size:calc(12px * var(--type,1));font-weight:600}
   #regionOptions [role=option]{padding:9px 11px;cursor:pointer;border-radius:10px}
   #regionOptions [aria-selected=true]{background:var(--text);color:var(--lime)}
-  #regionEmpty{text-align:center;padding:16px 6px;color:var(--muted)}
+  #regionEmpty{text-align:center;padding:12px 6px;color:var(--muted)}
+  #regionOnline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:var(--well);color:var(--accent);font:inherit;font-weight:650}
+  #regionOnline:hover{box-shadow:inset 0 0 0 1px currentColor}
+  #regionCredit{text-align:center;font-size:12px;margin:9px 0 2px;color:var(--muted)}
+  #regionCredit a{color:inherit}
+  #regionOptions small{display:block;opacity:.82;margin-top:2px}
   @media(pointer:coarse){#regionMenu #regionSearch{font-size:max(16px,calc(16px * var(--type,1)))}#regionOptions [role=option]{padding-block:13px}}
   .choices{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;margin:0 0 10px;border-radius:14px}
   .choices button{height:40px;font-size:calc(13px * var(--type,1));font-weight:600;border-radius:11px}
@@ -772,10 +777,13 @@
   .dailyOpen{display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;min-height:54px;margin-top:10px;padding:7px 14px;border-radius:14px;background:var(--well);color:var(--text);text-align:left;font-weight:650}
   .dailyOpen svg{flex:none;width:22px;height:22px;color:var(--accent)}.dailyOpen small{display:block;font-size:calc(12px * var(--type,1));font-weight:500;color:var(--muted)}
   #aboutOpen{width:100%;min-height:44px;margin-top:6px;color:var(--muted)}
-  /* A round icon under the compass, in the same style. */
-  #aboutLink{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#fff}
-  #aboutLink svg{box-sizing:border-box;width:34px;height:34px;padding:6px;border:1px solid #fffa;border-radius:50%;background:#181c2180}
-  @media(hover:hover){#aboutLink:hover svg{background:#181c21c0}}
+  /* Keep the controls below the compass aligned with its centre. */
+  #attr button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#fff}
+  #attr button svg{box-sizing:border-box;width:34px;height:34px;padding:6px;border:1px solid #fffa;border-radius:50%;background:#181c2180}
+  @media(hover:hover){#attr button:hover svg{background:#181c21c0}}
+  #attr button:focus-visible svg,#myLocation[aria-busy] svg{border-color:var(--lime);color:var(--lime)}
+  #myLocation[aria-busy]{cursor:progress}
+  body[data-hide~=tools] #myLocation{display:none}
   #about{box-sizing:border-box;width:min(600px,calc(100*var(--vw) - 24px));max-height:min(780px,calc(100*var(--dvh) - 32px));margin:auto;padding:0;
     overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--track) transparent;border:0;border-radius:22px;
     background:var(--panel);color:var(--text);box-shadow:0 14px 50px #0009;font:500 calc(14px * var(--type,1))/1.55 "Segoe UI",system-ui,sans-serif;color-scheme:light}
@@ -1025,6 +1033,8 @@
   </label>
   <div id="regionOptions" role="listbox" aria-label="Kawasan dan lokasi"></div>
   <div id="regionEmpty" role="status" hidden>Lokasi tidak ditemukan.</div>
+  <button id="regionOnline" data-icon="search" hidden>Cari online dengan Photon</button>
+  <div id="regionCredit" hidden>Photon &middot; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">&copy; OpenStreetMap contributors</a></div>
 </section>
 <div id="scale"><div><span id="metres"></span><i id="bar"></i></div><button id="compass" title="Seret untuk memutar, klik untuk menghadap utara" aria-label="Seret untuk memutar, klik untuk menghadap utara"><svg id="needle" viewBox="0 0 10 34" aria-hidden="true"><path fill="var(--lime)" d="M5 0 10 17H0Z"/><path fill="white" d="M0 17H10L5 34Z"/></svg></button></div>
 <div id="flowNote" role="note" hidden>
@@ -1365,7 +1375,10 @@
   <span id="errorMessage"></span>
   <button id="retry" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 1 1-2.6-5.9M20 3v5.5h-5.5"/></svg>Coba lagi</button>
 </div>
-<div id="attr"><button id="aboutLink" data-icon="info" title="Tentang dan sumber data peta" aria-label="Tentang dan sumber data peta"></button></div>
+<div id="attr">
+  <button id="aboutLink" data-icon="info" title="Tentang dan sumber data peta" aria-label="Tentang dan sumber data peta"></button>
+  <button id="myLocation" data-icon="hunt" title="Lokasi saya" aria-label="Lokasi saya"></button>
+</div>
 <div id="fps"></div>
 <script type="module">
   const controls = document.querySelectorAll('header,#ui,#cameraTools,#mapbox');
