@@ -49,6 +49,22 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-8.799901&mlon=115.230757#map=18/-8.799901/115.230757"
       ]
+    },
+    "plazaWisnu": {
+      "id": "Di Plaza Wisnu, sosok dewa ini terlihat dari pinggang ke atas. Mahkota meruncing di atas wajah yang tenang, dengan kalung lebar melingkari dada. Berjalan sedikit ke selatan dari sini, pengunjung bisa melihat kepala Garuda di plaza lain sebelum menuju monumen utama.",
+      "en": "At Plaza Wisnu, the crowned figure appears from the waist up. A broad necklace rests across the chest. Plaza Garuda is a short walk south.",
+      "sources": [
+        "https://www.openstreetmap.org/?mlat=-8.809809&mlon=115.168219#map=19/-8.809809/115.168219",
+        "https://www.gwkbali.com/discover-the-untold-story-of-garuda-wisnu-kencana"
+      ]
+    },
+    "plazaGaruda": {
+      "id": "Kepala Garuda di ujung lapangan Lotus Pond memperlihatkan paruh melengkung dan hiasan yang menyebar ke kedua sisi wajah. Dari plaza ini, lihat ke arah selatan untuk menemukan kembali sosok Garuda dalam ukuran jauh lebih besar, kali ini dengan Wisnu di atas punggungnya.",
+      "en": "At the end of the Lotus Pond, Garuda’s curved beak projects beyond the carved head. Look south for the larger monument showing Vishnu riding Garuda.",
+      "sources": [
+        "https://www.gwkbali.com/monthly-release/where-to-go-for-summer-vacation",
+        "https://www.openstreetmap.org/?mlat=-8.810227&mlon=115.168294#map=19/-8.810227/115.168294"
+      ]
     }
   }
 }

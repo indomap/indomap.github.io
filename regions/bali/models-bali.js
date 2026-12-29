@@ -16,6 +16,7 @@ const rect=(w,d,x=0,z=0)=>[x-w/2,z-d/2,x+w/2,z-d/2,x+w/2,z+d/2,x-w/2,z+d/2];
 // Trace the stepped concourses, pedestals and islets separately so nearby
 // buildings in the corners of their bounding boxes stay visible.
 const outlines={
+  plazaGaruda:[[-16,-10,16,-10,16,10,23,16,23,44,-23,44,-23,16,-16,10]],
   ngurahRai:[[-404,-48,24,-48,24,-25,74,-25,74,-46,388,-46,388,47,-404,47]],
   gwkBali:[[-32,-24,32,-24,32,24,12,24,12,33,-12,33,-12,24,-32,24]],
   bajraSandhi:[[-17,-35,17,-35,35,-17,35,17,17,35,-17,35,-35,17,-35,-17]],
@@ -24,7 +25,7 @@ const outlines={
   pelabuhanBenoa:[[-58,-28,58,-28,58,10,48,10,48,39,42,39,42,10,-42,10,-42,39,-48,39,-48,10,-58,10]]
 };
 const sites=[badung,denpasar,jembrana,gianyar,tabanan,karangasem,klungkung,bangli,buleleng].flat();
-export const rows=sites.map(({id,name,lon,lat,w,d,h,draw,angle=0,pad,alias,kind='culture',zoom})=>{
+export const rows=sites.map(({id,name,lon,lat,w,d,h,draw,angle=0,pad,alias,kind='culture',zoom,pitch,bearing})=>{
   const x=(lon-106.83514670871315)*110672.82753326274,z=(-6.181184035345233-lat)*110540;
   plans[id]=[x,z,angle,w,d,h,outlines[id]??[rect(w,d)]];
   const parts=[];
@@ -34,8 +35,8 @@ export const rows=sites.map(({id,name,lon,lat,w,d,h,draw,angle=0,pad,alias,kind=
       parts.push(key);
     }
   }
-  const view={zoom:zoom??Math.max(34,w*1.32,d*1.2,h*2),bearing:angle*180/Math.PI+18,
-    pitch:h>w?24:38,scaled:false};
+  const view={zoom:zoom??Math.max(34,w*1.32,d*1.2,h*2),bearing:bearing??(angle*180/Math.PI+18),
+    pitch:pitch??(h>w?24:38),scaled:false};
   return {group:'Bali',id,name,kind,pad,alias,parts,h,draw,view,minY:['goaGajah','giriPutri','goaLawah','tanahLot','pelabuhanBenoa'].includes(id)?-7:undefined};
 });
 Object.assign(footprints,plans);
