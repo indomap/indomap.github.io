@@ -33,7 +33,13 @@ for(const [province,city,view,minimum] of [
   ['east-kalimantan','samarinda','eastkalimantan',227000],
   ['south-kalimantan','banjarmasin','southkalimantan',160000],
   ['north-kalimantan','tarakan','northkalimantan',54000],
-  ['north-kalimantan','regency-malinau','northkalimantan',27000]
+  ['north-kalimantan','regency-malinau','northkalimantan',27000],
+  ['south-sulawesi','makassar','southsulawesi',244000],
+  ['north-sulawesi','manado','northsulawesi',107000],
+  ['central-sulawesi','palu','centralsulawesi',139000],
+  ['southeast-sulawesi','kendari','southeastsulawesi',107000],
+  ['west-sulawesi','regency-mamuju','westsulawesi',87000],
+  ['gorontalo','gorontalo','gorontalo',72000]
 ]){
   test('Overture tiles match both indexes in '+city,()=>{
     const root='regions/'+province+'/'+city;
