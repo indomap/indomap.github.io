@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import { white, slate } from '../../province-kit.js';
 import { church, stone, cream } from '../../eastern-architecture.js';
 
@@ -28,5 +29,20 @@ export const sites=[
   {id:'kristusRajaJayapura',name:'Katedral Kristus Raja Jayapura',lon:140.7215094,lat:-2.5312024,h:25,zoom:76,pitch:32,
     outline:[[-22,-23.5,22,-23.5,22,23.5,-22,23.5]],draw:k=>{
       church(k,18,37,24,0x657c83,white);
-    }}
+    }},
+  N.site("mandalaJayapura","Stadion Mandala Jayapura",140.7235042,-2.5306705,-1.18,224,151,23,354,k=>{
+    N.stadium(k,224,151,23,N.red,0.65,true);
+  },49),
+  N.site("lokaUncen","Museum Loka Budaya Universitas Cenderawasih",140.660418,-2.610468,0,40,24,14,63,k=>{
+    N.stilt(k,0,-2,36,15,7,N.cream,N.bronze,2);
+    N.stairs(k,0,8,6,2,7);
+  },32),
+  N.site("sarwoJayapura","Museum Sarwo Edhie Wibowo",140.716673,-2.529053,0.03,24,14,8,38,k=>{
+    N.hall(k,0,-1,21,9,0,5,N.white,N.green,5);
+    N.tier(k,0,4,4,7,5,3,N.green,N.white);
+    for(const s of N.sides)k.box(N.white,2.6*s,2,6,.35,4,.35);
+  },32),
+  N.site("terminalJayapura","Terminal Penumpang Pelabuhan Jayapura",140.711657,-2.545454,2.43,55,30,12,87,k=>{
+    N.pier(k,55,30,N.sea,false);
+  },41)
 ];

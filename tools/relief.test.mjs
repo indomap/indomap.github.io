@@ -11,6 +11,21 @@ import { CELL, DETAIL, SQUARE, WIDE, clearance, crossing, decodeHeights, drape, 
 import { createMountains } from '../src/hills.js';
 import { mountains } from '../src/regions.js';
 
+test('Merah Putih lifts both carriageways across the bay and leaves shore roads at grade',()=>{
+  const x=2364253,n=278370;
+  for(const [dx,dn] of [[25,-444],[35,-444],[-92,720],[-80,722],[-71,336],[128,-354]])
+    assert.equal(crossing(x+dx,n+dn,true),0);
+  for(const dx of [0,10]){
+    const line=overBridges([x+90+dx,n-94,x+2+dx,n+386]);
+    assert.ok(line.length>100);
+    for(let i=0;i<line.length;i+=2){
+      const y=crossing(line[i],line[i+1],true);
+      assert.ok(y>28&&y<=35);
+      assert.equal(crossing(line[i],line[i+1]),0);
+    }
+  }
+});
+
 const KX=110672.82753326274,at=(lon,lat)=>({x:(lon-106.83514670871315)*KX,z:-(lat+6.181184035345233)*110540});
 const read=async path=>new Uint8Array(gunzipSync(readFileSync(path)));
 async function go(place,size=2000){

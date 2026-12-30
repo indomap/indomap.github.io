@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import { wood } from '../../province-kit.js';
 
 export const sites=[
@@ -16,5 +17,16 @@ export const sites=[
       for(let i=-5;i<=5;i++)k.box(wood,i,7.7,-9,.15,1.5,.15);
       k.box(wood,0,8.5,-9,10.3,.18,.2);
       for(const s of [-1,1])for(let i=0;i<4;i++)k.tree(s*(8+i%2*4),i*5-5,8);
-    }}
+    }},
+  N.site("agungWaisai","Masjid Agung Waisai",130.818967,-0.424023,-1.16,51,51,34,81,k=>{
+    N.mosque(k,51,34,N.gold,N.green,2);
+  },32),
+  N.site("feriWaisai","Pelabuhan Penyeberangan Waisai",130.878798,-0.410128,-0.41,111,37,12,175,k=>{
+    N.pier(k,111,37,N.red,false);
+  },41),
+  N.site("selamatRajaAmpat","Tugu Selamat Datang Raja Ampat",130.810278,-0.42599,0,14,9,11,26,k=>{
+    N.plinth(k,9,6,N.white);
+    k.shape(N.globe,N.sea,0,8.4,0,5,5,5);
+    for(const s of N.sides)N.skin(k,N.sea,(u,v)=>[s*(5+u*1.8),2+(u+1)**2+v,2*v],8,1);
+  },32)
 ];

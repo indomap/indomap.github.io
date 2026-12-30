@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import * as THREE from 'three';
 import { circle, white, gold, wood } from '../../province-kit.js';
 import { stone, cream } from '../../eastern-architecture.js';
@@ -35,5 +36,14 @@ export const sites=[
       k.box(white,0,12,0,10,1.4,1.4);
       k.box(gold,0,12,.76,1,.95,.2);
       for(const s of [-1,1])k.tree(9*s,0,5);
-    }}
+    }},
+  N.site("stadionWamena","Stadion Pendidikan Wamena",138.94833,-4.099471,0.45,155,129,15,245,k=>{
+    N.stadium(k,155,129,15,N.red,0.48,false);
+  },49),
+  N.site("baiturWamena","Masjid Baiturrahman Wamena",138.941827,-4.099479,-0.45,37,37,26,62,k=>{
+    N.mosque(k,37,26,N.green,N.green,1);
+  },32),
+  N.site("ninom","Gereja Katolik Yesus Ninom Welago",138.923109,-4.100205,-2.621,18,40,20,63,k=>{
+    N.church(k,15,32,20,N.white,N.sea,false);
+  },32)
 ];

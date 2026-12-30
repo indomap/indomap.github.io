@@ -6,6 +6,27 @@
       "sources": [
         "https://www.openstreetmap.org/way/423688393"
       ]
+    },
+    "kristusSorong": {
+      "id": "Katedral Kristus Raja Sorong berada di Kota Sorong, Papua Barat Daya. Dua puncak gereja di kota pelabuhan Sorong. Puncak atap tampak di atas pintu masuk utama. Dari samping, deretan jendela yang dipisahkan oleh pilar membentang sepanjang dinding dan berhenti di bagian belakang ruang ibadah.",
+      "en": "Katedral Kristus Raja Sorong is in Kota Sorong, Papua Barat Daya. Tall windows break up the walls along the nave. The entrance steps face the narrow end of the pitched roof.",
+      "sources": [
+        "https://www.openstreetmap.org/way/507802392"
+      ]
+    },
+    "wombik": {
+      "id": "Stadion Wombik berada di Kota Sorong, Papua Barat Daya. Tribun olahraga di kawasan Kilometer 16 Sorong. Tribun melengkung mengikuti kedua ujung lapangan. Bagian yang beratap berada di sepanjang garis samping sehingga dari atas terlihat batas antara tempat duduk terbuka dan bagian yang terlindung.",
+      "en": "Stadion Wombik is in Kota Sorong, Papua Barat Daya. The oval stands frame a marked football pitch. Look for the roof sections along the touchlines and the open ends behind the goals.",
+      "sources": [
+        "https://www.openstreetmap.org/way/508627227"
+      ]
+    },
+    "pelabuhanSorong": {
+      "id": "Pelabuhan Sorong berada di Kota Sorong, Papua Barat Daya. Dermaga niaga di gerbang laut Papua Barat Daya. Tepi dermaga ditandai deretan tempat tambat kapal. Di belakangnya berdiri bangunan beratap memanjang yang menyisakan ruang terbuka di antara dinding terminal dan sisi dermaga yang menghadap perairan.",
+      "en": "Pelabuhan Sorong is in Kota Sorong, Papua Barat Daya. The terminal roof runs along the wharf. Bollards mark the waterside edge where vessels come alongside the quay.",
+      "sources": [
+        "https://www.openstreetmap.org/node/11834893177"
+      ]
     }
   }
 }

@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import { circle, white, gold, red, slate } from '../../province-kit.js';
 
 export const sites=[
@@ -23,5 +24,8 @@ export const sites=[
         f(white,0,32+3*c*c,r-17,w*1.08,3,39);
         f(red,0,30,r,w,.9,2);
       }
-    }}
+    }},
+  N.site("barnabas","Stadion Barnabas Youwe",140.523671,-2.572085,0.16,191,130,17,302,k=>{
+    N.stadium(k,191,130,17,N.sea,0.47,true);
+  },49)
 ];

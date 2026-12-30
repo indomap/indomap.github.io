@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import { white, wood, red, slate, green, roof, poles } from '../../province-kit.js';
 import { wall, stone, cream } from '../../eastern-architecture.js';
 
@@ -36,5 +37,20 @@ export const sites=[
       k.box(white,0,5,61,16,10,9);
       k.box(slate,0,3.5,66,6,7,.6);
       poles(k,0,0,12);
-    }}
+    }},
+  N.site("kalamata","Benteng Kalamata",127.3730657,0.76228,0,60,58,6,95,k=>{
+    N.rampart(k,[
+      [-26,12],[-27,27],[-11,24],[-11,21],[1,21],[2,24],[28,24],
+      [15,3],[12,3],[7,-8],[11,-13],[10,-27],[6,-25],[-1,-19],
+      [-2,-18],[-13,-6],[-18,-8],[-28,-9],[-24,-1],[-18,2],[-22,13],
+      [-26,12]
+    ],4.4,3);
+    N.circle(k,N.stone,.6,4,1.2);
+  },51),
+  N.site("kieRaha","Stadion Gelora Kie Raha",127.382175,0.786002,1.49,190,127,18,300,k=>{
+    N.stadium(k,190,127,18,N.red,0.62,true);
+  },49),
+  N.site("yaniTernate","Pelabuhan Ahmad Yani Ternate",127.388347,0.780099,0,120,46,23,190,k=>{
+    N.pier(k,120,46,N.sea,true);
+  },41)
 ];

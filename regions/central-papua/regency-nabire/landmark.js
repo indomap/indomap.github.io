@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import { white, slate, roof, poles } from '../../province-kit.js';
 import { cream } from '../../eastern-architecture.js';
 
@@ -13,5 +14,11 @@ export const sites=[
       }
       k.shape(roof,0x35839c,11,6,0,15,3,47);
       poles(k,-25,16,14);
-    }}
+    }},
+  N.site("gubernurTengah","Kantor Gubernur Papua Tengah",135.49795,-3.366307,-1.25,81,18,14,128,k=>{
+    for(let i=0;i<2;i++)N.hall(k,0,-2,77,10,4*i,4,N.white,i===1?N.red:null,16);
+    for(const x of [-6,-4,4,6])k.box(N.cream,x,4,6,.7,8,.7);
+    N.gable(k,0,4,8,15,6,5,N.white,N.red);
+    N.stairs(k,0,6,8,1,4);
+  },32)
 ];

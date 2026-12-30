@@ -14,6 +14,34 @@
       "sources": [
         "https://www.openstreetmap.org/way/895524541"
       ]
+    },
+    "mandalaJayapura": {
+      "id": "Stadion Mandala Jayapura berada di Kota Jayapura, Papua. Lapangan sepak bola dekat pesisir utara Jayapura. Tribun melengkung mengikuti kedua ujung lapangan. Bagian yang beratap berada di sepanjang garis samping sehingga dari atas terlihat batas antara tempat duduk terbuka dan bagian yang terlindung.",
+      "en": "Stadion Mandala Jayapura is in Kota Jayapura, Papua. The oval stands frame a marked football pitch. Look for the roof sections along the touchlines and the open ends behind the goals.",
+      "sources": [
+        "https://www.openstreetmap.org/way/110479328"
+      ]
+    },
+    "lokaUncen": {
+      "id": "Museum Loka Budaya Universitas Cenderawasih berada di Kota Jayapura, Papua. Galeri etnografi di kampus Abepura. Lantai ruang pamer ditempatkan di atas deretan penyangga. Pintu utama di tengah sisi panjang bangunan dapat dicapai melalui tangga yang berakhir pada beranda di depan ruang koleksi budaya Papua.",
+      "en": "Museum Loka Budaya Universitas Cenderawasih is in Kota Jayapura, Papua. A raised gallery stands beneath a long sloping roof. A front stair leads to the veranda between rows of timber posts.",
+      "sources": [
+        "https://www.openstreetmap.org/node/693104211"
+      ]
+    },
+    "sarwoJayapura": {
+      "id": "Museum Sarwo Edhie Wibowo berada di Kota Jayapura, Papua. Ruang koleksi sejarah militer di kawasan Kodam Cenderawasih. Garis bubungan atap membentang sejajar deretan jendela pada fasad depan. Kanopi kecil menonjol di tengahnya, menaungi teras pendek yang menghubungkan pintu ruang koleksi dengan halaman di depan museum.",
+      "en": "Museum Sarwo Edhie Wibowo is in Kota Jayapura, Papua. The low gallery has a shallow projecting porch. Repeated window openings face the entrance path beneath the green roof.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1124778130"
+      ]
+    },
+    "terminalJayapura": {
+      "id": "Terminal Penumpang Pelabuhan Jayapura berada di Kota Jayapura, Papua. Ruang tunggu kapal di Teluk Yos Sudarso. Tepi dermaga ditandai deretan tempat tambat kapal. Di belakangnya berdiri bangunan beratap memanjang yang menyisakan ruang terbuka di antara dinding terminal dan sisi dermaga yang menghadap perairan.",
+      "en": "Terminal Penumpang Pelabuhan Jayapura is in Kota Jayapura, Papua. The terminal roof runs along the wharf. Bollards mark the waterside edge where vessels come alongside the quay.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1281085613"
+      ]
     }
   }
 }
