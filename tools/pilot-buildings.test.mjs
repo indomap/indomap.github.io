@@ -18,7 +18,15 @@ for(const [province,city,view,minimum] of [
   ['riau','dumai','riau',78000],
   ['riau','regency-kampar','riau',195000],
   ['riau','pekanbaru','riau',150000],
-  ['north-sumatra','medan','northsumatra',475000]
+  ['north-sumatra','medan','northsumatra',475000],
+  ['north-sumatra','gunungsitoli','northsumatra',20000],
+  ['aceh','banda-aceh','aceh',81800],
+  ['west-sumatra','bukittinggi','westsumatra',19000],
+  ['south-sumatra','palembang','southsumatra',280000],
+  ['jambi','jambi','jambi',165000],
+  ['bengkulu','bengkulu','bengkulu',133000],
+  ['bangka-belitung-islands','pangkal-pinang','bangkabelitung',42000],
+  ['riau-islands','batam','riauislands',180000]
 ]){
   test('Overture tiles match both indexes in '+city,()=>{
     const root='regions/'+province+'/'+city;
