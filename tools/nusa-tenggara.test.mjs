@@ -5,9 +5,26 @@ import { gunzipSync } from 'node:zlib';
 import { regions, regionView, mapOf } from '../src/regions.js';
 import { tileUrl } from '../src/metro.js';
 import { decodeView, encodeView } from '../src/share.js';
+import { inArea, registered, resolveLandmarks } from '../src/landmark-list.js';
+import { siteCatalog } from '../src/models/sites.js';
 
 const groups={lombok:5,sumbawa:5,flores:8,alor:2,sumba:4,timor:8};
 const areas=Object.keys(groups).map(id=>regions.find(r=>r.id===id));
+
+test('Nusa Tenggara model shortcuts replace old labels and open on the right map',()=>{
+  const catalog=siteCatalog({stops:{},routes:[]});
+  const places=inArea(resolveLandmarks(registered(),catalog),'nusa');
+  assert.deepEqual(new Set(places.map(p=>p.city)),new Set(Object.keys(groups)));
+  for(const {id,city,view:[x,z,height]} of places){
+    assert.equal(mapOf(x,z,height),city,id);
+    assert.equal(catalog.sites.find(s=>s.id===id)?.area,city,id);
+    assert.ok(!areas.some(a=>a.places?.[id]),id);
+  }
+  for(const id of ['ntPuraMeru','ntMasjidHubbulWathan','ntTamanNarmada','ntPuraBatuBolong',
+    'ntSade','ntSirkuitMandalika','ntIstanaDalamLoka','ntBentengAsaKota','ntWaeRebo']){
+    assert.equal(places.filter(p=>p.id===id).length,1,id);
+  }
+});
 
 test('Nusa Tenggara destinations fit both overview orientations and shared links',()=>{
   for(const area of areas){

@@ -48,6 +48,20 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-8.72059&mlon=115.23912#map=18/-8.72059/115.23912"
       ]
+    },
+    "rohKudusDenpasar": {
+      "id": "Katedral Roh Kudus Denpasar berada di Kota Denpasar, Bali. Salib dan gerbang terbelah di kawasan Renon. Unsur arsitektur Bali terlihat di pintu masuk menuju ruang ibadah. Dari halaman depan, pandangan melewati dua belahan gerbang bata menuju salib tinggi di ujung bangunan gereja.",
+      "en": "Katedral Roh Kudus Denpasar is in Kota Denpasar, Bali. A split brick gate faces the entrance of this cathedral. The broad central roof stands between the two raised towers.",
+      "sources": [
+        "https://www.openstreetmap.org/way/256126672"
+      ]
+    },
+    "bungKarnoBali": {
+      "id": "Museum Agung Bung Karno berada di Kota Denpasar, Bali. Galeri bertingkat dekat kawasan pemerintahan Renon. Bidang jendela yang berjajar membentuk garis mendatar di setiap lantai. Bagian tengah fasad diberi aksen vertikal yang menandai posisi pintu masuk tepat di bawah tepian atap.",
+      "en": "Museum Agung Bung Karno is in Kota Denpasar, Bali. Dark window bands divide a narrow frontage. The roof ridge runs along the long side of this gallery near Renon.",
+      "sources": [
+        "https://www.openstreetmap.org/way/327943260"
+      ]
     }
   }
 }

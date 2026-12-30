@@ -5,13 +5,11 @@
   "places": {
     "ntSumbawaBesar": ["Sumbawa Besar", 117.427, -8.493, 3600],
     "ntPulauMoyo": ["Pulau Moyo", 117.555, -8.246, 32000],
-    "ntAlas": ["Alas", 116.979, -8.52, 3600],
-    "ntIstanaDalamLoka": ["Istana Dalam Loka", 117.427353, -8.504401, 1400]
+    "ntAlas": ["Alas", 116.979, -8.52, 3600]
   },
   "menu": [
     ["ntSumbawaBesar", "Sumbawa Besar"],
     ["ntPulauMoyo", "Pulau Moyo"],
-    ["ntAlas", "Alas"],
-    ["ntIstanaDalamLoka", "Istana Dalam Loka"]
+    ["ntAlas", "Alas"]
   ]
 }

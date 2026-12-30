@@ -1,0 +1,25 @@
+{
+  "lombok": {
+    "lingsar": {
+      "id": "Pura Lingsar berada di Kabupaten Lombok Barat, Nusa Tenggara Barat. Kompleks ibadah dengan halaman berundak di Lombok Barat. Dinding bata mengikuti beda tinggi halaman dan mengarahkan pandangan menuju pelataran atas. Dari sana terlihat balai terbuka dan kolam yang terletak di sisi lain jalan masuk.",
+      "en": "Pura Lingsar is in Kabupaten Lombok Barat, Nusa Tenggara Barat. Two courtyards occupy different levels. The raised terrace supports a dark tiered roof while a pool lies below the brick gateway.",
+      "sources": [
+        "https://www.openstreetmap.org/node/2678339540"
+      ]
+    },
+    "ntPuraBatuBolong": {
+      "id": "Pura Batu Bolong berada di Kabupaten Lombok Barat, Nusa Tenggara Barat. Batu berlubang di tepi laut dekat Senggigi. Bagian tengah batu menyisakan celah di bawah pelataran tempat suci. Dari arah laut tampak siluet atap bertingkat di ujung batu yang menjorok keluar dari garis pantai.",
+      "en": "Pura Batu Bolong is in Kabupaten Lombok Barat, Nusa Tenggara Barat. A dark opening cuts through the coastal rock below the shrine. Low steps lead from the landward side to the upper platform.",
+      "sources": [
+        "https://www.openstreetmap.org/node/1702603548"
+      ]
+    },
+    "ntTamanNarmada": {
+      "id": "Taman Narmada berada di Kabupaten Lombok Barat, Nusa Tenggara Barat. Kolam dan teras bertingkat di taman kerajaan Lombok. Taman memanfaatkan perbedaan tinggi tanah untuk membentuk undakan. Pandangan dari atas memperlihatkan letak balai dan bangunan suci di sisi kolam yang dibatasi jalur pejalan kaki.",
+      "en": "Taman Narmada is in Kabupaten Lombok Barat, Nusa Tenggara Barat. Three terraces rise beside a long rectangular pool. A tiered shrine and an open pavilion occupy the highest level.",
+      "sources": [
+        "https://www.openstreetmap.org/way/106894998"
+      ]
+    }
+  }
+}

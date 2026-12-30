@@ -16,6 +16,11 @@ const rect=(w,d,x=0,z=0)=>[x-w/2,z-d/2,x+w/2,z-d/2,x+w/2,z+d/2,x-w/2,z+d/2];
 // Trace the stepped concourses, pedestals and islets separately so nearby
 // buildings in the corners of their bounding boxes stay visible.
 const outlines={
+  diptaGianyar:[Array.from({length:48},(_,i)=>{
+    const a=i*Math.PI/24;
+    return [118*Math.cos(a),85*Math.sin(a)];
+  }).flat()],
+  gedongArca:[rect(93,41)],
   plazaGaruda:[[-16,-10,16,-10,16,10,23,16,23,44,-23,44,-23,16,-16,10]],
   ngurahRai:[[-404,-48,24,-48,24,-25,74,-25,74,-46,388,-46,388,47,-404,47]],
   gwkBali:[[-32,-24,32,-24,32,24,12,24,12,33,-12,33,-12,24,-32,24]],

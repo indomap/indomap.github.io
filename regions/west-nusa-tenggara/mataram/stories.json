@@ -1,0 +1,34 @@
+{
+  "lombok": {
+    "ntPuraMeru": {
+      "id": "Pura Meru berada di Kota Mataram, Nusa Tenggara Barat. Tiga menara beratap ijuk di Cakranegara. Meru tengah memiliki sebelas tingkat, sedangkan dua pendampingnya memiliki sembilan tingkat. Deret atap hitam itu menjulang di atas tembok bata yang mengelilingi halaman dalam kompleks pura.",
+      "en": "Pura Meru is in Kota Mataram, Nusa Tenggara Barat. Three tiered shrines stand together in the inner court. The central roof has eleven levels, two more than its neighbours.",
+      "sources": [
+        "https://www.openstreetmap.org/way/114521438",
+        "https://repositori.kemendikdasmen.go.id/14225/1/ALBUM%20BENDA%20CAGAR%20BUDAYA.pdf#page=9"
+      ]
+    },
+    "mayura": {
+      "id": "Taman Mayura berada di Kota Mataram, Nusa Tenggara Barat. Balai di tengah kolam panjang Cakranegara. Di tengah permukaan air tampak sebuah balai terbuka di atas landasan batu. Jalan sempit yang menghubungkan tepian dengan balai membuat bentuk pulau kecil mudah dikenali dari udara.",
+      "en": "Taman Mayura is in Kota Mataram, Nusa Tenggara Barat. A narrow causeway crosses the pond to a pavilion on a small island. The tiled ridge runs parallel to the long bank.",
+      "sources": [
+        "https://www.openstreetmap.org/way/469253185"
+      ]
+    },
+    "museumNTB": {
+      "id": "Museum Negeri Nusa Tenggara Barat berada di Kota Mataram, Nusa Tenggara Barat. Lumbung melengkung di halaman museum Mataram. Di halaman depan terlihat bentuk lumbung Sasak dengan garis atap yang melengkung turun mendekati lantainya. Empat penyangga mengangkat badan lumbung di atas permukaan tanah di depan ruang pamer.",
+      "en": "Museum Negeri Nusa Tenggara Barat is in Kota Mataram, Nusa Tenggara Barat. A thatched granary curves above four posts. The wide roof of the exhibition building forms a backdrop for the smaller structure.",
+      "sources": [
+        "https://www.openstreetmap.org/node/2690663949"
+      ]
+    },
+    "ntMasjidHubbulWathan": {
+      "id": "Masjid Hubbul Wathan berada di Kota Mataram, Nusa Tenggara Barat. Menara 99 dan kubah bercorak di Islamic Center Mataram. Menara tertinggi berdiri di luar susunan empat menara yang mengapit ruang salat. Pola warna pada permukaan kubah besar mengulang bentuk belah ketupat di antara garis meridian berwarna emas.",
+      "en": "Masjid Hubbul Wathan is in Kota Mataram, Nusa Tenggara Barat. Four smaller towers surround a patterned dome. A separate tall minaret rises beyond a corner of the main prayer hall.",
+      "sources": [
+        "https://www.openstreetmap.org/node/3311860865",
+        "https://dev-lomboksumbawatourism.ntbprov.go.id/post/masjid-hubbul-wathan-islamic-center-mataram"
+      ]
+    }
+  }
+}

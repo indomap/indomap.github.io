@@ -35,6 +35,13 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-8.533884&mlon=115.508934#map=18/-8.533884/115.508934"
       ]
+    },
+    "lontarBali": {
+      "id": "Museum Pustaka Lontar berada di Kabupaten Karangasem, Bali. Balai penyimpan naskah di Desa Dukuh Penaban. Dinding rendah memisahkan halaman museum dari lingkungan desa. Beberapa balai dengan tiang terbuka menaungi ruang di sekeliling halaman, menyisakan jalur dari gerbang menuju balai di bagian belakang.",
+      "en": "Museum Pustaka Lontar is in Kabupaten Karangasem, Bali. A small gateway leads to an open courtyard. Pavilions of different widths stand along the edges of the enclosure.",
+      "sources": [
+        "https://www.openstreetmap.org/node/8322772583"
+      ]
     }
   }
 }
