@@ -83,6 +83,17 @@ Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview
 ## Leaflet dengan WebGL 3D
 
 Setelah `npm run build` dan `npm start`, buka [panduan Leaflet](http://127.0.0.1:8080/leaflet/) atau [demo layar penuh](http://127.0.0.1:8080/leaflet/demo.html).
+
+Demo dan playground dibuka dengan renderer `iframe`. Pilih **Native WebGL** untuk
+mengatur arah kamera, kualitas, dan lapisan. Mengganti renderer mempertahankan pusat
+peta, zoom, dan penanda. Tambahkan `?renderer=native` pada URL untuk langsung membuka
+mode native. Pada iframe, perubahan jam atau cuaca memuat ulang diorama.
+
+Di [playground](http://127.0.0.1:8080/leaflet/playground.html), cari lokasi atau masukkan
+koordinat seperti `-6.17539, 106.82715`. Atur kamera, lapisan, kualitas, jam, dan cuaca.
+Klik peta atau geser penanda untuk memilih titik. Pilih **Kode HTML** untuk menyalin atau
+mengunduh halaman dengan tampilan tersebut. Halaman memuat skrip dan data dari server
+tempat playground dibuka. Gunakan playground di situs publik untuk membagikan hasilnya.
 Demo memakai Leaflet 1.9.4 yang disalin saat build. Contoh berikut berlaku dari direktori publik yang sama.
 
 ```html
@@ -115,12 +126,12 @@ unduhan petak dan melepaskan konteks WebGL.
 ```js
 layer.setBuildings(true).setLandmarks(true).setRoads(true).setTrees(true);
 layer.setTraffic(true).setPedestrians(false).setTerrain(true).setShadows(true);
-layer.setQuality('auto').setTilt(30).setTime('10:00').setWeather('sun');
+layer.setQuality('auto').setTilt(30).setBearing(0).setTime('10:00').setWeather('sun');
 ```
 
 Opsi boolean saat membuat layer memakai nama yang sama tanpa awalan `set`, misalnya
 `{traffic: false, pedestrians: true}`. Contoh di atas menunjukkan nilai bawaan. Kemiringan
-0 sampai 45 derajat dari vertikal. Jam memakai WIB. Cuaca mendukung `sun`, `cloud`, `rain`,
+0 sampai 60 derajat dari vertikal pada mode native dan 0 sampai 45 pada iframe. Jam memakai WIB. Cuaca mendukung `sun`, `cloud`, `rain`,
 `storm`, dan `smog`. Saat pengguna mengaktifkan pengurangan gerakan, hujan diam dan
 kilat dinonaktifkan. Lampu jalan dan jendela menyala sesuai waktu pada tampilan dekat.
 
@@ -152,7 +163,13 @@ Alat ini mencatat waktu gambar pertama, FPS saat menggeser peta, heap JavaScript
 sesudah pengumpulan sampah dan jumlah frame saat peta disembunyikan. Ukuran layar
 HP disimulasikan di desktop. Hasil tiap mesin dapat berbeda.
 
-Utara tetap di atas. Skala Mercator dihitung di pusat tampilan. Posisi marker mengacu pada
+Pada mode native, `bearing` dihitung searah jarum jam dari utara.
+`layer.setBearing(90).setTilt(60)` menempatkan timur di atas. Sudut berulang setiap 360°.
+Gunakan satu layer INDOMAP per peta. Rotasi mengubah proyeksi piksel pada instans peta
+agar marker, popup, dan klik tetap selaras. Kembalikan arah ke 0° sebelum memakai petak
+raster Leaflet. Melepas layer mengembalikan proyeksi semula. Mode iframe selalu menghadap utara.
+
+Skala Mercator dihitung di pusat tampilan. Posisi marker mengacu pada
 bidang tanah sehingga bisa bergeser terhadap puncak bangunan, medan tinggi, atau tepi peta
 saat melihat area luas. Gunakan tampak atas untuk mencocokkan posisi di medan berbukit.
 

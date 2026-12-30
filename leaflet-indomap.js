@@ -11,9 +11,65 @@
     if(key==='weather'&&!['sun','cloud','rain','storm','smog'].includes(value))throw new RangeError('Invalid weather');
     if(key==='time'&&(typeof value!=='string'||!/^([01]\d|2[0-3]):?[0-5]\d$/.test(value)))throw new RangeError('Invalid time');
   };
+  // Leaflet derives marker, popup, pointer and drag positions from this pair.
+  // Only the map with the active rotated layer gets a different pixel space.
+  const orientations=new WeakMap();
+  function orient(map,layer,bearing){
+    const previous=orientations.get(map);
+    if(previous&&previous.layer!==layer)throw new Error('Only one rotated INDOMAP layer per map');
+    if(!previous&&!bearing)return;
+    const center=map.getCenter(),zoom=map.getZoom();
+    if(!bearing)previous.restore();
+    else if(previous)previous.turn(bearing);
+    else{
+      let c,s;
+      function turn(degrees){
+        const a=degrees*Math.PI/180;
+        c=Math.cos(a);s=Math.sin(a);
+      }
+      turn(bearing);
+      const rotate=p=>L.point(c*p.x+s*p.y,-s*p.x+c*p.y);
+      const inverse=p=>L.point(c*p.x-s*p.y,s*p.x+c*p.y);
+      const corners=b=>[b.getTopLeft(),b.getTopRight(),b.getBottomLeft(),b.getBottomRight()];
+      const {project,unproject,_getBoundsOffset}=map;
+      const methods={
+        project(ll,z){return rotate(project.call(map,ll,z));},
+        unproject(p,z){return unproject.call(map,inverse(L.point(p)),z);},
+        getBounds(){return L.latLngBounds(corners(map.getPixelBounds()).map(p=>map.unproject(p)));},
+        _getBoundsOffset(bounds,limit,z){
+          const flat=L.bounds(corners(bounds).map(inverse));
+          return rotate(_getBoundsOffset.call({project:project.bind(map),_rebound:map._rebound},flat,limit,z));
+        },
+        getBoundsZoom(bounds,inside,padding){
+          const b=L.latLngBounds(bounds),z=map.getZoom();
+          const flat=L.bounds(project.call(map,b.getNorthWest(),z),project.call(map,b.getSouthEast(),z));
+          const size=map.getSize().subtract(padding||[0,0]);
+          const rotated=box=>L.bounds(corners(box).map(rotate)).getSize();
+          const target=inside?flat.getSize():rotated(flat);
+          const available=inside?rotated(L.bounds([0,0],size)):size;
+          const scale=(inside?Math.max:Math.min)(available.x/target.x,available.y/target.y);
+          const snap=L.Browser.any3d?map.options.zoomSnap:1;
+          let result=map.getScaleZoom(scale,z);
+          if(snap)result=(inside?Math.ceil:Math.floor)(Math.round(result*100/snap)/100)*snap;
+          return Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),result));
+        }
+      };
+      const originals=Object.keys(methods).map(key=>[key,Object.getOwnPropertyDescriptor(map,key)]);
+      Object.assign(map,methods);
+      orientations.set(map,{layer,turn,restore(){
+        for(const [key,descriptor] of originals){
+          if(descriptor)Object.defineProperty(map,key,descriptor);
+          else delete map[key];
+        }
+        orientations.delete(map);
+      }});
+    }
+    // Reset the pixel origin and all dependent overlays, unless map.remove() is underway.
+    if(map._containerId)map.setView(center,zoom,{reset:true,animate:false});
+  }
   L.Indomap=L.Layer.extend({
     options:{
-      ...defaults,quality:'auto',renderer:'native',pane:'tilePane',url:home.href,tilt:30,time:'10:00',weather:'sun',
+      ...defaults,quality:'auto',renderer:'native',pane:'tilePane',url:home.href,tilt:30,bearing:0,time:'10:00',weather:'sun',
       attribution:'<a href="https://indomap.github.io/">INDOMAP</a> &middot; &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://docs.overturemaps.org/attribution/">Overture</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">Google Open Buildings</a>'
     },
     initialize(options){
@@ -21,13 +77,25 @@
       if(!['native','iframe'].includes(this.options.renderer))throw new RangeError('Invalid renderer');
       for(const key of settings)validate(key,this.options[key]);
       this.setTilt(this.options.tilt);
+      this.setBearing(this.options.bearing);
       this._url=new URL(this.options.url,document.baseURI);
       if(!['http:','https:'].includes(this._url.protocol))throw new Error('Expected HTTP(S) renderer URL');
     },
     setTilt(tilt){
-      if(!Number.isFinite(tilt)||tilt<0||tilt>45)throw new RangeError('Tilt must be 0 to 45 degrees');
+      const max=this.options.renderer==='native'?60:45;
+      if(!Number.isFinite(tilt)||tilt<0||tilt>max)throw new RangeError('Tilt must be 0 to '+max+' degrees');
       this.options.tilt=tilt;
       if(this._frame)this._sync();
+      return this;
+    },
+    setBearing(value){
+      if(!Number.isFinite(value))throw new RangeError('Bearing must be finite');
+      let bearing=value%360||0;
+      if(bearing<0)bearing+=360;
+      if(bearing&&this.options.renderer!=='native')throw new Error('Bearing requires native renderer');
+      if(this._frame&&bearing===this.options.bearing)return this;
+      this.options.bearing=bearing;
+      if(this._frame)orient(this._map,this,bearing);
       return this;
     },
     ...Object.fromEntries(settings.map(key=>[
@@ -48,6 +116,7 @@
         canvas.style.cssText='position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0';
         canvas.setAttribute('aria-hidden','true');
         this.getPane().appendChild(canvas);
+        if(this.options.bearing)orient(map,this,this.options.bearing);
         this._sync();
         const current=()=>this._frame===canvas;
         this._loadRenderer().then(({createRenderer})=>{
@@ -91,6 +160,7 @@
       this._frame.remove();
       this._frame=this._listen=null;
       this._connected=false;
+      if(orientations.get(this._map)?.layer===this)orient(this._map,this,0);
     },
     getEvents(){return {move:this._sync,resize:this._sync,viewreset:this._sync,zoomanim:this._animate};},
     _animate({center,zoom}){
@@ -100,6 +170,7 @@
       L.DomUtil.setTransform(this._frame,origin,scale);
     },
     _sync(){
+      if(!this._frame)return;
       const map=this._map,frame=this._frame,size=map.getSize();
       const {lat,lng}=this._center=map.getCenter();
       L.DomUtil.setPosition(frame,map.containerPointToLayerPoint([0,0]));
@@ -109,7 +180,7 @@
         indomap:'leaflet-view',lat,lng,width:size.x,height:size.y,
         world:map.options.crs.scale(map.getZoom()),tilt:this.options.tilt
       };
-      this._native?.update(view);
+      if(this._native)this._native.update({...view,bearing:this.options.bearing});
       if(this._connected)frame.contentWindow.postMessage(view,this._url.origin);
     }
   });

@@ -20,7 +20,7 @@ try{
         return clear.call(this,mask);
       };
     });
-    await page.goto(new URL('leaflet/demo.html',process.argv[2]||'http://127.0.0.1:8080/').href);
+    await page.goto(new URL('leaflet/demo.html?renderer=native',process.argv[2]||'http://127.0.0.1:8080/').href);
     await page.evaluate(()=>{
       window.mapErrors=[];
       layer.on('error tileerror',e=>mapErrors.push(e.error?.message??e.type));

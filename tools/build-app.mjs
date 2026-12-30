@@ -1,6 +1,8 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { regions } from '../src/regions.js';
+import { KX, KY, LAT0, LON0 } from '../src/jakpus.js';
 
 // Local Leaflet distribution for the standalone Pages demo.
 mkdirSync('assets/leaflet',{recursive:true});
@@ -18,6 +20,22 @@ const {metafile,outputFiles}=await build({entryPoints:{app:'src/main.js','assets
   define:{__TERRAIN_VERSIONS__:JSON.stringify(versions)},
   splitting:true,format:'esm',target:'es2020',outdir:'.',chunkNames:dir+'/[name]-[hash]',metafile:true});
 mkdirSync(dir,{recursive:true});
+// A lightweight search index for the playground, independent of the diorama UI.
+const places=[
+  ['Monas, Jakarta',-6.17539,106.82715,18],
+  ['Simpang Semanggi, Jakarta',-6.21943,106.81247,17],
+  ['Masjid Istiqlal, Jakarta',-6.17017,106.83139,17],
+  ['Bundaran HI, Jakarta',-6.195,106.823,18]
+];
+for(const region of JSON.parse(readFileSync('src/models/regions.json'))){
+  for(const {name,x,z,group} of region.landmarks)
+    places.push([group?name+', '+group:name,+(LAT0-z/KY).toFixed(6),+(LON0+x/KX).toFixed(6),17]);
+}
+for(const region of Object.values(regions)){
+  for(const [name,lng,lat,metres] of Object.values(region.places??{}))
+    places.push([name,lat,lng,Math.max(9,Math.min(17,Math.round(Math.log2(90000000/metres))))]);
+}
+writeFileSync(dir+'/leaflet-places.js','export default '+JSON.stringify(places)+';\n');
 // Three.js embeds multiline GLSL strings in the shared module.
 for(const file of outputFiles){
   const text=file.text.replace(/[ \t]+\n/g,'\n').replace(/^ +(?=\t)/gm,'');

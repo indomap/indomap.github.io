@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {OrthographicCamera,PerspectiveCamera,Vector3} from 'three';
-import {groundView,leafletCamera} from '../src/leaflet-camera.js';
+import {groundView,leafletCamera,positionCamera} from '../src/leaflet-camera.js';
 import {KX,KY} from '../src/jakpus.js';
 import {initialLanguage} from '../src/language.js';
 import {preferredLanguage} from '../leaflet/language.js';
+import {rendererControls} from '../leaflet/renderer.js';
 
 test('Leaflet and the diorama agree on saved preferences and browser languages',()=>{
   for(const saved of [null,'id','en','other']){
@@ -22,6 +23,24 @@ test('Leaflet viewport validates numeric bounds and halves at the next zoom',()=
   assert.equal(groundView({...msg,world:msg.world*2}).width,v.width/2);
   for(const bad of [{tilt:46},{world:0},{width:Infinity},{lat:NaN},{lng:'0'},{height:-1}])
     assert.equal(groundView({...msg,...bad}),null);
+});
+
+test('native camera keeps Mercator ground pixels aligned at all headings',()=>{
+  const camera=new OrthographicCamera();
+  for(const tilt of [0,30,60])for(const bearing of [0,45,90,140,180,270,359]){
+    const view=groundView({...msg,tilt,bearing,lat:-10},true);
+    view.pixels={x:msg.width,y:msg.height};
+    positionCamera(camera,view,125);
+    camera.updateMatrixWorld();
+    const a=bearing*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    for(const [x,y] of [[0,0],[140,-220],[-70,50]]){
+      const p=new Vector3(view.x+x*view.width/msg.width,125,view.z+y*view.height/msg.height).project(camera);
+      assert.ok(Math.abs(p.x*msg.width/2-(c*x+s*y))<.0001);
+      assert.ok(Math.abs(-p.y*msg.height/2-(-s*x+c*y))<.0001);
+    }
+  }
+  assert.equal(groundView({...msg,bearing:NaN},true),null);
+  assert.equal(groundView({...msg,tilt:61},true),null);
 });
 
 test('Leaflet camera accepts parent only and keeps ground points aligned across tilts',t=>{
@@ -47,10 +66,69 @@ test('Leaflet camera accepts parent only and keeps ground points aligned across 
   }
 });
 
-test('Pages and local server include Leaflet landing page, demo and plugin',()=>{
+test('demo and playground start in iframe mode and restore native controls on switching back',t=>{
+  const inputs={
+    '#renderer':{},'#status':{firstElementChild:{},lastElementChild:{}},
+    '#tilt':{type:'range',nextElementSibling:{}},'#bearing':{type:'range',nextElementSibling:{}},
+    '#time,#clock':{},'#weather':{},'#quality':{}
+  };
+  const roads={id:'roads',type:'checkbox'};
+  const active=new Set();
+  globalThis.document={body:{dataset:{},classList:{add(){}}},querySelector:id=>inputs[id],
+    querySelectorAll:()=>[roads]};
+  globalThis.location={search:''};
+  globalThis.L={
+    Indomap:{prototype:{options:{tilt:30,bearing:0,quality:'auto',roads:true,weather:'sun',time:'10:00'}}},
+    indomap:options=>({options,on(){return this;},addTo(){active.add(this);return this;},
+      remove(){active.delete(this);},setTilt(){},setBearing(){},setRoads(){}})
+  };
+  t.after(()=>{delete globalThis.document;delete globalThis.location;delete globalThis.L;});
+  const controls=rendererControls({});
+  const select=renderer=>{
+    inputs['#renderer'].value=renderer;
+    inputs['#renderer'].onchange();
+    assert.equal(active.size,1);
+    assert.deepEqual([...active][0].options,controls.options());
+  };
+  const initial={renderer:'iframe',tilt:40,weather:'sun',time:'10:00'};
+  assert.deepEqual(controls.options(),initial);
+  assert.ok(roads.disabled);
+  select('native');
+  assert.equal(roads.disabled,false);
+  for(const [key,value] of [['tilt',60],['bearing',125]]){
+    const input=inputs['#'+key];
+    input.valueAsNumber=value;
+    input.oninput();
+  }
+  roads.checked=false;
+  roads.onchange();
+  select('iframe');
+  assert.deepEqual(controls.options(),{...initial,tilt:45});
+  assert.ok(inputs['#bearing'].disabled);
+  inputs['#weather'].value='rain';
+  inputs['#weather'].onchange();
+  assert.equal([...active][0].options.weather,'rain');
+  select('native');
+  assert.deepEqual(controls.options(),{...initial,renderer:'native',tilt:60,bearing:125,
+    quality:'auto',roads:false,weather:'rain'});
+  controls.reset();
+  assert.deepEqual(controls.options(),initial);
+});
+
+test('the playground index has usable locations across Indonesia',async()=>{
+  const {default:places}=await import('../assets/modules/leaflet-places.js');
+  for(const [name,lat,lng,zoom] of places){
+    assert.ok(name&&lat>=-11.2&&lat<=6.3&&lng>=94.5&&lng<=141.1,name);
+    assert.ok(Number.isInteger(zoom)&&zoom>=6&&zoom<=20,name);
+  }
+  for(const q of ['Monas','Banda Aceh','Borobudur','Jayapura'])
+    assert.ok(places.some(([name])=>name.includes(q)),q);
+});
+
+test('Pages and local server include the Leaflet landing page, demo, playground and plugin',()=>{
   for(const path of ['.github/workflows/check.yml','.github/workflows/pages.yml','tools/serve.mjs','tools/regions.mjs']){
     const text=readFileSync(path,'utf8');
-    for(const file of ['leaflet.html','leaflet/index.html','leaflet/demo.html','leaflet/language.js','leaflet-indomap.js'])assert.ok(text.includes(file),path);
+    for(const file of ['leaflet.html','leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet-indomap.js'])assert.ok(text.includes(file),path);
   }
 });
 
@@ -125,11 +203,30 @@ test('Leaflet layer sends the latest view to its own renderer and detaches clean
   native.onAdd(map);
   await Promise.resolve();
   assert.equal(starts,1);
-  assert.deepEqual({...views[0]},msg);
-  native.setTilt(45).setTraffic(true);
-  assert.equal(views.at(-1).tilt,45);
+  assert.deepEqual({...views[0]},{...msg,bearing:0});
+  assert.equal(L.indomap({bearing:-90}).options.bearing,270);
+  assert.equal(L.indomap({bearing:720}).options.bearing,0);
+  assert.throws(()=>native.setBearing(Infinity),/Bearing/);
+  assert.throws(()=>layer.setBearing(90),/native/);
+  assert.throws(()=>layer.setTilt(60),/Tilt/);
+  native.setTilt(60).setTraffic(true);
+  assert.equal(views.at(-1).tilt,60);
   assert.deepEqual(changes,[true]);
+  const project=({lng,lat})=>({x:lng,y:-lat}),unproject=({x,y})=>({lng:x,lat:-y});
+  L.point=(x,y)=>typeof x==='object'?x:{x,y};
+  Object.assign(map,{_containerId:1,project,unproject,setView(){native._sync();}});
+  for(const bearing of [90,180,311.5,0,45]){
+    assert.equal(native.setBearing(bearing),native);
+    assert.equal(views.at(-1).bearing,bearing);
+    const p=map.project({lng:100,lat:-6});
+    if(bearing===90)assert.ok(Math.abs(p.x-6)<1e-8&&Math.abs(p.y+100)<1e-8);
+    const point=map.unproject(p);
+    assert.ok(Math.abs(point.lng-100)<1e-8&&Math.abs(point.lat+6)<1e-8);
+    if(!bearing)assert.equal(map.project,project);
+  }
   native.onRemove();
+  assert.equal(map.project,project);
+  assert.equal(map.unproject,unproject);
   assert.equal(disposed,1);
   assert.equal(frame,null);
   layer._map=map;

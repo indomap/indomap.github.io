@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {profile} from './leaflet-performance.js';
 import {weather} from './leaflet-weather.js';
-import {groundView} from './leaflet-camera.js';
+import {groundView,positionCamera} from './leaflet-camera.js';
 import {mapData} from './leaflet-data.js';
 import {landscape,release} from './leaflet-scene.js';
 
@@ -95,7 +95,7 @@ export function createRenderer(canvas,base,initial,report){
     draw();
   }
   function outside(){
-    return !drawn||drawn.width!==view.width||Math.abs(drawn.height-view.height)>view.height*.01||
+    return !drawn||(!drawn.bearing&&view.bearing)||drawn.width!==view.width||Math.abs(drawn.height-view.height)>view.height*.01||
       Math.abs(view.x-drawn.x)>view.width*.14||Math.abs(view.z-drawn.z)>view.height*.14;
   }
   function resize(){
@@ -110,18 +110,13 @@ export function createRenderer(canvas,base,initial,report){
     renderer.setSize(view.pixels.x,view.pixels.y,false);
   }
   function position(y){
-    const {x,z,width,height,angle}=view;
-    const distance=Math.max(10000,height*2);
+    const {height}=view;
+    const distance=positionCamera(camera,view,y);
     if(scene.fog){
       const span=Math.max(500,height);
       scene.fog.near=distance-span;
       scene.fog.far=distance+span*(1/atmosphere-1);
     }
-    camera.position.set(x,y+distance*Math.cos(angle),z+distance*Math.sin(angle));
-    camera.rotation.set(angle-Math.PI/2,0,0);
-    const top=height*Math.cos(angle)/2;
-    Object.assign(camera,{left:-width/2,right:width/2,top,bottom:-top,near:1,far:distance*2});
-    camera.updateProjectionMatrix();
   }
   function draw(){
     dirty=true;
@@ -142,7 +137,7 @@ export function createRenderer(canvas,base,initial,report){
   data.ready.then(()=>{ready=true;schedule();}).catch(error=>{if(!disposed)report('error',error);});
   return {
     update(input){
-      const next=groundView(input);
+      const next=groundView(input,true);
       if(!next)return;
       const changed=view?.pixels.x!==input.width||view?.pixels.y!==input.height;
       view={...next,pixels:{x:input.width,y:input.height}};
