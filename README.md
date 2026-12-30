@@ -152,8 +152,13 @@ aktif dan memori GPU memakai ruang tambahan. Peta berhenti menggambar saat kelua
 dari layar atau tab disembunyikan. Decoder petak dan relief memakai Web Worker jika
 `worker-src blob:` diizinkan dan kembali ke thread utama bila pekerja tidak tersedia.
 
-Mode native menyederhanakan bangunan dan pergerakan orang serta kendaraan. Detail
-mengikuti jarak kamera. Objek yang menyatu dengan landmark mengikuti sakelar landmark.
+Mode native memakai geometri dan material gedung, pohon, kendaraan, serta pencahayaan
+diorama utama. Pada kualitas medium ke atas, tampilan dekat juga memakai tekstur tanah
+dan marka jalan diorama. Kamera tetap mengikuti proyeksi Leaflet. Pergerakan orang
+dan kendaraan lebih sederhana, dan kereta belum dianimasikan.
+Di playground, cari **PGN Pusat** untuk melihat model kompleks atau **Stasiun Gambir**
+untuk melihat rel layang. Sakelar Jalan mengatur rel, pilar, dan peron. Objek yang
+menyatu dengan model gedung mengikuti sakelar Landmark.
 Gunakan `{renderer: 'iframe'}` untuk diorama lengkap dan izinkan `frame-src`. Mode ini
 mendukung `setTilt` serta opsi waktu dan cuaca saat pemasangan, tanpa sakelar lapisan.
 

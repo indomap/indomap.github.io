@@ -189,7 +189,7 @@ export const fallbackDepth = fallbackMaterial(new THREE.MeshDepthMaterial({depth
 // Pertahankan koordinat 16-bit asli. Skala mesh mengubahnya ke meter.
 // Koreksi sumbu Y pada normal karena satuan vertikal berbeda.
 export const tileScale = new THREE.Vector3(1/48,1/64,1/48);
-function tileMaterial(mat) {
+export function tileMaterial(mat) {
   const compile=mat.onBeforeCompile;
   mat.onBeforeCompile=(shader,renderer)=>{
     compile.call(mat,shader,renderer);
@@ -355,15 +355,20 @@ export function lightenTile(mesh,buffer,parcel,center,wait=setTimeout){
   };
 }
 
-export async function cityDetails(parent, at, refresh) {
-  const [manifest,mask] = await Promise.all([
-    fetch(BASE+'landmarks.json').then(r=>r.json()),binary('coverage'),MeshoptDecoder.ready
-  ]);
+export function packCoverage(mask){
   if(mask.byteLength!==4096*4096)throw Error('Ukuran peta tapak salah');
   // Satu bit per sel, tanpa mengubah resolusi tapak 6 meter.
   const cells=new Uint8Array(mask);
   const packed=new Uint8Array(cells.length/8);
   for(let i=0;i<cells.length;i++)if(cells[i])packed[i>>3]|=1<<(i&7);
+  return packed;
+}
+
+export async function cityDetails(parent, at, refresh) {
+  const [manifest,mask] = await Promise.all([
+    fetch(BASE+'landmarks.json').then(r=>r.json()),binary('coverage'),MeshoptDecoder.ready
+  ]);
+  const packed=packCoverage(mask);
   occupancy.image.data=packed;
   occupancy.needsUpdate=resident.needsUpdate=true;
   const start = at(106.82752125,-6.1836195);

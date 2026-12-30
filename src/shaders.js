@@ -722,6 +722,13 @@ export function texGroundMaterial(tex, color, mode, layer = 0) {
     base=mix(base,vec3(.46,.427,.34),artery);
     c=mix(c,base,distant);
     cityGlow=uNight*power(vWPos.xz+vHome.xy)*distant*(vec3(.05,.042,.032)*artery+vec3(.085,.048,.017)*urban);
+    #ifdef USE_MAP
+      // Leaflet rasterizes its local land, park and water polygons into RGB.
+      // The remaining weight is pavement under the street ribbons.
+      vec3 mask = diffuseColor.rgb;
+      c = mask.r*c + mask.g*sLawn + mask.b*vec3(.035,.093,.099)
+        + max(0.,1.-dot(mask,vec3(1.)))*vec3(.27,.25,.235);
+    #endif
     diffuseColor.rgb = c;
   }` : /* glsl */`
   {

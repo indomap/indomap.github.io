@@ -1,3 +1,8 @@
+import {railway} from './leaflet-rail.js';
+import {buildingGeometry} from './building-geometry.js';
+import {buildingMaterial,groundMaterial,roadMaterial,landOf,texGroundMaterial} from './shaders.js';
+import {ribbonGeometry} from './ribbons.js';
+import {place} from './origin.js';
 import * as T from 'three';
 import {roadWidths,riverWidths} from './jakpus.js';
 
@@ -11,6 +16,7 @@ export function release(group){
   group.removeFromParent();
   group.traverse(o=>{
     if(o.isInstancedMesh)o.dispose();
+    if(o.userData.sharedTree)return;
     o.geometry?.dispose();
     for(const m of [o.material].flat())if(m){
       m.map?.dispose();
@@ -20,7 +26,7 @@ export function release(group){
 }
 
 // Paint the ground in map metres, then sample the same height grid as the buildings.
-export function landscape(view,data,options,quality=profile('high',view.pixels.x,{}),night={value:0},previous){
+export function landscape(view,data,options,quality=profile('high',view.pixels.x,{}),night={value:0},previous,library,terrain){
   const detail=view.height<2200&&quality.name!=='low';
   const {x,z,width,height}=view,group=new T.Group();
   // A single diagonal-sized patch covers every heading while the dial moves.
@@ -32,10 +38,11 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
   canvas.width=Math.min(3072,Math.ceil(textureWidth*quality.texture));
   canvas.height=Math.min(3072,Math.ceil(textureHeight*quality.texture));
   const ctx=canvas.getContext('2d');
-  ctx.fillStyle='#75b8c2';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const masked=terrain&&detail;
+  ctx.fillStyle=masked?'#0000ff':'#75b8c2';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.scale(canvas.width/w,canvas.height/h);
   ctx.translate(w/2-x,h/2-z);
-  ctx.fillStyle='#b8cda6';
+  ctx.fillStyle=masked?'#ff0000':'#b8cda6';
   for(const {path,bounds:[a,b,c,d]} of data.land){
     if(a<x+w/2&&c>x-w/2&&b<-z+h/2&&d>-z-h/2)ctx.fill(path);
   }
@@ -79,17 +86,18 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     const i=Math.floor(a/cell),j=Math.floor(b/cell),key=i+','+j;
     const cx=(i+.5)*cell,cz=(j+.5)*cell;
     if(!inside(cx,cz,cell/2))return;
-    if(!sectors.has(key))sectors.set(key,{cx,cz,buildings:[],trees:[]});
+    if(!sectors.has(key))sectors.set(key,{cx,cz,buildings:[],trees:[],parcels:[]});
     return sectors.get(key);
   }
   function addBuilding(a,b,u,v,d,angle){
+    if(data.covered?.(a,b))return;
     if(height>5000&&Math.max(u,d,v)<height/360)return;
     bucket(a,b)?.buildings.push([a,b,u,v,d,angle]);
   }
   function addTree(a,b){
     if(options.trees&&height<3800)bucket(a,b)?.trees.push([a,b]);
   }
-  const park='#80b275',water='#64aebc';
+  const park=masked?'#00ff00':'#80b275',water=masked?'#0000ff':'#64aebc';
   const fill=(p,color)=>{ctx.fillStyle=color;ctx.fill(line(p));};
   const stroke=(p,color,size)=>{ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke(line(p));};
   ctx.lineCap=ctx.lineJoin='round';
@@ -125,7 +133,8 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
       const a=core.trees[i],b=-core.trees[i+1];
       addTree(a,b);
     }
-    if(options.buildings)for(const {rings,h} of core.buildings){
+    if(options.buildings)for(const parcel of core.buildings){
+      const {rings}=parcel;
       const p=rings[0];
       if(!inside(p[0],-p[1],cell+120))continue;
       let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
@@ -134,17 +143,24 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
         top=Math.min(top,-p[i+1]);bottom=Math.max(bottom,-p[i+1]);
       }
       const a=(left+right)/2,b=(top+bottom)/2;
-      if(options.landmarks&&Math.hypot(a+884,b+640)<95)continue;
-      addBuilding(a,b,(right-left)*.85,h,(bottom-top)*.85,0);
+      if(data.covered?.(a,b))continue;
+      bucket(a,b)?.parcels.push(parcel);
     }
   }
   if(options.roads){
-    for(const [p,size] of rows)stroke(p,'#e2d6c0',size+(detail?3.6:1.8));
-    for(const [p,size,cls] of rows)stroke(p,cls===7?'#645e5d':cls<4?'#767e83':'#959898',size);
-    if(detail&&ctx.setLineDash){
-      ctx.setLineDash([3,5]);
-      for(const [p,size,cls] of rows)if(cls<5)stroke(p,'#fff4cb',.42);
-      ctx.setLineDash([]);
+    railway(group,data,view,quality,w,h);
+    for(const [p,size] of rows)stroke(p,masked?'#000':'#e2d6c0',size+(detail?3.6:1.8));
+    if(!masked)for(const [p,size,cls] of rows)stroke(p,cls===7?'#645e5d':cls<4?'#767e83':'#959898',size);
+    if(detail){
+      for(const [kind,color,layer] of [['major','#45484c',4],['minor','#66686a',3],['rail','#645a51',5]]){
+        const lines=rows.filter(([, ,cls])=>(cls===7?'rail':cls<5?'major':'minor')===kind)
+          .map(([pts,w])=>({pts,w}));
+        if(!lines.length)continue;
+        const geometry=ribbonGeometry(lines,(a,n)=>data.height(a,-n)+layer*.06,kind);
+        const road=place(new T.Mesh(geometry,roadMaterial(color,kind,layer)),geometry.userData.home);
+        road.receiveShadow=true;
+        group.add(road);
+      }
     }
     for(const path of data.flyovers??[])if(path.sections.some(([a,n])=>inside(a,-n,60)))bridges.push(path);
   }
@@ -165,12 +181,14 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     const length=Math.hypot(dx,dz);
     if(length>5&&inside(a,-n))routes.push({a,b:-n,dx,dz,length,size:2*Math.hypot(u,v),rise:rise+1.2,end:end+1.2});
   }
-  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+  const texture=new T.CanvasTexture(canvas);if(!masked)texture.colorSpace=T.SRGBColorSpace;
   const surface=new T.PlaneGeometry(w,h,quality.grid,quality.grid).rotateX(-Math.PI/2);
   const pos=surface.attributes.position;
   for(let i=0;i<pos.count;i++)pos.setY(i,data.height(x+pos.getX(i),z+pos.getZ(i)));
   surface.computeVertexNormals();
-  const ground=new T.Mesh(surface,new T.MeshLambertMaterial({map:texture,side:T.DoubleSide}));
+  const material=masked?landOf(texGroundMaterial(terrain.tex,0xffffff,'land'),terrain.grid)
+    :groundMaterial(0xffffff,{grass:detail});
+  const ground=new T.Mesh(surface,Object.assign(material,{map:texture,side:T.DoubleSide}));
   ground.position.set(x,0,z);ground.receiveShadow=true;
   group.add(ground);
   decks(group,bridges,data.height,detail);
@@ -192,16 +210,27 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     lights.name='lamps';lights.position.set(x,0,z);
     group.add(lights);
   }
-  const signature=[cell,detail,height>5000?height:0,data.terrainKey,options.buildings,options.trees,
+  const signature=[cell,detail,data.coverageKey,height>5000?height:0,data.terrainKey,options.buildings,options.trees,
     options.landmarks,!!data.core,...data.tiles.map(t=>t.id).sort()].join('|');
   const retained=new Map();
-  for(const [key,{cx,cz,buildings,trees}] of sectors){
+  for(const [key,{cx,cz,buildings,trees,parcels}] of sectors){
     const local=detail&&Math.hypot(cx-x,cz-z)<Math.max(700,width*.55);
     const id=key+':'+local;
     let chunk=previous?.signature===signature?previous.retained.get(id):null;
     if(!chunk){
       chunk=new T.Group();
-      structures(batches(chunk,cx,cz,data.height),buildings,trees,local,night);
+      structures(batches(chunk,cx,cz,data.height),buildings,trees,local,library);
+      if(parcels.length){
+        const geo=buildingGeometry(parcels,local?1:height>6500?2:3);
+        const {position,aCenter}=geo.attributes;
+        for(let i=0;i<position.count;i++)
+          position.setY(i,position.getY(i)+data.height(aCenter.getX(i),aCenter.getY(i)));
+        geo.computeBoundingSphere();
+        const mesh=new T.Mesh(geo,buildingMaterial());
+        mesh.name='parcels';
+        mesh.castShadow=mesh.receiveShadow=true;
+        chunk.add(mesh);
+      }
     }
     group.add(chunk);
     retained.set(id,chunk);
