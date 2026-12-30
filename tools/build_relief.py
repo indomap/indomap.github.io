@@ -226,6 +226,22 @@ def lakes(areas,box):
     return [p for p in out if p.area>5000 and p.intersects(box)]
 
 
+def mandalika(ground, x, n, at):
+    """Smooth the old DSM along the circuit, retaining the hill inside turn 10."""
+    source = './regions/west-nusa-tenggara/regency-lombok-tengah/circuit-line.js'
+    script = f"import {{racing}} from '{source}';console.log(JSON.stringify(racing))"
+    line = shapely.LineString(json.loads(subprocess.check_output(
+        [shutil.which('node'), '--input-type=module', '-e', script], text=True)))
+    points = shapely.get_coordinates(shapely.line_interpolate_point(
+        line, np.arange(0, line.length, 4)))
+    east, north = at[0]+points[:, 0], at[1]-points[:, 1]
+    profile = ndimage.map_coordinates(ground, [(north-n[0, 0])/32, (east-x[0, 0])/32], order=1)
+    profile = ndimage.gaussian_filter1d(np.maximum(profile, 3), 20, mode='wrap')
+    dist, idx = cKDTree(np.column_stack([east, north])).query(np.stack([x, n], axis=-1))
+    t = np.clip((67-dist)/42, 0, 1)
+    return ground+(profile[idx]-ground)*t*t*(3-2*t)
+
+
 def patch(item,grid,water,rows,spans,site):
     """The finer ground of one place. Its edge lies on the lattice."""
     size = item['size']
@@ -237,6 +253,8 @@ def patch(item,grid,water,rows,spans,site):
     ground = ground.reshape(count+8,4,count+8,4).mean((1,3))[4:-4,4:-4].astype(float)
     axis = np.arange(count)*cell
     x,n = np.meshgrid(west+axis,south+axis)
+    if item.get('circuit') == 'mandalika':
+        ground = mandalika(ground,x,n,item['at'])
     points = shapely.points(x,n)
     if 'lake' in item:
         for p in water:

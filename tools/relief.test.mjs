@@ -10,6 +10,20 @@ import { CELL, DETAIL, SQUARE, WIDE, clearance, crossing, decodeHeights, drape, 
   overBridges, patchAt, patchOf, patches, projectOn, relief, spanOf, squaresOf, streamRelief, summits, buried } from '../src/relief.js';
 import { createMountains } from '../src/hills.js';
 import { mountains } from '../src/regions.js';
+import { racing } from '../regions/west-nusa-tenggara/regency-lombok-tengah/circuit-line.js';
+import { serviceApproaches } from '../regions/west-nusa-tenggara/regency-lombok-tengah/crossings.js';
+
+test('Mandalika cuts only the two surveyed service crossings and retains their approaches',()=>{
+  for(const line of [[1047836,-301139,1047849,-301064],[1048039,-300908,1048107,-300949,1048159,-300976]]){
+    const [first,last]=serviceApproaches(line);
+    assert.deepEqual(first.slice(0,2),line.slice(0,2));
+    assert.deepEqual(last.slice(-2),line.slice(-2));
+    assert.ok(Math.hypot(first[2]-last[0],first[3]-last[1])>16);
+    const changed=line.slice();
+    changed[0]++;
+    assert.deepEqual(serviceApproaches(changed),[changed]);
+  }
+});
 
 test('Merah Putih lifts both carriageways across the bay and leaves shore roads at grade',()=>{
   const x=2364253,n=278370;
@@ -33,6 +47,28 @@ async function go(place,size=2000){
   update(place,size,0);await wait();
   update(place,size,20000);await wait();
 }
+test('Mandalika follows the coastal relief from the hairpin to Kuta',async()=>{
+  const {sites}=siteCatalog({stops:{}});
+  await regional(sites);
+  const circuit=sites.find(s=>s.id==='ntSirkuitMandalika');
+  await go(circuit);
+  const patch=patchOf('mandalikaCoast');
+  assert.ok(inUse(patch));
+  const level=([x,z])=>heightAt(circuit.x+x,circuit.z+z);
+  const heights=racing.map(level);
+  assert.ok(Math.min(...heights)>0 && Math.max(...heights)-Math.min(...heights)>2);
+  assert.ok(level([-250,530])>level([-328,746])+12);
+  for(const id of ['ntSirkuitMandalika','ntGerbangMandalika','ntSonggong','ntPullman','ntKutaParadise']){
+    const site=sites.find(s=>s.id===id);
+    assert.ok(patchAt(patch,site.x,site.z)>0,id);
+    for(const detail of [false,true]){
+      const model=destination(site,detail);
+      assert.ok(site.bounds.containsBox(new THREE.Box3().setFromObject(model)),id);
+      if(site===circuit)assert.ok(model.getObjectByName('Papan Pertamina'));
+    }
+  }
+});
+
 test('Talaud land is assigned to the same grid squares as its roads',()=>{
   const {x,z}=at(126.68,3.996),n=-z,size=16384;
   let parts=0;

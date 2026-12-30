@@ -4,12 +4,12 @@ import { footprints } from '../src/models/district-plans.js';
 // Site outlines are in local metres. Keep the road around each precinct clear.
 export function province(group,sites){
   const plans={};
-  const rows=sites.map(({id,name,lon,lat,angle=0,h,zoom,pitch=32,bearing,outline,draw,kind='culture',alias})=>{
+  const rows=sites.map(({id,name,lon,lat,angle=0,h,zoom,pitch=32,bearing,outline,draw,kind='culture',alias,keep})=>{
     const x=(lon-106.83514670871315)*110672.82753326274,z=(-6.181184035345233-lat)*110540;
     const w=Math.max(...outline[0].filter((_,i)=>!(i%2)).map(Math.abs))*2;
     const d=Math.max(...outline[0].filter((_,i)=>i%2).map(Math.abs))*2;
     plans[id]=[x,z,angle,w,d,h,outline];
-    return {id,name,group,h,kind,alias,draw,view:{zoom,pitch,bearing:bearing??angle*180/Math.PI+20,scaled:false}};
+    return {id,name,group,h,kind,alias,draw,keep,view:{zoom,pitch,bearing:bearing??angle*180/Math.PI+20,scaled:false}};
   });
   Object.assign(footprints,plans);
   return {plans,rows};
