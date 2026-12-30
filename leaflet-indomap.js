@@ -4,20 +4,22 @@
   const home=new URL('./',document.currentScript.src);
   const features=['buildings','landmarks','roads','trees','traffic','pedestrians','terrain','shadows'];
   const defaults=Object.fromEntries(features.map(name=>[name,name!=='pedestrians']));
+  const settings=[...features,'time','weather','quality'];
   const validate=(key,value)=>{
+    if(key==='quality'&&!['auto','low','medium','high','ultra'].includes(value))throw new RangeError('Invalid quality');
     if(features.includes(key)&&typeof value!=='boolean')throw new TypeError(key+' must be boolean');
     if(key==='weather'&&!['sun','cloud','rain','storm','smog'].includes(value))throw new RangeError('Invalid weather');
     if(key==='time'&&(typeof value!=='string'||!/^([01]\d|2[0-3]):?[0-5]\d$/.test(value)))throw new RangeError('Invalid time');
   };
   L.Indomap=L.Layer.extend({
     options:{
-      ...defaults,renderer:'native',pane:'tilePane',url:home.href,tilt:30,time:'10:00',weather:'sun',
+      ...defaults,quality:'auto',renderer:'native',pane:'tilePane',url:home.href,tilt:30,time:'10:00',weather:'sun',
       attribution:'<a href="https://indomap.github.io/">INDOMAP</a> &middot; &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://docs.overturemaps.org/attribution/">Overture</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">Google Open Buildings</a>'
     },
     initialize(options){
       L.setOptions(this,options);
       if(!['native','iframe'].includes(this.options.renderer))throw new RangeError('Invalid renderer');
-      for(const key of [...features,'time','weather'])validate(key,this.options[key]);
+      for(const key of settings)validate(key,this.options[key]);
       this.setTilt(this.options.tilt);
       this._url=new URL(this.options.url,document.baseURI);
       if(!['http:','https:'].includes(this._url.protocol))throw new Error('Expected HTTP(S) renderer URL');
@@ -28,7 +30,7 @@
       if(this._frame)this._sync();
       return this;
     },
-    ...Object.fromEntries([...features,'time','weather'].map(key=>[
+    ...Object.fromEntries(settings.map(key=>[
       'set'+key[0].toUpperCase()+key.slice(1),function(value){
         if(this.options.renderer!=='native')throw new Error('Requires native renderer');
         validate(key,value);

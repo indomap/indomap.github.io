@@ -93,6 +93,9 @@ test('Leaflet layer sends the latest view to its own renderer and detaches clean
   assert.throws(()=>L.indomap({tilt:91}),/Tilt/);
   const native=L.indomap();
   assert.equal(native.options.renderer,'native');
+  assert.equal(native.options.quality,'auto');
+  assert.throws(()=>native.setQuality('unknown'),/quality/);
+  for(const level of ['auto','low','medium','high','ultra'])assert.equal(native.setQuality(level),native);
   for(const key of ['Buildings','Roads','Landmarks','Trees','Traffic','Pedestrians','Terrain','Shadows']){
     const method='set'+key;
     assert.equal(native[method](false),native);
@@ -160,10 +163,14 @@ test('native ground separates buildings, trees, roads and moving instances',asyn
   const data={height:()=>7,land:[],tiles:[{x:0,y:0,blocks:[0,0,20,40,0,100],
     green:[[0,0,20,0,10,20]],water:[],roads:[[1,[0,0,100,0]]]}]};
   const enabled={roads:true,trees:true,traffic:true,pedestrians:true,buildings:true};
-  const {group,animate}=landscape(view,data,enabled);
+  const first=landscape(view,data,enabled),{group,animate}=first;
   assert.equal(strokes,2);
-  assert.deepEqual(group.children.slice(1).map(o=>o.name),['buildings','trees','traffic','pedestrians']);
-  assert.equal(group.getObjectByName('buildings').instanceMatrix.array[13],12);
+  for(const name of ['buildings','roofs','trees','traffic','pedestrians','legs','lamps'])assert.ok(group.getObjectByName(name),name);
+  const building=group.getObjectByName('buildings');
+  assert.ok(Math.abs(building.instanceMatrix.array[13]+building.instanceMatrix.array[5]/2+
+    group.getObjectByName('roofs').instanceMatrix.array[5]-17)<1e-5);
+  const next=landscape({...view,x:35},data,enabled,undefined,undefined,first);
+  assert.equal(next.group.getObjectByName('buildings'),building);
   const car=group.getObjectByName('traffic');
   for(const tick of animate)tick(0);
   const start=car.instanceMatrix.array[12];
@@ -173,9 +180,62 @@ test('native ground separates buildings, trees, roads and moving instances',asyn
   car.addEventListener('dispose',()=>disposed=true);
   release(group);
   assert.ok(disposed);
+  release(next.group);
   const empty=landscape(view,data,{});
   assert.equal(empty.group.children.length,1);
   assert.equal(empty.animate.length,0);
-  assert.equal(strokes,2);
+  assert.equal(strokes,4);
   release(empty.group);
+});
+
+test('auto quality, explicit overrides and the inactive cache budget',async()=>{
+  const {profile,binaryCache}=await import('../src/leaflet-performance.js');
+  assert.equal(profile('auto',1200,{deviceMemory:2}).name,'low');
+  assert.equal(profile('auto',390,{}).name,'medium');
+  assert.equal(profile('auto',1200,{}).name,'high');
+  assert.equal(profile('ultra',390,{deviceMemory:2}).dpr,2);
+  const cache=binaryCache(),payload=new ArrayBuffer(8);
+  cache.resize(16);
+  cache.put('a',payload);cache.put('b',new ArrayBuffer(8));
+  cache.put('a',cache.take('a'));cache.put('c',new ArrayBuffer(4));
+  assert.equal(cache.take('b'),undefined);
+  assert.equal(cache.take('a'),payload);
+  cache.put('too big',new ArrayBuffer(17));
+  assert.equal(cache.size,4);
+  cache.resize(0);
+  assert.equal(cache.size,0);
+});
+
+test('worker and local decoder agree on a packed tile and on relief',async t=>{
+  const {decoder}=await import('../src/leaflet-performance.js');
+  const {runInNewContext}=await import('node:vm');
+  const meta=Buffer.from(JSON.stringify({count:1,x:0,y:0,packedRoads:6}));
+  const start=4+meta.length+6;
+  const bytes=Buffer.alloc(start+start%2+12);
+  bytes.writeUInt32LE(meta.length);meta.copy(bytes,4);
+  bytes.set([1,4,2,4,6,8],4+meta.length);
+  const read=async()=>{
+    const job=decoder();
+    try{
+      const tile=await job.read(bytes.buffer,'tile',1);
+      assert.equal(tile.blocks.length,6);
+      assert.equal(JSON.stringify(tile.roads),'[[1,[1,2,4,6]]]');
+      const grid=await job.read(new ArrayBuffer(32768),'square');
+      assert.equal(grid.length,16384);
+    }finally{job.dispose();}
+  };
+  await read();
+  let stopped=false;
+  globalThis.Worker=class {
+    constructor(url){this.source=fetch(url).then(r=>r.text());}
+    async postMessage(data){
+      const env={TextDecoder,postMessage:value=>this.onmessage({data:value})};
+      runInNewContext(await this.source,env);
+      env.onmessage({data});
+    }
+    terminate(){stopped=true;}
+  };
+  t.after(()=>{delete globalThis.Worker;});
+  await read();
+  assert.ok(stopped);
 });

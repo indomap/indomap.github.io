@@ -115,17 +115,42 @@ unduhan petak dan melepaskan konteks WebGL.
 ```js
 layer.setBuildings(true).setLandmarks(true).setRoads(true).setTrees(true);
 layer.setTraffic(true).setPedestrians(false).setTerrain(true).setShadows(true);
-layer.setTilt(30).setTime('10:00').setWeather('sun');
+layer.setQuality('auto').setTilt(30).setTime('10:00').setWeather('sun');
 ```
 
 Opsi boolean saat membuat layer memakai nama yang sama tanpa awalan `set`, misalnya
 `{traffic: false, pedestrians: true}`. Contoh di atas menunjukkan nilai bawaan. Kemiringan
-0 sampai 45 derajat dari vertikal. Jam memakai WIB. Cuaca `sun`, `cloud`, `rain`, `storm` atau
-`smog` mengubah pencahayaan. Mode native menyederhanakan bentuk bangunan, vegetasi,
-relief, dan animasi lalu lintas. Detail mengikuti tingkat zoom. Objek yang menyatu dengan
-model landmark mengikuti sakelar landmark. Untuk tampilan dan efek cuaca diorama lengkap,
-gunakan `{renderer: 'iframe'}` dan izinkan `frame-src`. Mode ini mendukung `setTilt`
-serta opsi waktu dan cuaca saat pemasangan, tanpa sakelar lapisan.
+0 sampai 45 derajat dari vertikal. Jam memakai WIB. Cuaca mendukung `sun`, `cloud`, `rain`,
+`storm`, dan `smog`. Saat pengguna mengaktifkan pengurangan gerakan, hujan diam dan
+kilat dinonaktifkan. Lampu jalan dan jendela menyala sesuai waktu pada tampilan dekat.
+
+Opsi `quality: 'auto'` memilih `low` jika browser melaporkan RAM paling banyak 4 GiB
+atau paling banyak empat prosesor logis, `medium` pada perangkat seluler atau peta
+selebar 600 piksel ke bawah, dan `high` pada perangkat lain. Gunakan `layer.setQuality()`
+untuk mengubahnya tanpa memasang ulang peta.
+
+| Kualitas | Batas rasio piksel | Petak aktif maksimum | Cache biner petak tidak aktif | Batas animasi |
+|---|---:|---:|---:|---:|
+| `low` | 1 | 10 | 4 MiB | 20 FPS |
+| `medium` | 1,25 | 16 | 8 MiB | 30 FPS |
+| `high` | 1,5 | 24 | 16 MiB | 30 FPS |
+| `ultra` | 2 | 32 | 24 MiB | 60 FPS |
+
+Angka cache hanya mencakup salinan biner petak yang telah ditinggalkan. Grid, model
+aktif dan memori GPU memakai ruang tambahan. Peta berhenti menggambar saat keluar
+dari layar atau tab disembunyikan. Decoder petak dan relief memakai Web Worker jika
+`worker-src blob:` diizinkan dan kembali ke thread utama bila pekerja tidak tersedia.
+
+Mode native menyederhanakan bangunan dan pergerakan orang serta kendaraan. Detail
+mengikuti jarak kamera. Objek yang menyatu dengan landmark mengikuti sakelar landmark.
+Gunakan `{renderer: 'iframe'}` untuk diorama lengkap dan izinkan `frame-src`. Mode ini
+mendukung `setTilt` serta opsi waktu dan cuaca saat pemasangan, tanpa sakelar lapisan.
+
+Untuk mengukur di Chrome, sediakan `playwright-core` dan jalankan
+`node tools/measure-leaflet.mjs http://127.0.0.1:8080/` setelah server lokal aktif.
+Alat ini mencatat waktu gambar pertama, FPS saat menggeser peta, heap JavaScript
+sesudah pengumpulan sampah dan jumlah frame saat peta disembunyikan. Ukuran layar
+HP disimulasikan di desktop. Hasil tiap mesin dapat berbeda.
 
 Utara tetap di atas. Skala Mercator dihitung di pusat tampilan. Posisi marker mengacu pada
 bidang tanah sehingga bisa bergeser terhadap puncak bangunan, medan tinggi, atau tepi peta
