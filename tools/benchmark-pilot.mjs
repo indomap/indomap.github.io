@@ -6,7 +6,14 @@ import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const {chromium}=require(require.resolve('playwright-core',{paths:['.','./raw']}));
-const samples=[
+const provinces=process.argv.includes('--provinces');
+const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??(provinces?'raw/prov-bench.json':'raw/pilot-bench.json');
+const samples=provinces?[
+  ['lampung',-5.427,105.267,'Bandar Lampung'],
+  ['riau',1.666,101.45,'Dumai'],
+  ['lampung',-5.11533,105.30888,'Metro'],
+  ['riau',0.339,101.023,'Bangkinang']
+]:[
   ['lampung',-4.92678,105.21606],
   ['riau',0.534,101.447],
   ['northsumatra',3.586,98.678]
@@ -18,7 +25,7 @@ let browser;
 try{
   await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Server unavailable')})]);
   browser=await chromium.launch({channel:'chrome',args:['--enable-precise-memory-info']});
-  for(let round=0;round<3;round++)for(const [region,lat,lon] of samples){
+  for(let round=0;round<3;round++)for(const [region,lat,lon,city] of samples){
     const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,serviceWorkers:'block'});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -63,9 +70,9 @@ try{
     });
     assert.deepEqual(errors,[]);
     assert.ok(measured.frames>2&&stats.bytes>0);
-    results.push({region,round,chrome:browser.version(),ready,...stats,...measured});
+    results.push({region,city,round,chrome:browser.version(),ready,...stats,...measured});
     console.log(JSON.stringify(results.at(-1)));
-    writeFileSync(process.argv[2]??'raw/pilot-bench.json',JSON.stringify(results,null,2));
+    writeFileSync(output,JSON.stringify(results,null,2));
     await page.close();
   }
 }finally{

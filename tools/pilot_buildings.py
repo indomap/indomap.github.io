@@ -1,4 +1,4 @@
-"""Build complementary Overture footprints for the three Sumatra pilots."""
+"""Add Overture buildings to the Sumatra pilots or Lampung and Riau."""
 
 import gzip
 import io
@@ -27,13 +27,14 @@ PILOTS = {
 }
 CACHE = audit.ROOT / "pilot"
 CACHE.mkdir(exist_ok=True)
+boundaries = lru_cache(maxsize=1)(audit.boundaries)
 
 
 def fetch():
     if not (audit.ROOT / "groups.json").exists():
         audit.manifest()
     shape = sh.union_all(
-        [g for p, g in zip(audit.cities, audit.boundaries()) if p.parent.name in PILOTS]
+        [g for p, g in zip(audit.cities, boundaries()) if p.parent.name in PILOTS]
     )
     sh.prepare(shape)
 
@@ -71,7 +72,7 @@ def candidates():
         sh.union_all(
             [
                 g
-                for p, g in zip(audit.cities, audit.boundaries())
+                for p, g in zip(audit.cities, boundaries())
                 if p.parent.name in PILOTS
             ]
         )
@@ -215,7 +216,7 @@ def supplement(m, rows, nearby, stats):
 def build_city(slug, region, all_rows, *, check=False):
     idx = next(i for i, p in enumerate(audit.cities) if p.parent.name == slug)
     city = audit.cities[idx].parent
-    land = meters(audit.boundaries()[idx])
+    land = meters(boundaries()[idx])
     sh.prepare(land)
     rows = all_rows[sh.contains_xy(land, *all_rows[:, :2].T)]
     layer = city / "layers" / f"metro-{region}.bin.gz"
@@ -305,12 +306,21 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--provinces", action="store_true", help="Process Lampung and Riau")
     parser.add_argument(
         "--check",
         action="store_true",
         help="Verify that a second pass would add no buildings",
     )
     args = parser.parse_args()
+    if args.provinces:
+        PILOTS = {
+            path.parent.name: path.parent.parent.name
+            for path in audit.cities
+            if path.parent.parent.name in ("lampung", "riau")
+        }
+        CACHE = audit.ROOT / "lampung-riau"
+        CACHE.mkdir(exist_ok=True)
     if args.fetch:
         fetch()
     rows = candidates()
