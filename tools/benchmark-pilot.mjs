@@ -12,9 +12,23 @@ const kalimantan=process.argv.includes('--kalimantan');
 const sulawesi=process.argv.includes('--sulawesi');
 const malukuPapua=process.argv.includes('--maluku-papua');
 const baliNusaTenggara=process.argv.includes('--bali-nusa-tenggara');
-const area=baliNusaTenggara?'bali-nusa-tenggara':malukuPapua?'maluku-papua':sulawesi?'sulawesi':kalimantan?'kalimantan':sumatra?'sumatra':provinces?'prov':'pilot';
-const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??`raw/${area}-bench.json`;
-const samples=baliNusaTenggara?[
+const java=process.argv.includes('--java');
+const area=java?'java':baliNusaTenggara?'bali-nusa-tenggara':malukuPapua?'maluku-papua':sulawesi?'sulawesi':kalimantan?'kalimantan':sumatra?'sumatra':provinces?'prov':'pilot';
+const detail=process.argv.includes('--java-detail');
+const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??`raw/${detail?'java-detail':area}-bench.json`;
+const samples=detail?[
+  ['13052-8487',-6.479067,106.798096,'Kab. Bogor'],
+  ['13048-8476',-6.238855,106.710202,'Tangerang'],
+  ['13058-8478',-6.282541,106.929931,'Bekasi']
+]:java?[
+  ['jk',-6.175,106.827,'Jakarta'],
+  ['banten',-6.12,106.15,'Serang'],
+  ['bd',-6.921,107.607,'Bandung'],
+  ['cb',-6.716,108.56,'Cirebon'],
+  ['semarang',-6.984,110.41,'Semarang'],
+  ['jogjasolo',-7.795,110.366,'Yogyakarta'],
+  ['surabaya',-7.257,112.75,'Surabaya']
+]:baliNusaTenggara?[
   ['bali',-8.657,115.217,'Denpasar'],
   ['lombok',-8.583,116.106,'Mataram'],
   ['sumbawa',-8.453,118.727,'Bima'],

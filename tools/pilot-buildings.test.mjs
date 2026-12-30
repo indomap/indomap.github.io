@@ -55,16 +55,37 @@ for(const [province,city,view,minimum] of [
   ['east-nusa-tenggara','regency-ende','flores',60534],
   ['east-nusa-tenggara','regency-alor','alor',41635],
   ['east-nusa-tenggara','regency-sumba-timur','sumba',63917],
-  ['east-nusa-tenggara','regency-timor-tengah-selatan','timor',63603]
+  ['east-nusa-tenggara','regency-timor-tengah-selatan','timor',63603],
+  ['special-capital-region-of-jakarta','jakarta-barat','',202223],
+  ['special-capital-region-of-jakarta','jakarta-pusat','',3537],
+  ['special-capital-region-of-jakarta','regency-kepulauan-seribu','',5270],
+  ['banten','serang','banten',160250],
+  ['banten','tangerang','',136582],
+  ['banten','tangerang-selatan','',217739],
+  ['west-java','bandung','',506082],
+  ['west-java','bekasi','',198617],
+  ['west-java','depok','',217309],
+  ['west-java','cirebon','cirebon',113378],
+  ['west-java','regency-bogor','',700226],
+  ['west-java','regency-bogor','banten',819],
+  ['west-java','regency-bogor','sukabumi',874],
+  ['west-java','regency-bekasi','',358852],
+  ['central-java','semarang','semarang',603174],
+  ['special-region-of-yogyakarta','yogyakarta','jogjasolo',137857],
+  ['east-java','surabaya','surabaya',767926],
+  ['east-java','regency-sumenep','kangean',137232],
+  ['east-java','regency-sumenep','madura',189128]
 ]){
-  test('Overture tiles match both indexes in '+city,()=>{
+  test('Overture tiles match both indexes in '+city+' ('+(view||'metro')+')',()=>{
     const root='regions/'+province+'/'+city;
-    const [source]=unpack(root+'/layers/metro-'+view+'.bin.gz');
-    const [overview]=unpack('data/metro-'+view+'.bin.gz');
+    const name=view?'metro-'+view:'metro';
+    const folder=view==='cirebon'?'metro':name;
+    const [source]=unpack(root+'/layers/'+name+'.bin.gz');
+    const [overview]=unpack('data/'+name+'.bin.gz');
     let total=0;
     for(const [index,entry] of source.tiles){
       assert.deepEqual(overview.tiles[index],entry,entry.id);
-      const path=mapPath('assets/metro-'+view+'/metro-'+entry.id+'.bin.gz');
+      const path=mapPath('assets/'+folder+'/metro-'+entry.id+'.bin.gz');
       assert.ok(path.startsWith(root+'/map/tiles/'),path);
       const tile=decodeTile(...unpack(path),entry.count);
       const {blocks}=tile;

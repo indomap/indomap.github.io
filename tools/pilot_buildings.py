@@ -1,4 +1,4 @@
-"""Add Overture buildings to existing regional tiles outside Java."""
+"""Add Overture buildings to existing regional tiles."""
 
 import gzip
 import io
@@ -18,6 +18,7 @@ from build_infrastructure import WIDTH
 from build_metro import overview_mask
 from build_small_houses import rectangles
 from build_sumatra import tile
+from map_paths import folders
 from region_tiles import meters
 
 PILOTS = {
@@ -52,6 +53,10 @@ MALUKU_PAPUA = {
     )
 }
 BALI_NUSA_TENGGARA = {"bali": "bali", "west-nusa-tenggara": None, "east-nusa-tenggara": None}
+JAVA = dict.fromkeys((
+    "special-capital-region-of-jakarta", "banten", "west-java",
+    "central-java", "special-region-of-yogyakarta", "east-java",
+), "java")
 CACHE = audit.ROOT / "pilot"
 CACHE.mkdir(exist_ok=True)
 boundaries = lru_cache(maxsize=1)(audit.boundaries)
@@ -93,7 +98,7 @@ def fetch():
     print(len(files))
 
 
-def candidates():
+def candidate_files():
     """Scale oriented boxes to approximate the area of each detected footprint."""
     land = meters(
         sh.union_all(
@@ -162,12 +167,33 @@ def candidates():
             dest,
             rows[(ratio >= 0.6) & (np.minimum(w, d) >= 3.5) & (np.maximum(w, d) <= 65)],
         )
-    return np.vstack(
-        [
-            np.load((CACHE / name).with_suffix(".npy"))
-            for name in json.loads((CACHE / "manifest.json").read_bytes())
-        ]
-    )
+    files = [
+        (CACHE / name).with_suffix(".npy")
+        for name in json.loads((CACHE / "manifest.json").read_bytes())
+    ]
+    return files
+
+
+def city_batches(files):
+    """Read only intersecting groups for Java, preserving source order on ties."""
+    extents = []
+    for path in files:
+        points = np.load(path)[:, :2]
+        if len(points):
+            extents.append((path, *points.min(axis=0), *points.max(axis=0)))
+    for i, city in enumerate(audit.cities):
+        slug = city.parent.name
+        if slug not in PILOTS:
+            continue
+        x, y, u, v = meters(boundaries()[i]).bounds
+        parts = [np.empty((0, 7))]
+        for path, left, bottom, right, top in extents:
+            if right < x or top < y or left > u or bottom > v:
+                continue
+            rows = np.load(path)
+            a, b = rows[:, :2].T
+            parts.append(rows[(a >= x) & (a <= u) & (b >= y) & (b <= v)])
+        yield slug, np.vstack(parts)
 
 
 def write(path, m, body, pad=False):
@@ -191,7 +217,10 @@ def small_tiles(region):
         if "/small-houses/" not in folder:
             continue
         for name in names.split():
-            if not name.startswith(region + "-"):
+            if region == "java":
+                if Path(folder).parts[1] not in JAVA:
+                    continue
+            elif not name.startswith(region + "-"):
                 continue
             meta, body = audit.unpack(Path(folder) / (name + ".bin.gz"))
             columns = np.frombuffer(body, "u1").reshape(7, -1)
@@ -275,58 +304,127 @@ def supplement(m, rows, nearby, stats):
 
 @lru_cache(maxsize=1)
 def tile_paths(region):
-    return {
+    paths = {
         k: Path(folder) / (k + ".bin.gz")
         for folder, names in json.loads(Path("src/map-files.json").read_bytes()).items()
         if "/tiles/" in folder
         for k in names.split()
         if k.startswith(region)
     }
+    if not region:
+        for prefix, folder in folders().items():
+            for path in (folder / "tiles").glob("*.bin.gz"):
+                paths[prefix + path.name[:-7]] = path
+    return paths
 
 
-def build_city(slug, region, all_rows, *, check=False):
+def java_layers(city):
+    layers = sorted((city / "layers").glob("metro*.bin.gz"))
+    overview = city / "map/overview.bin.gz"
+    if overview.exists():
+        layers.append(overview)
+    return layers
+
+
+def layer_entries(layer, meta):
+    if layer.name == "overview.bin.gz":
+        return meta["tiles"]
+    return [entry for _, entry in meta["tiles"]]
+
+
+@lru_cache(maxsize=1)
+def java_index():
+    """Legacy IDs include numbered DKI tiles and unrelated prefixes in one view."""
+    from walkways import core
+
+    bounds = {}
+    for city in audit.cities:
+        if city.parents[1].name in JAVA:
+            for layer in java_layers(city.parent):
+                for entry in layer_entries(layer, audit.header(layer)):
+                    bounds[entry["id"]] = sh.box(*entry["bounds"])
+    # These overlays carry paths, trees and ponds instead of building blocks.
+    # Guard their extent even when a regular tile covers the same ground.
+    parks = ("ancol", "pik1", "pik2", "ragunan", "tmii", "scientia", "aviary", "kebun")
+    protected = sh.union_all([core(boundary_only=True), *(bounds[k] for k in parks)])
+    return list(bounds), sh.STRtree(list(bounds.values())), protected
+
+
+def java_groups(entries, rows):
+    # Restrict assignment to the owning city. Prefer the smaller clipped tile
+    # in overlaps and keep the original candidate order within each group.
+    keys = sorted(entries)
+    tree = sh.STRtree([sh.box(*entries[k]["bounds"]) for k in keys])
+    ids, indexes = tree.query(sh.points(rows[:, :2]), predicate="within")
+    areas = sh.area(tree.geometries)
+    order = np.lexsort((indexes, areas[indexes], ids))
+    first = order[np.unique(ids[order], return_index=True)[1]]
+    groups = defaultdict(list)
+    for i in first:
+        groups[keys[indexes[i]]].append(ids[i])
+    return groups
+
+
+def build_city(slug, region, all_rows, *, check=False, changed=None):
     idx = next(i for i, p in enumerate(audit.cities) if p.parent.name == slug)
     city = audit.cities[idx].parent
     land = meters(boundaries()[idx])
     sh.prepare(land)
     rows = all_rows[sh.contains_xy(land, *all_rows[:, :2].T)]
-    layer = city / "layers" / f"metro-{region}.bin.gz"
-    meta, body = audit.unpack(layer)
-    entries = {e["id"]: e for _, e in meta["tiles"]}
-    paths = tile_paths(region)
+    java = region == "java"
+    layers = java_layers(city) if java else [
+        city / "layers" / f"metro-{region}.bin.gz"
+    ]
+    sources = {path: audit.unpack(path) for path in layers}
+    entries = {e["id"]: e for layer, (meta, _) in sources.items() for e in layer_entries(layer, meta)}
+    paths = tile_paths("" if java else region)
     small = small_tiles(region)
 
     @lru_cache(48)
     def load(key):
         return obstacles(paths[key], small.get(key))
 
-    groups = defaultdict(list)
-    for i, (x, y) in enumerate(rows[:, :2]):
-        groups[tile(x, y)].append(i)
-    stats = Counter(
-        candidates=len(rows), before=sum(t["count"] for t in entries.values())
-    )
+    stats = Counter(candidates=len(rows), before=sum(t["count"] for t in entries.values()))
+    if java:
+        keys, tree, protected = java_index()
+        groups = java_groups(entries, rows)
+        stats["outside_tiles"] = len(rows) - sum(map(len, groups.values()))
+    else:
+        groups = defaultdict(list)
+        for i, (x, y) in enumerate(rows[:, :2]):
+            groups[tile(x, y)].append(i)
     additions = {}
-    for (i, j), ids in sorted(groups.items()):
-        key = f"{region}{i}-{j}"
-        # Keep tile ownership stable: other cities and missing tiles need a separate build.
-        if key not in entries:
-            stats["outside_tiles"] += len(ids)
-            continue
+    for group, ids in sorted(groups.items()):
+        if java:
+            key = group
+        else:
+            i, j = group
+            key = f"{region}{i}-{j}"
+            if key not in entries:
+                stats["outside_tiles"] += len(ids)
+                continue
         m, b = audit.unpack(paths[key])
         assert len(b) == entries[key]["count"] * 12
         old, edges = load(key)
         adjacent = []
         clip = sh.box(*m["bounds"])
-        for u in range(i - 1, i + 2):
-            for v in range(j - 1, j + 2):
-                neighbor = f"{region}{u}-{v}"
-                if neighbor == key or neighbor not in paths:
-                    continue
-                houses, ways = load(neighbor)
-                adjacent.extend(houses[sh.intersects(clip, houses)])
-                if ways:
-                    adjacent.extend(np.asarray(ways)[sh.intersects(clip, ways)])
+        if java:
+            neighbors = [keys[n] for n in tree.query(clip.buffer(50))]
+            if clip.intersects(protected):
+                adjacent.append(protected)
+        else:
+            neighbors = [
+                f"{region}{u}-{v}" for u in range(i - 1, i + 2) for v in range(j - 1, j + 2)
+            ]
+        for neighbor in neighbors:
+            if neighbor == key or neighbor not in paths:
+                continue
+            houses, ways = load(neighbor)
+            adjacent.extend(houses[sh.intersects(clip, houses)])
+            if ways:
+                adjacent.extend(np.asarray(ways)[sh.intersects(clip, ways)])
+            if neighbor in additions:
+                adjacent.extend(boxes(additions[neighbor], audit.header(paths[neighbor])))
         more = supplement(
             m,
             rows[ids],
@@ -349,7 +447,23 @@ def build_city(slug, region, all_rows, *, check=False):
         entries[key]["count"] = m["count"]
         write(path, m, b + more.tobytes(), True)
         stats["new_bytes"] += path.stat().st_size
-    if additions:
+    for layer, (meta, body) in sources.items():
+        modified = additions.keys() & {e["id"] for e in layer_entries(layer, meta)}
+        if not modified:
+            continue
+        if layer.name == "overview.bin.gz":
+            mask = overview_mask(meta, meta["grid"], paths.get)
+            pixels = np.frombuffer(body, "u1").reshape(mask.shape).copy()
+            np.maximum(pixels[:, :, 0], mask[:, :, 0], out=pixels[:, :, 0])
+            write(layer, meta, pixels.tobytes())
+            continue
+        if java:
+            # The Jakarta overview stores its two channels in separate planes.
+            # Update all affected views together after the tile pass.
+            write(layer, meta, body)
+            if changed is not None:
+                changed[layer.name].update(modified)
+            continue
         # Only raise the built-up channel. Preserve water and transport.
         grid = audit.header(Path("src/views") / layer.name)["grid"]
         mask = overview_mask({"tiles": list(entries.values())}, grid, paths.get)
@@ -365,6 +479,49 @@ def build_city(slug, region, all_rows, *, check=False):
         write(layer, meta, result)
     print(slug, dict(stats), flush=True)
     return stats
+
+
+def update_java_overviews(changed):
+    """Raise density from modified tiles, preserving existing roads and water."""
+    from PIL import Image, ImageFilter
+
+    paths = tile_paths("")
+    for name, keys in changed.items():
+        view = audit.header(Path("src/views") / name)
+        w, h, x0, y0, step = view["grid"]
+        counts = np.zeros((h, w), dtype=np.uint16)
+        for key in keys:
+            m, body = audit.unpack(paths[key])
+            if m.get("island"):
+                continue
+            blocks = np.frombuffer(body, "<i2").reshape(-1, 6)
+            x = ((m["x"] + blocks[:, 0] / 2 - x0) / step).astype(int)
+            y = ((m["y"] + blocks[:, 1] / 2 - y0) / step).astype(int)
+            inside = (x >= 0) & (x < w) & (y >= 0) & (y < h)
+            np.add.at(counts, (y[inside], x[inside]), 1)
+        density = Image.fromarray(np.minimum(counts * 65, 255).astype("u1"))
+        values = np.asarray(density.filter(ImageFilter.GaussianBlur(1.7))) // 8 * 8
+        # build-map-layers copies each source block as a span of the encoded
+        # byte raster. In metro.bin.gz density occupies its first half.
+        if view.get("planes"):
+            values = values.reshape(h // 2, w * 2)
+        for layer in Path("regions").glob(f"*/*/layers/{name}"):
+            meta, body = audit.unpack(layer)
+            result = bytearray(body)
+            start = 0
+            for x, y, width, height in meta["blocks"]:
+                pixels = np.frombuffer(result, "u1", width * height * 2, start).reshape(height, -1)
+                start += pixels.size
+                if view.get("planes"):
+                    patch = values[y:y + height, 2 * x:2 * (x + width)]
+                    pixels = pixels[:len(patch)]
+                else:
+                    patch = values[y:y + height, x:x + width]
+                    pixels = pixels[:, ::2]
+                np.maximum(pixels, patch, out=pixels)
+            assert start == len(body)
+            if result != body:
+                write(layer, meta, result)
 
 
 def island_region(city):
@@ -391,6 +548,7 @@ if __name__ == "__main__":
         "sulawesi": SULAWESI,
         "maluku-papua": MALUKU_PAPUA,
         "bali-nusa-tenggara": BALI_NUSA_TENGGARA,
+        "java": JAVA,
     }
     for flag, name, description in [
         ("--provinces", "lampung-riau", "Lampung and Riau"),
@@ -399,6 +557,7 @@ if __name__ == "__main__":
         ("--sulawesi", "sulawesi", "all six Sulawesi provinces"),
         ("--maluku-papua", "maluku-papua", "all eight Maluku and Papua provinces"),
         ("--bali-nusa-tenggara", "bali-nusa-tenggara", "Bali, NTB and NTT"),
+        ("--java", "java", "all six Java provinces"),
     ]:
         area.add_argument(
             flag, dest="area", action="store_const", const=name, help="Process " + description
@@ -420,10 +579,17 @@ if __name__ == "__main__":
         CACHE.mkdir(exist_ok=True)
     if args.fetch:
         fetch()
-    rows = candidates()
+    files = candidate_files()
+    if args.area == "java":
+        batches = city_batches(files)
+    else:
+        rows = np.vstack([np.load(path) for path in files])
+        batches = ((slug, rows) for slug in PILOTS)
+    changed = defaultdict(set)
     result = {
-        slug: build_city(slug, region, rows, check=args.check)
-        for slug, region in PILOTS.items()
+        slug: build_city(slug, PILOTS[slug], batch, check=args.check, changed=changed)
+        for slug, batch in batches
     }
     if not args.check:
+        update_java_overviews(changed)
         (CACHE / "results.json").write_text(json.dumps(result, indent=2))

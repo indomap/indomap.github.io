@@ -8,7 +8,7 @@ import shapely as sh
 from shapely.geometry import LineString, Point, Polygon, box
 
 
-def core():
+def core(*, boundary_only=False):
     buf = iter(gzip.decompress(Path("regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz").read_bytes()))
     x = y = 0
 
@@ -34,7 +34,9 @@ def core():
         holes = number()
         return Polygon(points(), [points() for _ in range(holes)]).buffer(0)
 
-    points()  # boundary
+    boundary = points()
+    if boundary_only:
+        return Polygon([(east, -south) for east, south in boundary]).buffer(0)
     buildings = []
     for _ in range(number()):
         number()
