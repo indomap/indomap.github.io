@@ -92,15 +92,18 @@ def build(pbf, buildings):
 
     places = json.loads((CITY / "city.json").read_bytes())["places"]
     for code, kind, rank in [
+        ("pmSaumlaki", "city", 2),
         ("pmIlngei", "city", 3),
         ("pmDanauLorulun", "landmark", 2),
         ("pmRsudSaumlaki", "health", 2),
     ]:
         name, lon, lat, _ = places[code]
         x, y = round((lon - X) * KX), round((lat - Y) * KY)
-        labels = tiles[tile(x, y)]["places"]
-        labels[:] = [row for row in labels if row[0] != name]
-        labels.append([name, x, -y, kind, rank])
+        # A corrected location can move a label across tile boundaries.
+        for item in tiles.values():
+            labels = item["places"]
+            labels[:] = [row for row in labels if row[0] != name]
+        tiles[tile(x, y)]["places"].append([name, x, -y, kind, rank])
 
     obstacles = []
 

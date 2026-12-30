@@ -419,7 +419,7 @@ def main():
             {
                 "id": key,
                 "code": code,
-                **{k: plan[k] for k in ("icao", "aliases") if k in plan},
+                **{k: plan[k] for k in ("icao", "aliases", "focus") if k in plan},
                 "name": name,
                 "source": source,
                 "x": x,

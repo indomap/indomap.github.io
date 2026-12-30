@@ -36,13 +36,18 @@ test('Tanimbar village, hospital and lake labels resolve to indexed detail tiles
     const [tile,bytes]=unpack('map/tiles/'+entry.id+'.bin.gz');
     assert.equal(bytes,entry.count*12,entry.id);
     assert.equal(tile.roads.filter(([kind])=>kind<7).length,entry.roads,entry.id);
-    for(const [name,x,z] of tile.places??[])labels.set(name,{tile,x,z});
+    for(const [name,x,z] of tile.places??[]){
+      if(name==='Saumlaki'||name==='Danau Lorulun')assert.ok(!labels.has(name),name);
+      labels.set(name,{tile,x,z});
+    }
   }
   for(const [id,name] of [['kotaSaumlaki','Saumlaki'],['danauLorulun','Danau Lorulun']]){
     const {x,z}=labels.get(name);
     assert.deepEqual(registered().find(row=>row[0]===id)[4].slice(0,2),[x,z]);
   }
-  for(const key of ['pmIlngei','pmTumbur','pmWowonda','pmLorulun','pmDanauLorulun','pmRsudSaumlaki']){
+  assert.deepEqual(places.pmSaumlaki.slice(1,3),[131.311115,-7.968899]);
+  assert.deepEqual(places.pmDanauLorulun.slice(1,3),[131.339205,-7.845261]);
+  for(const key of ['pmSaumlaki','pmIlngei','pmTumbur','pmWowonda','pmLorulun','pmDanauLorulun','pmRsudSaumlaki']){
     const [name,lon,lat]=places[key];
     assert.ok(menu.some(([id])=>id===key));
     const {tile,x,z}=labels.get(name);
@@ -51,4 +56,18 @@ test('Tanimbar village, hospital and lake labels resolve to indexed detail tiles
     if(key==='pmDanauLorulun')assert.ok(tile.water.some(ring=>ring.length>6));
     else assert.ok(tile.count>0,name);
   }
+});
+
+test('Ilngei includes the residential road and five buildings from OSM changeset 194008743',()=>{
+  const file='map/tiles/maluku14167-8550.bin.gz';
+  const [tile,length]=unpack(file);
+  const blocks=gunzipSync(read(file)).subarray(-length);
+  const centres=[];
+  for(let i=0;i<length;i+=12){
+    centres.push([tile.x+blocks.readInt16LE(i)/2,tile.y+blocks.readInt16LE(i+2)/2]);
+  }
+  for(const [x,y] of [[2706224,-185598],[2706260,-185592],[2706366,-185698],[2706238,-185665],[2706243,-185605]]){
+    assert.equal(centres.filter(([u,v])=>Math.hypot(u-x,v-y)<2).length,1);
+  }
+  assert.ok(tile.roads.some(([kind,line])=>kind===5&&line[0]===2706301&&line[1]===-185655));
 });

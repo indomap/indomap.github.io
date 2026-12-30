@@ -285,6 +285,6 @@ export function addAirfields(add,jumps){
         Math.abs((u-a)*s+(v-b)*c)<r+margin)||areas.some(([,p])=>inside(p,u,v));
     };
     jumps.set(key,{name:title,group:'Bandara Indonesia',alias,
-      view:[x,z,Math.max(300,w*1.55,d*2),20,53,0]});
+      view:[...(field.focus??[x,z]),Math.max(300,w*1.55,d*2),20,53,0]});
   }
 }
