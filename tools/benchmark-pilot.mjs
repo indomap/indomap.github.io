@@ -8,8 +8,16 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(require.resolve('playwright-core',{paths:['.','./raw']}));
 const provinces=process.argv.includes('--provinces');
 const sumatra=process.argv.includes('--sumatra');
-const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??(sumatra?'raw/sumatra-bench.json':provinces?'raw/prov-bench.json':'raw/pilot-bench.json');
-const samples=sumatra?[
+const kalimantan=process.argv.includes('--kalimantan');
+const area=kalimantan?'kalimantan':sumatra?'sumatra':provinces?'prov':'pilot';
+const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??`raw/${area}-bench.json`;
+const samples=kalimantan?[
+  ['westkalimantan',-0.026,109.342,'Pontianak'],
+  ['centralkalimantan',-2.209,113.916,'Palangka Raya'],
+  ['southkalimantan',-3.319,114.59,'Banjarmasin'],
+  ['eastkalimantan',-0.502,117.153,'Samarinda'],
+  ['northkalimantan',3.302,117.633,'Tarakan']
+]:sumatra?[
   ['aceh',5.553,95.318,'Banda Aceh'],
   ['southsumatra',-2.992,104.757,'Palembang'],
   ['bangkabelitung',-2.131,106.116,'Pangkal Pinang'],
