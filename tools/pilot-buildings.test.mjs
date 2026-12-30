@@ -12,10 +12,15 @@ function unpack(path){
 
 for(const [province,city,view,minimum] of [
   ['lampung','regency-lampung-tengah','lampung',440000],
+  ['lampung','bandar-lampung','lampung',185000],
+  ['lampung','metro','lampung',54000],
+  ['lampung','regency-lampung-timur','lampung',305000],
+  ['riau','dumai','riau',78000],
+  ['riau','regency-kampar','riau',195000],
   ['riau','pekanbaru','riau',150000],
   ['north-sumatra','medan','northsumatra',475000]
 ]){
-  test('Overture pilot tiles match both indexes in '+city,()=>{
+  test('Overture tiles match both indexes in '+city,()=>{
     const root='regions/'+province+'/'+city;
     const [source]=unpack(root+'/layers/metro-'+view+'.bin.gz');
     const [overview]=unpack('data/metro-'+view+'.bin.gz');
