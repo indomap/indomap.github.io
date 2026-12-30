@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import { gold, green, arcade, cupola, minaret } from '../../province-kit.js';
 
 export const sites=[
@@ -9,5 +10,14 @@ export const sites=[
         minaret(k,s*30,-20,38,green,5);
         cupola(k,s*19,14,15,8,4,gold);
       }
-    }}
+    }},
+  N.site("kristusSorong","Katedral Kristus Raja Sorong",131.251811,-0.864169,-1.501,35,48,31,76,k=>{
+    N.church(k,32,40,31,N.white,N.slate,true);
+  },32),
+  N.site("wombik","Stadion Wombik",131.333102,-0.927249,1.42,205,132,19,324,k=>{
+    N.stadium(k,205,132,19,N.sea,0.62,true);
+  },49),
+  N.site("pelabuhanSorong","Pelabuhan Sorong",131.246164,-0.87816,0,135,46,23,213,k=>{
+    N.pier(k,135,46,N.sea,true);
+  },41)
 ];

@@ -1,0 +1,32 @@
+{
+  "northmaluku": {
+    "marimoi": {
+      "id": "Stadion Marimoi berada di Kota Tidore Kepulauan, Maluku Utara. Tribun di tepi timur Pulau Tidore. Tribun melengkung mengikuti kedua ujung lapangan. Bagian yang beratap berada di sepanjang garis samping sehingga dari atas terlihat batas antara tempat duduk terbuka dan bagian yang terlindung.",
+      "en": "Stadion Marimoi is in Kota Tidore Kepulauan, Maluku Utara. The oval stands frame a marked football pitch. Look for the roof sections along the touchlines and the open ends behind the goals.",
+      "sources": [
+        "https://www.openstreetmap.org/way/204034026"
+      ]
+    },
+    "sonyine": {
+      "id": "Museum Sonyine Malige berada di Kota Tidore Kepulauan, Maluku Utara. Galeri pusaka kesultanan di Soasio. Bagian tengah atap menjorok ke atas serambi di depan ruang koleksi. Anak tangga pendek menuju pintu masuk diapit deretan tiang yang membentuk bingkai di sepanjang sisi depan bangunan.",
+      "en": "Museum Sonyine Malige is in Kota Tidore Kepulauan, Maluku Utara. A broad tiled roof shelters the museum. The projecting porch faces the street and a stair leads up to the collection.",
+      "sources": [
+        "https://www.openstreetmap.org/way/598230810"
+      ]
+    },
+    "gubernurMalut": {
+      "id": "Kantor Gubernur Maluku Utara berada di Kota Tidore Kepulauan, Maluku Utara. Kompleks pemerintahan di Sofifi, Pulau Halmahera. Paviliun tengah memiliki susunan atap yang lebih tinggi daripada kedua sayap kantor. Deretan jendela pada sayap memanjang ke samping dan menghadap halaman di bagian depan gedung pemerintahan.",
+      "en": "Kantor Gubernur Maluku Utara is in Kota Tidore Kepulauan, Maluku Utara. A taller central pavilion faces the broad courtyard. Two lower office wings extend behind it towards the edges of the complex.",
+      "sources": [
+        "https://www.openstreetmap.org/way/597609623"
+      ]
+    },
+    "rayaSofifi": {
+      "id": "Masjid Raya Sofifi berada di Kota Tidore Kepulauan, Maluku Utara. Kubah besar di daratan Halmahera seberang Tidore. Dari pelataran terlihat selasar yang mengikuti sisi depan ruang salat. Tepian atap membentuk garis mendatar yang memisahkan deret tiang serambi dengan bukaan pada bagian bawah kubah.",
+      "en": "Masjid Raya Sofifi is in Kota Tidore Kepulauan, Maluku Utara. The central dome rests on a ring of narrow windows. The shaded entrance is set back from a line of slender columns.",
+      "sources": [
+        "https://www.openstreetmap.org/way/998039483"
+      ]
+    }
+  }
+}

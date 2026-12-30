@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { dataUrl } from './data-base.js';
 import { shift } from './origin.js';
 import places from './patches.json' with { type: 'json' };
+import { bounds as ambon, roadRise } from '../regions/maluku/ambon/profile.js';
 
 // The height of the ground above the sea, from data/relief.bin.gz and, around
 // the camera, assets/relief/ (tools/build_relief.py). All positions, bounds and
@@ -385,7 +386,9 @@ const bridges=Object.values(places).flatMap(({spans=[],lifts=[]})=>spans.map(([x
   return {x,n,length,dx:(u-x)/length,dn:(v-n)/length,lift:lifts[i],
     west:Math.min(x,u)-9,east:Math.max(x,u)+9,south:Math.min(n,v)-9,north:Math.max(n,v)+9};
 }));
+const roadSpans=[...bridges,ambon];
 export function crossing(x,n,road=false) {
+  if(road&&x>ambon.west&&x<ambon.east&&n>ambon.south&&n<ambon.north)return roadRise(x,n);
   for(const b of bridges){
     if(x<b.west||x>b.east||n<b.south||n>b.north)continue;
     const along=(x-b.x)*b.dx+(n-b.n)*b.dn,off=(n-b.n)*b.dx-(x-b.x)*b.dn;
@@ -400,7 +403,8 @@ export const nearCrossing=(x,n)=>bridges.some(b=>x>b.west-90&&x<b.east+90&&n>b.s
 // A line with more points where it crosses such a bridge.
 export function overBridges(pts) {
   let out=pts;
-  for(const b of bridges){
+  for(const b of roadSpans){
+    if(b===ambon&&Math.abs(pts[0]-ambon.west)>4000)continue;
     const rows=[out[0],out[1]];
     for(let i=2;i<out.length;i+=2){
       const x=out[i-2],n=out[i-1],u=out[i],v=out[i+1],near=Math.max(x,u)>b.west&&Math.min(x,u)<b.east&&Math.max(n,v)>b.south&&Math.min(n,v)<b.north;

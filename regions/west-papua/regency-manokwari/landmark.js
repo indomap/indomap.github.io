@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import * as THREE from 'three';
 import { circle, white, globe } from '../../province-kit.js';
 import { stone, cream } from '../../eastern-architecture.js';
@@ -30,5 +31,22 @@ export const sites=[
   {id:'sanggeng',name:'Stadion Sanggeng',lon:134.0615763,lat:-0.8675738,h:28,zoom:284,pitch:45,
     outline:[[-76,-95,76,-95,76,95,-76,95]],draw:k=>{
       stadium(k,0x497bad,0xd54a35);
-    }}
+    }},
+  N.site("gubernurPapuaBarat","Kantor Gubernur Papua Barat",134.030462,-0.918288,0,158,170,32,269,k=>{
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4,f=k.frame(0,0,a),r=i%2?70:i%4?75:82;
+      f(N.cream,0,9,r/2,19,18,r);
+      f(N.red,0,18,r/2,21,1,r+2);
+      for(const s of N.sides)for(let j=0;j<8;j++)for(const y of [3,9,15])
+        f(N.ink,s*9.5,y,r-4-j*5,.35,3,3);
+    }
+    N.circle(k,N.white,11,65,22);
+    k.shape(N.cone,N.red,0,27,0,72,10,72);
+  },52),
+  N.site("maranathaManokwari","Gereja GKI Maranatha Manokwari",134.075975,-0.864901,-1.261,25,51,27,81,k=>{
+    N.church(k,22,43,27,N.white,N.red,false);
+  },32),
+  N.site("marampa","Pelabuhan Marampa",134.039749,-0.904828,1.5,85,36,12,134,k=>{
+    N.pier(k,85,36,N.red,false);
+  },41)
 ];

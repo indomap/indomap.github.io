@@ -13,6 +13,51 @@
       "sources": [
         "https://www.openstreetmap.org/way/174536235"
       ]
+    },
+    "merahPutihAmbon": {
+      "id": "Jembatan Merah Putih berada di Kota Ambon, Maluku. Sepasang pilon merah melintasi teluk antara Poka dan Galala. Bagian tengah jembatan ditopang kabel yang direntangkan dari sepasang pilon. Bentang utama sepanjang 150 meter diapit dua bentang yang masing-masing panjangnya setengah dari bentang utama.",
+      "en": "Jembatan Merah Putih is in Kota Ambon, Maluku. Two red pylons support a fan of white stays. The approach curves before the roadway crosses the shipping channel.",
+      "sources": [
+        "https://www.openstreetmap.org/way/374421859",
+        "https://eskapindo.com/file/COMPANY%20PROFILE%20PT%20ESKAPINDO%20MATRA.pdf#page=22"
+      ]
+    },
+    "pattimuraAmbon": {
+      "id": "Patung Pattimura berada di Kota Ambon, Maluku. Parang terangkat di dekat Lapangan Merdeka. Sosok Kapitan Pattimura memegang parang di satu tangan dan salawaku di tangan lainnya. Bentuk perisai yang panjang mengikuti sisi tubuh, sedangkan ujung parang terangkat melewati kepala sang kapitan.",
+      "en": "Patung Pattimura is in Kota Ambon, Maluku. A raised blade and a long shield accompany the bronze figure. A stepped pedestal lifts the warrior above the square.",
+      "sources": [
+        "https://www.openstreetmap.org/node/3947061282",
+        "https://petapotensibudaya.malukuprov.go.id/odcb/patung-pattimura/"
+      ]
+    },
+    "marthaAmbon": {
+      "id": "Patung Martha Christina Tiahahu berada di Kota Ambon, Maluku. Pejuang perempuan di bukit Karang Panjang. Tombak panjang di sisi tubuh menjadi penanda yang mudah dilihat dari jauh. Dari bukit tempat patung berdiri, pandangan terbuka ke arah bangunan di pusat kota dan perairan teluk.",
+      "en": "Patung Martha Christina Tiahahu is in Kota Ambon, Maluku. The figure faces Ambon Bay from a high pedestal. A spear rises well above her head beside the folds of the skirt.",
+      "sources": [
+        "https://petapotensibudaya.malukuprov.go.id/odcb/patung-martha-c-tiahahu/"
+      ]
+    },
+    "fatahAmbon": {
+      "id": "Masjid Raya Al-Fatah Ambon berada di Kota Ambon, Maluku. Satu kubah besar di antara dua menara pusat kota Ambon. Dari sisi depan, kedua menara tampak membingkai kubah di tengah atap. Di bawahnya terdapat deretan tiang yang membatasi serambi terbuka dengan jalur masuk menuju ruang salat utama.",
+      "en": "Masjid Raya Al-Fatah Ambon is in Kota Ambon, Maluku. A large pale dome rises between two slender towers. A shaded arcade runs along the entrance to the prayer hall.",
+      "sources": [
+        "https://www.openstreetmap.org/way/208824650",
+        "https://www.antaranews.com/berita/3457794/pesona-elok-dan-megahnya-masjid-al-fatah-ambon"
+      ]
+    },
+    "maranathaAmbon": {
+      "id": "Gereja Maranatha Ambon berada di Kota Ambon, Maluku. Menara lonceng dekat Lapangan Merdeka di Ambon. Salib pada puncak menara berada tepat di atas jalur masuk jemaah. Deretan bukaan tinggi pada sisi panjang bangunan mengikuti garis atap yang memanjang ke bagian belakang gereja.",
+      "en": "Gereja Maranatha Ambon is in Kota Ambon, Maluku. A single tower rises above the entrance. Tall windows along the nave sit below the edges of the red roof.",
+      "sources": [
+        "https://www.openstreetmap.org/way/180668969"
+      ]
+    },
+    "gubernurMaluku": {
+      "id": "Kantor Gubernur Maluku berada di Kota Ambon, Maluku. Sayap kantor pemerintahan di selatan Lapangan Merdeka. Deretan jendela di kedua sisi bangunan dipisahkan oleh bagian tengah yang menjorok ke depan. Di sisi halaman, beberapa tiang tinggi menopang atap serambi yang menaungi tangga masuk.",
+      "en": "Kantor Gubernur Maluku is in Kota Ambon, Maluku. Two projecting wings flank a central portico. The windows form long horizontal bands interrupted by the taller entrance block.",
+      "sources": [
+        "https://www.openstreetmap.org/way/409389732"
+      ]
     }
   }
 }

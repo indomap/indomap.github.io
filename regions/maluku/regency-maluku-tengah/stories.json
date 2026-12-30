@@ -14,6 +14,52 @@
       "sources": [
         "https://www.openstreetmap.org/way/174490040"
       ]
+    },
+    "wapauwe": {
+      "id": "Masjid Tua Wapauwe berada di Kabupaten Maluku Tengah, Maluku. Dua lapis atap rumbia di Desa Kaitetu. Bangunan utama berbentuk persegi dengan serambi yang lebih rendah di satu sisi. Kedua lapis atap rumbia melebar ke arah tepi, melindungi dinding dan ruang di depan pintu masuk.",
+      "en": "Masjid Tua Wapauwe is in Kabupaten Maluku Tengah, Maluku. A small porch adjoins a square timber prayer room. A narrow gap separates the two tiers of the thatched roof.",
+      "sources": [
+        "https://www.openstreetmap.org/way/174490044",
+        "https://download.garuda.kemdikbud.go.id/article.php?article=952065&title=MASJID+TLA+WAPAUWE+598+TAHUN+MERENTANG+ZAMAN&val=14678#page=7"
+      ]
+    },
+    "duurstede": {
+      "id": "Benteng Duurstede berada di Kabupaten Maluku Tengah, Maluku. Dinding batu dengan ujung membulat di pantai Saparua. Kedua ujung benteng menjorok keluar dari garis tembok panjang. Dari atas terlihat perbedaan bentuk kubu di kedua ujung itu dengan bagian tengah yang mengapit halaman terbuka.",
+      "en": "Benteng Duurstede is in Kabupaten Maluku Tengah, Maluku. The long walls bend around two rounded ends. Follow the outline from above to see how it narrows between the bastions.",
+      "sources": [
+        "https://www.openstreetmap.org/way/327553764",
+        "https://www.indonesia.travel/id/id/destination/maluku-papua/maluku/benteng-duurstede"
+      ]
+    },
+    "nassauBanda": {
+      "id": "Benteng Nassau berada di Kabupaten Maluku Tengah, Maluku. Empat sudut pertahanan di dataran rendah Banda Neira. Keempat sudutnya menonjol melampaui garis dinding yang menghubungkan satu kubu dengan kubu lainnya. Di bagian dalam terdapat halaman luas yang memisahkan sisi benteng yang berhadapan.",
+      "en": "Benteng Nassau is in Kabupaten Maluku Tengah, Maluku. Four angular bastions project beyond the walls. The central courtyard remains open between the surviving stretches of the rampart.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1018549157",
+        "https://josths.id/ojs3/index.php/jshs/article/download/334/197#page=7"
+      ]
+    },
+    "hattaBanda": {
+      "id": "Rumah Pengasingan Bung Hatta berada di Kabupaten Maluku Tengah, Maluku. Serambi rumah pengasingan di Banda Neira. Di belakang bangunan utama terdapat ruang belajar terbuka. Deretan bangku kecil di bawah naungan atap mengingatkan pada kegiatan mengajar yang dilakukan Bung Hatta selama menjalani pengasingan di Banda Neira.",
+      "en": "Rumah Pengasingan Bung Hatta is in Kabupaten Maluku Tengah, Maluku. A low tiled house looks onto a garden. A separate roof at the rear shelters rows of desks in an open schoolroom.",
+      "sources": [
+        "https://www.openstreetmap.org/node/13866448516",
+        "https://repositori.kemendikdasmen.go.id/14584/1/Buku%20jejak%20peninggalan%20sejarah%20purbakala%20di%20kepulauan%20maluku.pdf#page=88"
+      ]
+    },
+    "baileoPiliana": {
+      "id": "Baileo Negeri Piliana berada di Kabupaten Maluku Tengah, Maluku. Balai adat terbuka di kaki pegunungan Seram. Berbeda dengan rumah tinggal di sekitarnya, ruang pertemuan ini terbuka pada sisi panjangnya. Deretan tiang dari lantai panggung menyangga bagian tepi atap yang turun menaungi seluruh balai.",
+      "en": "Baileo Negeri Piliana is in Kabupaten Maluku Tengah, Maluku. Timber posts carry a steep roof over a raised floor. The open sides allow a clear view through the assembly hall.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1133980381"
+      ]
+    },
+    "pamahanunusa": {
+      "id": "Tugu Pamahanunusa berada di Kabupaten Maluku Tengah, Maluku. Tugu di pusat Kota Masohi di Pulau Seram. Bagian bawah monumen memiliki beberapa undakan yang semakin mengecil ke arah atas. Di sisi depan terdapat bidang prasasti, sedangkan bagian puncak mudah dikenali dari bentuknya yang meruncing.",
+      "en": "Tugu Pamahanunusa is in Kabupaten Maluku Tengah, Maluku. A tapering shaft rises above the broad base. Look for the plaque at the front and the small finial at the tip.",
+      "sources": [
+        "https://www.openstreetmap.org/node/4962218549"
+      ]
     }
   }
 }

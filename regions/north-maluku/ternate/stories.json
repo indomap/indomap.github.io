@@ -13,6 +13,28 @@
       "sources": [
         "https://www.openstreetmap.org/node/12470644801"
       ]
+    },
+    "kalamata": {
+      "id": "Benteng Kalamata berada di Kota Ternate, Maluku Utara. Kubu batu bergerigi di tepi selatan Ternate. Garis luar benteng berbelok tajam pada sudut yang menghadap ke laut. Dari sisi darat terlihat halaman kecil di antara dinding rendah dan ujung kubu yang menjorok keluar.",
+      "en": "Benteng Kalamata is in Kota Ternate, Maluku Utara. A compact seaside fort has sharply projecting corners. The short wall sections turn repeatedly around a small open courtyard.",
+      "sources": [
+        "https://www.openstreetmap.org/way/391482441",
+        "https://repositori.kemendikdasmen.go.id/22826/1/Profil%20Budaya%20dan%20Bahasa%20Kota%20Ternate.pdf#page=6"
+      ]
+    },
+    "kieRaha": {
+      "id": "Stadion Gelora Kie Raha berada di Kota Ternate, Maluku Utara. Arena sepak bola di lereng timur Gamalama. Tribun melengkung mengikuti kedua ujung lapangan. Bagian yang beratap berada di sepanjang garis samping sehingga dari atas terlihat batas antara tempat duduk terbuka dan bagian yang terlindung.",
+      "en": "Stadion Gelora Kie Raha is in Kota Ternate, Maluku Utara. The oval stands frame a marked football pitch. Look for the roof sections along the touchlines and the open ends behind the goals.",
+      "sources": [
+        "https://www.openstreetmap.org/node/10657692977"
+      ]
+    },
+    "yaniTernate": {
+      "id": "Pelabuhan Ahmad Yani Ternate berada di Kota Ternate, Maluku Utara. Dermaga panjang di pesisir timur Pulau Ternate. Tepi dermaga ditandai deretan tempat tambat kapal. Di belakangnya berdiri bangunan beratap memanjang yang menyisakan ruang terbuka di antara dinding terminal dan sisi dermaga yang menghadap perairan.",
+      "en": "Pelabuhan Ahmad Yani Ternate is in Kota Ternate, Maluku Utara. The terminal roof runs along the wharf. Bollards mark the waterside edge where vessels come alongside the quay.",
+      "sources": [
+        "https://www.openstreetmap.org/node/6766602991"
+      ]
     }
   }
 }

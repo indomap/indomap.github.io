@@ -7,6 +7,27 @@
         "https://www.openstreetmap.org/node/3946860633",
         "https://www.indonesia.travel/gb/en/travel-ideas/marine/unveiling-raja-ampat-the-hype-is-real"
       ]
+    },
+    "agungWaisai": {
+      "id": "Masjid Agung Waisai berada di Kabupaten Raja Ampat, Papua Barat Daya. Menara kembar di ibu kota Raja Ampat. Dari pelataran terlihat selasar yang mengikuti sisi depan ruang salat. Tepian atap membentuk garis mendatar yang memisahkan deret tiang serambi dengan bukaan pada bagian bawah kubah.",
+      "en": "Masjid Agung Waisai is in Kabupaten Raja Ampat, Papua Barat Daya. The central dome rests on a ring of narrow windows. The shaded entrance is set back from a line of slender columns.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1512645764"
+      ]
+    },
+    "feriWaisai": {
+      "id": "Pelabuhan Penyeberangan Waisai berada di Kabupaten Raja Ampat, Papua Barat Daya. Dermaga feri di Pulau Waigeo. Tepi dermaga ditandai deretan tempat tambat kapal. Di belakangnya berdiri bangunan beratap memanjang yang menyisakan ruang terbuka di antara dinding terminal dan sisi dermaga yang menghadap perairan.",
+      "en": "Pelabuhan Penyeberangan Waisai is in Kabupaten Raja Ampat, Papua Barat Daya. The terminal roof runs along the wharf. Bollards mark the waterside edge where vessels come alongside the quay.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1360113403"
+      ]
+    },
+    "selamatRajaAmpat": {
+      "id": "Tugu Selamat Datang Raja Ampat berada di Kabupaten Raja Ampat, Papua Barat Daya. Penanda kedatangan di tepi laut Waisai. Di atas alas bertingkat terdapat bola berwarna biru yang terlihat dari arah perairan. Bidang lengkung pada sisi bawah mengelilingi kaki monumen dan membentuk siluet seperti gelombang di tepi laut.",
+      "en": "Tugu Selamat Datang Raja Ampat is in Kabupaten Raja Ampat, Papua Barat Daya. A blue globe rests on a stepped pedestal. Curved fins surround the base like waves rising from the water.",
+      "sources": [
+        "https://www.openstreetmap.org/node/5125122579"
+      ]
     }
   }
 }

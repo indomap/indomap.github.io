@@ -13,6 +13,27 @@
       "sources": [
         "https://www.openstreetmap.org/way/958663492"
       ]
+    },
+    "gubernurPapuaBarat": {
+      "id": "Kantor Gubernur Papua Barat berada di Kabupaten Manokwari, Papua Barat. Sayap gedung berbentuk bintang di Arfai. Dari atas terlihat empat sayap diagonal yang memancar dari bagian tengah. Deretan bukaan pada setiap sayap mengikuti garis atap menuju ujung yang lebih sempit di antara halaman kompleks.",
+      "en": "Kantor Gubernur Papua Barat is in Kabupaten Manokwari, Papua Barat. Four diagonal wings radiate from the central block. Narrower projections reach out between them, giving the complex its star outline.",
+      "sources": [
+        "https://www.openstreetmap.org/way/506403899"
+      ]
+    },
+    "maranathaManokwari": {
+      "id": "Gereja GKI Maranatha Manokwari berada di Kabupaten Manokwari, Papua Barat. Menara gereja dekat Teluk Doreri. Puncak atap tampak di atas pintu masuk utama. Dari samping, deretan jendela yang dipisahkan oleh pilar membentang sepanjang dinding dan berhenti di bagian belakang ruang ibadah.",
+      "en": "Gereja GKI Maranatha Manokwari is in Kabupaten Manokwari, Papua Barat. Tall windows break up the walls along the nave. The entrance steps face the narrow end of the pitched roof.",
+      "sources": [
+        "https://www.openstreetmap.org/way/182809411"
+      ]
+    },
+    "marampa": {
+      "id": "Pelabuhan Marampa berada di Kabupaten Manokwari, Papua Barat. Dermaga penyeberangan di selatan Manokwari. Tepi dermaga ditandai deretan tempat tambat kapal. Di belakangnya berdiri bangunan beratap memanjang yang menyisakan ruang terbuka di antara dinding terminal dan sisi dermaga yang menghadap perairan.",
+      "en": "Pelabuhan Marampa is in Kabupaten Manokwari, Papua Barat. The terminal roof runs along the wharf. Bollards mark the waterside edge where vessels come alongside the quay.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1362820380"
+      ]
     }
   }
 }

@@ -1,3 +1,4 @@
+import * as N from '../../eastern-sites.js';
 import { circle, white, wood, red, slate, roof, poles } from '../../province-kit.js';
 import { wall, stone, cream } from '../../eastern-architecture.js';
 
@@ -40,5 +41,47 @@ export const sites=[
         }
       }
       k.box(wood,0,1.8,8.6,2.7,3.6,.3);
-    }}
+    }},
+  N.site("wapauwe","Masjid Tua Wapauwe",128.084204,-3.585192,0.06,21,15,11,33,k=>{
+    N.hall(k,-3,0,10,10,0,3,N.cream,null,3);
+    N.tier(k,-3,0,3,13,13,4,N.wood,N.bronze);
+    N.tier(k,-3,0,6,7,7,4,N.bronze,N.wood);
+    k.box(N.wood,-3,10,0,.4,2,.4);
+    N.hall(k,5,0,6,9,0,2.8,N.wood,N.bronze,2);
+  },30),
+  N.site("duurstede","Benteng Duurstede",128.6588015,-3.5753415,0,70,124,9,196,k=>{
+    N.rampart(k,[
+      [-16,-42],[-11,-40],[-33,-5],[-24,36],[-27,36],[-27,42],[-25,48],
+      [-21,54],[-15,58],[-9,60],[-2,60],[5,58],[10,54],[14,49],
+      [16,42],[12,40],[33,5],[29,-15],[25,-34],[30,-34],[30,-37],
+      [30,-40],[29,-44],[28,-47],[26,-50],[24,-53],[21,-55],[18,-57],
+      [15,-59],[11,-60],[8,-60],[4,-60],[0,-59],[-4,-58],[-7,-55],
+      [-10,-53],[-13,-50],[-15,-46],[-16,-42]
+    ],7.4,3);
+    N.hall(k,0,9,24,10,0,5,N.cream,N.red,5);
+  },51),
+  N.site("nassauBanda","Benteng Nassau",129.897625,-4.52808,0,162,148,6,256,k=>{
+    N.rampart(k,[
+      [-9,-37],[-20,-41],[-13,-60],[-40,-72],[-50,-46],[-38,-38],[-55,6],
+      [-68,1],[-79,25],[-50,35],[-45,24],[17,48],[13,60],[40,72],
+      [49,43],[36,38],[50,0],[65,6],[79,-25],[48,-34],[41,-18],
+      [23,-24],[-9,-37]
+    ],4.4,3);
+    N.wall(k,-22,-13,18,-13,3,2);
+  },51),
+  N.site("hattaBanda","Rumah Pengasingan Bung Hatta",129.899773,-4.527364,0,25,28,8,44,k=>{
+    N.hall(k,0,5,19,10,0,4.5,N.white,N.red,5);
+    N.hall(k,-7,-7,6,8,0,3,N.cream,N.red,2);
+    for(const x of [0,9])for(const z of [-11,-4])k.box(N.wood,x,2,z,.25,4,.25);
+    N.tier(k,4.5,-7.5,4,12,10,3,N.red,N.wood);
+    for(const x of [2,6])for(const z of [-9,-7,-5])k.box(N.wood,x,.8,z,3,.3,.9);
+  },30),
+  N.site("baileoPiliana","Baileo Negeri Piliana",129.54902,-3.270448,0.39,10,9,8,19,k=>{
+    k.box(N.wood,0,1,0,8,.45,6);
+    for(const s of N.sides)for(const x of [-3,-1,1,3])k.box(N.wood,x,2,2.5*s,.3,4,.3);
+    N.tier(k,0,0,4,10,8,4,N.bronze,N.wood);
+  },32),
+  N.site("pamahanunusa","Tugu Pamahanunusa",128.960156,-3.305362,0,15,15,15,36,k=>{
+    N.memorial(k,15,N.white);
+  },32)
 ];
