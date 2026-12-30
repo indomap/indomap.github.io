@@ -282,12 +282,15 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     vBody: river ? 'vRd = aRd;' : '',
     fHead: river ? 'varying vec3 vRd;' : layer === 0 ? '' : DRAINED,
     uniforms: coverUniforms,
-    color: layer === 0 ? '' : `${river ? '' : 'if(drained(vWPos.xz))discard;'}
+    color: layer === 0 ? '' : `${river ? '' : 'if(drained(vWPos.xz)&&distance(vWPos.xz+vHome.xy,vec2(869543.,-318891.))>480.)discard;'}
       float _wType = ${biome.toFixed(1)};
       vec3 vWRoad = ${river ? 'vec3(2.*vRd.z,0.,0.)' : 'vec3(0.)'};
       vec2 vWRoad2 = ${river ? 'vec2(0.,1.)' : 'vec2(0.)'};
       vec2 vWUv = ${river ? 'vec2(vRd.x, .5 + vRd.y/(2.*vRd.z))' : 'vWPos.xz'};
       ${WATER_COLOR}
+      // Sediment-rich water in the Martapura bend at Lok Baintan.
+      float bend=distance(vWPos.xz+vHome.xy,vec2(869543.,-318891.));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.175,.097,.046)*_shoreAO,1.-smoothstep(220.,480.,bend));
       ${tinted ? 'diffuseColor.rgb = diffuse * _shoreAO * (0.85 + 0.3 * _macroVar);' : ''}
     `,
     emissive: /* glsl */`
@@ -310,6 +313,12 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     float swell=sin(sea.y*.155+t*1.31+2.*sin(sea.x*.023)+.7*sin(sea.x*.081+t*.4));
     float foam=smoothstep(.85,1.,swell)*south*(1.-smoothstep(2.,15.,fwidth(p.y)));
     foam*=smoothstep(.25,.85,vnoise(sea*vec2(.011,.038)+t*.12));
+    // Shallow shelves around Belitung, Derawan and the western Bira cove.
+    float reefDistance=min(min(length(sea-vec2(86963.,-402797.))/510.,
+      length(sea-vec2(97260.,-401280.))/660.),min(length(sea-vec2(1262586.,-935718.))/960.,
+      length(sea-vec2(1507050.,-63020.))/1040.));
+    if(reefDistance<1.)totalEmissiveRadiance+=vec3(.01,.32,.25)*(1.-smoothstep(.25,1.,reefDistance))
+      *(.62+.38*vnoise(sea*.016))*(1.-.98*uNight);
     // Shallow limestone lagoons of Raja Ampat.
     float lagoon=min(distance(sea,vec2(2593667.,-620904.)),distance(sea,vec2(2568147.,-700954.)));
     if(lagoon<2900.){
@@ -735,8 +744,13 @@ export function texGroundMaterial(tex, color, mode, layer = 0) {
     base=mix(base,vec3(.035,.093,.099),river);
     base=mix(base,vec3(.46,.427,.34),artery);
     c=mix(c,base,distant);
-    // Dry grass on the Padar ridges and bare mineral slopes at Kelimutu.
     vec2 worldXZ=P+vHome.xy;
+    // Exposed tuff along the steep faces of Ngarai Sianok.
+    if(distance(worldXZ,vec2(-716512.,-649885.))<1540.){
+      float slope=vRise.y;
+      c=mix(c,vec3(.36,.27,.16)*(.7+.6*zone),smoothstep(.28,.62,slope));
+    }
+    // Dry grass on the Padar ridges and bare mineral slopes at Kelimutu.
     if(abs(worldXZ.y-274300.)<4200.&&abs(worldXZ.x-1409250.)<4300.){
       float dry=smoothstep(.19,.76,vnoise(P*.004)+.14*zone);
       c=mix(c,vec3(.31,.20,.078)*(.74+.5*zone),.68*dry);

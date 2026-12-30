@@ -6,6 +6,14 @@
       "sources": [
         "https://www.openstreetmap.org/way/275280710"
       ]
+    },
+    "slTanjungBira": {
+      "id": "Tanjung Bira berada di ujung selatan Kabupaten Bulukumba. Pantai berpasir putih membentang di sisi barat tanjung, sedangkan pelabuhan berada di sisi timur. Dari atas tampak jalan yang menghubungkan keduanya melewati permukiman. Perahu kecil berlabuh di depan deretan pohon dan pondok pantai.",
+      "en": "White sand follows the western side of Tanjung Bira. Across the headland, the village road leads to the ferry port on the eastern shore.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=16/-5.61213/120.4539",
+        "https://www.itrip.id/pantai-tanjung-bira"
+      ]
     }
   }
 }

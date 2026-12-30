@@ -3,9 +3,14 @@ import { white, slate } from '../../province-kit.js';
 import { church, stone, cream } from '../../eastern-architecture.js';
 
 export const sites=[
-  {id:'youtefa',name:'Jembatan Youtefa',lon:140.7134529,lat:-2.5945849,h:68,zoom:630,pitch:24,angle:-0.26704,bearing:104,
+  {id:'youtefa',name:'Jembatan Youtefa',lon:140.7134529,lat:-2.5945849,h:69,zoom:630,pitch:24,angle:-0.26704,bearing:104,
     outline:[[-16,-241,16,-241,16,241,-16,241]],draw:k=>{
       const steel=0xd33127;
+      for(const s of [-1,1])for(let i=-10;i<=10;i++){
+        k.box(white,s*10,14,i*22,.18,6,.18);
+        k.box(slate,s*9.2,17,i*22,1.9,.24,.32);
+        k.box(steel,s*11,12,i*22,.28,.25,22);
+      }
       k.box(slate,0,10,0,23,2,478);
       for(const x of [-11,0,11])k.box(white,x,11.4,0,.45,1,478);
       for(const z of [-215,0,215]){
@@ -19,6 +24,11 @@ export const sites=[
           for(const s of [-1,1]){
             const a=point(10*s,i);
             k.beam(steel,a,point(10*s,i+1),1.6);
+            if(k.detail){
+              const b=point(10*s,i+1);
+              k.beam(steel,[a[0],a[1]+2,a[2]],[b[0],b[1]+2,b[2]],.7);
+              k.beam(steel,a,[b[0],b[1]+2,b[2]],.4);
+            }
             if(i)k.beam(white,a,[a[0],11,a[2]],.23);
           }
           if(i>1&&i<n-2)k.beam(steel,point(i%2?10:-10,i),point(i%2?-10:10,i+1),.65);

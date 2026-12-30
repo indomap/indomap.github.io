@@ -1,13 +1,18 @@
 import * as K from '../../borneo-kit.js';
-import { globe,cone,wood,red,green,gold,white } from '../../kalimantan.js';
+import { IcosahedronGeometry } from 'three';
+import { cone,wood,red,green,gold,white } from '../../kalimantan.js';
+
+const globe=new IcosahedronGeometry(.5,0);
 
 // Jukung sit in staggered groups, leaving a lane through the market.
 function market(k){
   const water=.6; // Same level as the water polygons in src/dki.js.
-  for(let i=0;i<18;i++){
-    const row=Math.floor(i/6),x=(i%6-2.5)*8+2*Math.cos(i),z=(row-1)*6+Math.sin(i*7)*1.3;
-    const a=Math.sin(i*17)*.43,f=k.frame(x,z,a),paint=[green,red,0x317bc1,gold][i%4];
+  for(let i=0;i<(k.detail?36:24);i++){
+    const row=Math.floor(i/6),x=(i%6-2.5)*8+2*Math.cos(i),z=(row-2)*4.2+Math.sin(i*7)*1.3;
+    const a=Math.sin(i*17)*.31,f=k.frame(x,z,a),paint=[green,red,0x317bc1,gold][i%4];
     f(wood,0,water+.19,0,5.3,.42,1.22);
+    if(k.detail)for(const s of [-1,1])for(let j=0;j<4;j++)
+      f(wood,s*(2.6+j*.24),water+.37+j*.1,0,.28,.5,1.2-j*.27);
     for(const s of [-1,1]){
       f(paint,0,water+.48,s*.58,5.3,.33,.13);
       f(wood,s*2.75,water+.45,0,.85,.55,.77);
@@ -33,8 +38,8 @@ function market(k){
   }
 }
 export const sites=[
-  {id:'jukungLokBaintan',name:'Pasar Terapung Lok Baintan',alias:['Pasar Apung','Sungai Martapura'],kind:'market',lon:114.692023,lat:-3.296334,angle:-.58,h:3,zoom:62,pitch:34,draw:market,
-    outline:[[-26,-10,26,-10,26,10,-26,10]]},
+  {id:'jukungLokBaintan',name:'Pasar Terapung Lok Baintan',alias:['Pasar Apung','Sungai Martapura'],kind:'market',lon:114.692023,lat:-3.296334,angle:-.58,h:3,zoom:82,pitch:34,draw:market,
+    outline:[[-28,-17,28,-17,28,17,-28,17]]},
   K.site("karomah","Masjid Agung Al-Karomah",114.84855,-3.404951,-0.33,102,88,55,157,k=>{
     K.arcade(k,82,65,15,0xeacb91);
     K.onion(k,0,0,16,30,0x388591);

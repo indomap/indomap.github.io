@@ -31,7 +31,13 @@ export const sites=[
       }
       k.text('BERSEHATI',0,8,46,36);
     }},
-  S.site("yesusManado","Monumen Yesus Memberkati",124.847767,1.438155,-0.8,38,36,50,88,k=>{
+  S.site("yesusManado","Monumen Yesus Memberkati",124.847767,1.438155,-0.8,62,64,50,95,k=>{
+    S.circle(k,0x917f66,.6,40,1.2);
+    for(let i=0;i<18;i++){
+      const a=i*2.4;
+      k.tree(26*Math.sin(a),26*Math.cos(a),6+i%6);
+      k.beam(i%2?0x685d51:0x817568,[13*Math.sin(a),0,11*Math.cos(a)],[6*Math.sin(a),13+i%5,5*Math.cos(a)-4],2.8);
+    }
     S.blessing(k,true);
   },17),
   S.site("sentrumManado","Gereja Sentrum Manado",124.841183,1.489957,1.34,19,64,24,101,k=>{

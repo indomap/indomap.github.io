@@ -41,7 +41,7 @@
 "smPesagi":{"at": [-299165, 138638], "size": 20},
 "smKrakatau":{"at": [-156286, 8753], "size": 16},
 "smLeuser":{"at": [-1064357, 1096798], "size": 24},
-"smSianok":{"at": [-716512, 649885], "size": 12},
+"smSianok":{"at": [-716512, 649885], "size": 12, "canyon":true},
 "smPusukBuhit":{"at": [-906205, 972109], "size": 26},
 "klRaya":{"at": [647786, 610363], "size": 28},
 "klKelam":{"at": [532660, 691965], "size": 12},
@@ -89,5 +89,9 @@
 "melastiCoast":{"at":[921660,-294821],"size":6,"coast":"mel"},
 "kelingkingCoast":{"at":[955990,-284097],"size":6,"coast":"kel"},
 "diamondCoast":{"at":[972392,-286771],"size":6,"coast":"dia"},
-"brokenCoast":{"at":[953528,-282067],"size":6,"coast":"bro"}
+"brokenCoast":{"at":[953528,-282067],"size":6,"coast":"bro"},
+"sibeaBea":{"at":[-903444, 965196],"size":10,"terrace":48},
+"burake":{"at":[1442202, 341133],"size":10,"terrace":35},
+"yesusManado":{"at":[1993508, 842242],"size":10,"terrace":35},
+"youtefa":{"at":[3749408, 396463],"size":10}
 }
