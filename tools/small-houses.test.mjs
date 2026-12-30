@@ -37,7 +37,10 @@ test('every tile of the countryside finds its file, and every file its region',(
 
 test('small houses stand in their tile, off the buildings that were there',()=>{
   let count=0,shown=0;
-  for(const e of entries.filter((_,i)=>i%60===0)){
+  // Include the Gianyar tiles where the Overture pass added main buildings
+  // alongside the separately loaded rural houses.
+  const inGianyar=e=>e.folder==='metro-bali'&&mapPath('assets/metro-bali/metro-'+e.id+'.bin.gz').includes('/regency-gianyar/');
+  for(const e of entries.filter((e,i)=>i%60===0||inGianyar(e))){
     const raw=gunzipSync(readFileSync(new URL('../'+mapPath('assets/'+(e.folder??'metro')+'/metro-'+e.id+'.bin.gz'),import.meta.url))),end=4+raw.readUInt32LE(),tile=JSON.parse(raw.toString('utf8',4,end));
     const small=smallBlocks(read(smallFile(e)),e,tile);
     count+=small.length/6;
