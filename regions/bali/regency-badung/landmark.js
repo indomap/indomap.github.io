@@ -2,9 +2,11 @@ import * as N from '../../nusa-architecture.js';
 import { airport } from '../transport.js';
 import { garuda, plazaWisnu, plazaGaruda } from '../gwk.js';
 import { memorial } from '../sculpture.js';
+import { pandawa } from './pandawa.js';
 import { temple, museum } from '../architecture.js';
 
 export const sites=[
+  {id:'baliPantaiPandawa',name:'Pantai Pandawa',lon:115.185,lat:-8.845,w:810,d:490,h:44,draw:pandawa,alias:['Pandawa Beach','Pantai Kutuh'],zoom:237,pitch:22,bearing:47,kind:'park'},
   {id:'ngurahRai',name:'Bandara Internasional I Gusti Ngurah Rai',lon:115.1658,lat:-8.7441,w:860,d:104,h:56,draw:airport,alias:["DPS","Bandara Denpasar","Ngurah Rai International Airport"],angle:.04,zoom:1240,kind:'transit'},
   {id:'gwkBali',name:'Garuda Wisnu Kencana',lon:115.166652,lat:-8.814161,w:90,d:70,h:124,draw:garuda,alias:["GWK","GWK Cultural Park"],angle:Math.PI,zoom:181,pitch:10,bearing:196},
   {id:'plazaWisnu',name:'Patung Wisnu · Plaza Wisnu',lon:115.168219,lat:-8.809809,w:18,d:14,h:24.1,draw:plazaWisnu,alias:['Plaza Vishnu','GWK Wisnu'],zoom:34,pitch:15,bearing:32},

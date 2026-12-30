@@ -310,6 +310,14 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     float swell=sin(sea.y*.155+t*1.31+2.*sin(sea.x*.023)+.7*sin(sea.x*.081+t*.4));
     float foam=smoothstep(.85,1.,swell)*south*(1.-smoothstep(2.,15.,fwidth(p.y)));
     foam*=smoothstep(.25,.85,vnoise(sea*vec2(.011,.038)+t*.12));
+    // Surf breaking across the tidal rock shelf around Pura Tanah Lot.
+    vec2 reef=sea-vec2(913242.4,269722.2);
+    if(dot(reef,reef)<6400.){
+      float radius=length(reef)+4.*vnoise(reef*.3+t*.14);
+      float surf=(1.-smoothstep(23.,44.,radius))*detail;
+      float wash=smoothstep(.28,.81,vnoise(reef*.72+t*.26)+.19*sin(radius*1.3+t*1.8));
+      totalEmissiveRadiance+=surf*(vec3(.01,.12,.13)+vec3(.66,.76,.77)*wash)*(1.-.94*uNight);
+    }
     totalEmissiveRadiance+=vec3(.23,.38,.4)*foam*(.55+.45*g.x)*(1.-.88*uNight);
     `:''}
     totalEmissiveRadiance += vec3(.001, .003, .008) * (1.0 - uNight);

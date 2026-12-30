@@ -35,16 +35,6 @@ export function safari(k){
   gate(k,0,4,13,7,stone);
   k.text('BALI SAFARI',0,9,5,15);
 }
-export function seaTemple(k){
-  for(let i=0;i<4;i++)k.shape(drum,i%2?0x625340:stone,0,1+i*2,0,40-i*5,2.3,31-i*4);
-  for(let i=0;i<17;i++){
-    const a=i*2.4;
-    k.shape(oval,i%2?0x756252:stone,Math.cos(a)*16,1.3,Math.sin(a)*12,6+i%5,4+i%3,6,a);
-  }
-  meru(k,-3,0,3,8);
-  bale(k,5,0,7,5,8,thatch);
-  k.tree(-9,2,7);
-}
 export function lakeTemple(k){
   k.shape(drum,stone,0,.7,0,26,2,23);
   k.shape(drum,0x829742,0,1.8,0,25,.4,22);
