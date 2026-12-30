@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import layouts from './airfields.json' with { type: 'json' };
 export { layouts };
 import { threshold } from './airfield.js';
+import { mathildaDropOff, mathildaTerminal } from '../../regions/maluku/regency-kepulauan-tanimbar/terminal.js';
 
 const white=0xf8f6eb,yellow=0xf6c641;
 function segments(points,visit){
@@ -232,7 +233,8 @@ function pavilion(k,[kind,p,color],field){
 
 function draw(k,field){
   for(const a of field.areas){
-    if(['pavilion','hut','tower'].includes(a[0]))pavilion(k,a,field);
+    if(field.id==='WPAS'&&a[0]==='terminal')mathildaTerminal(k);
+    else if(['pavilion','hut','tower'].includes(a[0]))pavilion(k,a,field);
     else area(k,a);
   }
   roofs(k,field.code);
@@ -281,10 +283,12 @@ export function addAirfields(add,jumps){
     site.contains=(east,south,margin=0)=>{
       const u=east-x,v=south-z;
       if(Math.abs(u)>w||Math.abs(v)>d)return false;
+      if(id==='WPAS'&&margin>0&&mathildaDropOff(u,v))return true;
       return lanes.some(([a,b,c,s,l,r])=>Math.abs((u-a)*c-(v-b)*s)<l+margin&&
         Math.abs((u-a)*s+(v-b)*c)<r+margin)||areas.some(([,p])=>inside(p,u,v));
     };
     jumps.set(key,{name:title,group:'Bandara Indonesia',alias,
-      view:[...(field.focus??[x,z]),Math.max(300,w*1.55,d*2),20,53,0]});
+      view:id==='WPAS'?[...field.focus,68,150,13,7]:
+        [...(field.focus??[x,z]),Math.max(300,w*1.55,d*2),20,53,0]});
   }
 }
