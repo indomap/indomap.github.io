@@ -273,7 +273,9 @@ export function addAirfields(add,jumps){
       }
     }
     const key='airport'+id.replaceAll('-','');
-    const title='Bandara '+name+' · '+code;
+    const title='Bandara '+name+' · '+code+(field.icao?'/'+field.icao:'');
+    const alias=[code,id,name,...(field.aliases??[])];
+    if(field.icao)alias.push(field.icao);
     const site=add(key,title,x,z,0,w,d,44,k=>draw(k,field),'transit');
     site.fixed=true;
     site.contains=(east,south,margin=0)=>{
@@ -282,7 +284,7 @@ export function addAirfields(add,jumps){
       return lanes.some(([a,b,c,s,l,r])=>Math.abs((u-a)*c-(v-b)*s)<l+margin&&
         Math.abs((u-a)*s+(v-b)*c)<r+margin)||areas.some(([,p])=>inside(p,u,v));
     };
-    jumps.set(key,{name:title,group:'Bandara Indonesia',alias:[code,id,name],
+    jumps.set(key,{name:title,group:'Bandara Indonesia',alias,
       view:[x,z,Math.max(300,w*1.55,d*2),20,53,0]});
   }
 }

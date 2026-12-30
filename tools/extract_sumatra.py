@@ -21,8 +21,10 @@ ROADS = {
 
 
 class Extract(osmium.SimpleHandler):
-    def __init__(self):
+    def __init__(self, root=ROOT, *, residential=False):
         super().__init__()
+        self.root = root
+        self.residential = residential
         self.files = {}
         self.places = []
         self.nodes = []
@@ -74,6 +76,8 @@ class Extract(osmium.SimpleHandler):
             or tags.get("leisure") == "park"
         ):
             kind = 11
+        elif self.residential and way.is_closed() and tags.get("landuse") == "residential":
+            kind = 12
         else:
             return
         try:
@@ -90,7 +94,7 @@ class Extract(osmium.SimpleHandler):
             return
         key = tuple(v // 100000 for v in coords[0])
         if key not in self.files:
-            self.files[key] = (ROOT / f"{key[0]}_{key[1]}.dat").open("wb")
+            self.files[key] = (self.root / f"{key[0]}_{key[1]}.dat").open("wb")
         pickle.dump((kind, coords, height), self.files[key])
         self.count += 1
         if self.count % 200000 == 0:

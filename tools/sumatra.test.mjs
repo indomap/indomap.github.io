@@ -7,7 +7,7 @@ import { mapOf, regions, regionView } from '../src/regions.js';
 import { fileAt } from '../src/arcade/city.js';
 import { tileUrl } from '../src/metro.js';
 import { encodeView, decodeView } from '../src/share.js';
-import { areas as collections, hunt, inArea, registered, resolveLandmarks, ordered } from '../src/landmark-list.js';
+import { areas as collections, extras, hunt, inArea, registered, resolveLandmarks, ordered } from '../src/landmark-list.js';
 import { siteCatalog } from '../src/models/sites.js';
 
 const counts={aceh:23,northsumatra:33,westsumatra:19,riau:12,riauislands:7,jambi:11,
@@ -25,9 +25,22 @@ for(const island of ['sumatra','kalimantan','sulawesi','malukupapua'])test(islan
   for(const {id} of areas.filter(r=>collections[island].cities.includes(r.id))){
     assert.ok(targets.some(p=>p.city===id&&p.clue),id);
   }
-  for(const {id,city,view:[x,z,height]} of collection){
+  for(const {id,city,name,view:[x,z,height]} of collection){
     assert.equal(mapOf(x,z,height),city,id);
-    assert.equal(catalog.sites.find(s=>s.id===id)?.area,city,id);
+    const site=catalog.sites.find(s=>s.id===id);
+    // Named views of natural features and towns have no dedicated 3D model.
+    const view=extras.find(row=>row[0]===id)?.[4];
+    if(view){
+      const places=areas.find(r=>r.id===city).places;
+      const [,lon,lat]=Object.values(places).find(([label])=>label===name);
+      assert.ok(Math.hypot(x-(lon-106.83514670871315)*110672.82753326274,
+        z+(lat+6.181184035345233)*110540)<height/2,id);
+    }
+    else if(site?.fixed&&id.startsWith('airport')){
+      // National airfields belong to the shared catalogue.
+      assert.equal(mapOf(site.x,site.z,height),city,id);
+      assert.equal(catalog.jumps.get(id).group,'Bandara Indonesia');
+    }else assert.equal(site?.area,city,id);
   }
 });
 

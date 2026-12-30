@@ -122,6 +122,9 @@ def main():
         a["ident"]: a
         for a in rows("airports")
         if a["iso_country"] == "ID" and a["type"].endswith("_airport")
+        # Olilit is still a small_airport in OurAirports. Mathilda Batlayeri
+        # replaced it at a different site in 2014 (see docs/bandara.md).
+        and a["ident"] != "WAPI"
     }
     centres = {
         key: geo.Point(point(a["longitude_deg"], a["latitude_deg"]))
@@ -416,6 +419,7 @@ def main():
             {
                 "id": key,
                 "code": code,
+                **{k: plan[k] for k in ("icao", "aliases") if k in plan},
                 "name": name,
                 "source": source,
                 "x": x,

@@ -1,9 +1,31 @@
 {
   "maluku": {
-    "saumlaki": {
-      "id": "Pelabuhan Saumlaki berada di Kabupaten Kepulauan Tanimbar, Maluku. Dermaga kapal di ujung selatan Pulau Yamdena. Tepi dermaga ditandai deretan tempat tambat kapal. Di belakangnya berdiri bangunan beratap memanjang yang menyisakan ruang terbuka di antara dinding terminal dan sisi dermaga yang menghadap perairan.",
-      "en": "Pelabuhan Saumlaki is in Kabupaten Kepulauan Tanimbar, Maluku. The terminal roof runs along the wharf. Bollards mark the waterside edge where vessels come alongside the quay.",
+    "kotaSaumlaki": {
+      "id": "Di ujung selatan Pulau Yamdena, Saumlaki menjadi ibu kota Kabupaten Kepulauan Tanimbar. Dari kota ini, layanan perbendaharaan negara menjangkau dua kabupaten di Maluku. Kantor yang berdiri pada 1983 dengan nama Kantor Perbendaharaan Negara itu kini melayani Kepulauan Tanimbar dan Maluku Barat Daya.",
+      "en": "At the southern tip of Yamdena Island, Saumlaki is the capital of the Tanimbar Islands Regency. A government treasury office opened here in 1983. Today its work extends beyond the Tanimbar Islands to a second regency in the province, Southwest Maluku.",
+      "sources": ["https://mediakeuangan.kemenkeu.go.id/article/show/merawat-sukacita-di-yamdena"]
+    },
+    "airportWPAS": {
+      "id": "Bandara lama Saumlaki di Olilit sulit diperluas karena letaknya di tengah kota. Pada 2010, pembangunan bandara pengganti dimulai di Desa Tumbur, Kecamatan Wertamrian. Bandara Mathilda Batlayeri mulai beroperasi pada Mei 2014. Landas pacunya kini sepanjang 2.300 meter dengan lebar 45 meter.",
+      "en": "The old airport at Olilit had little room to expand in the middle of Saumlaki. Work on a replacement began in 2010 in Tumbur village, in the district of Wertamrian. Mathilda Batlayeri Airport opened in May 2014. Its runway now measures 2,300 metres long and 45 metres wide.",
       "sources": [
+        "https://hubud.kemenhub.go.id/upbu/mathilda-batlayeri/profil/sejarah-singkat",
+        "https://hubud.kemenhub.go.id/bandara/267"
+      ]
+    },
+    "danauLorulun": {
+      "id": "Tepat di utara landas pacu Bandara Mathilda Batlayeri, Danau Lorulun membentang dari barat ke timur sepanjang kira-kira satu setengah kilometer. Dari tepi danau, pengunjung bisa mengamati burung di antara pepohonan. Saat air tenang, bayangan tajuk pohon terlihat di permukaan danau.",
+      "en": "Just north of the runway at Mathilda Batlayeri Airport, Lake Lorulun stretches roughly a kilometre and a half from west to east. Visitors can watch birds among the trees along the shore. When the water is still, the canopy is reflected in the lake.",
+      "sources": [
+        "https://www.indonesia.travel/id/en/destination/maluku-papua/maluku/danau-lorulun",
+        "https://www.openstreetmap.org/way/1271383831"
+      ]
+    },
+    "saumlaki": {
+      "id": "Saat pandemi COVID-19 membatasi pelayaran kapal penumpang dan kapal perintis, kapal barang Tol Laut tetap membawa kebutuhan pokok ke Pelabuhan Saumlaki. Dalam perjalanan kembali ke Surabaya, kapal-kapal itu mengangkut hasil dari Kepulauan Tanimbar, antara lain kopra, rumput laut, dan kayu.",
+      "en": "During the COVID-19 pandemic, restrictions affected passenger ships and vessels serving remote islands. Cargo ships on Indonesia’s Tol Laut routes continued to bring essential supplies to Saumlaki Port. On the return voyage to Surabaya, they carried local products including copra, seaweed and timber.",
+      "sources": [
+        "https://hubla.dephub.go.id/home/post/read/8052/tol-laut-jadi-andalan-masyarakat-saumlaki-di-masa-pandemi-covid-19",
         "https://www.openstreetmap.org/way/1545331312"
       ]
     }

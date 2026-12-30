@@ -4,7 +4,22 @@
   "coverage": ["maluku"],
   "places": {
     "pmSaumlaki": ["Saumlaki", 131.297, -7.981, 3500],
+    "pmIlngei": ["Ilngei", 131.2846135, -7.882951, 1500],
+    "pmLorulun": ["Lorulun", 131.3786902, -7.850949, 1500],
+    "pmTumbur": ["Tumbur", 131.3655117, -7.8680896, 1500],
+    "pmWowonda": ["Wowonda", 131.358251, -7.9072806, 1500],
+    "pmDanauLorulun": ["Danau Lorulun", 131.3388102, -7.8448917, 2000],
+    "pmRsudSaumlaki": ["RSUD Dr. P.P. Magretti Saumlaki", 131.3082249, -7.9739712, 550],
     "pmAreaMalukuTenggaraBarat": ["Kab. Kepulauan Tanimbar", 131.41965, -7.57825, 65000]
   },
-  "menu": [["pmSaumlaki", "Saumlaki"], ["pmAreaMalukuTenggaraBarat", "Kab. Kepulauan Tanimbar"]]
+  "menu": [
+    ["pmSaumlaki", "Saumlaki"],
+    ["pmIlngei", "Ilngei"],
+    ["pmLorulun", "Lorulun"],
+    ["pmTumbur", "Tumbur"],
+    ["pmWowonda", "Wowonda"],
+    ["pmDanauLorulun", "Danau Lorulun"],
+    ["pmRsudSaumlaki", "RSUD Dr. P.P. Magretti Saumlaki"],
+    ["pmAreaMalukuTenggaraBarat", "Kab. Kepulauan Tanimbar"]
+  ]
 }
