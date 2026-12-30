@@ -68,6 +68,13 @@ try{
       const f=window.drawn;
       return {frames:f.length,fps:Math.round((f.length-1)*10000/(f.at(-1)-f[0]))/10,heapMiB:Math.round(performance.memory.usedJSHeapSize/104857.6)/10};
     });
+    if(process.argv.includes('--gc')){
+      const session=await page.context().newCDPSession(page);
+      await session.send('HeapProfiler.collectGarbage');
+      const {usedSize}=await session.send('Runtime.getHeapUsage');
+      measured.retainedMiB=Math.round(usedSize/104857.6)/10;
+      await session.detach();
+    }
     assert.deepEqual(errors,[]);
     assert.ok(measured.frames>2&&stats.bytes>0);
     results.push({region,city,round,chrome:browser.version(),ready,...stats,...measured});

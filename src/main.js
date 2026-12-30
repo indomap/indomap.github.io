@@ -470,8 +470,9 @@ async function extendMap() {
       updateMap.detail(data);
       if(part.folder)for(const tile of data.tiles)tile.folder=part.folder;
       const back=fineGrid(uniforms,data,coarse);
-      districts.add(data.tiles);
-      return ()=>{districts.drop(data.tiles);back();};
+      const tiles=data.tiles;
+      districts.add(tiles);
+      return ()=>{districts.drop(tiles);back();};
     }});
   }
   addBeaches(region.land,viewport,world,()=>{viewport.scale=null;});

@@ -129,7 +129,7 @@ export function streamOverviews(regions,load=loadOverview) {
     const near=size>360000 ? 0 : 25000+size*.75;
     for(const slot of slots) {
       const distance=Math.min(gap(slot.bounds,target),ahead?gap(slot.bounds,ahead):Infinity);
-      if(distance>near*1.6) {
+      if(!near || distance>near*1.6) {
         slot.request?.abort();
         slot.request=null;
         slot.close?.();
@@ -211,7 +211,7 @@ export function decodeTile(meta,raw,offset,count){
 
 // Views of more metres than this show the overview without tiles.
 export const TILES=15000;
-export function selectTiles(entries,target,view) {
+export function selectTiles(entries,target,view,boxes=new Map()) {
   if(view.height>TILES)return [];
   const candidates=[];
   // The phone's default power profile still needs the local streetscape.
@@ -220,9 +220,21 @@ export function selectTiles(entries,target,view) {
   const range=view.range??1,near=view.eco ? 1350*range : 2000;
   const distant=10000*(.8+.2*range);
   for(const entry of entries) {
-    if(!view.tall.intersectsBox(entry.box) && !view.world.intersectsBox(entry.box))continue;
-    const distance=entry.box.distanceToPoint(target);
-    if(distance>15000)continue;
+    let box=entry.box;
+    if(!box){
+      const [x0,n0,x1,n1]=entry.bounds;
+      // Reject distant tiles before allocating a box or sampling relief.
+      const reach=TILES+180;
+      if(target.x<x0-reach||target.x>x1+reach||-target.z<n0-reach||-target.z>n1+reach)continue;
+      box=boxes.get(entry);
+      if(!box){
+        box=new THREE.Box3(new THREE.Vector3(x0,0,-n1),new THREE.Vector3(x1,420,-n0)).expandByScalar(180);
+        boxes.set(entry,box);
+      }
+    }
+    const distance=box.distanceToPoint(target);
+    if(distance>TILES)continue;
+    if(!view.tall.intersectsBox(box) && !view.world.intersectsBox(box))continue;
     const tier=distance>5000*range || view.height>distant ? 3 : local && distance<=near ? 1 : 2;
     candidates.push({entry,distance,tier});
   }
@@ -232,14 +244,18 @@ export function selectTiles(entries,target,view) {
 // The manifest stays resident. Geometry, traffic indexes and compressed
 // payloads belong to a single tile and are detached together on eviction.
 export function streamDistricts(tiles,mount,load=loadTile) {
-  const place=entry=>{
-    const [x0,n0,x1,n1]=entry.bounds;
-    const box=new THREE.Box3(new THREE.Vector3(x0,0,-n1),new THREE.Vector3(x1,420,-n0));
-    return {...entry,box:box.expandByScalar(180)};
-  };
-  const entries=tiles.map(place);
+  let entries=tiles.slice();
+  const boxes=new Map();
   const active=new Map();
-  let pending=0, wanted=[], grown=false;
+  function evict(id){
+    const slot=active.get(id);
+    if(!slot)return;
+    slot.request?.abort();
+    slot.layers?.clear();
+    slot.dispose?.();
+    active.delete(id);
+  }
+  let pending=0, wanted=[], grown=false, dropped=false;
   async function fetchTile(slot) {
     const request=slot.request=new AbortController();
     pending++;
@@ -257,21 +273,21 @@ export function streamDistricts(tiles,mount,load=loadTile) {
     }
   }
   function update(view,target,changed,traveling=false,due=Infinity) {
-    let dirty=false;
+    let dirty=dropped;
+    dropped=false;
     if(changed || grown) {
       grown=false;
-      wanted=selectTiles(entries,target,view);
+      if(view.height>TILES)boxes.clear();
+      else for(const [entry,box] of boxes)if(box.distanceToPoint(target)>TILES*1.5)boxes.delete(entry);
+      wanted=selectTiles(entries,target,view,boxes);
       const keep=new Set(wanted.map(w=>w.entry.id));
-      for(const [id,slot] of active)if(!keep.has(id)) {
-        slot.request?.abort();
-        slot.layers?.clear();
-        slot.dispose?.();
-        active.delete(id);
+      for(const id of active.keys())if(!keep.has(id)) {
+        evict(id);
         dirty=true;
       }
       for(const {entry,tier} of wanted) {
         let slot=active.get(entry.id);
-        if(!slot)active.set(entry.id,slot={entry});
+        if(!slot)active.set(entry.id,slot={entry:{...entry}});
         slot.tier=tier;
         if(slot.layers && slot.layers.update(view,due))dirty=true;
       }
@@ -295,10 +311,16 @@ export function streamDistricts(tiles,mount,load=loadTile) {
     }
     return dirty;
   }
-  update.add=tiles=>{entries.push(...tiles.map(place));grown=true;};
+  update.add=tiles=>{entries=entries.concat(tiles);grown=true;};
   update.drop=tiles=>{
     const gone=new Set(tiles.map(t=>t.id));
-    entries.splice(0,entries.length,...entries.filter(e=>!gone.has(e.id)));
+    for(const id of gone)if(active.has(id)){
+      evict(id);
+      dropped=true;
+    }
+    for(const entry of boxes.keys())if(gone.has(entry.id))boxes.delete(entry);
+    wanted=wanted.filter(w=>!gone.has(w.entry.id));
+    entries=entries.filter(e=>!gone.has(e.id));
     grown=true;
   };
   update.busy=()=>wanted.some(({entry})=>{
