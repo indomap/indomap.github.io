@@ -1,3 +1,4 @@
+import {railNetwork} from './leaflet-rail.js';
 import {loadOverview,tileUrl,restoreGrades} from './metro.js';
 import {dataUrl} from './data-base.js';
 import {decodeJakpus,ll} from './jakpus.js';
@@ -8,7 +9,9 @@ import regional from './models/regions.json' with {type:'json'};
 import {shared} from './models/regions-shared.js';
 import {attach} from './models/regional-models.js';
 import {destination} from './models/destinations.js';
-import {decodeTile,tileScale} from './details.js';
+import {buildCampus,pgnOrigin,replacePgnBlocks} from './models/pgn.js';
+import {landmarkMaterial,parcelMaterial} from './shaders.js';
+import {decodeTile,tileScale,tileMaterial,packCoverage} from './details.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as T from 'three';
 
@@ -119,7 +122,7 @@ export function mapData(base,refresh,report){
       }
       return active.get(key).value;
     }
-    state.tiles=[];state.models=[];state.core=null;
+    state.tiles=[];state.models=[];state.core=null;state.covered=null;state.coverageKey='';
     const wide=options.terrain&&request('height',async s=>{
       const grid=await decode.read(await bytes(dataUrl('data/relief.bin.gz'),s),'wide');
       grid.cell=WIDE;
@@ -128,9 +131,10 @@ export function mapData(base,refresh,report){
     });
     state.height=wide?terrain(wide,view,range,request,bytes,decode):flat;
     state.terrainKey=state.height.key??'flat';
-    state.flyovers=state.grades=null;
+    state.rail=state.flyovers=state.grades=null;
     if(options.roads&&view.height<6000&&Math.hypot(view.x,view.z)<range+140000){
       const json=async(url,s)=>JSON.parse(new TextDecoder().decode(await bytes(url,s)));
+      state.rail=request('rail',async s=>railNetwork(await json(dataUrl('data/transit.bin.gz?v=6'),s)));
       state.grades=request('grades',async s=>restoreGrades(await json(dataUrl('data/grades.bin.gz'),s)));
       state.flyovers=request('flyovers',async s=>decodeFlyovers(await json(dataUrl('data/flyovers.bin.gz'),s)));
     }
@@ -150,9 +154,20 @@ export function mapData(base,refresh,report){
         const tile=request(url,async s=>{
           const result=await decode.read(await bytes(url,s,true),'tile',entry.count);
           result.id=entry.id;
+          result.bounds=entry.bounds;
           return result;
         });
-        if(tile)state.tiles.push(tile);
+        if(tile){
+          // Keep cached blocks intact when the landmark switch is turned off.
+          const visible={...tile};
+          if(options.landmarks)replacePgnBlocks(visible);
+          state.tiles.push(visible);
+        }
+      }
+      const [px,pz]=pgnOrigin;
+      if(options.landmarks&&Math.hypot(view.x-px,view.z-pz)<range+140){
+        const mode=view.height>2400?2:1;
+        state.models.push({key:'pgn:'+mode,x:px,z:pz,build:()=>buildCampus(mode)});
       }
       if(Math.hypot(view.x,view.z)<range+8500){
         state.core=request('core',async s=>decodeJakpus(new Uint8Array(await bytes(dataUrl(capital+'jakarta-pusat/map/core.bin.gz'),s))));
@@ -162,6 +177,9 @@ export function mapData(base,refresh,report){
             if(!response.ok)throw Error('Jakarta landmarks '+response.status);
             return response.json();
           });
+          const coverage=request('coverage',async s=>
+            packCoverage(await bytes(dataUrl(capital+'coverage.bin.gz'),s)));
+          const resident=new Set();
           const near=[];
           for(const [i,j,layers] of manifest??[]){
             const x=east+i*768,z=-north+j*768,d=Math.hypot(view.x-x,view.z-z);
@@ -169,25 +187,34 @@ export function mapData(base,refresh,report){
           }
           for(const {x,z,d,i,j,layers} of near.sort((a,b)=>a.d-b.d).slice(0,quality.details)){
             const detail=view.height<1800&&d<range+250&&quality.name!=='low';
-            for(const k of layers.replace('b','').replace('d',detail?'d':'c')){
+            let ready=true;
+            for(const k of layers.replace('d',detail?'d':'c')){
+              const parcel=k==='b';
+              if(parcel&&!options.buildings)continue;
               const key=k+i+'_'+j;
               const url=dataUrl('assets/landmarks/'+key+'.bin.gz');
               const buffer=request(url,async s=>{
                 await MeshoptDecoder.ready;
                 return bytes(url,s,true);
               });
+              if(!buffer&&k!=='d'&&k!=='c')ready=false;
               if(buffer)state.models.push({key,x,z,build(){
-                const geometry=decodeTile(buffer,false);
-                const colors=geometry.attributes.color,c=new T.Color();
-                for(let i=0;i<colors.count;i++){
-                  c.fromBufferAttribute(colors,i).convertSRGBToLinear();
-                  colors.setXYZ(i,c.r,c.g,c.b);
-                }
-                const mesh=new T.Mesh(geometry,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));
+                const geometry=decodeTile(buffer,parcel);
+                const mesh=new T.Mesh(geometry,tileMaterial(parcel?parcelMaterial():landmarkMaterial())[0]);
                 mesh.scale.copy(tileScale);
                 return mesh;
               }});
             }
+            if(ready)resident.add((j+16)*32+i+16);
+          }
+          if(coverage&&resident.size){
+            state.coverageKey=[...resident].sort().join(',');
+            state.covered=(x,z)=>{
+              // Same 32 x 32 tile atlas and six-metre cells as fallbackMaterial.
+              const i=Math.floor(((x-east)/768+16.5)*128),j=Math.floor(((z+north)/768+16.5)*128);
+              if(i<0||j<0||i>=4096||j>=4096||!resident.has((j>>7)*32+(i>>7)))return false;
+              return !!(coverage[j*512+(i>>3)]&(1<<(i&7)));
+            };
           }
         }
       }

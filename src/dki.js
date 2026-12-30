@@ -1,3 +1,4 @@
+import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
 import { regions } from './regions.js';
 import { crossing, overBridges } from './relief.js';
 import { railLines } from './ribbons.js';
@@ -58,22 +59,6 @@ export function clipYard(pts,yard){
 }
 
 // Lapis regional memakai tapak berorientasi. Detail pusat dipertahankan terpisah.
-// Atap perisai dan balok berbagi satu mesh. Shader meratakan atap bangunan tinggi.
-function blockGeometry() {
-  const p = [];
-  const a = [-.5,1,-.5], b = [-.5,1,.5], c = [.5,1,.5], d = [.5,1,-.5];
-  const l = [-.26,1.34,0], r = [.26,1.34,0];
-  for (const [s,t] of [[a,b],[b,c],[c,d],[d,a]]) {
-    const u = [s[0],0,s[2]], v = [t[0],0,t[2]];
-    p.push(...s,...u,...v,...s,...v,...t);
-  }
-  p.push(...a,...b,...l, ...b,...c,...r, ...b,...r,...l, ...c,...d,...r, ...d,...a,...l, ...d,...l,...r);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-  geo.computeVertexNormals();
-  return geo;
-}
-
 // A temporary occupancy grid keeps trees out of roofs, intersections and
 // waterways. Allocate it only while building the nearest district meshes.
 // Lines end on whole metres, so where two tiles or regions meet a gap can stay
@@ -199,11 +184,7 @@ export function districtTrees(region, tile, inside, land=()=>true) {
 }
 
 // Order in tools/build_clusters.py: a block keeps its roof as whole turns of its angle.
-const ROOFS=new Map([[1,[.8,.8,.78]],[2,[.5,.52,.55]],[3,[.2,.21,.23]],[4,[.075,.08,.095]],
-  [5,[.24,.13,.08]],[-1,[.42,.16,.08]],[-2,[.47,.4,.29]],[-3,[.11,.23,.4]]]);
-const PLAIN=[-1,-1,-1];
-export const roofOf=angle=>ROOFS.get(Math.round(angle/2000/Math.PI));
-
+export {roofOf};
 const joinBlocks=(a,b)=>{const out=new Int16Array(a.length+b.length);out.set(a);out.set(b,a.length);return out;};
 
 export function addDistricts(region, root, world, tall, mats, {surfaces,rail,inside,onDeck,traffic,addPlaces,addWalks,sites,inLot}) {

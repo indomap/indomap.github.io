@@ -22,6 +22,8 @@ const {metafile,outputFiles}=await build({entryPoints:{app:'src/main.js','assets
 mkdirSync(dir,{recursive:true});
 // A lightweight search index for the playground, independent of the diorama UI.
 const places=[
+  ['Stasiun Gambir, Jakarta',-6.17656,106.83066,19],
+  ['PGN Pusat, Jakarta',+(LAT0+2372/KY).toFixed(6),+(LON0-2222.5/KX).toFixed(6),19],
   ['Monas, Jakarta',-6.17539,106.82715,18],
   ['Simpang Semanggi, Jakarta',-6.21943,106.81247,17],
   ['Masjid Istiqlal, Jakarta',-6.17017,106.83139,17],

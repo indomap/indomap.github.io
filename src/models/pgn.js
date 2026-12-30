@@ -8,6 +8,7 @@ const sites = [
   [-2222.5,-2372], [-2183,-2416.5], [-2220.5,-2414],
   [-2148.5,-2375.5], [-2161.5,-2421.5], [-2275.5,-2366]
 ];
+export const pgnOrigin=sites[0];
 const bounds = new THREE.Box3(new THREE.Vector3(-2320,0,-2450),new THREE.Vector3(-2118,64,-2296));
 
 export function replacePgnBlocks(tile) {
@@ -84,7 +85,7 @@ finish(solid,`
   }
 `);
 
-function buildCampus(mode) {
+export function buildCampus(mode) {
   const group=new THREE.Group(), batches=new Map(), part=new THREE.Object3D();
   group.name='PGN Pusat';
   group.position.set(sites[0][0],0,sites[0][1]);

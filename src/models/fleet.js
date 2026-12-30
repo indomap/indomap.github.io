@@ -43,11 +43,7 @@ export async function releaseFleets(pause){
   for(const step of steps){step();await pause();}
 }
 
-// Satu buffer per tipe. Hanya kendaraan di dekat kamera yang memakai bodi rinci.
-export function createFleet(parent) {
-  let models;
-  const make = () => { models = buildVehicleGeometries(paint); };
-  if(held)held.push(make);else make();
+export function vehicleMaterial(){
   const material = new THREE.MeshLambertMaterial({vertexColors:true});
   material.onBeforeCompile = shader => {
     shader.vertexShader = 'attribute float aPaint;\n'+shader.vertexShader.replace(
@@ -62,6 +58,15 @@ export function createFleet(parent) {
       if (aPaint == 4.) tint = pick % 4 == 0 ? vec3(.02,.12,.42) : pick % 4 == 1 ? vec3(.62,.16,.02) : pick % 4 == 2 ? vec3(.05,.17,.08) : vec3(.3,.27,.21);
       vColor = vec4(color * tint,1.);`);
   };
+  return material;
+}
+
+// Satu buffer per tipe. Hanya kendaraan di dekat kamera yang memakai bodi rinci.
+export function createFleet(parent) {
+  let models;
+  const make = () => { models = buildVehicleGeometries(paint); };
+  if(held)held.push(make);else make();
+  const material = vehicleMaterial();
   const meshes = new Map();
   const limit=128;
   let motion;

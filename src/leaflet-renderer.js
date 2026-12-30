@@ -1,3 +1,10 @@
+import {loadGround,gridTexture,gridFrame} from './diorama-ground.js';
+import {G} from './shaders.js';
+import {masonryTextures} from './materials/architecture.js';
+import {treeLibrary} from './diorama-trees.js';
+import {nightAt,skyColors,sunlight} from './diorama-light.js';
+import {midnightOf,sunAt,moonAt,sunTimes,skyHour} from './sky.js';
+import {KX,KY,LAT0,LON0} from './jakpus.js';
 import * as T from 'three';
 import {profile} from './leaflet-performance.js';
 import {weather} from './leaflet-weather.js';
@@ -7,10 +14,15 @@ import {landscape,release} from './leaflet-scene.js';
 
 export function createRenderer(canvas,base,initial,report){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.shadowMap.type=T.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;
+  const masonry=masonryTextures(renderer);
+  const uniforms=T.UniformsUtils.clone(Object.fromEntries(Object.entries(G).filter(([k])=>!(k in masonry))));
+  let trees,terrain;
   const scene=new T.Scene(),camera=new T.OrthographicCamera(),models=new Map();
   const sky=new T.HemisphereLight(0xfff9ef,0xbcd0de),sun=new T.DirectionalLight();
-  const night={value:0},effects=weather(camera,sky);
+  const night=uniforms.uNight,effects=weather(camera,sky);
   scene.add(camera);
   sun.shadow.bias=-.00035;
   sun.shadow.normalBias=.5;
@@ -44,11 +56,20 @@ export function createRenderer(canvas,base,initial,report){
   function rebuild(){
     const state=data.select(view,options,quality);
     // An incoming landmark, time change or weather change leaves the terrain intact.
-    const key=[quality.name,state.terrainKey,!!state.core,!!state.flyovers,!!state.grades,
+    const key=[quality.name,state.terrainKey,state.coverageKey,!!state.core,!!state.rail,!!state.flyovers,!!state.grades,
       options.roads,options.traffic,options.pedestrians,options.buildings,options.trees,options.landmarks,
       ...state.tiles.map(t=>t.id).sort()].join('|');
     if(key!==landKey||outside()){
-      const next=landscape(view,state,options,quality,night,land);
+      if(options.trees&&view.height<3800)trees??=treeLibrary(renderer);
+      if(view.height<2200&&quality.name!=='low'){
+        terrain??={tex:loadGround(Promise.resolve(),base,draw),grids:new Map()};
+        const grid=state.overview[Math.hypot(view.x,view.z)<120000?1:0];
+        if(!terrain.grids.has(grid))terrain.grids.set(grid,{
+          uMetro:{value:gridTexture(grid)},uMetroXf:{value:gridFrame(grid)}
+        });
+        terrain.grid=terrain.grids.get(grid);
+      }
+      const next=landscape(view,state,options,quality,night,land,trees,terrain);
       if(land)release(land.group);
       land=next;landKey=key;
       drawn=view;
@@ -73,20 +94,22 @@ export function createRenderer(canvas,base,initial,report){
     }
     const {x,z,width,height}=view,y=state.height(x,z);
     const time=options.time.replace(':',''),hour=Number(time.slice(0,2))+Number(time.slice(2))/60;
-    const angle=(hour-6)*Math.PI/12,day=Math.max(0,Math.sin(angle));
-    const clear={sun:1,cloud:.6,rain:.38,storm:.16,smog:.48}[options.weather];
-    night.value=1-T.MathUtils.smoothstep(day,.02,.32);
+    const lat=LAT0-z/KY,lon=LON0+x/KX,start=midnightOf(Date.now()),now=start+hour*3600000;
+    const painted=skyHour(hour*60,sunTimes(start,lat,lon));
+    const cloud={sun:0,cloud:.6,rain:.85,storm:1,smog:0}[options.weather],haze=options.weather==='smog'?.85:0;
+    night.value=nightAt(painted);
+    const day=1-night.value,reach=Math.max(width,height,300);
+    renderer.toneMappingExposure=1.18+night.value*1.55;
+    uniforms.uHour.value=hour;
+    uniforms.uWet.value=Number(['rain','storm'].includes(options.weather));
+    uniforms.uFine.value=Number(['high','ultra'].includes(quality.name));
+    skyColors(uniforms,painted,day,night.value,cloud,haze);
+    sunlight(uniforms,sun,sky,new T.Vector3(x,y,z),reach*2,sunAt(now,lat,lon),moonAt(now,lat,lon),day,cloud,haze);
     const lights=land.group.getObjectByName('lamps');
     if(lights){lights.visible=night.value>0;lights.material.opacity=night.value;}
-    sky.intensity=.32+day*(1.35+clear*.45);
-    sky.color.set(day===0?0x829aca:options.weather==='smog'?0xf4d5aa:0xffffff);
     effects.configure(options.weather,quality);
     atmosphere={smog:.48,rain:.12,storm:.18,cloud:.04}[options.weather]??0;
     scene.fog=atmosphere?new T.Fog(options.weather==='smog'?0xb3a58a:0x8198ac):null;
-    sun.intensity=day*clear*2;
-    const reach=Math.max(width,height,500);
-    sun.position.set(x+reach*Math.cos(angle),y+reach,z+reach*.55);
-    sun.target.position.set(x,y,z);
     Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:1,far:reach*4});
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.enabled=sun.castShadow=options.shadows&&day>0&&height<6000;
@@ -128,6 +151,11 @@ export function createRenderer(canvas,base,initial,report){
     if(dirty||now-last>=1000/quality.fps-1){
       for(const tick of land.animate)tick(now/1000);
       land.raining=effects.tick(now/1000);
+      // Compiled diorama shaders retain G's uniform objects. Bind this map's
+      // values on every draw, including frames shared with another Leaflet map.
+      uniforms.uTime.value=now/1000;
+      for(const key in uniforms)G[key].value=uniforms[key].value;
+      for(const key in masonry)(G[key]??={}).value=masonry[key].value;
       renderer.render(scene,camera);
       dirty=false;last=now;
       if(!loaded){loaded=true;report('load');}
@@ -161,6 +189,12 @@ export function createRenderer(canvas,base,initial,report){
       data.dispose();
       if(land)release(land.group);
       for(const obj of models.values())release(obj);
+      for(const slot of Object.values(masonry))slot.value.dispose();
+      trees?.dispose();
+      if(terrain){
+        for(const slot of Object.values(terrain.tex))slot.value.dispose();
+        for(const grid of terrain.grids.values())grid.uMetro.value.dispose();
+      }
       sun.shadow.dispose();
       renderer.dispose();renderer.forceContextLoss();
     }

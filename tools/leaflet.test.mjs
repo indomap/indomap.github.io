@@ -260,12 +260,17 @@ test('native ground separates buildings, trees, roads and moving instances',asyn
   const data={height:()=>7,land:[],tiles:[{x:0,y:0,blocks:[0,0,20,40,0,100],
     green:[[0,0,20,0,10,20]],water:[],roads:[[1,[0,0,100,0]]]}]};
   const enabled={roads:true,trees:true,traffic:true,pedestrians:true,buildings:true};
-  const first=landscape(view,data,enabled),{group,animate}=first;
+  const {BoxGeometry,MeshLambertMaterial}=await import('three');
+  const library={variants:Array(4).fill(Array(4).fill(new BoxGeometry())),material:new MeshLambertMaterial()};
+  const first=landscape(view,data,enabled,undefined,undefined,undefined,library),{group,animate}=first;
   assert.equal(strokes,2);
-  for(const name of ['buildings','roofs','trees','traffic','pedestrians','legs','lamps'])assert.ok(group.getObjectByName(name),name);
+  for(const name of ['buildings','trees','traffic','pedestrians','legs','lamps'])assert.ok(group.getObjectByName(name),name);
   const building=group.getObjectByName('buildings');
-  assert.ok(Math.abs(building.instanceMatrix.array[13]+building.instanceMatrix.array[5]/2+
-    group.getObjectByName('roofs').instanceMatrix.array[5]-17)<1e-5);
+  assert.equal(building.instanceMatrix.array[13],7);
+  assert.equal(building.instanceMatrix.array[5],10);
+  building.geometry.computeBoundingBox();
+  assert.ok(building.geometry.boundingBox.max.y>1,'the shared hipped roof rises above the walls');
+  assert.ok(group.getObjectByName('traffic').geometry.attributes.aPaint);
   const next=landscape({...view,x:35},data,enabled,undefined,undefined,first);
   assert.equal(next.group.getObjectByName('buildings'),building);
   const car=group.getObjectByName('traffic');
@@ -335,4 +340,66 @@ test('worker and local decoder agree on a packed tile and on relief',async t=>{
   t.after(()=>{delete globalThis.Worker;});
   await read();
   assert.ok(stopped);
+});
+
+test('native draws the mapped tracks, viaduct, station and piers at Gambir',async()=>{
+  const {gunzipSync}=await import('node:zlib');
+  const {Group}=await import('three');
+  const {decodeJakpus}=await import('../src/jakpus.js');
+  const {railNetwork,railway}=await import('../src/leaflet-rail.js');
+  const {release}=await import('../src/leaflet-scene.js');
+  const read=file=>gunzipSync(readFileSync(new URL('../'+file,import.meta.url)));
+  const core=decodeJakpus(read('regions/special-capital-region-of-jakarta/jakarta-pusat/map/core.bin.gz'));
+  const rail=railNetwork(JSON.parse(read('data/transit.bin.gz')));
+  const group=new Group();
+  railway(group,{rail,core,height:()=>5},{x:-496,z:-501,height:280},{name:'high'},320,350);
+  for(const name of ['rails','rail-viaduct']){
+    const mesh=group.getObjectByName(name);
+    mesh.geometry.computeBoundingBox();
+    assert.ok(mesh.geometry.boundingBox.max.y>16,name);
+  }
+  const station=group.children.find(o=>o.name==='rail-transit'&&o.isInstancedMesh);
+  assert.ok(station.count>40);
+  station.computeBoundingBox();
+  assert.ok(station.boundingBox.max.y>22);
+  release(group);
+});
+
+test('native swaps the six PGN blocks for the diorama campus without mutating cached tiles',async t=>{
+  const {mapData}=await import('../src/leaflet-data.js');
+  const {release}=await import('../src/leaflet-scene.js');
+  const {pgnOrigin:[x,z]}=await import('../src/models/pgn.js');
+  const {profile}=await import('../src/leaflet-performance.js');
+  const base='https://map.example/';
+  t.mock.method(globalThis,'fetch',async url=>{
+    const path=new URL(url).pathname;
+    return new Response(readFileSync(new URL('..'+path,import.meta.url)));
+  });
+  globalThis.Path2D=class {moveTo(){}lineTo(){}closePath(){}};
+  t.after(()=>{delete globalThis.Path2D;});
+  const errors=[];
+  let wake;
+  const source=mapData(base,()=>wake?.(),(_,error)=>{errors.push(error);wake?.();});
+  t.after(()=>source.dispose());
+  await source.ready;
+  const view={x,z,width:260,height:180},quality=profile('high',850,{});
+  const select=landmarks=>source.select(view,{buildings:true,landmarks},quality);
+  // A smaller neighbouring tile can finish before the tile containing PGN.
+  const campusTile=state=>state.tiles.find(({bounds:[w,s,e,n]})=>w<=x&&x<e&&s<=-z&&-z<n);
+  const count=state=>campusTile(state).blocks.length/6;
+  let state=select(false);
+  while(!campusTile(state)&&!errors.length){
+    await new Promise(resolve=>{wake=resolve;});
+    state=select(false);
+  }
+  assert.deepEqual(errors,[]);
+  const before=count(state);
+  state=select(true);
+  assert.equal(count(state),before-6);
+  const campus=state.models.find(m=>m.key==='pgn:1').build();
+  assert.equal(campus.name,'PGN Pusat');
+  assert.deepEqual(campus.position.toArray(),[x,0,z]);
+  release(campus);
+  assert.equal(count(select(false)),before);
+  assert.equal(count(select(true)),before-6);
 });

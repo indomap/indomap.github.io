@@ -1,3 +1,9 @@
+import {vehicleMaterial} from './models/fleet.js';
+import {buildVehicleGeometries} from './models/traffic-models.js';
+import * as paint from './models/paint.js';
+import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
+import {districtMaterial} from './shaders.js';
+import {treeGroup} from './trees.js';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {crossing} from './relief.js';
@@ -19,33 +25,15 @@ function model(build){
   return mergeGeometries(parts);
 }
 
+// The source models face +X. Routes on this layer face +Z.
+let vehicles;
 function vehicle(kind){
-  return model((box,part)=>{
-    const bike=kind==='motor',bus=kind==='bus';
-    const w=bike ? .42 : bus ? 2.45 : 1.79,d=bike ? 1.85 : bus ? 10.7 : 4.3;
-    const glass=0x29404d;
-    box(0xffffff,0,.62,0,w,.7,d);
-    if(bike){
-      box(0x283746,0,1.15,-.16,.46,.62,.55);
-      part(new T.IcosahedronGeometry(.22,1),0xe6b944,0,1.63,-.08);
-      box(glass,0,1.05,.56,.72,.09,.1);
-    }else{
-      const h=bus?1.65:.62,y=.97+h/2,len=bus?d-.1:d*.65;
-      box(glass,0,y,-.12,w*.94,h,len);
-      box(0xffffff,0,.99+h,-.12,w*.94,.12,len-.1);
-      for(let i=0;i<(bus?8:2);i++)box(0xe4e8e8,0,y,-.12-len*.42+i*(bus?1.25:1.4),w*.96,h,.08);
-      if(bus)box(0x9faeb8,0,2.8,0,1.45,.25,3.2);
-    }
-    for(const side of [-1,1]){
-      box(0xfff5cd,side*w*.33,.69,d/2,w*.22,.18,.06);
-      box(0xc42e24,side*w*.33,.68,-d/2,w*.22,.16,.06);
-      for(const end of [-1,1]){
-        const r=bus ? .48 : .31;
-        part(new T.CylinderGeometry(r,r,.21,8).rotateZ(Math.PI/2),0x20242a,
-          side*(bike ? .04 : w*.47),r,end*d*.32);
-      }
-    }
-  });
+  if(!vehicles){
+    const {car,bus,moto}=buildVehicleGeometries(paint);
+    vehicles={car,bus,motor:moto};
+    for(const geo of Object.values(vehicles))geo.rotateY(-Math.PI/2);
+  }
+  return vehicles[kind];
 }
 
 export function batches(group,x,z,height){
@@ -66,60 +54,36 @@ export function batches(group,x,z,height){
     mesh.setMatrixAt(i,obj.matrix);
     if(paint!==undefined)mesh.setColorAt(i,color.setHex(paint));
   }
-  return {instances,place};
+  return {instances,place,group,x,z,height};
 }
 
-const roofColors=[0xb16a48,0xbd7957,0x9d5440,0x879393,0xd0926a];
-function facade(night){
-  const mat=new T.MeshLambertMaterial();
-  mat.onBeforeCompile=shader=>{
-    shader.uniforms.night=night;
-    shader.vertexShader='varying vec3 wall;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
-      #include <begin_vertex>
-      vec3 dim=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
-      wall=vec3(uv*vec2(abs(normal.x)>.5?dim.z:dim.x,dim.y),normal.y);
-    `);
-    shader.fragmentShader='varying vec3 wall; uniform float night;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
-      #include <color_fragment>
-      vec2 cell=wall.xy/vec2(3.1,3.6);
-      vec2 pane=abs(fract(cell)-.5);
-      float visible=1.-smoothstep(.22,.65,max(fwidth(cell.x),fwidth(cell.y)));
-      float windowMask=visible*float(abs(wall.z)<.5 && pane.x<.34 && pane.y<.29 && wall.y>.8);
-      float lit=step(.56,fract(sin(dot(floor(cell),vec2(26.5,36.4)))*723.3));
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.09,.19,.24),windowMask);
-      totalEmissiveRadiance+=vec3(1.,.68,.29)*night*windowMask*lit;
-    `);
-  };
-  return mat;
-}
 
-export function structures(batch,buildings,trees,detail,night){
-  const {instances,place}=batch;
+export function structures(batch,buildings,trees,detail,library){
+  const {instances,place,group,x,z,height}=batch;
   if(buildings.length){
-    const mesh=instances('buildings',new T.BoxGeometry(),buildings.length,detail?facade(night):undefined);
-    const roofs=detail?instances('roofs',new T.ConeGeometry(.7071,1,4).rotateY(Math.PI/4),buildings.length):null;
-    let count=0;
+    const mesh=instances('buildings',blockGeometry(),buildings.length,districtMaterial());
+    const painted=buildings.some(row=>roofOf(row[5]*1000));
+    if(painted)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(buildings.length*3),3);
     buildings.forEach(([a,b,u,v,d,angle],i)=>{
-      const seed=Math.abs(Math.floor(a*13+b*7));
-      const roof=detail&&v<16&&Math.max(u,d)<36;
-      const rise=roof?Math.min(v*.3,Math.min(u,d)*.33):0;
-      place(mesh,i,a,b,(v-rise)/2,u,v-rise,d,angle,v>25?0xbecbd0:detail?0xf0e1c7:roofColors[seed%5]);
-      if(roof)place(roofs,count++,a,b,v-rise/2,u+.55,rise,d+.55,angle,roofColors[seed%5]);
+      if(painted)mesh.instanceColor.set(roofOf(angle*1000)??PLAIN,i*3);
+      if(d>u){[u,d]=[d,u];angle+=Math.PI/2;}
+      place(mesh,i,a,b,0,u,v,d,angle);
     });
-    if(roofs)roofs.count=count;
   }
-  if(trees.length){
-    const tree=detail?model((box,part)=>{
-      part(new T.CylinderGeometry(.16,.33,4.5,5),0x7a5230,0,2.25,0);
-      for(const [u,y,v,r,c] of [[0,6,0,2.7,0x508b40],[1.4,4.6,.6,2,0x397441],[-1.2,5,-.6,2.1,0x659d50]])
-        part(new T.IcosahedronGeometry(r,0),c,u,y,v);
-    }):new T.IcosahedronGeometry(1,0);
-    const mesh=instances('trees',tree,trees.length);
-    trees.forEach(([a,b],i)=>{
+  if(trees.length&&library){
+    const kinds=library.variants[Math.abs(Math.floor(x/512)+Math.floor(z/512))%4];
+    const grove=treeGroup(kinds,library.material,trees.length);
+    grove.name='trees';
+    grove.position.set(x,0,z);
+    const matrix=new T.Matrix4();
+    grove.begin();
+    for(const [a,b] of trees){
       const size=.72+Math.abs(Math.sin(a+b))*.52;
-      if(detail)place(mesh,i,a,b,0,size,size,size,a+b);
-      else place(mesh,i,a,b,4,3,4*size,3,i,i%2?0x417944:0x598f43);
-    });
+      grove.put(matrix.makeScale(size,size,size).setPosition(a-x,height(a,b),b-z),detail?2:3);
+    }
+    grove.end(detail);
+    grove.children.forEach(o=>o.userData.sharedTree=true);
+    group.add(grove);
   }
 }
 
@@ -139,7 +103,7 @@ export function streetLife(batch,routes,options,quality,view,detail){
   const colors=[0xe35c41,0xe7eaec,0x476b87,0xe8bf65,0x74777a];
   function moving(name,rows,geometry,people){
     if(!rows.length)return;
-    const mesh=instances(name,geometry,rows.length);
+    const mesh=instances(name,geometry,rows.length,geometry.attributes.aPaint?vehicleMaterial():undefined);
     mesh.frustumCulled=false;mesh.castShadow=false;
     const legs=people?instances('legs',new T.BoxGeometry(.15,.76,.18),2*rows.length):null;
     if(legs){legs.frustumCulled=false;legs.castShadow=false;}
