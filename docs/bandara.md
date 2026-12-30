@@ -11,6 +11,12 @@
 - **Perkiraan citra** memakai posisi dan arah yang diperkirakan dari [Esri World Imagery](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer). Lokasi bangunan di dekat apron menjadi petunjuk fungsi terminal. Ukuran, atap, dan penggunaannya belum semuanya terkonfirmasi. Waktu pengambilan citra berbeda antarwilayah.
 - **Bangunan tepi** menandai lokasi dengan bangunan kecil di sisi landasan yang fungsinya belum diketahui. Saat menghitung jumlah terminal, lewatkan baris ini dan baris berstatus **belum**.
 
+## Saumlaki
+
+Bandara Mathilda Batlayeri [menggantikan Bandara Olilit pada 2014](https://hubud.kemenhub.go.id/upbu/mathilda-batlayeri/profil/sejarah-singkat). Generator mengecualikan Olilit (`WAPI`) meskipun salinan OurAirports masih mencantumkannya sebagai bandara kecil.
+
+ID OurAirports `WPAS` tetap dipakai untuk tautan peta. [Profil resmi Mathilda Batlayeri](https://hubud.kemenhub.go.id/bandara/267) mencantumkan kode IATA `SXK`, ICAO `WAPS`, dan landasan 2.300 × 45 m. Model mempertahankan sumbu landasan OSM. Di `airfield-plans.json`, `icao` menambahkan kode resmi pada label dan `aliases` menambahkan istilah pencarian seperti «Bandara Saumlaki».
+
 ## Denah tambahan
 
 [Denah per bandara](../tools/airfield-plans.json) memakai ID OurAirports sebagai kunci. Setiap jarak dalam meter relatif terhadap titik bandara. Nilai x bertambah ke timur dan z ke selatan.

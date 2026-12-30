@@ -30,7 +30,8 @@ test('national runway catalogue preserves dedicated airports and separated strip
   assert.equal(sites.size,layouts.length);
   assert.equal(jumps.size,layouts.length);
   const rows=readFileSync(new URL('../docs/bandara.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
-  assert.equal(rows.length,623);
+  assert.equal(rows.length,622);
+  assert.ok(!rows.some(row=>row.startsWith('WAPI,')));
   const ids=new Set(layouts.map(f=>f.id));
   for(const row of rows){
     const [terminal,runway,scheduled]=row.split(',').reverse();
@@ -39,6 +40,21 @@ test('national runway catalogue preserves dedicated airports and separated strip
       assert.ok(ids.has(row.split(',')[0]),row);
     }
   }
+});
+
+test('Saumlaki searches lead to Mathilda Batlayeri at the SXK site, not former Olilit',()=>{
+  assert.ok(!sites.has('airportWAPI')&&!jumps.has('airportWAPI'));
+  const site=sites.get('airportWPAS'),jump=jumps.get('airportWPAS');
+  assert.equal(site.name,'Bandara Mathilda Batlayeri · SXK/WAPS');
+  assert.equal(jump.name,site.name);
+  for(const term of ['SXK','WAPS','WPAS','Bandara Saumlaki','Mathilda Batlayeri'])
+    assert.ok(jump.alias.includes(term),term);
+  assert.deepEqual(jump.view.slice(0,2),[2711697,184289]);
+  const fields=layouts.filter(field=>field.code==='SXK');
+  assert.equal(fields.length,1);
+  const [[x,z,u,v],width]=fields[0].strips[0];
+  assert.equal(width,45);
+  assert.ok(Math.abs(Math.hypot(u-x,v-z)-2300)<10);
 });
 
 test('all airfield meshes have finite vertices, valid views and clear runway centres',()=>{

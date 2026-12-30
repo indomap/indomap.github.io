@@ -154,7 +154,7 @@ def write_tiles(dki, blocks, jobs):
 # at most 4096 pixels, so land further east has a file and a grid of its own.
 GRID = 3952, 3760, -68000, -147000, 48
 
-def overview(index, grid=GRID, name="metro"):
+def overview_mask(index, grid, path_for=tile_path, *, settlements=()):
     # Two geographic channels per 40 m cell. The first estimates built-up
     # density, the second distinguishes transport from water around neutral 128.
     import numpy as np
@@ -166,6 +166,8 @@ def overview(index, grid=GRID, name="metro"):
     built, draw = ImageDraw.Draw(roads), ImageDraw.Draw(lines)
     def pixels(pts):
         return [((x-x0)/cell,(y-y0)/cell) for x,y in zip(pts[::2],pts[1::2])]
+    for ring in settlements:
+        built.polygon(pixels(ring), fill=100)
     buildings, streets, water = core() if grid==GRID else ([],[],[])
     for shape,_ in buildings:
         center=shape.centroid
@@ -180,7 +182,7 @@ def overview(index, grid=GRID, name="metro"):
             if cls<=4 or cls==7:
                 draw.line(coords,fill=[255,247,238,208,160,0,0,223][cls],width=2 if cls<2 else 1)
     for entry in index["tiles"]:
-        raw = gzip.decompress(tile_path(entry["id"]).read_bytes())
+        raw = gzip.decompress(path_for(entry["id"]).read_bytes())
         end = 4 + struct.unpack_from("<I",raw)[0]
         tile = json.loads(raw[4:end])
         if tile.get("island"):
@@ -201,7 +203,12 @@ def overview(index, grid=GRID, name="metro"):
     density = np.minimum(255,density*65+np.asarray(roads)).astype("uint8")
     smooth = np.asarray(Image.fromarray(density).filter(ImageFilter.GaussianBlur(1.7)))
     mask = np.stack([smooth//8*8,np.asarray(lines)],axis=-1)
-    index["grid"] = [width,height,x0,y0,cell]
+    return mask
+
+
+def overview(index, grid=GRID, name="metro"):
+    mask = overview_mask(index, grid)
+    index["grid"] = list(grid)
     meta = json.dumps(index,separators=(",",":")).encode()
     blob = struct.pack("<I",len(meta))+meta+mask.tobytes()
     dataset(name).write_bytes(gzip.compress(blob,compresslevel=6,mtime=0))

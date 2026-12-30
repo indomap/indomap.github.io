@@ -33,6 +33,14 @@ test('national flights follow the referenced fixes in order in both directions',
   }
 });
 
+test('both directions of the Saumlaki–Ambon service use the existing SXK airfield',()=>{
+  const sxk=domesticFields.find(f=>f.iata==='SXK');
+  assert.equal(sxk.id,'WPAS');
+  const trips=flights();
+  assert.ok(trips.some(f=>f.from===sxk&&f.to.iata==='AMQ'));
+  assert.ok(trips.some(f=>f.to===sxk&&f.from.iata==='AMQ'));
+});
+
 test('national ground paths join the modelled runway and park at the same stand',()=>{
   for(const field of domesticFields)for(const stand of field.stands){
     assert.deepEqual(stand.in.slice(-2),stand.push.slice(0,2));
