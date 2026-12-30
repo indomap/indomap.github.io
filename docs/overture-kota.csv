@@ -1,0 +1,515 @@
+province,city,slug,views,pipeline,small_files,main,small,core,overture,indomap,gap_5m,gap_10m,gap_20m,gap_50m,gap_20m_pct
+west-java,Kab. Bogor,regency-bogor,metro,OpenFreeMap / khusus,1,169801,9112,0,1729002,178913,1550759,1508376,1341242,1138954,77.57
+west-java,Kab. Bekasi,regency-bekasi,metro,OpenFreeMap / khusus,1,228139,19683,0,1203910,247822,957535,888500,648654,364224,53.88
+lampung,Kab. Lampung Tengah,regency-lampung-tengah,lampung,OSM regional,0,105002,0,0,711088,105002,605901,595705,559523,523949,78.69
+banten,Kab. Tangerang,regency-tangerang,metro,OpenFreeMap / khusus,1,333829,38521,0,1149277,372350,793749,724986,530730,304100,46.18
+lampung,Kab. Lampung Timur,regency-lampung-timur,lampung,OSM regional,0,48463,0,0,592697,48463,544202,539018,521702,509188,88.02
+west-java,Kota Bekasi,bekasi,metro,OpenFreeMap / khusus,0,78422,0,0,565685,78422,487267,462989,385939,294695,68.23
+riau,Kab. Kampar,regency-kampar,riau,OSM regional,0,4086,0,0,380429,4086,376360,376180,374781,369010,98.52
+south-sumatra,Kab. Banyu Asin,regency-banyu-asin,southsumatra,OSM regional,0,25839,0,0,398948,25839,373093,370759,363742,353525,91.18
+lampung,Kab. Lampung Selatan,regency-lampung-selatan,lampung,OSM regional,0,126992,0,0,526885,126992,399694,387688,349478,320609,66.33
+lampung,Kab. Lampung Utara,regency-lampung-utara,lampung,OSM regional,0,1060,0,0,308662,1060,307607,307519,307242,306355,99.54
+riau,Kota Pekanbaru,pekanbaru,riau,OSM regional,0,16373,0,0,327242,16373,311102,310332,302242,272777,92.36
+north-sumatra,Kab. Simalungun,regency-simalungun,northsumatra,OSM regional,0,26087,0,0,305223,26087,279110,277753,273209,268492,89.51
+south-sumatra,Kab. Ogan Komering Ulu Timur,regency-ogan-komering-ulu-timur,southsumatra,OSM regional,0,37712,0,0,322674,37712,284889,281532,271673,263661,84.19
+banten,Kota Tangerang,tangerang,metro,OpenFreeMap / khusus,0,52691,0,0,359978,52691,307947,296287,261804,219063,72.73
+lampung,Kab. Way Kanan,regency-way-kanan,lampung,OSM regional,0,2765,0,0,253459,2765,250714,250441,249526,248277,98.45
+south-sumatra,Kab. Musi Banyuasin,regency-musi-banyuasin,southsumatra,OSM regional,0,413,0,0,248868,413,248460,248448,248258,246961,99.75
+south-sumatra,Kota Palembang,palembang,southsumatra,OSM regional,0,172274,0,0,489120,172274,316658,296647,237040,160352,48.46
+riau,Kab. Indragiri Hilir,regency-indragiri-hilir,riau,OSM regional,0,2689,0,0,227808,2689,225125,224936,224117,221692,98.38
+north-sumatra,Kab. Serdang Bedagai,regency-serdang-bedagai,northsumatra,OSM regional,0,3394,0,0,225955,3394,222557,222355,221491,220275,98.02
+west-java,Kab. Subang,regency-subang,bandung,OpenFreeMap / khusus,1,56311,139545,0,611170,195856,414356,361151,217017,56479,35.51
+south-sumatra,Kab. Muara Enim,regency-muara-enim,southsumatra,OSM regional,0,9159,0,0,228079,9159,218916,218240,216143,212999,94.77
+riau,Kab. Bengkalis,regency-bengkalis,riau,OSM regional,0,1144,0,0,215340,1144,214213,214167,213805,211919,99.29
+lampung,Kab. Tulangbawang,regency-tulangbawang,lampung,OSM regional,0,4449,0,0,214194,4449,209750,209404,208122,204649,97.17
+north-sumatra,Kab. Asahan,regency-asahan,northsumatra,OSM regional,0,31129,0,0,236290,31129,205147,203929,198509,194633,84.01
+riau,Kab. Rokan Hulu,regency-rokan-hulu,riau,OSM regional,0,968,0,0,198542,968,197577,197560,197344,196686,99.4
+lampung,Kab. Tanggamus,regency-tanggamus,lampung,OSM regional,0,38122,0,0,249720,38122,211540,208135,194575,185234,77.92
+south-sumatra,Kab. Musi Rawas,regency-musi-rawas,southsumatra,OSM regional,0,568,0,0,193156,568,192590,192564,192124,190489,99.47
+west-java,Kab. Karawang,regency-karawang,bandung,OpenFreeMap / khusus,1,81347,228610,0,773251,309957,463861,373508,188900,35687,24.43
+jambi,Kab. Muaro Jambi,regency-muaro-jambi,jambi,OSM regional,0,19101,0,0,206991,19101,187884,186824,183225,177757,88.52
+riau,Kab. Rokan Hilir,regency-rokan-hilir,riau,OSM regional,0,1378,0,0,184594,1378,183217,183160,182900,181700,99.08
+west-kalimantan,Kab. Kubu Raya,regency-kubu-raya,westkalimantan,OSM regional,0,88075,0,0,297450,88075,209320,202214,182634,158710,61.4
+south-sumatra,Kab. Ogan Komering Ulu Selatan,regency-ogan-komering-ulu-selatan,southsumatra,OSM regional,0,2434,0,0,185974,2434,183534,183166,182282,181531,98.01
+south-kalimantan,Kab. Banjar,regency-banjar,southkalimantan,OSM regional,0,55580,0,0,250755,55580,195041,188648,179718,168361,71.67
+south-sumatra,Kab. Lahat,regency-lahat,southsumatra,OSM regional,0,7185,0,0,182675,7185,175489,174571,172032,169221,94.17
+north-sumatra,Kab. Deli Serdang,regency-deli-serdang,northsumatra,OSM regional,0,456040,0,0,752506,456040,295568,261115,169967,101892,22.59
+central-sulawesi,Kab. Banggai,regency-banggai,centralsulawesi,OSM regional,0,18298,0,0,195434,18298,177131,175321,169137,163350,86.54
+south-sulawesi,Kab. Bone,regency-bone,southsulawesi,OSM regional,0,130024,0,0,346430,130024,216378,208639,167695,138556,48.41
+riau-islands,Kota Batam,batam,riauislands,OSM regional,0,122049,0,0,308000,122049,185988,180185,167666,148092,54.44
+east-kalimantan,Kab. Kutai Timur,regency-kutai-timur,eastkalimantan,OSM regional,0,14874,0,0,187896,14874,173034,172179,167163,154965,88.97
+jambi,Kab. Merangin,regency-merangin,jambi,OSM regional,0,2323,0,0,168200,2323,165883,165761,165001,162361,98.1
+lampung,Kab. Pesawaran,regency-pesawaran,lampung,OSM regional,0,38098,0,0,216070,38098,177873,174505,163581,155665,75.71
+west-sumatra,Kab. Lima Puluh Kota,regency-lima-puluh-kota,westsumatra,OSM regional,0,31127,0,0,204913,31127,173773,171083,160590,140001,78.37
+banten,Kota Tangerang Selatan,tangerang-selatan,metro,OpenFreeMap / khusus,0,169351,0,0,378356,169351,222288,201105,159734,124079,42.22
+bangka-belitung-islands,Kab. Bangka,regency-bangka,bangkabelitung,OpenFreeMap / khusus,0,367,0,0,159554,367,159190,159153,158994,158195,99.65
+west-java,Kab. Cianjur,regency-cianjur,bandung,OpenFreeMap / khusus,1,237116,276369,0,909792,513485,396437,300982,158505,60322,17.42
+west-java,Kota Depok,depok,metro,OpenFreeMap / khusus,0,175002,0,0,570468,175002,395274,345135,156081,36201,27.36
+lampung,Kab. Tulang Bawang Barat,regency-tulang-bawang-barat,lampung,OSM regional,0,2041,0,0,155094,2041,153057,152920,152051,151168,98.04
+riau,Kab. Siak,regency-siak,riau,OSM regional,0,2002,0,0,152087,2002,150107,149987,149217,146606,98.11
+riau,Kab. Indragiri Hulu,regency-indragiri-hulu,riau,OSM regional,0,611,0,0,148544,611,147937,147916,147735,146839,99.46
+east-kalimantan,Kab. Kutai Kartanegara,regency-kutai-kartanegara,eastkalimantan,OSM regional,0,175755,0,0,370936,175755,194853,182366,145305,111585,39.17
+jambi,Kab. Bungo,regency-bungo,jambi,OSM regional,0,688,0,0,145037,688,144357,144327,143855,140379,99.19
+west-sumatra,Kab. Solok,regency-solok,westsumatra,OSM regional,0,22054,0,0,170816,22054,148824,146523,139256,126777,81.52
+bengkulu,Kab. Bengkulu Utara,regency-bengkulu-utara,bengkulu,OSM regional,0,799,0,0,140124,799,139328,139302,138875,137283,99.11
+west-java,Kab. Majalengka,regency-majalengka,cirebon,OpenFreeMap / khusus,1,86123,113875,0,468601,199998,267484,227985,138029,41319,29.46
+west-sumatra,Kab. Tanah Datar,regency-tanah-datar,westsumatra,OSM regional,0,17024,0,0,159738,17024,142731,141532,136740,128546,85.6
+west-kalimantan,Kab. Sanggau,regency-sanggau,westkalimantan,OSM regional,0,29883,0,0,169750,29883,139852,136898,132187,126817,77.87
+south-kalimantan,Kab. Tanah Bumbu,regency-tanah-bumbu,southkalimantan,OSM regional,0,16560,0,0,153404,16560,136818,135334,131994,127771,86.04
+jambi,Kab. Tebo,regency-tebo,jambi,OSM regional,0,887,0,0,128889,887,128006,127982,127706,126329,99.08
+north-sumatra,Kab. Labuhan Batu,regency-labuhan-batu,northsumatra,OSM regional,0,353,0,0,126297,353,125948,125936,125854,125154,99.65
+lampung,Kab. Lampung Barat,regency-lampung-barat,lampung,OSM regional,0,47084,0,0,200485,47084,153310,146141,124671,111767,62.18
+west-java,Kab. Cirebon,regency-cirebon,cirebon,OpenFreeMap / khusus,1,233593,172149,0,709044,405742,306165,236502,120084,24801,16.94
+riau,Kab. Pelalawan,regency-pelalawan,riau,OSM regional,0,1922,0,0,122003,1922,120088,120038,119505,117188,97.95
+riau,Kab. Kuantan Singingi,regency-kuantan-singingi,riau,OSM regional,0,1202,0,0,116739,1202,115544,115516,115157,113130,98.64
+west-sumatra,Kab. Pasaman Barat,regency-pasaman-barat,westsumatra,OSM regional,0,29905,0,0,153021,29905,123000,120142,114678,106321,74.94
+south-sulawesi,Kab. Bulukumba,regency-bulukumba,southsulawesi,OSM regional,0,41698,0,0,172931,41698,131228,128164,113539,100338,65.66
+southeast-sulawesi,Kab. Konawe Selatan,regency-konawe-selatan,southeastsulawesi,OSM regional,0,29669,0,0,154579,29669,124903,122710,110930,97436,71.76
+east-kalimantan,Kab. Paser,regency-paser,eastkalimantan,OSM regional,0,8947,0,0,122825,8947,113880,113072,110334,105802,89.83
+bangka-belitung-islands,Kab. Belitung,regency-belitung,bangkabelitung,OpenFreeMap / khusus,0,415,0,0,109813,415,109404,109369,109120,108424,99.37
+east-kalimantan,Kab. Berau,regency-berau,eastkalimantan,OSM regional,0,5658,0,0,113766,5658,108163,107739,105568,101122,92.79
+west-java,Kota Bogor,bogor,metro,OpenFreeMap / khusus,0,65267,0,0,266368,65267,201035,182406,103642,36143,38.91
+central-kalimantan,Kab. Kotawaringin Barat,regency-kotawaringin-barat,centralkalimantan,OSM regional,0,26415,0,0,139947,26415,113566,111544,103399,95317,73.88
+north-sumatra,Kab. Labuhan Batu Utara,regency-labuhan-batu-utara,northsumatra,OSM regional,0,17,0,0,102717,17,102702,102700,102694,102601,99.98
+central-sulawesi,Kab. Tolitoli,regency-tolitoli,centralsulawesi,OSM regional,0,6215,0,0,110972,6215,104753,104168,102046,99852,91.96
+north-sumatra,Kab. Dairi,regency-dairi,northsumatra,OSM regional,0,16744,0,0,123703,16744,106912,105291,100358,96597,81.13
+west-sumatra,Kab. Pesisir Selatan,regency-pesisir-selatan,westsumatra,OSM regional,0,76233,0,0,198925,76233,122600,116842,100295,82775,50.42
+lampung,Kota Bandar Lampung,bandar-lampung,lampung,OSM regional,0,143135,0,0,296428,143135,153254,140446,99948,63552,33.72
+north-sumatra,Kab. Mandailing Natal,regency-mandailing-natal,northsumatra,OSM regional,0,25873,0,0,132859,25873,106922,103733,98631,92566,74.24
+south-sumatra,Kab. Empat Lawang,regency-empat-lawang,southsumatra,OSM regional,0,45,0,0,98545,45,98500,98498,98468,98274,99.92
+north-sulawesi,Kab. Minahasa,regency-minahasa,northsulawesi,OSM regional,0,53416,0,0,167794,53416,114295,108894,94963,79570,56.59
+west-sumatra,Kab. Padang Pariaman,regency-padang-pariaman,westsumatra,OSM regional,0,68289,0,0,189640,68289,121420,117250,94105,67222,49.62
+west-java,Kab. Indramayu,regency-indramayu,cirebon,OpenFreeMap / khusus,1,225266,212326,0,721854,437592,282768,208299,93792,25688,12.99
+west-kalimantan,Kab. Ketapang,regency-ketapang,westkalimantan,OSM regional,0,129123,0,0,261915,129123,132509,119147,93599,75397,35.74
+north-sumatra,Kab. Karo,regency-karo,northsumatra,OSM regional,0,71493,0,0,193634,71493,121888,113297,93264,70851,48.17
+west-java,Kab. Purwakarta,regency-purwakarta,bandung,OpenFreeMap / khusus,1,71198,85485,0,346551,156683,188816,158936,92393,28024,26.66
+jambi,Kab. Sarolangun,regency-sarolangun,jambi,OSM regional,0,4533,0,0,98746,4533,94219,93970,91728,88092,92.89
+west-sumatra,Kab. Dharmasraya,regency-dharmasraya,westsumatra,OSM regional,0,219,0,0,91560,219,91341,91334,91261,91097,99.67
+bangka-belitung-islands,Kab. Bangka Tengah,regency-bangka-tengah,bangkabelitung,OpenFreeMap / khusus,0,778,0,0,91699,778,90923,90852,90380,89149,98.56
+lampung,Kab. Pringsewu,regency-pringsewu,lampung,OSM regional,0,68142,0,0,183821,68142,115471,109058,89949,78046,48.93
+aceh,Kab. Aceh Timur,regency-aceh-timur,aceh,OSM regional,0,10831,0,0,100561,10831,89723,89351,88139,85967,87.65
+west-sumatra,Kab. Sijunjung,regency-sijunjung,westsumatra,OSM regional,0,881,0,0,89148,881,88265,88216,87979,87241,98.69
+aceh,Kab. Aceh Utara,regency-aceh-utara,aceh,OSM regional,0,75168,0,0,173209,75168,98069,95873,87023,74243,50.24
+south-sulawesi,Kab. Luwu,regency-luwu,southsulawesi,OSM regional,0,34935,0,0,133560,34935,98615,96812,85713,75175,64.18
+riau-islands,Kab. Karimun,regency-karimun,riauislands,OSM regional,0,1005,0,0,86788,1005,85790,85758,85523,84371,98.54
+bangka-belitung-islands,Kab. Bangka Barat,regency-bangka-barat,bangkabelitung,OpenFreeMap / khusus,0,179,0,0,84702,179,84525,84515,84450,84192,99.7
+jambi,Kab. Tanjung Jabung Barat,regency-tanjung-jabung-barat,jambi,OSM regional,0,428,0,0,83736,428,83309,83302,83193,82550,99.35
+bangka-belitung-islands,Kab. Bangka Selatan,regency-bangka-selatan,bangkabelitung,OpenFreeMap / khusus,0,1543,0,0,84336,1543,82798,82745,82128,80429,97.38
+bengkulu,Kab. Rejang Lebong,regency-rejang-lebong,bengkulu,OSM regional,0,27057,0,0,115124,27057,88057,86464,81347,76228,70.66
+west-java,Kab. Bandung,regency-bandung,bandung,OpenFreeMap / khusus,1,368903,352036,0,1183234,720939,464485,279618,81071,26339,6.85
+bengkulu,Kab. Seluma,regency-seluma,bengkulu,OSM regional,0,6682,0,0,89035,6682,82352,81840,79431,77204,89.21
+north-sumatra,Kab. Tapanuli Utara,regency-tapanuli-utara,northsumatra,OSM regional,0,17830,0,0,101820,17830,83915,82027,79350,76629,77.93
+special-capital-region-of-jakarta,Kota Jakarta Timur,jakarta-timur,metro,OpenFreeMap / khusus,0,219498,0,56,604179,219554,384030,302027,79284,8776,13.12
+bangka-belitung-islands,Kota Pangkal Pinang,pangkal-pinang,bangkabelitung,OpenFreeMap / khusus,0,8100,0,0,91331,8100,83228,81967,78231,75532,85.66
+south-kalimantan,Kab. Hulu Sungai Utara,regency-hulu-sungai-utara,southkalimantan,OSM regional,0,2501,0,0,80789,2501,78298,78129,76893,70914,95.18
+jambi,Kab. Tanjung Jabung Timur,regency-tanjung-jabung-timur,jambi,OSM regional,0,520,0,0,77292,520,76772,76757,76669,76414,99.19
+south-sumatra,Kota Lubuklinggau,lubuklinggau,southsumatra,OSM regional,0,269,0,0,76348,269,76087,76071,75861,74467,99.36
+north-sumatra,Kab. Labuhan Batu Selatan,regency-labuhan-batu-selatan,northsumatra,OSM regional,0,39,0,0,75818,39,75779,75778,75761,75699,99.92
+north-sulawesi,Kab. Bolaang Mongondow,regency-bolaang-mongondow,northsulawesi,OSM regional,0,40059,0,0,127644,40059,87548,83978,75341,69954,59.02
+west-sumatra,Kab. Pasaman,regency-pasaman,westsumatra,OSM regional,0,15704,0,0,97261,15704,81525,79735,75329,69422,77.45
+west-kalimantan,Kab. Sintang,regency-sintang,westkalimantan,OSM regional,0,85198,0,0,180843,85198,95488,89040,75005,62734,41.48
+lampung,Kab. Pesisir Barat,regency-pesisir-barat,lampung,OSM regional,0,451,0,0,75523,451,75072,75012,74794,74407,99.03
+west-kalimantan,Kab. Mempawah,regency-mempawah,westkalimantan,OSM regional,0,17879,0,0,97227,17879,79357,78123,74701,70958,76.83
+east-kalimantan,Kab. Kutai Barat,regency-kutai-barat,eastkalimantan,OSM regional,0,11273,0,0,87483,11273,76310,75781,73795,69748,84.35
+riau-islands,Kab. Bintan,regency-bintan,riauislands,OSM regional,0,7672,0,0,83155,7672,75509,75219,73409,69607,88.28
+jambi,Kab. Batang Hari,regency-batang-hari,jambi,OSM regional,0,6708,0,0,81368,6708,74666,74461,73260,69854,90.04
+bengkulu,Kab. Bengkulu Selatan,regency-bengkulu-selatan,bengkulu,OSM regional,0,373,0,0,73386,373,73014,72998,72774,71416,99.17
+north-sumatra,Kab. Toba Samosir,regency-toba-samosir,northsumatra,OSM regional,0,765,0,0,72034,765,71267,71200,71042,70796,98.62
+bengkulu,Kab. Mukomuko,regency-mukomuko,bengkulu,OSM regional,0,15933,0,0,92201,15933,76270,75030,69985,65163,75.9
+north-sumatra,Kab. Padang Lawas Utara,regency-padang-lawas-utara,northsumatra,OSM regional,0,724,0,0,69953,724,69226,69138,68967,68771,98.59
+south-sulawesi,Kab. Gowa,regency-gowa,southsulawesi,OSM regional,0,191311,0,0,327854,191311,136382,117676,68614,42111,20.93
+central-sulawesi,Kab. Parigi Moutong,regency-parigi-moutong,centralsulawesi,OSM regional,0,146819,0,0,275378,146819,128164,110495,68335,45469,24.81
+north-sumatra,Kab. Humbang Hasundutan,regency-humbang-hasundutan,northsumatra,OSM regional,0,2579,0,0,71259,2579,68679,68535,68106,67725,95.58
+west-java,Kab. Kuningan,regency-kuningan,cirebon,OpenFreeMap / khusus,1,160857,80084,0,414472,240941,173671,141016,67769,28431,16.35
+central-kalimantan,Kab. Seruyan,regency-seruyan,centralkalimantan,OSM regional,0,444,0,0,68054,444,67611,67589,67502,67237,99.19
+north-kalimantan,Kab. Bulungan,regency-bulungan,northkalimantan,OSM regional,0,5420,0,0,74115,5420,68740,68547,67379,63775,90.91
+southeast-sulawesi,Kab. Muna,regency-muna,southeastsulawesi,OSM regional,0,11644,0,0,85596,11644,73945,72761,67150,60624,78.45
+north-sumatra,Kab. Padang Lawas,regency-padang-lawas,northsumatra,OSM regional,0,63,0,0,65967,63,65904,65904,65889,65775,99.88
+south-sumatra,Kab. Ogan Komering Ulu,regency-ogan-komering-ulu,southsumatra,OSM regional,0,67971,0,0,150171,67971,82156,77527,64471,56491,42.93
+central-kalimantan,Kab. Kotawaringin Timur,regency-kotawaringin-timur,centralkalimantan,OSM regional,0,116082,0,0,213218,116082,96718,86623,63998,43027,30.02
+bangka-belitung-islands,Kab. Belitung Timur,regency-belitung-timur,bangkabelitung,OpenFreeMap / khusus,0,93,0,0,63984,93,63891,63884,63836,63679,99.77
+south-sumatra,Kota Prabumulih,prabumulih,southsumatra,OSM regional,0,372,0,0,64138,372,63766,63754,63679,63366,99.28
+central-sulawesi,Kab. Buol,regency-buol,centralsulawesi,OSM regional,0,6658,0,0,71785,6658,65113,64512,62738,61302,87.4
+bengkulu,Kab. Kepahiang,regency-kepahiang,bengkulu,OSM regional,0,2141,0,0,64783,2141,62640,62450,61824,61127,95.43
+south-sumatra,Kab. Musi Rawas Utara,regency-musi-rawas-utara,southsumatra,OSM regional,0,85,0,0,61016,85,60931,60929,60878,60530,99.77
+central-kalimantan,Kab. Katingan,regency-katingan,centralkalimantan,OSM regional,0,323,0,0,60629,323,60309,60286,60166,59838,99.24
+riau,Kab. Kepulauan Meranti,regency-kepulauan-meranti,riau,OSM regional,0,102,0,0,60283,102,60182,60180,60156,60021,99.79
+riau,Kota Dumai,dumai,riau,OSM regional,0,44766,0,0,114035,44766,69257,67368,60132,55955,52.73
+south-sumatra,Kab. Penukal Abab Lematang Ilir,regency-penukal-abab-lematang-ilir,southsumatra,OSM regional,0,1,0,0,59986,1,59985,59985,59985,59982,100.0
+central-sulawesi,Kab. Tojo Una-Una,regency-tojo-una-una,centralsulawesi,OSM regional,0,3636,0,0,64711,3636,61079,60856,59942,57868,92.63
+southeast-sulawesi,Kab. Kolaka Utara,regency-kolaka-utara,southeastsulawesi,OSM regional,0,5650,0,0,67807,5650,62160,61884,59917,57591,88.36
+west-kalimantan,Kab. Sekadau,regency-sekadau,westkalimantan,OSM regional,0,21714,0,0,88572,21714,66817,63755,59661,56475,67.36
+riau-islands,Kota Tanjung Pinang,tanjung-pinang,riauislands,OSM regional,0,7630,0,0,69741,7630,62135,61429,59622,56820,85.49
+central-sulawesi,Kab. Morowali Utara,regency-morowali-utara,centralsulawesi,OSM regional,0,7383,0,0,68781,7383,61391,60826,59357,57733,86.3
+north-sumatra,Kab. Tapanuli Selatan,regency-tapanuli-selatan,northsumatra,OSM regional,0,25159,0,0,92203,25159,66983,63792,59107,54104,64.11
+west-java,Kab. Bandung Barat,regency-bandung-barat,bandung,OpenFreeMap / khusus,1,203521,216675,0,687094,420196,264790,171361,58369,19600,8.5
+south-kalimantan,Kab. Tanah Laut,regency-tanah-laut,southkalimantan,OSM regional,0,109192,0,0,208530,109192,98580,86534,58077,36910,27.85
+south-kalimantan,Kab. Hulu Sungai Selatan,regency-hulu-sungai-selatan,southkalimantan,OSM regional,0,15881,0,0,77793,15881,61897,60752,57796,51782,74.29
+bengkulu,Kab. Kaur,regency-kaur,bengkulu,OSM regional,0,2948,0,0,61665,2948,58708,58369,57518,56378,93.27
+central-kalimantan,Kab. Barito Utara,regency-barito-utara,centralkalimantan,OSM regional,0,1251,0,0,59249,1251,58034,57944,57461,55697,96.98
+north-maluku,Kab. Halmahera Selatan,regency-halmahera-selatan,northmaluku,OSM regional,0,22645,0,0,85665,22645,63013,61757,57089,52437,66.64
+southeast-sulawesi,Kab. Konawe,regency-konawe,southeastsulawesi,OSM regional,0,55739,0,0,136323,55739,80660,76246,56183,40913,41.21
+north-sumatra,Kab. Samosir,regency-samosir,northsumatra,OSM regional,0,2115,0,0,58358,2115,56249,56089,55650,54902,95.36
+west-kalimantan,Kab. Kapuas Hulu,regency-kapuas-hulu,westkalimantan,OSM regional,0,50970,0,0,120942,50970,69697,64743,55353,46314,45.77
+south-sulawesi,Kab. Toraja Utara,regency-toraja-utara,southsulawesi,OSM regional,0,39859,0,0,118787,39859,78750,74342,54956,37485,46.26
+west-nusa-tenggara,Kab. Sumbawa,regency-sumbawa,sumbawa,Overture regional,1,98737,55984,0,251132,154721,95697,78124,54644,45795,21.76
+west-sulawesi,Kab. Mamasa,regency-mamasa,westsulawesi,OSM regional,0,10050,0,0,68101,10050,58036,57051,54574,52044,80.14
+east-kalimantan,Kab. Penajam Paser Utara,regency-penajam-paser-utara,eastkalimantan,OSM regional,0,20240,0,0,82699,20240,62540,60907,54317,46271,65.68
+gorontalo,Kab. Pohuwato,regency-pohuwato,gorontalo,OSM regional,0,4745,0,0,60249,4745,55518,55248,54174,52625,89.92
+west-sulawesi,Kab. Pasangkayu,regency-pasangkayu,westsulawesi,OSM regional,0,12511,0,0,72272,12511,59758,58466,54097,49959,74.85
+west-java,Kab. Sumedang,regency-sumedang,cirebon,OpenFreeMap / khusus,1,177652,179768,0,563504,357420,208078,140513,53935,27379,9.57
+gorontalo,Kab. Boalemo,regency-boalemo,gorontalo,OSM regional,0,11791,0,0,72246,11791,60241,57646,53879,50917,74.58
+north-kalimantan,Kab. Nunukan,regency-nunukan,northkalimantan,OSM regional,0,23647,0,0,85557,23647,61911,60147,52792,44843,61.7
+west-java,Kab. Sukabumi,regency-sukabumi,sukabumi,Overture regional,1,392685,241780,0,854199,634465,220787,147780,52553,25721,6.15
+south-sumatra,Kab. Ogan Ilir,regency-ogan-ilir,southsumatra,OSM regional,0,66017,0,0,136510,66017,70381,64585,52293,42313,38.31
+central-kalimantan,Kab. Barito Selatan,regency-barito-selatan,centralkalimantan,OSM regional,0,2957,0,0,55457,2957,52499,52319,51596,50443,93.04
+central-kalimantan,Kab. Barito Timur,regency-barito-timur,centralkalimantan,OSM regional,0,1043,0,0,53196,1043,52157,52094,51549,49094,96.9
+central-kalimantan,Kota Palangka Raya,palangka-raya,centralkalimantan,OSM regional,0,75219,0,0,146825,75219,71377,65722,51500,35849,35.08
+south-sumatra,Kab. Ogan Komering Ilir,regency-ogan-komering-ilir,southsumatra,OSM regional,0,222017,0,0,325762,222017,103290,87916,51051,28739,15.67
+west-java,Kab. Garut,regency-garut,priangan,Overture regional,1,348361,255920,0,845570,604281,239099,147645,50912,27428,6.02
+south-sulawesi,Kab. Jeneponto,regency-jeneponto,southsulawesi,OSM regional,0,61168,0,0,133236,61168,72043,68447,49774,36943,37.36
+south-papua,Kab. Merauke,regency-merauke,southpapua,OSM regional,0,33730,0,0,100038,33730,66338,64541,49669,33994,49.65
+north-sulawesi,Kab. Minahasa Tenggara,regency-minahasa-tenggara,northsulawesi,OSM regional,0,3707,0,0,54109,3707,50401,50074,49108,47806,90.76
+bengkulu,Kab. Bengkulu Tengah,regency-bengkulu-tengah,bengkulu,OSM regional,0,1952,0,0,51752,1952,49801,49629,48792,47895,94.28
+south-sumatra,Kota Pagar Alam,pagar-alam,southsumatra,OSM regional,0,4691,0,0,55495,4691,50788,50152,48689,46554,87.74
+papua,Kota Jayapura,jayapura,papua,OSM regional,0,24347,0,0,84317,24347,60017,58958,48197,33610,57.16
+special-capital-region-of-jakarta,Kota Jakarta Selatan,jakarta-selatan,metro,OpenFreeMap / khusus,0,180842,0,28,426889,180870,245954,197962,48185,2379,11.29
+west-sumatra,Kota Payakumbuh,payakumbuh,westsumatra,OSM regional,0,7006,0,0,59683,7006,52698,52082,47640,36020,79.82
+north-sumatra,Kab. Nias Selatan,regency-nias-selatan,northsumatra,OSM regional,0,17812,0,0,72029,17812,54157,52241,47509,43489,65.96
+west-kalimantan,Kab. Sambas,regency-sambas,westkalimantan,OSM regional,0,158595,0,0,259029,158595,100085,82618,46975,29004,18.14
+special-capital-region-of-jakarta,Kota Jakarta Utara,jakarta-utara,metro,OpenFreeMap / khusus,0,129097,0,77,307672,129174,179307,139089,46966,9325,15.26
+central-sulawesi,Kab. Sigi,regency-sigi,centralsulawesi,OSM regional,0,87200,0,0,169577,87200,81994,70979,46916,29619,27.67
+north-sumatra,Kab. Nias,regency-nias,northsumatra,OSM regional,0,2037,0,0,49655,2037,47612,47322,46716,46182,94.08
+south-sulawesi,Kab. Tana Toraja,regency-tana-toraja,southsulawesi,OSM regional,0,36254,0,0,96991,36254,60710,58403,46456,35479,47.9
+central-sulawesi,Kab. Banggai Kepulauan,regency-banggai-kepulauan,centralsulawesi,OSM regional,0,75,0,0,46552,75,46477,46473,46432,46028,99.74
+gorontalo,Kab. Bone Bolango,regency-bone-bolango,gorontalo,OSM regional,0,19742,0,0,73423,19742,53686,52117,46011,39040,62.67
+south-kalimantan,Kab. Tabalong,regency-tabalong,southkalimantan,OSM regional,0,56307,0,0,117643,56307,61193,56653,45159,32398,38.39
+west-sumatra,Kab. Solok Selatan,regency-solok-selatan,westsumatra,OSM regional,0,16501,0,0,67076,16501,50577,49423,44691,38520,66.63
+banten,Kab. Lebak,regency-lebak,banten,Overture regional,1,181186,128175,0,439181,309361,133308,95913,43979,22225,10.01
+central-sulawesi,Kab. Poso,regency-poso,centralsulawesi,OSM regional,0,69896,0,0,143034,69896,73019,66043,43915,31375,30.7
+north-sulawesi,Kota Kotamobagu,kotamobagu,northsulawesi,OSM regional,0,5115,0,0,50849,5115,45718,45098,43601,39571,85.75
+gorontalo,Kab. Gorontalo Utara,regency-gorontalo-utara,gorontalo,OSM regional,0,7565,0,0,52997,7565,45427,44897,43489,42038,82.06
+south-sulawesi,Kab. Sidenreng Rappang,regency-sidenreng-rappang,southsulawesi,OSM regional,0,75430,0,0,148084,75430,72576,66222,43363,28468,29.28
+north-sulawesi,Kab. Minahasa Utara,regency-minahasa-utara,northsulawesi,OSM regional,0,67546,0,0,135064,67546,67478,60746,43080,28992,31.9
+north-sumatra,Kab. Nias Utara,regency-nias-utara,northsumatra,OSM regional,0,182,0,0,43357,182,43190,43167,43070,42498,99.34
+southeast-sulawesi,Kab. Kolaka Timur,regency-kolaka-timur,southeastsulawesi,OSM regional,0,13731,0,0,61175,13731,47441,46467,43007,40272,70.3
+north-sumatra,Kota Tebing Tinggi,tebing-tinggi,northsumatra,OSM regional,0,734,0,0,44163,734,43429,43381,42969,41903,97.3
+south-kalimantan,Kab. Kotabaru,regency-kotabaru,southkalimantan,OSM regional,0,80817,0,0,141517,80817,60588,55149,42911,33666,30.32
+south-sulawesi,Kab. Pangkajene Dan Kepulauan,regency-pangkajene-dan-kepulauan,southsulawesi,OSM regional,0,49481,0,0,113097,49481,63611,59091,42886,31591,37.92
+east-kalimantan,Kota Samarinda,samarinda,eastkalimantan,OSM regional,0,202094,0,0,293696,202094,91167,74843,42771,20326,14.56
+west-sulawesi,Kab. Polewali Mandar,regency-polewali-mandar,westsulawesi,OSM regional,0,103472,0,0,187528,103472,83867,72349,42690,27177,22.76
+papua,Kab. Biak Numfor,regency-biak-numfor,papua,OSM regional,0,4838,0,0,49354,4838,44520,44269,42489,38339,86.09
+central-kalimantan,Kab. Lamandau,regency-lamandau,centralkalimantan,OSM regional,0,5009,0,0,49348,5009,44332,43843,42471,40730,86.06
+north-sumatra,Kota Gunungsitoli,gunungsitoli,northsumatra,OSM regional,0,1333,0,0,44315,1333,42991,42905,42321,41152,95.5
+south-sulawesi,Kab. Pinrang,regency-pinrang,southsulawesi,OSM regional,0,77237,0,0,146285,77237,69013,63458,41880,28652,28.63
+gorontalo,Kab. Gorontalo,regency-gorontalo,gorontalo,OSM regional,0,113335,0,0,197599,113335,83980,72108,41810,24960,21.16
+south-kalimantan,Kota Banjarbaru,banjarbaru,southkalimantan,OSM regional,0,101711,0,0,167402,101711,65574,57870,41470,25455,24.77
+north-sumatra,Kota Padangsidimpuan,padangsidimpuan,northsumatra,OSM regional,0,12163,0,0,58890,12163,46594,45033,41119,33976,69.82
+west-java,Kab. Tasikmalaya,regency-tasikmalaya,priangan,Overture regional,1,256138,276416,0,737855,532554,202719,123444,40924,17538,5.55
+south-sulawesi,Kab. Wajo,regency-wajo,southsulawesi,OSM regional,0,89305,0,0,159741,89305,70410,64981,40630,26682,25.43
+west-kalimantan,Kab. Landak,regency-landak,westkalimantan,OSM regional,0,81419,0,0,145149,81419,63325,53907,40460,33594,27.87
+south-sulawesi,Kab. Luwu Timur,regency-luwu-timur,southsulawesi,OSM regional,0,74717,0,0,145285,74717,70555,63300,40272,27560,27.72
+east-java,Kab. Malang,regency-malang,malang,Overture regional,1,555783,304488,0,1229965,860271,362483,206666,40202,15404,3.27
+north-sulawesi,Kab. Kepulauan Talaud,regency-kepulauan-talaud,northsulawesi,OSM regional,0,761,0,0,40627,761,39868,39840,39597,38739,97.46
+south-sulawesi,Kab. Maros,regency-maros,southsulawesi,OSM regional,0,94175,0,0,167622,94175,73334,64008,38869,22136,23.19
+southeast-sulawesi,Kota Kendari,kendari,southeastsulawesi,OSM regional,0,84216,0,0,153029,84216,68883,62139,38691,19931,25.28
+west-kalimantan,Kab. Kayong Utara,regency-kayong-utara,westkalimantan,OSM regional,0,15812,0,0,57221,15812,41590,40705,38543,36669,67.36
+special-capital-region-of-jakarta,Kota Jakarta Barat,jakarta-barat,metro,OpenFreeMap / khusus,0,192082,0,113,426605,192195,234038,172781,38441,4982,9.01
+south-kalimantan,Kab. Tapin,regency-tapin,southkalimantan,OSM regional,0,42765,0,0,94758,42765,51966,48040,38301,32068,40.42
+southeast-sulawesi,Kab. Kolaka,regency-kolaka,southeastsulawesi,OSM regional,0,59654,0,0,119117,59654,59496,54599,38229,27373,32.09
+north-sumatra,Kab. Langkat,regency-langkat,northsumatra,OSM regional,0,320300,0,0,429741,320300,108758,85721,37764,18261,8.79
+north-kalimantan,Kab. Malinau,regency-malinau,northkalimantan,OSM regional,0,6098,0,0,45339,6098,39255,39000,37392,34066,82.47
+bengkulu,Kab. Lebong,regency-lebong,bengkulu,OSM regional,0,1400,0,0,38857,1400,37457,37389,37132,36163,95.56
+central-kalimantan,Kab. Gunung Mas,regency-gunung-mas,centralkalimantan,OSM regional,0,10426,0,0,51604,10426,41169,40264,37113,32944,71.92
+north-sumatra,Kota Tanjung Balai,tanjung-balai,northsumatra,OSM regional,0,115,0,0,37047,115,36932,36929,36848,36101,99.46
+west-sumatra,Kab. Agam,regency-agam,westsumatra,OSM regional,0,140396,0,0,219115,140396,78505,67315,36816,18338,16.8
+west-kalimantan,Kab. Bengkayang,regency-bengkayang,westkalimantan,OSM regional,0,63600,0,0,123145,63600,59383,51922,36798,27129,29.88
+aceh,Kab. Aceh Selatan,regency-aceh-selatan,aceh,OSM regional,0,8736,0,0,46202,8736,37478,37315,36612,35728,79.24
+north-sulawesi,Kab. Bolaang Mongondow Utara,regency-bolaang-mongondow-utara,northsulawesi,OSM regional,0,5101,0,0,43373,5101,38254,37668,36334,35013,83.77
+banten,Kab. Pandeglang,regency-pandeglang,banten,Overture regional,1,231881,125015,0,469056,356896,111441,80402,36254,26170,7.73
+central-java,Kab. Brebes,regency-brebes,jatengbarat,Overture regional,1,320077,146594,0,639541,466671,171828,104329,35911,24122,5.62
+bali,Kab. Buleleng,regency-buleleng,bali,Overture regional,1,164263,130172,0,461757,294435,165875,105100,35611,12905,7.71
+west-kalimantan,Kab. Melawi,regency-melawi,westkalimantan,OSM regional,0,28015,0,0,67903,28015,39822,37919,35522,33924,52.31
+central-kalimantan,Kab. Kapuas,regency-kapuas,centralkalimantan,OSM regional,0,81364,0,0,138575,81364,57192,51385,35048,23492,25.29
+central-sulawesi,Kab. Donggala,regency-donggala,centralsulawesi,OSM regional,0,87433,0,0,152773,87433,65159,55895,34976,21964,22.89
+north-sulawesi,Kab. Bolaang Mongondow Timur,regency-bolaang-mongondow-timur,northsulawesi,OSM regional,0,1115,0,0,36705,1115,35580,35334,34915,34139,95.12
+riau-islands,Kab. Lingga,regency-lingga,riauislands,OSM regional,0,1044,0,0,36126,1044,35083,35054,34865,34498,96.51
+south-kalimantan,Kab. Barito Kuala,regency-barito-kuala,southkalimantan,OSM regional,0,95003,0,0,153815,95003,58737,51675,34845,23108,22.65
+aceh,Kab. Aceh Besar,regency-aceh-besar,aceh,OSM regional,0,132880,0,0,177678,132880,44849,41790,34721,28137,19.54
+maluku,Kab. Maluku Barat Daya,regency-maluku-barat-daya,maluku,OSM regional,0,3633,0,0,39111,3633,35476,34898,33573,32285,85.84
+south-sulawesi,Kab. Sinjai,regency-sinjai,southsulawesi,OSM regional,0,55339,0,0,104138,55339,48768,45642,33381,23799,32.05
+central-kalimantan,Kab. Murung Raya,regency-murung-raya,centralkalimantan,OSM regional,0,6145,0,0,40373,6145,34222,33930,33315,32434,82.52
+southeast-sulawesi,Kab. Bombana,regency-bombana,southeastsulawesi,OSM regional,0,32758,0,0,76979,32758,44203,41218,32849,26852,42.67
+east-nusa-tenggara,Kab. Manggarai Timur,regency-manggarai-timur,flores,Overture regional,1,38585,45063,0,149992,83648,66022,49486,32668,25896,21.78
+east-java,Kab. Tuban,regency-tuban,surabaya,Overture regional,1,247102,150139,0,564918,397241,163998,97978,32379,19476,5.73
+aceh,Kab. Aceh Barat,regency-aceh-barat,aceh,OSM regional,0,33068,0,0,70153,33068,37013,35139,32269,29871,46.0
+central-papua,Kab. Nabire,regency-nabire,centralpapua,OSM regional,0,22974,0,0,69293,22974,46358,44694,31987,17249,46.16
+maluku,Kab. Maluku Tengah,regency-maluku-tengah,maluku,OSM regional,0,92376,0,0,156255,92376,63773,54072,31855,18391,20.39
+west-nusa-tenggara,Kab. Bima,regency-bima,sumbawa,Overture regional,1,55690,80076,0,220794,135766,84594,59943,31759,24253,14.38
+north-sumatra,Kota Pematang Siantar,pematang-siantar,northsumatra,OSM regional,0,37631,0,0,76480,37631,38860,37292,31536,27423,41.23
+maluku,Kab. Kepulauan Tanimbar,regency-kepulauan-tanimbar,maluku,OSM + Google (Saumlaki),0,6879,0,0,44444,6879,37536,35370,31041,28175,69.84
+east-nusa-tenggara,Kab. Timor Tengah Selatan,regency-timor-tengah-selatan,timor,Overture regional,1,63831,86124,0,256101,149955,105645,74851,30904,12334,12.07
+north-sulawesi,Kab. Bolaang Mongondow Selatan,regency-bolaang-mongondow-selatan,northsulawesi,OSM regional,0,974,0,0,32141,974,31169,31088,30738,29965,95.63
+north-sulawesi,Kab. Minahasa Selatan,regency-minahasa-selatan,northsulawesi,OSM regional,0,63888,0,0,118934,63888,54569,45819,30076,20033,25.29
+south-sulawesi,Kab. Luwu Utara,regency-luwu-utara,southsulawesi,OSM regional,0,85994,0,0,136932,85994,51294,46257,29965,21262,21.88
+southeast-sulawesi,Kab. Buton,regency-buton,southeastsulawesi,OSM regional,0,7456,0,0,41156,7456,33692,32843,29954,26792,72.78
+north-maluku,Kab. Halmahera Barat,regency-halmahera-barat,northmaluku,OSM regional,0,15703,0,0,51033,15703,35341,34284,29085,25106,56.99
+west-nusa-tenggara,Kab. Lombok Timur,regency-lombok-timur,lombok,Overture regional,1,219180,236293,0,665996,455473,209005,108098,28754,16831,4.32
+lampung,Kab. Mesuji,regency-mesuji,lampung,OSM regional,0,73194,0,0,133878,73194,60518,53721,28647,10887,21.4
+bali,Kab. Karangasem,regency-karangasem,bali,Overture regional,1,113051,120745,0,380057,233796,145146,90005,27820,9921,7.32
+south-sulawesi,Kab. Soppeng,regency-soppeng,southsulawesi,OSM regional,0,67748,0,0,116200,67748,48309,42934,27263,18932,23.46
+east-java,Kab. Pasuruan,regency-pasuruan,surabaya|malang,Overture regional,1,265180,141528,0,582343,406708,175622,104935,27091,9135,4.65
+bali,Kab. Bangli,regency-bangli,bali,Overture regional,1,84845,58245,0,244554,143090,100177,64248,26814,11228,10.96
+east-java,Kab. Sumenep,regency-sumenep,madura|kangean,Overture regional,1,336024,118758,0,615934,454782,158325,101350,26811,8649,4.35
+papua,Kab. Jayapura,regency-jayapura,papua,OSM regional,0,27487,0,0,64236,27487,36766,35348,26618,15537,41.44
+east-kalimantan,Kota Balikpapan,balikpapan,eastkalimantan,OSM regional,0,178914,0,0,248220,178914,68915,53211,26228,10634,10.57
+east-nusa-tenggara,Kab. Kupang,regency-kupang,timor,Overture regional,1,75743,71490,0,219698,147233,72043,51223,25748,14684,11.72
+central-kalimantan,Kab. Pulang Pisau,regency-pulang-pisau,centralkalimantan,OSM regional,0,28908,0,0,63502,28908,34576,32735,25685,19834,40.45
+jambi,Kota Jambi,jambi,jambi,OSM regional,0,171621,0,0,226292,171621,54542,45404,25658,16440,11.34
+west-java,Kab. Ciamis,regency-ciamis,priangan,Overture regional,1,294204,113721,0,510897,407925,104812,75437,25467,11656,4.98
+central-java,Kab. Wonogiri,regency-wonogiri,jogjasolo,Overture regional,1,296863,94346,0,511855,391209,119855,85749,25075,10221,4.9
+aceh,Kab. Simeulue,regency-simeulue,aceh,OSM regional,0,354,0,0,25485,354,25133,25124,25069,24668,98.37
+maluku,Kab. Seram Bagian Barat,regency-seram-bagian-barat,maluku,OSM regional,0,40805,0,0,81182,40805,40268,35568,25050,18540,30.86
+maluku,Kab. Buru,regency-buru,maluku,OSM regional,0,32342,0,0,72555,32342,40133,36148,24869,17562,34.28
+north-sumatra,Kab. Nias Barat,regency-nias-barat,northsumatra,OSM regional,0,605,0,0,25607,605,25002,24922,24792,24696,96.82
+south-sulawesi,Kota Makassar,makassar,southsulawesi,OSM regional,0,239734,0,0,328085,239734,87658,61677,24735,8166,7.54
+banten,Kab. Serang,regency-serang,banten,Overture regional,1,222867,111876,0,459078,334743,124048,80374,24663,8110,5.37
+aceh,Kab. Nagan Raya,regency-nagan-raya,aceh,OSM regional,0,27140,0,0,55732,27140,28529,27102,24466,22857,43.9
+riau-islands,Kab. Natuna,regency-natuna,riauislands,OSM regional,0,11027,0,0,38654,11027,27626,27005,24098,20569,62.34
+east-java,Kab. Banyuwangi,regency-banyuwangi,ujungtimur,Overture regional,1,504352,199131,0,893272,703483,186237,112044,23911,10414,2.68
+north-maluku,Kab. Halmahera Utara,regency-halmahera-utara,northmaluku,OSM regional,0,50673,0,0,96221,50673,45517,40586,23834,14151,24.77
+central-sulawesi,Kab. Morowali,regency-morowali,centralsulawesi,OSM regional,0,31224,0,0,64590,31224,33363,31529,23805,17748,36.86
+east-java,Kab. Gresik,regency-gresik,surabaya|bawean,Overture regional,1,224641,176966,0,609412,401607,202931,108864,23788,8696,3.9
+east-java,Kab. Sidoarjo,regency-sidoarjo,surabaya,Overture regional,1,401080,254204,0,891534,655284,230171,118842,23726,5397,2.66
+papua,Kab. Keerom,regency-keerom,papua,OSM regional,0,2845,0,0,27856,2845,25011,24826,23683,22725,85.02
+bali,Kab. Tabanan,regency-tabanan,bali,Overture regional,1,159219,119597,0,447599,278816,167376,91833,23601,10320,5.27
+aceh,Kab. Aceh Tamiang,regency-aceh-tamiang,aceh,OSM regional,0,54896,0,0,85653,54896,30656,27879,23577,20361,27.53
+bengkulu,Kota Bengkulu,bengkulu,bengkulu,OSM regional,0,121329,0,0,169396,121329,48013,40814,23422,13897,13.83
+southeast-sulawesi,Kab. Konawe Utara,regency-konawe-utara,southeastsulawesi,OSM regional,0,9744,0,0,37731,9744,27982,27129,23212,18453,61.52
+central-java,Kab. Cilacap,regency-cilacap,jatengbarat,Overture regional,1,446123,189188,0,795081,635311,161012,107542,22796,9688,2.87
+east-java,Kab. Lamongan,regency-lamongan,surabaya,Overture regional,1,205987,244129,0,645558,450116,191019,94394,22660,12132,3.51
+west-nusa-tenggara,Kab. Dompu,regency-dompu,sumbawa,Overture regional,1,53687,36250,0,140984,89937,50707,38500,22653,17582,16.07
+south-kalimantan,Kab. Hulu Sungai Tengah,regency-hulu-sungai-tengah,southkalimantan,OSM regional,0,77767,0,0,125247,77767,47258,39525,22502,12529,17.97
+central-sulawesi,Kota Palu,palu,centralsulawesi,OSM regional,0,122539,0,0,176565,122539,53800,44432,22363,9215,12.67
+aceh,Kab. Aceh Tenggara,regency-aceh-tenggara,aceh,OSM regional,0,24017,0,0,49267,24017,25222,24149,22025,18973,44.71
+north-sumatra,Kab. Batu Bara,regency-batu-bara,northsumatra,OSM regional,0,86281,0,0,132512,86281,46151,40590,21995,9377,16.6
+aceh,Kab. Aceh Tengah,regency-aceh-tengah,aceh,OSM regional,0,39079,0,0,68370,39079,29253,26725,21748,17432,31.81
+central-java,Kab. Tegal,regency-tegal,jatengbarat,Overture regional,1,275529,111413,0,507773,386942,118805,70885,21532,14139,4.24
+southeast-sulawesi,Kab. Muna Barat,regency-muna-barat,southeastsulawesi,OSM regional,0,6695,0,0,29542,6695,22842,22311,20954,19884,70.93
+central-java,Kab. Banyumas,regency-banyumas,jatengbarat,Overture regional,1,430081,138111,0,719244,568192,147380,87410,20930,8304,2.91
+north-sulawesi,Kota Manado,manado,northsulawesi,OSM regional,0,102788,0,0,159220,102788,56323,45389,20915,7538,13.14
+east-java,Kab. Jember,regency-jember,jember,Overture regional,1,593009,249387,0,1065546,842396,219972,127095,20784,7184,1.95
+east-java,Kab. Ponorogo,regency-ponorogo,madiun,Overture regional,1,267575,88528,0,481930,356103,123516,84422,20747,7385,4.3
+west-nusa-tenggara,Kab. Lombok Tengah,regency-lombok-tengah,lombok,Overture regional,1,193821,196822,0,574416,390643,181841,95453,20715,8141,3.61
+west-sumatra,Kota Sawah Lunto,sawah-lunto,westsumatra,OSM regional,0,4093,0,0,25579,4093,21489,21191,20551,19831,80.34
+central-java,Kab. Pati,regency-pati,muria,Overture regional,1,313886,119838,0,593211,433724,155370,93805,20422,9693,3.44
+east-java,Kab. Probolinggo,regency-probolinggo,jember,Overture regional,1,206916,104318,0,446873,311234,133107,78595,20332,10127,4.55
+special-region-of-yogyakarta,Kab. Gunungkidul,regency-gunungkidul,jogjasolo,Overture regional,1,218126,91104,0,417247,309230,105514,70656,19976,8030,4.79
+east-java,Kab. Blitar,regency-blitar,malang,Overture regional,1,412736,228567,0,846941,641303,204053,115697,19894,7950,2.35
+maluku,Kab. Buru Selatan,regency-buru-selatan,maluku,OSM regional,0,6324,0,0,27346,6324,21017,20646,19695,19171,72.02
+central-papua,Kab. Dogiyai,regency-dogiyai,centralpapua,OSM regional,0,685,0,0,20266,685,19580,19547,19439,19202,95.92
+west-nusa-tenggara,Kab. Lombok Barat,regency-lombok-barat,lombok,Overture regional,1,134252,109573,0,375971,243825,130465,73207,19262,6485,5.12
+west-sulawesi,Kab. Mamuju,regency-mamuju,westsulawesi,OSM regional,0,76580,0,0,114700,76580,38072,32044,19186,13540,16.73
+central-papua,Kab. Paniai,regency-paniai,centralpapua,OSM regional,0,5681,0,0,26480,5681,20775,20081,19178,18341,72.42
+central-papua,Kab. Deiyai,regency-deiyai,centralpapua,OSM regional,0,90,0,0,18760,90,18670,18659,18611,18405,99.21
+southeast-sulawesi,Kab. Buton Tengah,regency-buton-tengah,southeastsulawesi,OSM regional,0,14696,0,0,36930,14696,22233,21307,18530,15709,50.18
+north-sumatra,Kota Medan,medan,northsumatra,OSM regional,0,467154,0,0,557904,467154,90579,68113,18470,3757,3.31
+east-nusa-tenggara,Kab. Timor Tengah Utara,regency-timor-tengah-utara,timor,Overture regional,1,41493,59324,0,171223,100817,70066,46262,18356,8867,10.72
+maluku,Kab. Kepulauan Aru,regency-kepulauan-aru,maluku,OSM regional,0,5591,0,0,25962,5591,20372,19871,18216,15226,70.16
+central-sulawesi,Kab. Banggai Laut,regency-banggai-laut,centralsulawesi,OSM regional,0,839,0,0,19164,839,18330,18292,18123,17436,94.57
+central-java,Kab. Kebumen,regency-kebumen,semarang,Overture regional,1,300839,136462,0,560980,437301,122444,77349,18104,4374,3.23
+aceh,Kab. Bireuen,regency-bireuen,aceh,OSM regional,0,124770,0,0,155968,124770,31044,26565,17979,12167,11.53
+north-maluku,Kab. Pulau Taliabu,regency-pulau-taliabu,northmaluku,OSM regional,0,6229,0,0,25913,6229,19683,19174,17924,16988,69.17
+west-kalimantan,Kota Pontianak,pontianak,westkalimantan,OSM regional,0,141881,0,0,193174,141881,51181,41171,17395,4657,9.0
+east-java,Kab. Pamekasan,regency-pamekasan,madura,Overture regional,1,201947,115483,0,482873,317430,163344,104023,17377,3439,3.6
+central-java,Kab. Pemalang,regency-pemalang,jatengbarat,Overture regional,1,247796,87191,0,434636,334987,97998,60829,17341,10046,3.99
+east-java,Kab. Mojokerto,regency-mojokerto,surabaya,Overture regional,1,210747,107959,0,467172,318706,145773,89425,17310,4062,3.71
+south-sulawesi,Kota Palopo,palopo,southsulawesi,OSM regional,0,23460,0,0,48822,23460,25366,24030,17300,10591,35.43
+jambi,Kab. Kerinci,regency-kerinci,jambi,OSM regional,0,77581,0,0,107893,77581,30208,25325,17237,13417,15.98
+east-java,Kab. Kediri,regency-kediri,malang,Overture regional,1,410858,213771,0,853382,624629,229791,129664,17162,4252,2.01
+west-sumatra,Kota Bukittinggi,bukittinggi,westsumatra,OSM regional,0,7109,0,0,28557,7109,21465,20886,17000,9828,59.53
+east-nusa-tenggara,Kab. Nagekeo,regency-nagekeo,flores,Overture regional,1,33666,32049,0,107979,65715,42013,30017,16858,11681,15.61
+east-java,Kab. Sampang,regency-sampang,madura,Overture regional,1,225686,146932,0,541403,372618,167010,111802,16791,3430,3.1
+west-sumatra,Kota Solok,solok,westsumatra,OSM regional,0,4571,0,0,24171,4571,19608,19276,16663,10840,68.94
+south-papua,Kab. Mappi,regency-mappi,southpapua,OSM regional,0,1096,0,0,17867,1096,16771,16743,16634,16374,93.1
+west-sumatra,Kab. Kepulauan Mentawai,regency-kepulauan-mentawai,westsumatra,OSM regional,0,23074,0,0,48218,23074,25140,22462,16554,12080,34.33
+south-sulawesi,Kab. Takalar,regency-takalar,southsulawesi,OSM regional,0,70968,0,0,117593,70968,46567,38027,16510,8010,14.04
+south-sulawesi,Kab. Enrekang,regency-enrekang,southsulawesi,OSM regional,0,57884,0,0,83385,57884,25509,23641,16473,13390,19.76
+lampung,Kota Metro,metro,lampung,OSM regional,0,42904,0,0,84044,42904,41085,35386,16446,5709,19.57
+southeast-sulawesi,Kota Baubau,baubau,southeastsulawesi,OSM regional,0,21139,0,0,50808,21139,29657,26862,16403,7691,32.28
+north-sumatra,Kab. Tapanuli Tengah,regency-tapanuli-tengah,northsumatra,OSM regional,0,68038,0,0,106380,68038,38172,31796,16401,8442,15.42
+central-java,Kab. Magelang,regency-magelang,semarang,Overture regional,1,286174,124280,0,535591,410454,124847,73714,16360,4868,3.05
+aceh,Kab. Bener Meriah,regency-bener-meriah,aceh,OSM regional,0,26972,0,0,47997,26972,21025,19963,16353,12341,34.07
+north-maluku,Kab. Halmahera Tengah,regency-halmahera-tengah,northmaluku,OSM regional,0,1443,0,0,18018,1443,16581,16538,16283,15792,90.37
+maluku,Kab. Seram Bagian Timur,regency-seram-bagian-timur,maluku,OSM regional,0,21638,0,0,44223,21638,22568,20677,16134,12600,36.48
+west-kalimantan,Kota Singkawang,singkawang,westkalimantan,OSM regional,0,56274,0,0,86799,56274,30453,26228,16089,8025,18.54
+east-java,Kab. Bangkalan,regency-bangkalan,madura,Overture regional,1,241247,180305,0,599882,421552,176111,110824,16041,3293,2.67
+east-java,Kab. Situbondo,regency-situbondo,ujungtimur,Overture regional,1,145357,88195,0,360359,233552,123397,67179,16016,6179,4.44
+east-nusa-tenggara,Kab. Manggarai Barat,regency-manggarai-barat,flores,Overture regional,1,51745,32903,0,126246,84648,41283,29468,15991,11297,12.67
+north-kalimantan,Kab. Tana Tidung,regency-tana-tidung,northkalimantan,OSM regional,0,760,0,0,16980,760,16227,16162,15967,15189,94.03
+central-java,Kab. Karanganyar,regency-karanganyar,jogjasolo,Overture regional,1,251352,75897,0,441352,327249,112457,72152,15798,4467,3.58
+north-sulawesi,Kab. Kepulauan Siau Tagulandang Biaro,regency-kepulauan-siau-tagulandang-biaro,northsulawesi,OSM regional,0,8018,0,0,27915,8018,19898,19102,15733,13304,56.36
+east-nusa-tenggara,Kab. Ngada,regency-ngada,flores,Overture regional,1,42620,24864,0,103393,67484,35566,27187,15720,11809,15.2
+central-java,Kab. Kendal,regency-kendal,semarang,Overture regional,1,199468,123904,0,444162,323372,118899,70193,15668,7332,3.53
+maluku,Kota Ambon,ambon,maluku,OSM regional,0,60934,0,0,102779,60934,41783,34702,15646,5397,15.22
+south-papua,Kab. Asmat,regency-asmat,southpapua,OSM regional,0,872,0,0,16781,872,15908,15843,15633,15050,93.16
+central-java,Kab. Klaten,regency-klaten,jogjasolo,Overture regional,1,330302,100586,0,580074,430888,146316,90890,15425,2113,2.66
+bali,Kab. Badung,regency-badung,bali,Overture regional,1,244245,102599,0,497583,346844,149132,83916,15214,4933,3.06
+east-java,Kab. Bojonegoro,regency-bojonegoro,surabaya,Overture regional,1,308892,172892,0,606187,481784,123956,66888,15000,7757,2.47
+southeast-sulawesi,Kab. Buton Utara,regency-buton-utara,southeastsulawesi,OSM regional,0,10118,0,0,29065,10118,18924,17668,14892,12224,51.24
+central-java,Kab. Semarang,regency-semarang,semarang,Overture regional,1,257550,77704,0,425141,335254,90245,57634,14803,6082,3.48
+east-nusa-tenggara,Kab. Alor,regency-alor,alor,Overture regional,1,41631,36009,0,115784,77640,37955,27505,14694,10190,12.69
+east-nusa-tenggara,Kab. Flores Timur,regency-flores-timur,flores,Overture regional,1,47791,34474,0,121650,82265,39086,27600,14597,10503,12.0
+east-nusa-tenggara,Kab. Manggarai,regency-manggarai,flores,Overture regional,1,70687,32857,0,148478,103544,44488,31020,14592,9454,9.83
+south-sulawesi,Kab. Barru,regency-barru,southsulawesi,OSM regional,0,48022,0,0,75679,48022,27644,24602,14339,8740,18.95
+east-java,Kab. Tulungagung,regency-tulungagung,madiun,Overture regional,1,347298,139864,0,626921,487162,139935,83134,14313,5003,2.28
+central-java,Kab. Banjarnegara,regency-banjarnegara,semarang,Overture regional,1,176121,80844,0,336640,256965,81276,51697,14283,7400,4.24
+east-java,Kab. Lumajang,regency-lumajang,jember,Overture regional,1,256689,106533,0,494475,363222,128657,75913,14254,6386,2.88
+central-papua,Kab. Mimika,regency-mimika,centralpapua,OSM regional,0,61528,0,0,92229,61528,31200,25918,14230,6309,15.43
+north-sulawesi,Kab. Kepulauan Sangihe,regency-kepulauan-sangihe,northsulawesi,OSM regional,0,31627,0,0,56249,31627,24635,22566,14058,8443,24.99
+bali,Kab. Gianyar,regency-gianyar,bali,Overture regional,1,183706,93068,0,426535,276774,147059,75177,13965,4714,3.27
+north-sulawesi,Kota Bitung,bitung,northsulawesi,OSM regional,0,57357,0,0,85432,57357,27970,23621,13674,6691,16.01
+southwest-papua,Kab. Sorong,regency-sorong,southwestpapua,OSM regional,0,10763,0,0,26007,10763,15238,14872,13649,12118,52.48
+north-sulawesi,Kota Tomohon,tomohon,northsulawesi,OSM regional,0,28719,0,0,51960,28719,23209,20229,13646,9317,26.26
+west-java,Kota Bandung,bandung,bandung,OpenFreeMap / khusus,1,508942,10672,0,559653,519614,84735,43159,13642,3401,2.44
+east-java,Kab. Ngawi,regency-ngawi,madiun,Overture regional,1,254882,119940,0,468850,374822,93982,57980,13634,6376,2.91
+north-kalimantan,Kota Tarakan,tarakan,northkalimantan,OSM regional,0,45989,0,0,74290,45989,28369,24665,13480,5450,18.15
+west-sulawesi,Kab. Mamuju Tengah,regency-mamuju-tengah,westsulawesi,OSM regional,0,33082,0,0,56156,33082,23048,20351,13438,9409,23.93
+southeast-sulawesi,Kab. Wakatobi,regency-wakatobi,southeastsulawesi,OSM regional,0,17344,0,0,38703,17344,21359,19518,13425,8120,34.69
+east-kalimantan,Kab. Mahakam Hulu,regency-mahakam-hulu,eastkalimantan,OSM regional,0,853,0,0,14086,853,13234,13216,13122,12732,93.16
+east-nusa-tenggara,Kab. Sikka,regency-sikka,flores,Overture regional,1,59526,49606,0,154284,109132,44746,29237,13020,8124,8.44
+central-java,Kab. Boyolali,regency-boyolali,jogjasolo,Overture regional,1,296801,105292,0,511110,402093,112097,70471,12802,3525,2.5
+east-java,Kab. Bondowoso,regency-bondowoso,ujungtimur,Overture regional,1,143247,74572,0,317748,217819,98536,56299,12697,4499,4.0
+papua,Kab. Waropen,regency-waropen,papua,OSM regional,0,314,0,0,13079,314,12766,12754,12685,12557,96.99
+north-maluku,Kab. Halmahera Timur,regency-halmahera-timur,northmaluku,OSM regional,0,21398,0,0,43364,21398,22027,19587,12681,8511,29.24
+central-java,Kab. Demak,regency-demak,muria,Overture regional,1,215945,132214,0,465663,348159,119820,64384,12671,3743,2.72
+central-java,Kab. Grobogan,regency-grobogan,muria,Overture regional,1,351057,160097,0,636152,511154,122181,69332,12571,5062,1.98
+highland-papua,Kab. Yahukimo,regency-yahukimo,highlandpapua,OSM regional,0,23691,0,0,46522,23691,23176,18692,12480,7414,26.83
+east-java,Kab. Madiun,regency-madiun,madiun,Overture regional,1,202828,107116,0,410156,309944,97926,57067,12414,5844,3.03
+east-java,Kab. Pacitan,regency-pacitan,madiun,Overture regional,1,159154,53248,0,268877,212402,56380,38955,12316,3222,4.58
+central-java,Kab. Sragen,regency-sragen,jogjasolo,Overture regional,1,272694,99405,0,480665,372099,108878,68962,12279,3462,2.55
+central-java,Kab. Jepara,regency-jepara,muria|karimunjawa,Overture regional,1,261034,86843,0,456600,347877,106347,65228,12062,2964,2.64
+east-java,Kab. Magetan,regency-magetan,madiun,Overture regional,1,194092,82126,0,363685,276218,85780,53216,12055,4948,3.31
+southeast-sulawesi,Kab. Buton Selatan,regency-buton-selatan,southeastsulawesi,OSM regional,0,11099,0,0,28181,11099,17060,15789,12037,8540,42.71
+central-kalimantan,Kab. Sukamara,regency-sukamara,centralkalimantan,OSM regional,0,10689,0,0,25221,10689,14517,13857,11938,10061,47.33
+central-java,Kab. Rembang,regency-rembang,muria,Overture regional,1,141006,79898,0,297248,220904,74488,43824,11893,6018,4.0
+aceh,Kab. Gayo Lues,regency-gayo-lues,aceh,OSM regional,0,22123,0,0,37847,22123,15640,14141,11892,10109,31.42
+west-nusa-tenggara,Kab. Lombok Utara,regency-lombok-utara,lombok,Overture regional,1,64730,52852,0,190935,117582,72315,40927,11867,4416,6.22
+east-java,Kab. Trenggalek,regency-trenggalek,madiun,Overture regional,1,177614,78451,0,348110,256065,90349,56916,11789,3742,3.39
+central-java,Kab. Purbalingga,regency-purbalingga,jatengbarat,Overture regional,1,192001,68545,0,331557,260546,71632,45006,11727,5392,3.54
+east-java,Kab. Jombang,regency-jombang,surabaya,Overture regional,1,274976,107484,0,519794,382460,136890,78041,11668,2805,2.24
+west-java,Kab. Pangandaran,regency-pangandaran,priangan,Overture regional,1,101461,52811,0,192894,154272,40014,29464,11597,6279,6.01
+highland-papua,Kab. Pegunungan Bintang,regency-pegunungan-bintang,highlandpapua,OSM regional,0,1080,0,0,12942,1080,11859,11710,11460,11076,88.55
+west-sumatra,Kota Padang Panjang,padang-panjang,westsumatra,OSM regional,0,1419,0,0,13834,1419,12421,12318,11299,7957,81.68
+central-java,Kab. Wonosobo,regency-wonosobo,semarang,Overture regional,1,159376,69623,0,311197,228999,80589,47478,11170,5717,3.59
+west-sumatra,Kota Padang,padang,westsumatra,OSM regional,0,261583,0,0,311743,261583,49917,35824,11155,3641,3.58
+east-java,Kab. Nganjuk,regency-nganjuk,madiun,Overture regional,1,244052,110361,0,472025,354413,118232,67338,11151,4297,2.36
+south-sulawesi,Kab. Kepulauan Selayar,regency-kepulauan-selayar,southsulawesi,OSM regional,0,33831,0,0,52461,33831,18618,15822,11136,8325,21.23
+aceh,Kab. Aceh Singkil,regency-aceh-singkil,aceh,OSM regional,0,24675,0,0,38153,24675,13453,12507,11013,10032,28.87
+east-nusa-tenggara,Kab. Ende,regency-ende,flores,Overture regional,1,61066,30839,0,128856,91905,36675,24760,10856,7312,8.42
+special-region-of-yogyakarta,Kab. Bantul,regency-bantul,jogjasolo,Overture regional,1,342359,128616,0,594841,470975,120812,62610,10490,1719,1.76
+south-sulawesi,Kab. Bantaeng,regency-bantaeng,southsulawesi,OSM regional,0,50801,0,0,74894,50801,24060,20494,10412,4721,13.9
+east-nusa-tenggara,Kab. Sumba Timur,regency-sumba-timur,sumba,Overture regional,1,63890,33027,0,130777,96917,33311,23491,10407,5449,7.96
+aceh,Kab. Pidie,regency-pidie,aceh,OSM regional,0,121871,0,0,147852,121871,25877,20241,10267,5233,6.94
+central-java,Kab. Blora,regency-blora,muria,Overture regional,1,241800,108948,0,426586,350748,76820,44114,10218,5997,2.4
+south-papua,Kab. Boven Digoel,regency-boven-digoel,southpapua,OSM regional,0,7122,0,0,18620,7122,11504,11244,10135,8665,54.43
+special-region-of-yogyakarta,Kab. Sleman,regency-sleman,jogjasolo,Overture regional,1,479423,97539,0,682343,576962,104141,59517,10076,1567,1.48
+highland-papua,Kab. Tolikara,regency-tolikara,highlandpapua,OSM regional,0,5480,0,0,16267,5480,10783,10452,9988,9700,61.4
+central-java,Kab. Temanggung,regency-temanggung,semarang,Overture regional,1,181784,54064,0,302699,235848,65970,42092,9914,5070,3.28
+north-sumatra,Kab. Pakpak Bharat,regency-pakpak-bharat,northsumatra,OSM regional,0,14100,0,0,28424,14100,14272,12580,9684,7654,34.07
+papua,Kab. Mamberamo Raya,regency-mamberamo-raya,papua,OSM regional,0,608,0,0,10409,608,9800,9771,9655,9403,92.76
+riau-islands,Kab. Kepulauan Anambas,regency-kepulauan-anambas,riauislands,OSM regional,0,631,0,0,10610,631,9982,9919,9616,8944,90.63
+southeast-sulawesi,Kab. Konawe Kepulauan,regency-konawe-kepulauan,southeastsulawesi,OSM regional,0,3392,0,0,13887,3392,10488,10201,9440,8835,67.98
+central-java,Kab. Purworejo,regency-purworejo,semarang,Overture regional,1,213628,57490,0,329148,271118,56967,37070,9431,2811,2.87
+south-kalimantan,Kab. Balangan,regency-balangan,southkalimantan,OSM regional,0,45214,0,0,63154,45214,17781,14567,9364,7025,14.83
+north-maluku,Kab. Pulau Morotai,regency-pulau-morotai,northmaluku,OSM regional,0,16091,0,0,32317,16091,16213,14038,9363,6371,28.97
+highland-papua,Kab. Jayawijaya,regency-jayawijaya,highlandpapua,OSM regional,0,33601,0,0,56575,33601,22840,18041,9322,4866,16.48
+southwest-papua,Kab. Sorong Selatan,regency-sorong-selatan,southwestpapua,OSM regional,0,530,0,0,9811,530,9281,9253,9165,9068,93.42
+west-nusa-tenggara,Kab. Sumbawa Barat,regency-sumbawa-barat,sumbawa,Overture regional,1,36849,12635,0,69052,49484,19315,14936,8987,6466,13.01
+east-nusa-tenggara,Kab. Sumba Barat Daya,regency-sumba-barat-daya,sumba,Overture regional,1,59115,48794,0,144492,107909,35912,26068,8916,3269,6.17
+east-nusa-tenggara,Kab. Lembata,regency-lembata,alor,Overture regional,1,25950,20140,0,70847,46090,24626,17143,8851,5857,12.49
+central-java,Kab. Pekalongan,regency-pekalongan,jatengbarat,Overture regional,1,155555,63898,0,288068,219453,68639,41988,8729,3232,3.03
+special-region-of-yogyakarta,Kab. Kulon Progo,regency-kulon-progo,jogjasolo,Overture regional,1,127384,56583,0,235695,183967,52161,34796,8708,1993,3.69
+papua,Kab. Sarmi,regency-sarmi,papua,OSM regional,0,7159,0,0,18725,7159,11574,11111,8649,5895,46.19
+bali,Kab. Jembrana,regency-jembrana,bali,Overture regional,1,83816,53566,0,205563,137382,67211,38515,8585,2589,4.18
+papua,Kab. Kepulauan Yapen,regency-kepulauan-yapen,papua,OSM regional,0,10297,0,0,24094,10297,13801,13104,8539,4509,35.44
+west-papua,Kab. Teluk Bintuni,regency-teluk-bintuni,westpapua,OSM regional,0,6384,0,0,15567,6384,9185,9099,8444,7504,54.24
+central-java,Kab. Sukoharjo,regency-sukoharjo,jogjasolo,Overture regional,1,259114,42601,0,380842,301715,77388,50407,8392,1286,2.2
+special-capital-region-of-jakarta,Kota Jakarta Pusat,jakarta-pusat,metro,Overture inti,0,124,0,67994,140815,68118,72581,50856,8312,370,5.9
+central-java,Kab. Batang,regency-batang,semarang,Overture regional,1,164934,53313,0,274076,218247,56132,35007,8244,3450,3.01
+south-kalimantan,Kota Banjarmasin,banjarmasin,southkalimantan,OSM regional,0,172404,0,0,204265,172404,31346,19770,8187,3946,4.01
+bali,Kab. Klungkung,regency-klungkung,bali,Overture regional,1,85593,26008,0,154468,111601,41974,25201,7958,3566,5.15
+north-maluku,Kota Tidore Kepulauan,tidore-kepulauan,northmaluku,OSM regional,0,27486,0,0,42647,27486,15171,14017,7955,4197,18.65
+east-nusa-tenggara,Kab. Malaka,regency-malaka,timor,Overture regional,1,39865,45446,0,119082,85311,33628,20680,7949,4741,6.68
+east-kalimantan,Kota Bontang,bontang,eastkalimantan,OSM regional,0,44282,0,0,58632,44282,14460,12372,7591,5161,12.95
+west-papua,Kab. Kaimana,regency-kaimana,westpapua,OSM regional,0,1822,0,0,9609,1822,7670,7578,7443,7155,77.46
+southwest-papua,Kab. Maybrat,regency-maybrat,southwestpapua,OSM regional,0,373,0,0,7840,373,7466,7454,7392,7220,94.29
+north-maluku,Kab. Kepulauan Sula,regency-kepulauan-sula,northmaluku,OSM regional,0,19412,0,0,31777,19412,12364,11383,7381,4730,23.23
+gorontalo,Kota Gorontalo,gorontalo,gorontalo,OSM regional,0,60384,0,0,83848,60384,23369,18075,7209,1061,8.6
+west-sulawesi,Kab. Majene,regency-majene,westsulawesi,OSM regional,0,40945,0,0,59257,40945,18227,13832,7197,4275,12.15
+east-nusa-tenggara,Kab. Belu,regency-belu,timor,Overture regional,1,48123,23204,0,95752,71327,24253,16973,7176,3957,7.49
+east-nusa-tenggara,Kab. Sabu Raijua,regency-sabu-raijua,timor,Overture regional,1,16782,17382,0,53245,34164,19012,15193,6903,2775,12.96
+maluku,Kab. Maluku Tenggara,regency-maluku-tenggara,maluku,OSM regional,0,23699,0,0,36382,23699,12681,11049,6826,3722,18.76
+papua,Kab. Supiori,regency-supiori,papua,OSM regional,0,780,0,0,7580,780,6801,6769,6690,6468,88.26
+south-sulawesi,Kota Parepare,parepare,southsulawesi,OSM regional,0,29161,0,0,44213,29161,15041,12821,6398,2670,14.47
+aceh,Kota Subulussalam,subulussalam,aceh,OSM regional,0,16562,0,0,24788,16562,8220,7471,6330,5233,25.54
+north-maluku,Kota Ternate,ternate,northmaluku,OSM regional,0,43800,0,0,59621,43800,15808,13405,6283,2715,10.54
+west-papua,Kab. Manokwari,regency-manokwari,westpapua,OSM regional,0,36526,0,0,47359,36526,10855,9811,5974,2449,12.61
+maluku,Kota Tual,tual,maluku,OSM regional,0,12204,0,0,21818,12204,9605,8494,5894,4396,27.01
+southwest-papua,Kab. Tambrauw,regency-tambrauw,southwestpapua,OSM regional,0,1981,0,0,8110,1981,6128,6000,5768,5549,71.12
+highland-papua,Kab. Lanny Jaya,regency-lanny-jaya,highlandpapua,OSM regional,0,18208,0,0,28408,18208,10220,8757,5235,2783,18.43
+central-java,Kab. Kudus,regency-kudus,muria,Overture regional,1,177278,36185,0,261581,213463,47026,27955,5103,1484,1.95
+central-papua,Kab. Puncak,regency-puncak,centralpapua,OSM regional,0,3265,0,0,9092,3265,5820,5463,4952,4462,54.47
+east-nusa-tenggara,Kab. Rote Ndao,regency-rote-ndao,timor,Overture regional,1,33269,20663,0,73035,53932,18937,12795,4943,2284,6.77
+north-sumatra,Kota Binjai,binjai,northsumatra,OSM regional,0,81084,0,0,102525,81084,21058,15240,4939,1495,4.82
+west-papua,Kab. Pegunungan Arfak,regency-pegunungan-arfak,westpapua,OSM regional,0,902,0,0,5673,902,4771,4740,4663,4526,82.2
+aceh,Kab. Aceh Jaya,regency-aceh-jaya,aceh,OSM regional,0,37719,0,0,46889,37719,9130,7224,4575,3137,9.76
+west-papua,Kab. Fakfak,regency-fakfak,westpapua,OSM regional,0,15065,0,0,20603,15065,5532,5063,4122,3571,20.01
+aceh,Kab. Aceh Barat Daya,regency-aceh-barat-daya,aceh,OSM regional,0,35041,0,0,43016,35041,7521,5960,3406,1764,7.92
+highland-papua,Kab. Mamberamo Tengah,regency-mamberamo-tengah,highlandpapua,OSM regional,0,754,0,0,4137,754,3381,3321,3200,3121,77.35
+aceh,Kab. Pidie Jaya,regency-pidie-jaya,aceh,OSM regional,0,43747,0,0,50932,43747,7173,5725,3028,1602,5.95
+east-nusa-tenggara,Kab. Sumba Tengah,regency-sumba-tengah,sumba,Overture regional,1,18518,8714,0,35323,27232,7938,6022,3024,1922,8.56
+west-java,Kota Cimahi,cimahi,bandung,OpenFreeMap / khusus,0,93939,6439,0,117854,100378,25129,11066,3019,238,2.56
+southwest-papua,Kab. Raja Ampat,regency-raja-ampat,southwestpapua,OSM regional,0,7597,0,0,11576,7597,3981,3750,2894,2149,25.0
+north-sumatra,Kota Sibolga,sibolga,northsumatra,OSM regional,0,7853,0,0,13779,7853,5895,5218,2882,643,20.92
+east-nusa-tenggara,Kab. Sumba Barat,regency-sumba-barat,sumba,Overture regional,1,29950,11712,0,52424,41662,10458,7358,2795,1394,5.33
+highland-papua,Kab. Nduga,regency-nduga,highlandpapua,OSM regional,0,1404,0,0,4367,1404,3066,2979,2751,2554,63.0
+southwest-papua,Kota Sorong,sorong,southwestpapua,OSM regional,0,34612,0,0,40809,34612,6230,5252,2580,849,6.32
+central-papua,Kab. Intan Jaya,regency-intan-jaya,centralpapua,OSM regional,0,4741,0,0,8115,4741,3370,3042,2205,1442,27.17
+west-sumatra,Kota Pariaman,pariaman,westsumatra,OSM regional,0,27799,0,0,34017,27799,6219,4958,2078,551,6.11
+west-papua,Kab. Teluk Wondama,regency-teluk-wondama,westpapua,OSM regional,0,5746,0,0,8493,5746,2748,2642,2070,1461,24.37
+central-papua,Kab. Puncak Jaya,regency-puncak-jaya,centralpapua,OSM regional,0,10423,0,0,15184,10423,4756,3544,2046,929,13.47
+highland-papua,Kab. Yalimo,regency-yalimo,highlandpapua,OSM regional,0,1331,0,0,3484,1331,2155,2051,1762,1369,50.57
+west-papua,Kab. Manokwari Selatan,regency-manokwari-selatan,westpapua,OSM regional,0,6063,0,0,8638,6063,2571,2186,1512,1062,17.5
+jambi,Kota Sungai Penuh,sungai-penuh,jambi,OSM regional,0,25310,0,0,29462,25310,4138,2971,1414,825,4.8
+central-java,Kota Semarang,semarang,semarang,Overture regional,1,619922,2539,0,635982,622461,14236,6174,1385,399,0.22
+aceh,Kota Langsa,langsa,aceh,OSM regional,0,38833,0,0,43402,38833,4587,3457,1251,370,2.88
+aceh,Kota Lhokseumawe,lhokseumawe,aceh,OSM regional,0,55273,0,0,60594,55273,5258,3172,1238,494,2.04
+east-java,Kota Surabaya,surabaya,surabaya,Overture regional,1,789092,41,0,815259,789133,20495,6187,1031,238,0.13
+east-java,Kota Batu,batu,malang,Overture regional,1,87494,3,0,91305,87497,3426,1864,1021,532,1.12
+west-java,Kota Cirebon,cirebon,cirebon,OpenFreeMap / khusus,0,105775,442,0,105927,106217,9002,4024,967,156,0.91
+west-nusa-tenggara,Kota Bima,bima,sumbawa,Overture regional,1,61915,3,0,64417,61918,2335,1422,949,721,1.47
+west-java,Kota Tasikmalaya,tasikmalaya,priangan,Overture regional,1,203085,8,0,210386,203093,6364,2800,850,298,0.4
+aceh,Kota Sabang,sabang,aceh,OSM regional,0,14397,0,0,16449,14397,2039,1509,806,266,4.9
+aceh,Kota Banda Aceh,banda-aceh,aceh,OSM regional,0,81727,0,0,85630,81727,3880,2283,580,110,0.68
+banten,Kota Serang,serang,banten,Overture regional,1,161673,8,0,165719,161681,3759,2008,526,192,0.32
+bali,Kota Denpasar,denpasar,bali,Overture regional,1,337473,13,0,352168,337486,12789,3275,425,80,0.12
+banten,Kota Cilegon,cilegon,banten,Overture regional,1,146625,8,0,150094,146633,3263,1696,407,101,0.27
+special-capital-region-of-jakarta,Kab. Kepulauan Seribu,regency-kepulauan-seribu,all,OpenFreeMap / khusus,0,3896,0,0,5092,3896,1198,823,394,185,7.74
+east-nusa-tenggara,Kota Kupang,kupang,timor,Overture regional,1,159869,15,0,164787,159884,4516,1789,312,57,0.19
+east-java,Kota Malang,malang,malang,Overture regional,1,267617,13,0,275886,267630,7127,2257,280,32,0.1
+west-java,Kota Banjar,banjar,priangan,Overture regional,1,69854,159,0,71716,70013,1723,947,263,160,0.37
+west-java,Kota Sukabumi,sukabumi,sukabumi,Overture regional,0,96788,4,0,99462,96792,2276,802,238,79,0.24
+west-nusa-tenggara,Kota Mataram,mataram,lombok,Overture regional,1,144545,12,0,151013,144557,5480,1458,215,35,0.14
+east-java,Kota Probolinggo,probolinggo,jember,Overture regional,1,95658,7,0,97842,95665,1907,798,177,74,0.18
+east-java,Kota Madiun,madiun,madiun,Overture regional,0,83058,6,0,84955,83064,1686,647,164,61,0.19
+east-java,Kota Kediri,kediri,malang,Overture regional,1,88242,5,0,90961,88247,2416,970,139,24,0.15
+central-java,Kota Pekalongan,pekalongan,jatengbarat,Overture regional,1,71946,428,0,74175,72374,1865,705,119,24,0.16
+central-java,Kota Tegal,tegal,jatengbarat,Overture regional,1,71609,5,0,73239,71614,1457,655,119,35,0.16
+central-java,Kota Salatiga,salatiga,semarang,Overture regional,1,65755,3,0,67489,65758,1572,688,110,21,0.16
+east-java,Kota Pasuruan,pasuruan,malang,Overture regional,1,51872,3,0,53690,51875,1556,545,104,30,0.19
+central-java,Kota Surakarta,surakarta,jogjasolo,Overture regional,0,140814,14,0,145030,140828,3553,1084,93,1,0.06
+east-java,Kota Blitar,blitar,malang,Overture regional,0,74786,4,0,76369,74790,1362,451,69,29,0.09
+central-java,Kota Magelang,magelang,semarang,Overture regional,1,41259,2,0,42223,41261,847,304,51,9,0.12
+special-region-of-yogyakarta,Kota Yogyakarta,yogyakarta,jogjasolo,Overture regional,0,137751,7,0,141276,137758,2591,616,39,1,0.03
+east-java,Kota Mojokerto,mojokerto,surabaya,Overture regional,0,47003,3,0,47518,47006,468,215,29,7,0.06
