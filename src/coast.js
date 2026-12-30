@@ -12,7 +12,7 @@ export const seaLevel=metres=>{water.uLevel.value=LOW+Math.min(2.8,Math.max(0,me
 // Ancol has a beach of its own. The width and the colour are estimates.
 const SQUARE=6144, STEP=18;
 const quays=[[-14000,3500,14500,16000],...[[112.73,-7.195,4000],[112.655,-7.16,2500],[110.425,-6.945,2600],[106,-5.93,1800],[106.02,-5.99,3000],[108.573,-6.715,1000],
-  [109,-7.74,1500],[114.4,-8.14,900],[113.215,-7.735,900]].map(([lon,lat,r])=>{
+  [119.4055,-5.1435,510],[109,-7.74,1500],[114.4,-8.14,900],[113.215,-7.735,900]].map(([lon,lat,r])=>{
   const x=(lon-106.83514670871315)*110672.82753326274,n=(lat+6.181184035345233)*110540;
   return [x-r,n-r,x+r,n+r];
 })];
@@ -84,6 +84,19 @@ function walk(ring,i,t,by) {
 const wave=(x,n)=>.5+.25*Math.sin(x*.011+n*.007)+.25*Math.sin(n*.019-x*.023);
 const river=[0x0c4058,0x0b3d56,0x0a3a54],sand=[0xd9c08d,0xc9ae7a,0x9c8860],south=[0xb3a488,0x998a6f,0x75695a],mud=[0x8f8566,0x7b7053,0x5d573f],shallow=0x3f7f83,deep=0x0b485f;
 
+// Bounds of OSM beach polygons on Padar. The headlands between them
+// remain exposed rock. Allow one sampling step at the ends of each bay.
+const pink=[0xe0a997,0xd09687,0xa5776e],black=[0x534c48,0x46423e,0x383838];
+const padarBeaches=[
+  [1411840,-274323,1412346,-274039],[1407715,-275930,1407883,-275560],
+  [1409873,-273737,1410160,-273445],[1410866,-271577,1411529,-271247],
+  [1410552,-273753,1411011,-273444],[1405738,-274815,1406091,-274532,pink],
+  [1405743,-274992,1405797,-274951],[1406201,-274629,1407284,-274065,pink],
+  [1408873,-273887,1409462,-273739],[1406528,-275841,1407317,-275401,black],
+  [1407631,-274064,1408273,-273449],[1407757,-275474,1407836,-275105],
+  [1406063,-275701,1406213,-275266]
+];
+
 // Vertices above -1 follow the ground, those below count from the sea, which
 // lies at -5 (see RELIEF_SKIRT in relief.js).
 export function beachGeometry({all,squares},key,kind=()=>0) {
@@ -109,12 +122,18 @@ export function beachGeometry({all,squares},key,kind=()=>0) {
     const open=[6,24,44].some(d=>mouth(x-u*d,n-v*d));
     // The rock shelf at Tanah Lot leaves only a narrow tidal strip.
     const shelf=Math.max(0,Math.min(1,(125-Math.hypot(x-913242,n+269722))/60));
-    const tone=open?river:muddy?mud:shelf>.5?[0x695e53,0x514940,0x423e3a]:v<-.3&&n<-95000?south:sand;
+    let beach;
+    if(ring[0]===1410013&&ring[1]===-272596){
+      const bay=padarBeaches.find(([w,s,e,t])=>x>w-STEP&&x<e+STEP&&n>s-STEP&&n<t+STEP);
+      if(!bay)return null;
+      beach=bay[4]??sand;
+    }
+    const tone=beach??(open?river:muddy?mud:shelf>.5?[0x695e53,0x514940,0x423e3a]:v<-.3&&n<-95000?south:sand);
     const wide=((muddy?6:11)+wave(x,n)*(muddy?7:16))*(1-.78*shelf);
     const start=pos.length/3;
     for(const [off,y,c] of [[-3-wave(n*2.3,x*2.3)*(muddy?4:14),.72,tone[0]],[0,.8,tone[0]],[wide*.55,-2.6,tone[1]],[wide,-4.72,tone[2]],[wide+5,-4.9,shallow],[wide+21,-5.3,deep]]){
       // Sand at the foot of the cliff stays at sea level.
-      const level=kelingking||diamond?Math.min(y,-4.18):y;
+      const level=beach?Math.min(y,-2.8):kelingking||diamond?Math.min(y,-4.18):y;
       pos.push(x+u*off-ox,level,-(n+v*off)+on);
       color.setHex(c);
       colors.push(color.r,color.g,color.b);

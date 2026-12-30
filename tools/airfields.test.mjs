@@ -83,6 +83,30 @@ test('SXK keeps its tall central ridge, low wings and an apron-facing camera',()
   assert.equal(site.contains(site.x-343,site.z+155),false);
 });
 
+test('Komodo, Pattimura and Sentani open on the terminal and retain distinct roof profiles',()=>{
+  for(const [id,min,max] of [['WATO',20,23],['WAPP',27,29],['WAJJ',25,26.5]]){
+    const site=sites.get('airport'+id);
+    const [x,z,span,yaw]=jumps.get(site.id).view;
+    assert.ok(site.contains(x,z)&&span<210,id);
+    const angle=(yaw-12)*Math.PI/180;
+    for(const detail of [false,true]){
+      const model=destination(site,detail);
+      let top=0;
+      model.traverse(o=>{
+        if(!o.isMesh)return;
+        const p=o.geometry.attributes.position;
+        for(let i=0;i<p.count;i++){
+          const dx=p.getX(i)+site.x-x,dz=p.getZ(i)+site.z-z;
+          if(Math.abs(dx*Math.cos(angle)-dz*Math.sin(angle))<6&&Math.hypot(dx,dz)<70)
+            top=Math.max(top,p.getY(i));
+        }
+        o.geometry.dispose();
+      });
+      assert.ok(top>=min&&top<=max,id+' roof '+top);
+    }
+  }
+});
+
 test('all airfield meshes have finite vertices, valid views and clear runway centres',()=>{
   for(const f of layouts){
     const id='airport'+f.id.replaceAll('-',''),site=sites.get(id);

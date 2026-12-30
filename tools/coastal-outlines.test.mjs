@@ -11,6 +11,16 @@ const raw=gunzipSync(readFileSync('data/java.bin.gz'));
 const data=JSON.parse(raw.toString('utf8',4,4+raw.readUInt32LE()));
 restoreOutlines(data);
 
+test('Padar and Losari refine the overview once and keep their landmarks on land',()=>{
+  for(const [id,x,n] of [['flores',1407829,-275930],['southsulawesi',1391436,114716]]){
+    const original=data.regions.find(r=>r.id===id).land;
+    const rings=refinedShore(id,original);
+    assert.equal(rings.length,original.length);
+    assert.ok(rings.some((r,i)=>r.length>original[i].length&&inPoly(r,x,n)),id);
+    assert.deepEqual(refinedShore(id,rings),rings);
+  }
+});
+
 test('Bali shoreline includes all five cuts and leaves the Broken Beach inlet open',()=>{
   const original=data.regions.find(r=>r.id==='bali').land;
   const rings=refinedShore('bali',original);

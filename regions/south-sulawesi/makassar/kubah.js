@@ -90,6 +90,15 @@ export function mosque({m,detail,frame}){
       for(let j=0;j<9;j++)f(0xb7ae9f,0,.15*(9-j),j*.46,6,.3*(9-j),.55);
     }
   }
+  // Pointed arches between the perimeter towers.
+  for(let i=0;i<16;i++){
+    const a=i*tau/16,f=frame(40*Math.sin(a),40*Math.cos(a),a);
+    for(const s of [-1,1])for(let j=0;j<(detail?9:2);j++){
+      const n=detail?9:2,t=(j+.5)/n,h=1.1+3.5*t*t;
+      f(j%2?brick:shade,s*5.6*t,10.3-h/2,0,5.7/n,h,1.4);
+      f(cream,s*5.6*t,10.3-h,0,5.7/n,.35,1.58);
+    }
+  }
   // Six staggered ranks of sixteen towers, plus the two entrance towers.
   const step=tau/16;
   if(detail){
