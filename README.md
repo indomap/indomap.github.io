@@ -101,17 +101,31 @@ Demo memakai Leaflet 1.9.4 yang disalin saat build. Contoh berikut berlaku dari 
 ```
 
 Untuk situs lain, muat Leaflet lebih dulu lalu gunakan URL lengkap skrip plugin dari situs INDOMAP
-yang sudah dipublikasikan. Secara bawaan plugin membuka direktori skrip sebagai URL diorama.
-Jika skrip disalin terpisah, tetapkan `url` ke alamat diorama lengkap dengan garis miring terakhir.
-Izinkan asal diorama pada `frame-src` jika situs menerapkan Content Security Policy.
-Pertahankan atribusi Leaflet dan sumber data.
+yang sudah dipublikasikan. Renderer native dimuat dari `assets/modules/leaflet.js` di samping
+distribusi plugin. Sajikan hasil build lengkap. Opsi `url` menunjuk direktori data dan model
+dengan garis miring terakhir. Untuk lintas situs, izinkan CORS, `script-src` untuk modul,
+`connect-src` untuk data, dan WebAssembly untuk dekoder detail Jakarta. Pertahankan atribusi.
 
-Plugin ini adalah satu `L.Layer` dengan renderer Three.js dalam iframe. Leaflet menangani input,
-marker dan popup. Diorama memuat petak biner sendiri. Gunakan CRS bawaan EPSG:3857.
-Panggil `layer.setTilt(0)` untuk tampak atas atau pilih 0–45 derajat dari vertikal.
-Pilihan cuaca adalah `sun`, `cloud`, `rain`, `storm`, dan `smog`. Waktu awal mengikuti jam aplikasi (WIB).
-Peristiwa `load` menandakan renderer siap, sementara petak detail masih dapat dimuat.
-Gunakan `map.removeLayer(layer)` untuk melepas renderer.
+Secara bawaan `L.indomap()` memasang satu canvas WebGL 2 langsung di panel Leaflet.
+Gunakan EPSG:3857. Leaflet menangani pan, zoom, marker dan popup. Peristiwa `load`
+menandakan gambar pertama siap. Petak detail menyusul. Dengarkan `error` untuk kegagalan
+awal dan `tileerror` untuk petak atau model yang gagal. `map.removeLayer(layer)` membatalkan
+unduhan petak dan melepaskan konteks WebGL.
+
+```js
+layer.setBuildings(true).setLandmarks(true).setRoads(true).setTrees(true);
+layer.setTraffic(true).setPedestrians(false).setTerrain(true).setShadows(true);
+layer.setTilt(30).setTime('10:00').setWeather('sun');
+```
+
+Opsi boolean saat membuat layer memakai nama yang sama tanpa awalan `set`, misalnya
+`{traffic: false, pedestrians: true}`. Contoh di atas menunjukkan nilai bawaan. Kemiringan
+0 sampai 45 derajat dari vertikal. Jam memakai WIB. Cuaca `sun`, `cloud`, `rain`, `storm` atau
+`smog` mengubah pencahayaan. Mode native menyederhanakan bentuk bangunan, vegetasi,
+relief, dan animasi lalu lintas. Detail mengikuti tingkat zoom. Objek yang menyatu dengan
+model landmark mengikuti sakelar landmark. Untuk tampilan dan efek cuaca diorama lengkap,
+gunakan `{renderer: 'iframe'}` dan izinkan `frame-src`. Mode ini mendukung `setTilt`
+serta opsi waktu dan cuaca saat pemasangan, tanpa sakelar lapisan.
 
 Utara tetap di atas. Skala Mercator dihitung di pusat tampilan. Posisi marker mengacu pada
 bidang tanah sehingga bisa bergeser terhadap puncak bangunan, medan tinggi, atau tepi peta

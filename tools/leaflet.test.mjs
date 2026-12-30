@@ -87,12 +87,48 @@ test('Leaflet layer sends the latest view to its own renderer and detaches clean
     assert.equal(fn,listener);listener=null;
   }};
   const document={currentScript:{src:origin+'/sub/leaflet-indomap.js'},
-    baseURI:'https://client.example/',createElement:()=>({style:{},remove(){frame=null;},
+    baseURI:'https://client.example/',createElement:tag=>({tag,style:{},setAttribute(){},remove(){frame=null;},
       contentWindow:{postMessage:(data,target)=>sent.push({data,target})}})};
   runInNewContext(readFileSync('leaflet-indomap.js','utf8'),{window,document,URL,URLSearchParams,setTimeout,clearTimeout});
   assert.throws(()=>L.indomap({tilt:91}),/Tilt/);
-  const layer=L.indomap(),map={options:{crs:L.CRS.EPSG3857},getSize:()=>({x:800,y:500}),
+  const native=L.indomap();
+  assert.equal(native.options.renderer,'native');
+  for(const key of ['Buildings','Roads','Landmarks','Trees','Traffic','Pedestrians','Terrain','Shadows']){
+    const method='set'+key;
+    assert.equal(native[method](false),native);
+    assert.equal(native.options[key.toLowerCase()],false);
+    assert.throws(()=>native[method](1),/boolean/);
+  }
+  assert.throws(()=>native.setTime('25:00'),/time/);
+  assert.throws(()=>native.setTime(1000),/time/);
+  assert.throws(()=>native.setWeather('unknown'),/weather/);
+  assert.equal(native.setTime('21:00').setWeather('storm'),native);
+  const layer=L.indomap({renderer:'iframe'}),map={options:{crs:L.CRS.EPSG3857},getSize:()=>({x:800,y:500}),
     getCenter:()=>({lat:msg.lat,lng:msg.lng}),getZoom:()=>17,containerPointToLayerPoint:()=>[0,0]};
+  native._map=map;
+  let starts=0,disposed=0;
+  const views=[],changes=[];
+  native._loadRenderer=async()=>({createRenderer(canvas,url,options,notify){
+    starts++;
+    assert.equal(canvas.tag,'canvas');
+    assert.equal(url.href,origin+'/sub/');
+    assert.equal(options.time,'21:00');
+    return {update:v=>views.push(v),configure:o=>changes.push(o.traffic),dispose:()=>disposed++};
+  }});
+  native.onAdd(map);
+  native.onRemove();
+  await Promise.resolve();
+  assert.equal(starts,0,'removing during import prevents a stale renderer');
+  native.onAdd(map);
+  await Promise.resolve();
+  assert.equal(starts,1);
+  assert.deepEqual({...views[0]},msg);
+  native.setTilt(45).setTraffic(true);
+  assert.equal(views.at(-1).tilt,45);
+  assert.deepEqual(changes,[true]);
+  native.onRemove();
+  assert.equal(disposed,1);
+  assert.equal(frame,null);
   layer._map=map;
   layer.onAdd(map);
   try{
@@ -111,4 +147,35 @@ test('Leaflet layer sends the latest view to its own renderer and detaches clean
   }finally{layer.onRemove();}
   assert.equal(listener,null);
   assert.equal(frame,null);
+});
+
+test('native ground separates buildings, trees, roads and moving instances',async t=>{
+  const {landscape,release}=await import('../src/leaflet-scene.js');
+  let strokes=0;
+  const ctx={scale(){},translate(){},fill(){},fillRect(){},stroke(){strokes++;}};
+  globalThis.document={createElement:()=>({getContext:()=>ctx})};
+  globalThis.Path2D=class {moveTo(){}lineTo(){}};
+  t.after(()=>{delete globalThis.document;delete globalThis.Path2D;});
+  const view={x:0,z:0,width:300,height:200,pixels:{x:300,y:200}};
+  const data={height:()=>7,land:[],tiles:[{x:0,y:0,blocks:[0,0,20,40,0,100],
+    green:[[0,0,20,0,10,20]],water:[],roads:[[1,[0,0,100,0]]]}]};
+  const enabled={roads:true,trees:true,traffic:true,pedestrians:true,buildings:true};
+  const {group,animate}=landscape(view,data,enabled);
+  assert.equal(strokes,2);
+  assert.deepEqual(group.children.slice(1).map(o=>o.name),['buildings','trees','traffic','pedestrians']);
+  assert.equal(group.getObjectByName('buildings').instanceMatrix.array[13],12);
+  const car=group.getObjectByName('traffic');
+  for(const tick of animate)tick(0);
+  const start=car.instanceMatrix.array[12];
+  for(const tick of animate)tick(1);
+  assert.ok(car.instanceMatrix.array[12]>start);
+  let disposed=false;
+  car.addEventListener('dispose',()=>disposed=true);
+  release(group);
+  assert.ok(disposed);
+  const empty=landscape(view,data,{});
+  assert.equal(empty.group.children.length,1);
+  assert.equal(empty.animate.length,0);
+  assert.equal(strokes,2);
+  release(empty.group);
 });

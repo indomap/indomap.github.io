@@ -28,7 +28,7 @@ export const relief={version:0,base:0,ready:false};
 
 // Both grids are flat triangles between their nodes. The shader does the same
 // sum, and drape() cuts everything on the ground where the triangles meet.
-function plane(g,x,n) {
+export function plane(g,x,n) {
   const u=(x-g.x)/g.cell,v=(n-g.n)/g.cell,i=Math.floor(u),j=Math.floor(v);
   if(i<0||j<0||i>=g.width-1||j>=g.height-1)return null;
   const a=u-i,b=v-j,at=j*g.width+i,h=g.heights,o=h[at],far=h[at+g.width+1];

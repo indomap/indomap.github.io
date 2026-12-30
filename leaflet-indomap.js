@@ -2,13 +2,22 @@
 ((L)=>{
   if(!L)throw new Error('Load Leaflet before leaflet-indomap.js');
   const home=new URL('./',document.currentScript.src);
+  const features=['buildings','landmarks','roads','trees','traffic','pedestrians','terrain','shadows'];
+  const defaults=Object.fromEntries(features.map(name=>[name,name!=='pedestrians']));
+  const validate=(key,value)=>{
+    if(features.includes(key)&&typeof value!=='boolean')throw new TypeError(key+' must be boolean');
+    if(key==='weather'&&!['sun','cloud','rain','storm','smog'].includes(value))throw new RangeError('Invalid weather');
+    if(key==='time'&&(typeof value!=='string'||!/^([01]\d|2[0-3]):?[0-5]\d$/.test(value)))throw new RangeError('Invalid time');
+  };
   L.Indomap=L.Layer.extend({
     options:{
-      pane:'tilePane',url:home.href,tilt:30,time:'10:00',weather:'sun',
+      ...defaults,renderer:'native',pane:'tilePane',url:home.href,tilt:30,time:'10:00',weather:'sun',
       attribution:'<a href="https://indomap.github.io/">INDOMAP</a> &middot; &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://docs.overturemaps.org/attribution/">Overture</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">Google Open Buildings</a>'
     },
     initialize(options){
       L.setOptions(this,options);
+      if(!['native','iframe'].includes(this.options.renderer))throw new RangeError('Invalid renderer');
+      for(const key of [...features,'time','weather'])validate(key,this.options[key]);
       this.setTilt(this.options.tilt);
       this._url=new URL(this.options.url,document.baseURI);
       if(!['http:','https:'].includes(this._url.protocol))throw new Error('Expected HTTP(S) renderer URL');
@@ -19,8 +28,35 @@
       if(this._frame)this._sync();
       return this;
     },
+    ...Object.fromEntries([...features,'time','weather'].map(key=>[
+      'set'+key[0].toUpperCase()+key.slice(1),function(value){
+        if(this.options.renderer!=='native')throw new Error('Requires native renderer');
+        validate(key,value);
+        this.options[key]=value;
+        this._native?.configure(this.options);
+        return this;
+      }
+    ])),
+    _loadRenderer(){return import(new URL('assets/modules/leaflet.js',home).href);},
     onAdd(map){
       if(map.options.crs!==L.CRS.EPSG3857)throw new Error('INDOMAP requires EPSG:3857');
+      if(this.options.renderer==='native'){
+        const canvas=this._frame=document.createElement('canvas');
+        canvas.className='leaflet-zoom-animated';
+        canvas.style.cssText='position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0';
+        canvas.setAttribute('aria-hidden','true');
+        this.getPane().appendChild(canvas);
+        this._sync();
+        const current=()=>this._frame===canvas;
+        this._loadRenderer().then(({createRenderer})=>{
+          if(!current())return;
+          this._native=createRenderer(canvas,this._url,this.options,(type,error)=>{
+            if(current())this.fire(type,{error});
+          });
+          this._sync();
+        }).catch(error=>{if(current())this.fire('error',{error});});
+        return;
+      }
       const frame=this._frame=document.createElement('iframe');
       frame.title='INDOMAP 3D';
       frame.tabIndex=-1;
@@ -47,7 +83,9 @@
     },
     onRemove(){
       clearTimeout(this._timeout);
-      window.removeEventListener('message',this._listen);
+      this._native?.dispose();
+      this._native=null;
+      if(this._listen)window.removeEventListener('message',this._listen);
       this._frame.remove();
       this._frame=this._listen=null;
       this._connected=false;
@@ -65,10 +103,12 @@
       L.DomUtil.setPosition(frame,map.containerPointToLayerPoint([0,0]));
       frame.style.width=size.x+'px';
       frame.style.height=size.y+'px';
-      if(this._connected)frame.contentWindow.postMessage({
+      const view={
         indomap:'leaflet-view',lat,lng,width:size.x,height:size.y,
         world:map.options.crs.scale(map.getZoom()),tilt:this.options.tilt
-      },this._url.origin);
+      };
+      this._native?.update(view);
+      if(this._connected)frame.contentWindow.postMessage(view,this._url.origin);
     }
   });
   L.indomap=options=>new L.Indomap(options);

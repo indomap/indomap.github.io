@@ -63,6 +63,10 @@ createServer((req, res) => {
   });
   res.on('close', () => stream.destroy());
   stream.on('open', () => {
+    // Native Leaflet clients can load the public modules and map data across origins.
+    if(file.startsWith('assets/modules/')||file.startsWith('assets/model/')||
+       file.endsWith('.bin.gz')||file.endsWith('/landmarks.json')||file==='leaflet/language.js')
+      res.setHeader('Access-Control-Allow-Origin','*');
     // Aplikasi mendekompresi berkas .bin.gz sendiri.
     res.writeHead(200, { 'Content-Type': types[extname(file)], 'Cache-Control': 'no-cache' });
     if (req.method === 'HEAD') res.end();
