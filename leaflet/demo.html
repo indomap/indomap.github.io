@@ -10,7 +10,10 @@
   #map .leaflet-control-zoom{border:0;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #132f3840}
   #map .leaflet-control-zoom a{color:#10384a;width:36px;height:36px;line-height:36px}
   body.loading #map{background:url(../assets/preview.jpg) 66% 50%/auto max(100%, 90vw) no-repeat #123b38}
-  body.loading main,body.loading .leaflet-pane,body.loading .leaflet-control-zoom{visibility:hidden}
+  body.loading .leaflet-pane,body.loading .leaflet-control-zoom{visibility:hidden}
+  body[data-renderer=iframe] [data-native]{display:none}
+  #renderer{width:64%}
+  #tilt{margin-block:8px}
   @media(max-width:510px){
     main small,main strong{display:none}
     main #place{margin-top:0}
@@ -54,8 +57,14 @@
     <option value="-3.662910,128.198394,16" data-en="Merah Putih Bridge, Ambon">Jembatan Merah Putih, Ambon</option>
     <option value="-6.21943,106.81247,17" data-en="Semanggi Interchange, Jakarta">Simpang Semanggi, Jakarta</option>
   </select>
+  <label class="setting"><span>Renderer</span>
+        <select id="renderer" autocomplete="off" translate="no">
+          <option value="iframe" selected>iframe</option>
+          <option value="native">Native WebGL</option>
+        </select></label>
   <label><span data-en="Tilt">Kemiringan</span> <input type="range" id="tilt" min="0" max="45" value="40"><output id="angle">40&deg;</output></label>
-  <label class="setting"><span data-en="Quality">Kualitas</span>
+  <label data-native><span data-en="Bearing">Arah</span> <input type="range" id="bearing" min="0" max="359" value="0"><output id="heading">0&deg;</output></label>
+  <label class="setting" data-native><span data-en="Quality">Kualitas</span>
     <select id="quality">
       <option value="auto" data-en="Auto">Otomatis</option>
       <option value="low" data-en="Low">Hemat</option>
@@ -65,8 +74,8 @@
     </select>
   </label>
   <details>
-    <summary data-en="Map layers">Lapisan peta</summary>
-    <div id="layers">
+    <summary data-en="Map settings">Pengaturan peta</summary>
+    <div id="layers" data-native>
       <label><input type="checkbox" value="Buildings"><span data-en="Buildings">Bangunan</span></label>
       <label><input type="checkbox" value="Landmarks"><span data-en="Landmarks">Landmark</span></label>
       <label><input type="checkbox" value="Roads"><span data-en="Roads">Jalan</span></label>
@@ -91,6 +100,7 @@
       </label>
     </div>
   </details>
+  <a style="display:block;margin-top:10px;color:#126651;font-weight:650" href="./playground.html" target="_blank" rel="noopener" data-en="Open playground ↗">Buka playground ↗</a>
 </main>
 <select id="language" aria-label="Bahasa" data-en-label="Language" translate="no">
   <option value="id" lang="id">Bahasa Indonesia</option>
@@ -105,7 +115,7 @@
 <script>
   const map=L.map('map',{minZoom:6,maxZoom:20,maxBounds:[[-11.2,94.5],[6.3,141.1]],zoomControl:false,scrollWheelZoom:window===top});
   L.control.zoom({position:'topright'}).addTo(map);
-  const place=document.querySelector('#place'),statusBox=document.querySelector('#status');
+  const place=document.querySelector('#place');
   const marker=L.marker([0,0]);
   function jump(){
     const [lat,lng,zoom]=place.value.split(',').map(Number);
@@ -114,29 +124,13 @@
   }
   jump();
   marker.addTo(map);
-  const layer=L.indomap({tilt:document.querySelector('#tilt').valueAsNumber}).on('load',()=>{document.body.classList.remove('loading');statusBox.hidden=true;})
-    .on('error',()=>{
-      statusBox.firstElementChild.hidden=true;
-      statusBox.lastElementChild.hidden=false;
-    }).addTo(map);
-  for(const box of document.querySelectorAll('#layers input')){
-    box.checked=layer.options[box.value.toLowerCase()];
-    box.onchange=()=>layer['set'+box.value](box.checked);
-  }
-  document.querySelector('#quality').onchange=e=>layer.setQuality(e.target.value);
-  document.querySelector('#clock').onchange=e=>{
-    if(e.target.value)layer.setTime(e.target.value);
-    else e.target.value=layer.options.time;
-  };
-  document.querySelector('#weather').onchange=e=>layer.setWeather(e.target.value);
+  let layer;
   place.onchange=jump;
-  document.querySelector('#tilt').oninput=e=>{
-    document.querySelector('#angle').value=e.target.value+'\u00b0';
-    layer.setTilt(e.target.valueAsNumber);
-  };
 </script>
 <script type="module">
   import {setupLanguage} from './language.js';
+  import {rendererControls} from './renderer.js';
+  rendererControls(map,current=>layer=current);
   setupLanguage(lang=>{
     const en=lang==='en';
     marker.setPopupContent(place.selectedOptions[0].text);

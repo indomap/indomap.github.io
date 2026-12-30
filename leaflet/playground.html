@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playground · Leaflet INDOMAP</title>
+<link rel="icon" href="../assets/icons/favicon.svg">
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="./playground.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img width="33" height="33" src="../assets/icons/favicon.svg" alt="">INDOMAP</a>
+  <h1>Playground</h1>
+  <a href="./#panduan" data-en="Documentation">Dokumentasi</a>
+  <select id="language" aria-label="Bahasa" data-en-label="Language" translate="no">
+    <option value="id">Bahasa Indonesia</option><option value="en">English</option>
+  </select>
+  <button class="primary" id="export"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span data-en="HTML code">Kode HTML</span></button>
+</header>
+<main>
+  <aside>
+    <section>
+      <div class="row"><h2 data-en="Location">Lokasi</h2><button id="reset" data-en="Reset all">Atur ulang</button></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false" aria-label="Cari lokasi" data-en-label="Find a location">
+        <div id="results" role="listbox" hidden></div>
+      </div>
+      <div class="center"><span data-en="Center">Pusat</span> <span id="coords"></span></div>
+      <label class="toggle"><span data-en="Location marker">Penanda lokasi</span><input type="checkbox" id="pin" checked></label>
+      <small data-en="Click the map or drag the marker to move it.">Klik peta atau geser penanda untuk memindahkannya.</small>
+    </section>
+    <section>
+      <label class="row mode"><span>Renderer</span>
+        <select id="renderer" autocomplete="off" translate="no">
+          <option value="iframe" selected>iframe</option>
+          <option value="native">Native WebGL</option>
+        </select></label>
+      <small data-iframe data-en="Choose Native WebGL for rotation, quality and layer controls.">Pilih Native WebGL untuk mengatur arah, kualitas, dan lapisan peta.</small>
+    </section>
+    <section id="camera">
+      <h2 data-en="Camera">Kamera</h2>
+      <label>Zoom <input id="zoom" type="range" min="6" max="20"><output for="zoom"></output></label>
+      <label><span data-en="Tilt">Kemiringan</span><input id="tilt" type="range" min="0" max="45"><output for="tilt"></output></label>
+      <label data-native><span data-en="Bearing">Arah</span><input id="bearing" type="range" min="0" max="359"><output for="bearing"></output></label>
+    </section>
+    <section>
+      <h2 data-en="Environment">Lingkungan</h2>
+      <div class="pair">
+        <label><span data-en="Time (WIB)">Jam (WIB)</span><input type="time" required id="time"></label>
+        <label><span data-en="Weather">Cuaca</span>
+          <select id="weather">
+            <option value="sun" data-en="Sunny">Cerah</option>
+            <option value="cloud" data-en="Cloudy">Berawan</option>
+            <option value="rain" data-en="Rain">Hujan</option>
+            <option value="storm" data-en="Storm">Badai</option>
+            <option value="smog" data-en="Haze">Kabut asap</option>
+          </select>
+        </label>
+      </div>
+      <label class="row" data-native><span data-en="Quality">Kualitas</span>
+        <select id="quality">
+          <option value="auto" data-en="Auto">Otomatis</option>
+          <option value="low" data-en="Low">Hemat</option>
+          <option value="medium" data-en="Medium">Sedang</option>
+          <option value="high" data-en="High">Tinggi</option>
+          <option value="ultra">Ultra</option>
+        </select>
+      </label>
+    </section>
+    <section data-native>
+      <h2 data-en="Map layers">Lapisan peta</h2>
+      <div class="pair" id="layers"></div>
+    </section>
+  </aside>
+  <div class="preview">
+    <div id="map" aria-label="Pratinjau peta" data-en-label="Map preview"></div>
+    <button data-native id="north" title="Kembali ke utara" data-en-title="Face north" aria-label="Kembali ke utara" data-en-label="Face north">
+      <svg viewBox="0 0 40 40"><path fill="#d4403e" d="M20 2 13 20H27Z"/><path fill="#163843" d="M20 38 13 20H27Z"/></svg>
+    </button>
+    <div id="status" role="status"><span data-en="Loading map…">Memuat peta…</span>
+      <span hidden data-en="Couldn't load the map. Check your connection and WebGL 2 support.">Peta gagal dimuat. Periksa koneksi dan dukungan WebGL 2.</span>
+    </div>
+  </div>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="row"><h2 id="heading" data-en="HTML code">Kode HTML</h2><button id="close" aria-label="Tutup" data-en-label="Close">×</button></div>
+  <p data-en="Open this HTML file in a browser. It loads scripts and map data from the INDOMAP server.">Buka berkas HTML ini di browser. Skrip dan data peta dimuat dari server INDOMAP.</p>
+  <pre tabindex="0"><code></code></pre>
+  <div class="actions"><button id="copy" data-en="Copy code">Salin kode</button>
+    <button class="primary" id="download" data-en="Download HTML">Unduh HTML</button></div>
+  <div id="feedback" role="status"></div>
+</dialog>
+<script src="../assets/leaflet/leaflet.js"></script>
+<script src="../leaflet-indomap.js"></script>
+<script type="module" src="./playground.js"></script>
+</body>
+</html>

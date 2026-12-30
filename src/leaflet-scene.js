@@ -23,11 +23,14 @@ export function release(group){
 export function landscape(view,data,options,quality=profile('high',view.pixels.x,{}),night={value:0},previous){
   const detail=view.height<2200&&quality.name!=='low';
   const {x,z,width,height}=view,group=new T.Group();
-  const w=width*1.35,h=height*1.35;
+  // A single diagonal-sized patch covers every heading while the dial moves.
+  const diagonal=view.bearing?Math.hypot(view.pixels.x,view.pixels.y):0;
+  const textureWidth=diagonal||view.pixels.x,textureHeight=diagonal||view.pixels.y;
+  const w=width*1.35*textureWidth/view.pixels.x,h=height*1.35*textureHeight/view.pixels.y;
   const inside=(a,b,pad=0)=>Math.abs(a-x)<w/2+pad&&Math.abs(b-z)<h/2+pad;
   const canvas=document.createElement('canvas');
-  canvas.width=Math.min(3072,Math.ceil(view.pixels.x*quality.texture));
-  canvas.height=Math.min(3072,Math.ceil(view.pixels.y*quality.texture));
+  canvas.width=Math.min(3072,Math.ceil(textureWidth*quality.texture));
+  canvas.height=Math.min(3072,Math.ceil(textureHeight*quality.texture));
   const ctx=canvas.getContext('2d');
   ctx.fillStyle='#75b8c2';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.scale(canvas.width/w,canvas.height/h);
