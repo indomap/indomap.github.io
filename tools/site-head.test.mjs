@@ -89,8 +89,10 @@ test('nothing stands between the visitor and the map',()=>{
 test('an embedded page stays transparent until the first picture',()=>{
   const html=read('index.html');
   assert.match(html,/if\(self!==top\)document\.documentElement\.dataset\.blank=''/);
-  // Grass without a picture to download, and nothing at all inside another page.
-  assert.match(html,/body\[data-start\]\{background:url\("data:image\/svg\+xml,[^"]*feTurbulence/);
+  // The first meadow is already available before any subresource arrives.
+  const meadow=html.match(/body\[data-start\]\{background:[^}]*url\("data:image\/webp;base64,([^"]+)"\)/);
+  assert.ok(meadow);
+  assert.deepEqual(Buffer.from(meadow[1],'base64'),readFileSync(new URL('src/meadow.webp',root)));
   assert.match(html,/html\[data-blank\],html\[data-blank\] body\{background:none\}/);
   assert.match(read('src/main.js'),/drawScene\(now,active,height\);\r?\n  delete document\.documentElement\.dataset\.blank;/);
 });
