@@ -1,0 +1,74 @@
+// Run after npm run build. Playwright Core and Chrome are only needed for this benchmark.
+import {createRequire} from 'node:module';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const require=createRequire(import.meta.url);
+const {chromium}=require(require.resolve('playwright-core',{paths:['.','./raw']}));
+const samples=[
+  ['lampung',-4.92678,105.21606],
+  ['riau',0.534,101.447],
+  ['northsumatra',3.586,98.678]
+];
+const port=18977;
+const server=spawn(process.execPath,['tools/serve.mjs'],{env:{...process.env,PORT:String(port)},stdio:['ignore','pipe','inherit']});
+const results=[];
+let browser;
+try{
+  await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Server unavailable')})]);
+  browser=await chromium.launch({channel:'chrome',args:['--enable-precise-memory-info']});
+  for(let round=0;round<3;round++)for(const [region,lat,lon] of samples){
+    const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('response',r=>{if(!r.ok()&&r.status()!==304)errors.push(r.status()+' '+r.url())});
+    await page.addInitScript(()=>{
+      performance.setResourceTimingBufferSize(5000);
+      let dirty=false;
+      window.drawn=[];
+      for(const name of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){
+        const proto=WebGL2RenderingContext.prototype,fn=proto[name];
+        proto[name]=function(...args){dirty=true;return fn.apply(this,args)};
+      }
+      requestAnimationFrame(function frame(t){
+        if(dirty)window.drawn.push(t);
+        dirty=false;
+        requestAnimationFrame(frame);
+      });
+    });
+    await page.goto('http://127.0.0.1:'+port+'/#view='+lat+','+lon+',0,700,20,55&time=1000&weather=sun',{waitUntil:'commit'});
+    await page.waitForFunction(id=>performance.getEntriesByType('resource').some(e=>e.name.includes('/tiles/'+id)),region,{timeout:45000});
+    const ready=await page.evaluate(id=>Math.round(performance.getEntriesByType('resource').find(e=>e.name.includes('/tiles/'+id)).responseEnd),region);
+    await page.waitForTimeout(5000);
+    const stats=await page.evaluate(id=>{
+      const tiles=performance.getEntriesByType('resource').filter(e=>e.name.includes('/tiles/'+id));
+      const gl=document.querySelector('#c').getContext('webgl2');
+      const gpu=gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
+      window.drawn.length=0;
+      return {gpu,tiles:tiles.length,bytes:tiles.reduce((sum,e)=>sum+e.encodedBodySize,0),lastTile:Math.round(Math.max(...tiles.map(e=>e.responseEnd)))};
+    },region);
+    await page.mouse.move(190,440);
+    await page.mouse.down();
+    const start=Date.now();
+    while(Date.now()-start<4000){
+      const t=(Date.now()-start)/500;
+      await page.mouse.move(190+70*Math.sin(t),440+55*Math.sin(t*2));
+      await page.waitForTimeout(16);
+    }
+    await page.mouse.up();
+    const measured=await page.evaluate(()=>{
+      const f=window.drawn;
+      return {frames:f.length,fps:Math.round((f.length-1)*10000/(f.at(-1)-f[0]))/10,heapMiB:Math.round(performance.memory.usedJSHeapSize/104857.6)/10};
+    });
+    assert.deepEqual(errors,[]);
+    assert.ok(measured.frames>2&&stats.bytes>0);
+    results.push({region,round,chrome:browser.version(),ready,...stats,...measured});
+    console.log(JSON.stringify(results.at(-1)));
+    writeFileSync(process.argv[2]??'raw/pilot-bench.json',JSON.stringify(results,null,2));
+    await page.close();
+  }
+}finally{
+  server.kill();
+  await browser?.close();
+}
