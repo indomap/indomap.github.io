@@ -20,6 +20,7 @@ __pycache__/
 /src/locales/en.json
 
 # Built from the city layers and shared view geometry
+/assets/leaflet/
 /src/map-files.json
 /data/metro*.bin.gz
 /data/city-*.bin.gz

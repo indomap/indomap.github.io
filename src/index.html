@@ -62,6 +62,7 @@
   *{box-sizing:border-box}
   :root{--vw:1vw;--vh:1vh;--dvh:1dvh;--lime:#d6ef57;--glass:rgba(13,17,15,.83);--line:#ffffff29}
   html,body{margin:0;height:100%;overflow:hidden;font:calc(12px * var(--type,1)) system-ui,sans-serif;color:#f8f9f4;background:#1b272b}
+  body[data-leaflet] > :not(#c){visibility:hidden!important}
   #c{display:block;width:calc(100*var(--vw));height:calc(100*var(--dvh));touch-action:none}
   header,#scale,#attr,#fps{position:fixed;text-shadow:0 1px 4px #000,0 0 14px #111;pointer-events:none}
   header{display:flex;align-items:center;gap:15px;top:19px;left:21px}

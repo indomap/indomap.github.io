@@ -1,0 +1,114 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {OrthographicCamera,PerspectiveCamera,Vector3} from 'three';
+import {groundView,leafletCamera} from '../src/leaflet-camera.js';
+import {KX,KY} from '../src/jakpus.js';
+import {initialLanguage} from '../src/language.js';
+import {preferredLanguage} from '../leaflet/language.js';
+
+test('Leaflet and the diorama agree on saved preferences and browser languages',()=>{
+  for(const saved of [null,'id','en','other']){
+    for(const browser of ['en','en-US','EN-GB','id-ID','fr','english']){
+      assert.equal(preferredLanguage(saved,browser),initialLanguage(saved,browser));
+    }
+  }
+});
+
+const msg={indomap:'leaflet-view',lat:-6.17539,lng:106.82715,world:256*2**17,width:800,height:500,tilt:30};
+
+test('Leaflet viewport validates numeric bounds and halves at the next zoom',()=>{
+  const v=groundView(msg);
+  assert.equal(groundView({...msg,world:msg.world*2}).width,v.width/2);
+  for(const bad of [{tilt:46},{world:0},{width:Infinity},{lat:NaN},{lng:'0'},{height:-1}])
+    assert.equal(groundView({...msg,...bad}),null);
+});
+
+test('Leaflet camera accepts parent only and keeps ground points aligned across tilts',t=>{
+  let receive;
+  const parent={postMessage(){}};
+  globalThis.parent=parent;
+  globalThis.window={addEventListener:(_,fn)=>receive=fn};
+  globalThis.document={body:{dataset:{}}};
+  t.after(()=>{delete globalThis.parent;delete globalThis.window;delete globalThis.document;});
+  const controls={target:new Vector3()},camera=new PerspectiveCamera(9),ortho=new OrthographicCamera();
+  const driver=leafletCamera(controls,camera);
+  receive({source:{},data:msg});
+  assert.equal(driver.height,undefined);
+  for(const tilt of [0,30,45]){
+    receive({source:parent,data:{...msg,tilt}});
+    driver.position();
+    driver.project(ortho);
+    ortho.updateMatrixWorld();
+    const point=controls.target.clone().add(new Vector3(KX*.001,0,-KY*.001)).project(ortho);
+    const px=msg.world*.001/360;
+    assert.ok(Math.abs(point.x*msg.width/2-px)<.001);
+    assert.ok(Math.abs(point.y*msg.height/2-px/Math.cos(msg.lat*Math.PI/180))<.001);
+  }
+});
+
+test('Pages and local server include Leaflet landing page, demo and plugin',()=>{
+  for(const path of ['.github/workflows/check.yml','.github/workflows/pages.yml','tools/serve.mjs','tools/regions.mjs']){
+    const text=readFileSync(path,'utf8');
+    for(const file of ['leaflet.html','leaflet/index.html','leaflet/demo.html','leaflet/language.js','leaflet-indomap.js'])assert.ok(text.includes(file),path);
+  }
+});
+
+test('Leaflet preview and new tab use the same demo under a Pages subdirectory',()=>{
+  const html=readFileSync('leaflet/index.html','utf8');
+  const base=new URL('https://example.org/project/leaflet/index.html');
+  const demo=new URL('./demo.html',base);
+  for(const pattern of [/<iframe src="([^"]+)"/,/<a [^>]*href="([^"]+)" target="_blank" rel="noopener"/]){
+    assert.equal(new URL(html.match(pattern)[1],base).href,demo.href);
+  }
+  const scripts=readFileSync('leaflet/demo.html','utf8');
+  for(const asset of ['assets/leaflet/leaflet.css','assets/leaflet/leaflet.js','leaflet-indomap.js']){
+    assert.ok(scripts.includes('"../'+asset+'"'));
+    assert.ok(html.includes('<b>../'+asset+'</b>'));
+    assert.equal(new URL('../'+asset,demo).pathname,'/project/'+asset);
+  }
+});
+
+test('Leaflet layer sends the latest view to its own renderer and detaches cleanly',async()=>{
+  const {runInNewContext}=await import('node:vm');
+  const origin='https://map.example',sent=[],events=[];
+  let listener,frame;
+  const pane={appendChild(el){frame=el;}};
+  const L={
+    Layer:{extend:methods=>class {
+      constructor(options){Object.assign(this,methods);this.initialize(options);}
+      getPane(){return pane;}
+      fire(name){events.push(name);}
+    }},
+    setOptions:(obj,options)=>obj.options={...obj.options,...options},
+    CRS:{EPSG3857:{scale:z=>256*2**z}},DomUtil:{setPosition(){}}
+  };
+  const window={L,addEventListener:(_,fn)=>listener=fn,removeEventListener:(_,fn)=>{
+    assert.equal(fn,listener);listener=null;
+  }};
+  const document={currentScript:{src:origin+'/sub/leaflet-indomap.js'},
+    baseURI:'https://client.example/',createElement:()=>({style:{},remove(){frame=null;},
+      contentWindow:{postMessage:(data,target)=>sent.push({data,target})}})};
+  runInNewContext(readFileSync('leaflet-indomap.js','utf8'),{window,document,URL,URLSearchParams,setTimeout,clearTimeout});
+  assert.throws(()=>L.indomap({tilt:91}),/Tilt/);
+  const layer=L.indomap(),map={options:{crs:L.CRS.EPSG3857},getSize:()=>({x:800,y:500}),
+    getCenter:()=>({lat:msg.lat,lng:msg.lng}),getZoom:()=>17,containerPointToLayerPoint:()=>[0,0]};
+  layer._map=map;
+  layer.onAdd(map);
+  try{
+    assert.equal(new URL(frame.src).pathname,'/sub/');
+    const hello={source:frame.contentWindow,origin,data:{indomap:'leaflet-camera'}};
+    listener({...hello,origin:'https://other.example'});
+    listener({...hello,source:{}});
+    assert.equal(sent.length,0);
+    listener(hello);
+    listener({...hello,data:{indomap:'ready'}});
+    assert.deepEqual(events,['load']);
+    assert.deepEqual({...sent[0].data},msg);
+    assert.equal(sent[0].target,origin);
+    layer.setTilt(45);
+    assert.equal(sent.at(-1).data.tilt,45);
+  }finally{layer.onRemove();}
+  assert.equal(listener,null);
+  assert.equal(frame,null);
+});
