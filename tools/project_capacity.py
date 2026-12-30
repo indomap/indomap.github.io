@@ -18,6 +18,7 @@ def project(stage):
         "sumatra": ("docs/capacity-sumatra.csv", (360, 154, 28)),
         "kalimantan": ("docs/capacity-kalimantan.csv", (304, 210, 23)),
         "sulawesi": ("docs/capacity-sulawesi.csv", (223, 291, 17)),
+        "maluku-papua": ("docs/capacity-maluku-papua.csv", (160, 354, 9)),
     }
     inventory_path, expected = stages[stage]
     inventory = read(inventory_path)
@@ -71,4 +72,5 @@ if __name__ == "__main__":
     area.add_argument("--sumatra", dest="stage", action="store_const", const="sumatra")
     area.add_argument("--kalimantan", dest="stage", action="store_const", const="kalimantan")
     area.add_argument("--sulawesi", dest="stage", action="store_const", const="sulawesi")
+    area.add_argument("--maluku-papua", dest="stage", action="store_const", const="maluku-papua")
     project(parser.parse_args().stage)
