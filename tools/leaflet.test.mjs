@@ -174,10 +174,10 @@ test('Leaflet layer sends the latest view to its own renderer and detaches clean
   assert.equal(native.options.quality,'auto');
   assert.throws(()=>native.setQuality('unknown'),/quality/);
   for(const level of ['auto','low','medium','high','ultra'])assert.equal(native.setQuality(level),native);
-  for(const key of ['Buildings','Roads','Landmarks','Trees','Traffic','Pedestrians','Terrain','Shadows']){
+  for(const key of ['Buildings','Roads','Landmarks','Trees','Traffic','Pedestrians','Trains','Buses','StreetFurniture','Lighting','Terrain','Shadows']){
     const method='set'+key;
     assert.equal(native[method](false),native);
-    assert.equal(native.options[key.toLowerCase()],false);
+    assert.equal(native.options[key[0].toLowerCase()+key.slice(1)],false);
     assert.throws(()=>native[method](1),/boolean/);
   }
   assert.throws(()=>native.setTime('25:00'),/time/);
@@ -259,12 +259,12 @@ test('native ground separates buildings, trees, roads and moving instances',asyn
   const view={x:0,z:0,width:300,height:200,pixels:{x:300,y:200}};
   const data={height:()=>7,land:[],tiles:[{x:0,y:0,blocks:[0,0,20,40,0,100],
     green:[[0,0,20,0,10,20]],water:[],roads:[[1,[0,0,100,0]]]}]};
-  const enabled={roads:true,trees:true,traffic:true,pedestrians:true,buildings:true};
+  const enabled={time:'10:00',weather:'sun',roads:true,trees:true,traffic:true,pedestrians:true,buildings:true};
   const {BoxGeometry,MeshLambertMaterial}=await import('three');
   const library={variants:Array(4).fill(Array(4).fill(new BoxGeometry())),material:new MeshLambertMaterial()};
   const first=landscape(view,data,enabled,undefined,undefined,undefined,library),{group,animate}=first;
   assert.equal(strokes,2);
-  for(const name of ['buildings','trees','traffic','pedestrians','legs','lamps'])assert.ok(group.getObjectByName(name),name);
+  for(const name of ['buildings','trees','traffic','lamps'])assert.ok(group.getObjectByName(name),name);
   const building=group.getObjectByName('buildings');
   assert.equal(building.instanceMatrix.array[13],7);
   assert.equal(building.instanceMatrix.array[5],10);
@@ -275,6 +275,8 @@ test('native ground separates buildings, trees, roads and moving instances',asyn
   assert.equal(next.group.getObjectByName('buildings'),building);
   const car=group.getObjectByName('traffic');
   for(const tick of animate)tick(0);
+  const people=group.getObjectByName('Pejalan kaki');
+  assert.ok(people.geometry.attributes.aAnim0);
   const start=car.instanceMatrix.array[12];
   for(const tick of animate)tick(1);
   assert.ok(car.instanceMatrix.array[12]>start);
@@ -402,4 +404,40 @@ test('native swaps the six PGN blocks for the diorama campus without mutating ca
   release(campus);
   assert.equal(count(select(false)),before);
   assert.equal(count(select(true)),before-6);
+});
+
+test('scheduled trains and TransJakarta move independently on the Gambir network',async t=>{
+  const {gunzipSync}=await import('node:zlib');
+  const {railNetwork}=await import('../src/leaflet-rail.js');
+  const {services}=await import('../src/leaflet-motion.js');
+  const {release}=await import('../src/leaflet-scene.js');
+  const raw=JSON.parse(gunzipSync(readFileSync(new URL('../data/transit.bin.gz',import.meta.url))));
+  const {network,stations}=railNetwork(raw);
+  assert.ok(stations.length>0);
+  for(const mode of ['krl','mrt','lrt','whoosh','kai','tj'])assert.ok(network.routes.some(r=>r.mode===mode));
+  t.mock.method(Date,'now',()=>Date.UTC(2026,11,30,3));
+  const motion=services(network);
+  t.after(()=>release(motion.group));
+  const view={x:-496,z:-501,width:1200,height:800};
+  const draw=(trains,buses,time,seconds,ground=0)=>{
+    motion.update(view,{trains,buses,time},()=>ground);
+    motion.tick(seconds);
+    return motion.group.children.filter(mesh=>mesh.count);
+  };
+  const buses=draw(false,true,'10:00',0);
+  assert.ok(buses.length&&buses.every(m=>m.name!=='kereta'));
+  let trains;
+  for(let t=0;t<900;t+=15){
+    trains=draw(true,false,'10:00',t);
+    if(trains.length)break;
+  }
+  assert.ok(trains.length&&trains.every(m=>m.name==='kereta'));
+  const y=trains[0].instanceMatrix.array[13];
+  assert.ok(y>10);
+  const before=buses[0].instanceMatrix.array.slice(12,15);
+  const bus=draw(false,true,'10:00',0,5)[0];
+  assert.ok(Math.abs(bus.instanceMatrix.array[13]-before[1]-5)<.01);
+  draw(false,true,'10:00',5,5);
+  assert.notEqual(bus.instanceMatrix.array[12],before[0]);
+  assert.deepEqual(draw(false,false,'20:00',10),[]);
 });

@@ -126,6 +126,7 @@ unduhan petak dan melepaskan konteks WebGL.
 ```js
 layer.setBuildings(true).setLandmarks(true).setRoads(true).setTrees(true);
 layer.setTraffic(true).setPedestrians(false).setTerrain(true).setShadows(true);
+layer.setTrains(true).setBuses(true).setStreetFurniture(true).setLighting(true);
 layer.setQuality('auto').setTilt(30).setBearing(0).setTime('10:00').setWeather('sun');
 ```
 
@@ -154,8 +155,12 @@ dari layar atau tab disembunyikan. Decoder petak dan relief memakai Web Worker j
 
 Mode native memakai geometri dan material gedung, pohon, kendaraan, serta pencahayaan
 diorama utama. Pada kualitas medium ke atas, tampilan dekat juga memakai tekstur tanah
-dan marka jalan diorama. Kamera tetap mengikuti proyeksi Leaflet. Pergerakan orang
-dan kendaraan lebih sederhana, dan kereta belum dianimasikan.
+dan marka jalan diorama. Kamera tetap mengikuti proyeksi Leaflet. Kereta dan bus TransJakarta mengikuti
+jadwal simulasi diorama mulai dari waktu yang dipilih. Waktu perjalanan berjalan
+selama peta terbuka. Kereta bawah tanah tidak terlihat dari permukaan. Mobil dan
+motor mengikuti lajur dan elevasi jalan dengan simulasi lalu lintas yang lebih sederhana.
+Fasilitas jalan mencakup SPBU, JPO, rambu, dan gerbang tol di area yang datanya tersedia.
+Lampu malam mengatur lampu jalan dan cahaya gedung tanpa mengubah waktu peta.
 Di playground, cari **PGN Pusat** untuk melihat model kompleks atau **Stasiun Gambir**
 untuk melihat rel layang. Sakelar Jalan mengatur rel, pilar, dan peron. Objek yang
 menyatu dengan model gedung mengikuti sakelar Landmark.

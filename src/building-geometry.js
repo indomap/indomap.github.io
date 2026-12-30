@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {settle} from './origin.js';
 import {pad} from './models/helicopter.js';
 const clamp=THREE.MathUtils.clamp;
 const hash = i => { let x = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
@@ -271,3 +272,23 @@ const ROOFS=new Map([[1,[.8,.8,.78]],[2,[.5,.52,.55]],[3,[.2,.21,.23]],[4,[.075,
   [5,[.24,.13,.08]],[-1,[.42,.16,.08]],[-2,[.47,.4,.29]],[-3,[.11,.23,.4]]]);
 export const PLAIN=[-1,-1,-1];
 export const roofOf=angle=>ROOFS.get(Math.round(angle/2000/Math.PI));
+
+// geometri datar dari poligon (koordinat timur/utara) pada ketinggian y
+export function flatGeometry(polys, y) {
+  const pos = [], idx = [];
+  for (const rings of polys) {
+    const { flat, idx: t } = triangulate(rings), base = pos.length / 3;
+    for (let i = 0; i < flat.length / 2; i++) pos.push(flat[i * 2], y, -flat[i * 2 + 1]);
+    for (let k = 0; k < t.length; k += 3) {
+      const a = t[k], b = t[k + 1], c = t[k + 2];
+      const cr = (flat[b * 2] - flat[a * 2]) * (flat[c * 2 + 1] - flat[a * 2 + 1]) - (flat[b * 2 + 1] - flat[a * 2 + 1]) * (flat[c * 2] - flat[a * 2]);
+      cr >= 0 ? idx.push(base + a, base + b, base + c) : idx.push(base + a, base + c, base + b);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.userData.home = settle(pos);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(pos.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3));
+  g.setIndex(idx);
+  return g;
+}

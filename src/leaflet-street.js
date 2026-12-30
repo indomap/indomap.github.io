@@ -2,35 +2,20 @@ import {vehicleMaterial} from './models/fleet.js';
 import {buildVehicleGeometries} from './models/traffic-models.js';
 import * as paint from './models/paint.js';
 import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
-import {districtMaterial} from './shaders.js';
+import {roadCells} from './traffic.js';
+import {steer} from './lanes.js';
+import {districtMaterial,roadMaterial} from './shaders.js';
 import {treeGroup} from './trees.js';
 import * as T from 'three';
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {crossing} from './relief.js';
 import {deckGeometry} from './flyovers.js';
-
-// Merge painted pieces once per model, then draw all copies as instances.
-function model(build){
-  const parts=[];
-  function part(geometry,paint,x,y,z){
-    geometry.translate(x,y,z);
-    const c=new T.Color(paint),count=geometry.attributes.position.count;
-    const colors=new Float32Array(count*3);
-    for(let i=0;i<count;i++)c.toArray(colors,i*3);
-    geometry.setAttribute('color',new T.BufferAttribute(colors,3));
-    parts.push(geometry.index?geometry.toNonIndexed():geometry);
-  }
-  const box=(paint,x,y,z,w,h,d)=>part(new T.BoxGeometry(w,h,d),paint,x,y,z);
-  build(box,part);
-  return mergeGeometries(parts);
-}
 
 // The source models face +X. Routes on this layer face +Z.
 let vehicles;
 function vehicle(kind){
   if(!vehicles){
-    const {car,bus,moto}=buildVehicleGeometries(paint);
-    vehicles={car,bus,motor:moto};
+    const {car,moto}=buildVehicleGeometries(paint);
+    vehicles={car,motor:moto};
     for(const geo of Object.values(vehicles))geo.rotateY(-Math.PI/2);
   }
   return vehicles[kind];
@@ -75,11 +60,11 @@ export function structures(batch,buildings,trees,detail,library){
     const grove=treeGroup(kinds,library.material,trees.length);
     grove.name='trees';
     grove.position.set(x,0,z);
-    const matrix=new T.Matrix4();
+    const matrix=new T.Matrix4(),scale=new T.Vector3();
     grove.begin();
-    for(const [a,b] of trees){
-      const size=.72+Math.abs(Math.sin(a+b))*.52;
-      grove.put(matrix.makeScale(size,size,size).setPosition(a-x,height(a,b),b-z),detail?2:3);
+    for(const [a,b,k] of trees){
+      const size=k*(.65+Math.abs(Math.sin(a+b))*.65);
+      grove.put(matrix.makeRotationY(a+b).scale(scale.setScalar(size)).setPosition(a-x,height(a,b),b-z),detail?2:3);
     }
     grove.end(detail);
     grove.children.forEach(o=>o.userData.sharedTree=true);
@@ -92,63 +77,57 @@ export function decks(group,paths,height,detail){
   const geo=deckGeometry(paths,1,detail),{x,z}=geo.userData.home;
   const pos=geo.attributes.position;
   for(let i=0;i<pos.count;i++)pos.setY(i,pos.getY(i)+height(x+pos.getX(i),z+pos.getZ(i)));
-  const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({color:0x808589,side:T.DoubleSide}));
+  const mesh=new T.Mesh(geo,roadMaterial('#484b50','flyover',2));
   mesh.name='flyovers';mesh.position.set(x,0,z);
   mesh.receiveShadow=mesh.castShadow=true;
   group.add(mesh);
 }
 
-export function streetLife(batch,routes,options,quality,view,detail){
+export function streetLife(batch,options,quality,view,detail,roads,bridges){
+  if(!options.traffic||view.height>=6000)return [];
+  const routes=[];
+  const radius=Math.hypot(view.width,view.height)*.7;
+  const cells=roadCells(roads.map(([pts,,cls,flow])=>({pts,cls,flow})),bridges);
+  for(const {rows} of cells)for(const {path,start,end,box} of rows){
+    if(box.min.x>view.x+radius||box.max.x<view.x-radius||box.min.z>view.z+radius||box.max.z<view.z-radius)continue;
+    const length=path.d[end]-path.d[start];
+    if(length>12)routes.push({path,start,end,length});
+  }
   const {instances,place}=batch,animate=[];
   const colors=[0xe35c41,0xe7eaec,0x476b87,0xe8bf65,0x74777a];
-  function moving(name,rows,geometry,people){
+  function moving(name,rows,geometry){
     if(!rows.length)return;
     const mesh=instances(name,geometry,rows.length,geometry.attributes.aPaint?vehicleMaterial():undefined);
     mesh.frustumCulled=false;mesh.castShadow=false;
-    const legs=people?instances('legs',new T.BoxGeometry(.15,.76,.18),2*rows.length):null;
-    if(legs){legs.frustumCulled=false;legs.castShadow=false;}
-    const paint=new T.Color();
-    rows.forEach((r,i)=>mesh.setColorAt(i,paint.setHex(people?0xffffff:colors[i%colors.length])));
+    const paint=new T.Color(),pose={};
+    rows.forEach((r,i)=>mesh.setColorAt(i,paint.setHex(colors[i%colors.length])));
     animate.push(t=>{
       for(let i=0;i<rows.length;i++){
-        const {a,b,dx,dz,length,size,rise=0,end=0}=rows[i];
-        const f=(i*.618+t*(people?1.3:9)/length)%1,off=(people?size/2+.7:size*.2)/length;
-        const u=a+dx*f+dz*off,v=b+dz*f-dx*off;
-        const y=.15+(rise||end?rise+(end-rise)*f:crossing(u,-v,true));
-        const angle=Math.atan2(dx,dz);
-        place(mesh,i,u,v,y,1,1,1,angle);
-        if(legs)for(const sign of [-1,1]){
-          const pitch=sign*Math.sin(t*8+i)*.48;
-          const side=.1*sign,step=.38*Math.sin(pitch);
-          place(legs,2*i+(sign>0?1:0),u+(dz*side-dx*step)/length,v-(dx*side+dz*step)/length,
-            y+.42,1,1,1,angle,0x283449,pitch);
-        }
+        const {path,start,end,length}=rows[i],{d,dir,heights}=path;
+        const along=(i*.618+t*(path.slow?4:9)/length)%1;
+        const s=d[start]+length*(dir===1?along:1-along);
+        let j=start;
+        while(j+1<end&&d[j+1]<s)j++;
+        const {x,n,ux,un}=steer(path,j,s,path.moto?3:5,pose);
+        const slope=heights?(heights[j+1]-heights[j])/(d[j+1]-d[j]):0;
+        const y=heights?1.22+heights[j]+slope*(s-d[j]):.31+crossing(x,n,true);
+        place(mesh,i,x,-n,y,1,1,1,Math.atan2(ux*dir,-un*dir),undefined,-Math.atan(slope*dir));
       }
       mesh.instanceMatrix.needsUpdate=true;
-      if(legs)legs.instanceMatrix.needsUpdate=true;
     });
   }
   const sample=n=>{
     const length=Math.min(routes.length,n);
     return Array.from({length},(_,i)=>routes[Math.floor(i*routes.length/length)]);
   };
-  if(options.traffic&&view.height<6000&&routes.length){
-    const cars=[],buses=[],bikes=[];
-    sample(quality.actors).forEach((r,i)=>{
-      if(detail&&i%9===2&&r.size>=12&&r.length>35)buses.push(r);
-      else if(detail&&(i%4===1||r.size<5))bikes.push(r);
+  if(routes.length){
+    const cars=[],bikes=[];
+    sample(quality.actors).forEach(r=>{
+      if(detail&&r.path.moto)bikes.push(r);
       else cars.push(r);
     });
     if(cars.length)moving('traffic',cars,detail?vehicle('car'):new T.BoxGeometry(1.8,1.6,4.3).translate(0,.8,0));
-    if(buses.length)moving('bus',buses,vehicle('bus'));
     if(bikes.length)moving('motor',bikes,vehicle('motor'));
-  }
-  if(options.pedestrians&&routes.length&&view.height<1800){
-    moving('pedestrians',sample(Math.floor(quality.actors*.6)),model((box,part)=>{
-      box(0x4978a2,0,1.1,0,.44,.68,.28);
-      part(new T.SphereGeometry(.19,7,5),0xc88f66,0,1.63,0);
-      for(const side of [-1,1])box(0xb57b55,side*.28,1.1,0,.12,.55,.15);
-    }),true);
   }
   return animate;
 }

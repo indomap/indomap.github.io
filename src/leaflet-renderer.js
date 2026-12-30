@@ -1,3 +1,4 @@
+import {services} from './leaflet-motion.js';
 import {loadGround,gridTexture,gridFrame} from './diorama-ground.js';
 import {G} from './shaders.js';
 import {masonryTextures} from './materials/architecture.js';
@@ -19,7 +20,7 @@ export function createRenderer(canvas,base,initial,report){
   renderer.shadowMap.autoUpdate=false;
   const masonry=masonryTextures(renderer);
   const uniforms=T.UniformsUtils.clone(Object.fromEntries(Object.entries(G).filter(([k])=>!(k in masonry))));
-  let trees,terrain;
+  let trees,terrain,motion;
   const scene=new T.Scene(),camera=new T.OrthographicCamera(),models=new Map();
   const sky=new T.HemisphereLight(0xfff9ef,0xbcd0de),sun=new T.DirectionalLight();
   const night=uniforms.uNight,effects=weather(camera,sky);
@@ -55,10 +56,17 @@ export function createRenderer(canvas,base,initial,report){
   }
   function rebuild(){
     const state=data.select(view,options,quality);
+    const network=(options.trains||options.buses)&&state.rail?.network;
+    if(motion&&motion.network!==network){release(motion.group);motion=null;}
+    if(network){
+      if(!motion){motion=services(network);scene.add(motion.group);}
+      motion.update(view,options,state.height);
+    }
     // An incoming landmark, time change or weather change leaves the terrain intact.
-    const key=[quality.name,state.terrainKey,state.coverageKey,!!state.core,!!state.rail,!!state.flyovers,!!state.grades,
-      options.roads,options.traffic,options.pedestrians,options.buildings,options.trees,options.landmarks,
-      ...state.tiles.map(t=>t.id).sort()].join('|');
+    const key=[quality.name,state.terrainKey,state.coverageKey,!!state.core,!!state.rail,!!state.flyovers,!!state.grades,!!state.flow,
+      options.roads,options.traffic,options.streetFurniture,!!state.furniture,!!state.walks,
+      options.pedestrians&&options.time,options.pedestrians&&options.weather,options.pedestrians,options.buildings,options.trees,options.landmarks,
+      ...state.models.filter(m=>m.site).map(m=>m.key),...state.tiles.map(t=>t.id).sort()].join('|');
     if(key!==landKey||outside()){
       if(options.trees&&view.height<3800)trees??=treeLibrary(renderer);
       if(view.height<2200&&quality.name!=='low'){
@@ -106,7 +114,7 @@ export function createRenderer(canvas,base,initial,report){
     skyColors(uniforms,painted,day,night.value,cloud,haze);
     sunlight(uniforms,sun,sky,new T.Vector3(x,y,z),reach*2,sunAt(now,lat,lon),moonAt(now,lat,lon),day,cloud,haze);
     const lights=land.group.getObjectByName('lamps');
-    if(lights){lights.visible=night.value>0;lights.material.opacity=night.value;}
+    if(lights){lights.visible=options.lighting&&night.value>0;lights.material.opacity=night.value;}
     effects.configure(options.weather,quality);
     atmosphere={smog:.48,rain:.12,storm:.18,cloud:.04}[options.weather]??0;
     scene.fog=atmosphere?new T.Fog(options.weather==='smog'?0xb3a58a:0x8198ac):null;
@@ -149,6 +157,7 @@ export function createRenderer(canvas,base,initial,report){
     frame=null;
     if(!active()||!land)return;
     if(dirty||now-last>=1000/quality.fps-1){
+      motion?.tick(now/1000);
       for(const tick of land.animate)tick(now/1000);
       land.raining=effects.tick(now/1000);
       // Compiled diorama shaders retain G's uniform objects. Bind this map's
@@ -156,11 +165,12 @@ export function createRenderer(canvas,base,initial,report){
       uniforms.uTime.value=now/1000;
       for(const key in uniforms)G[key].value=uniforms[key].value;
       for(const key in masonry)(G[key]??={}).value=masonry[key].value;
+      if(!options.lighting)G.uNight.value=0;
       renderer.render(scene,camera);
       dirty=false;last=now;
       if(!loaded){loaded=true;report('load');}
     }
-    if(active()&&(land.animate.length||land.raining))frame=requestAnimationFrame(render);
+    if(active()&&(motion||land.animate.length||land.raining))frame=requestAnimationFrame(render);
   }
   data.ready.then(()=>{ready=true;schedule();}).catch(error=>{if(!disposed)report('error',error);});
   return {
@@ -187,6 +197,7 @@ export function createRenderer(canvas,base,initial,report){
       document.removeEventListener('visibilitychange',resume);
       effects.dispose();
       data.dispose();
+      if(motion)release(motion.group);
       if(land)release(land.group);
       for(const obj of models.values())release(obj);
       for(const slot of Object.values(masonry))slot.value.dispose();
