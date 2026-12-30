@@ -573,9 +573,9 @@ export const hunt=[
 
 // The quiz also uses places with a recognisable shape or setting.
 export const extras=[
-  ['kotaSaumlaki','maluku','Saumlaki',null,[2708134,198197,3500,20,55,0]],
-  ['danauLorulun','maluku','Danau Lorulun',null,[2711890,183906,2000,20,55,0]],
-  ['airportWPAS','maluku','Bandara Mathilda Batlayeri'],
+  ['kotaSaumlaki','maluku','Saumlaki',null,[2708825,197614,3500,20,55,0]],
+  ['danauLorulun','maluku','Danau Lorulun',null,[2711933,183947,2000,20,55,0]],
+  ['airportWPAS','maluku','Bandara Mathilda Batlayeri · SXK/WAPS'],
   ['parliament','jakarta','Gedung DPR/MPR'],['istanaMerdeka','jakarta','Istana Merdeka'],['kpk','jakarta','Gedung Merah Putih KPK'],
   ['mk','jakarta','Mahkamah Konstitusi'],['bank','jakarta','Museum Bank Indonesia'],['pagoda','jakarta','Pagoda Pantjoran PIK'],
   ['tuguApi','jakarta','Tugu Api Pancasila'],['museumIndonesia','jakarta','Museum Indonesia TMII'],['dufan','jakarta','Dunia Fantasi'],

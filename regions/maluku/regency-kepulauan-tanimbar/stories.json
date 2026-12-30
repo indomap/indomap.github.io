@@ -1,22 +1,27 @@
 {
   "maluku": {
     "kotaSaumlaki": {
-      "id": "Di ujung selatan Pulau Yamdena, Saumlaki menjadi ibu kota Kabupaten Kepulauan Tanimbar. Dari kota ini, layanan perbendaharaan negara menjangkau dua kabupaten di Maluku. Kantor yang berdiri pada 1983 dengan nama Kantor Perbendaharaan Negara itu kini melayani Kepulauan Tanimbar dan Maluku Barat Daya.",
-      "en": "At the southern tip of Yamdena Island, Saumlaki is the capital of the Tanimbar Islands Regency. A government treasury office opened here in 1983. Today its work extends beyond the Tanimbar Islands to a second regency in the province, Southwest Maluku.",
-      "sources": ["https://mediakeuangan.kemenkeu.go.id/article/show/merawat-sukacita-di-yamdena"]
+      "id": "Di pesisir selatan Pulau Yamdena, Saumlaki merupakan kota terbesar di Kepulauan Tanimbar sekaligus ibu kota kabupatennya. Kota ini menjadi pusat pemerintahan, perdagangan, dan penyeberangan antarpulau. Dari Saumlaki, perjalanan darat ke utara menuju Bandara Mathilda Batlayeri melewati desa-desa seperti Ilngei, Wowonda, Tumbur, dan Lorulun.",
+      "en": "On the southern coast of Yamdena Island, Saumlaki is the largest town in the Tanimbar Islands and the regency capital. It is a centre for government, trade and inter-island ferries. The journey north towards Mathilda Batlayeri Airport takes travellers through villages such as Ilngei, Wowonda, Tumbur and Lorulun.",
+      "sources": [
+        "https://github.com/indomap/indomap.github.io/issues/134#issuecomment-8214177676",
+        "https://mediakeuangan.kemenkeu.go.id/article/show/merawat-sukacita-di-yamdena"
+      ]
     },
     "airportWPAS": {
-      "id": "Bandara lama Saumlaki di Olilit sulit diperluas karena letaknya di tengah kota. Pada 2010, pembangunan bandara pengganti dimulai di Desa Tumbur, Kecamatan Wertamrian. Bandara Mathilda Batlayeri mulai beroperasi pada Mei 2014. Landas pacunya kini sepanjang 2.300 meter dengan lebar 45 meter.",
-      "en": "The old airport at Olilit had little room to expand in the middle of Saumlaki. Work on a replacement began in 2010 in Tumbur village, in the district of Wertamrian. Mathilda Batlayeri Airport opened in May 2014. Its runway now measures 2,300 metres long and 45 metres wide.",
+      "id": "Bandara Mathilda Batlayeri (SXK/WAPS) menjadi pintu masuk udara ke Kepulauan Tanimbar di Maluku. Bandara ini melayani Saumlaki, ibu kota kabupaten di Pulau Yamdena. Landasan 11/29 berukuran 2.300 × 45 meter. Bandara ini terletak di utara kota, terpisah dari bandara lama Olilit (WAPI) di dekat pusat Saumlaki.",
+      "en": "Mathilda Batlayeri Airport (SXK/WAPS) is the air gateway to the Tanimbar Islands in Maluku. It serves Saumlaki, the regency capital on Yamdena Island. Runway 11/29 measures 2,300 by 45 metres. The airport lies north of town, separate from the former Olilit airport (WAPI) near central Saumlaki.",
       "sources": [
+        "https://github.com/indomap/indomap.github.io/issues/134#issuecomment-8214177676",
         "https://hubud.kemenhub.go.id/upbu/mathilda-batlayeri/profil/sejarah-singkat",
         "https://hubud.kemenhub.go.id/bandara/267"
       ]
     },
     "danauLorulun": {
-      "id": "Tepat di utara landas pacu Bandara Mathilda Batlayeri, Danau Lorulun membentang dari barat ke timur sepanjang kira-kira satu setengah kilometer. Dari tepi danau, pengunjung bisa mengamati burung di antara pepohonan. Saat air tenang, bayangan tajuk pohon terlihat di permukaan danau.",
-      "en": "Just north of the runway at Mathilda Batlayeri Airport, Lake Lorulun stretches roughly a kilometre and a half from west to east. Visitors can watch birds among the trees along the shore. When the water is still, the canopy is reflected in the lake.",
+      "id": "Di bagian selatan Pulau Yamdena, Danau Lorulun terletak di utara Saumlaki, dekat Desa Lorulun dan Bandara Mathilda Batlayeri. Saat menelusuri peta dari kota menuju bandara, carilah bentang air yang memanjang dari barat ke timur. Tepat di selatannya tampak landasan pacu bandara.",
+      "en": "Lake Lorulun lies north of Saumlaki in southern Yamdena, near the village of Lorulun and Mathilda Batlayeri Airport. To find your bearings on the map as you travel north from town, look for the long stretch of water running east to west. The runway lies just south of the lake.",
       "sources": [
+        "https://github.com/indomap/indomap.github.io/issues/134#issuecomment-8214177676",
         "https://www.indonesia.travel/id/en/destination/maluku-papua/maluku/danau-lorulun",
         "https://www.openstreetmap.org/way/1271383831"
       ]

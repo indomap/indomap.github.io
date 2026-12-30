@@ -49,7 +49,8 @@ test('Saumlaki searches lead to Mathilda Batlayeri at the SXK site, not former O
   assert.equal(jump.name,site.name);
   for(const term of ['SXK','WAPS','WPAS','Bandara Saumlaki','Mathilda Batlayeri'])
     assert.ok(jump.alias.includes(term),term);
-  assert.deepEqual(jump.view.slice(0,2),[2711697,184289]);
+  assert.deepEqual(jump.view.slice(0,2),[2711357,184419]);
+  assert.deepEqual([site.x,site.z],[2711697,184289]);
   const fields=layouts.filter(field=>field.code==='SXK');
   assert.equal(fields.length,1);
   const [[x,z,u,v],width]=fields[0].strips[0];

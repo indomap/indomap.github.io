@@ -117,7 +117,7 @@
   "WIOS": {"buildings":[["pavilion",-128,-296,62,34,0,"white"]],"apron":[-234,-236,-14,-236,-14,-174,-234,-174],"paths":[[[-204,-188,-204,2],16,false],[[-26,-188,-26,1],16,false]]},
   "WIOV": {"runway":[-302,130,228,200,14,1]},
   "WITL": {"buildings":[["hut",-223,-73,38,24,-24,"white"]]},
-  "WPAS": {"icao":"WAPS","aliases":["Bandara Saumlaki"]},
+  "WPAS": {"icao":"WAPS","aliases":["Bandara Saumlaki"],"focus":[2711357,184419]},
   "WRHC": {"runway":[-108,-336,96,162,14,1],"buildings":[["hut",-51,78,28,13,46,"white"]]},
   "WRLP": {"buildings":[["pavilion",179,118,28,23,-5,"red"]]}
 }
