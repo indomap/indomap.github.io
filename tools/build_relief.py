@@ -253,6 +253,17 @@ def patch(item,grid,water,rows,spans,site):
     ground = ground.reshape(count+8,4,count+8,4).mean((1,3))[4:-4,4:-4].astype(float)
     axis = np.arange(count)*cell
     x,n = np.meshgrid(west+axis,south+axis)
+    if item.get('coast') == 'pandawa':
+        # Keep the beach below the descending Kutuh road. The coarser DSM
+        # blends the terrace into the plateau above the limestone cutting.
+        u,v = x-item['at'][0],item['at'][1]-n
+        road = np.interp(u, [-480,-375,-206,-152,-123,-42,29,47,132,308],
+                        [142,147,71,54,38,-31,-90,-126,-149,-192])
+        level = np.interp(u, [-310,-145,0,130,310], [3,5,12,19,29])
+        shore = 58-.295*u
+        ramp = np.clip((shore-v-24)/np.maximum(32,shore-road-24),0,1)
+        weight = np.clip((v-road+80)/60,0,1)*np.clip((480-np.abs(u))/110,0,1)
+        ground += (np.minimum(ground,1.5+(level-1.5)*ramp)-ground)*weight
     if item.get('circuit') == 'mandalika':
         ground = mandalika(ground,x,n,item['at'])
     points = shapely.points(x,n)

@@ -52,12 +52,6 @@
       115.230215,
       -8.788466,
       1600
-    ],
-    "baliPantaiPandawa": [
-      "Pantai Pandawa",
-      115.185,
-      -8.845,
-      1600
     ]
   },
   "menu": [
@@ -92,10 +86,6 @@
     [
       "baliPantaiNusaDua",
       "Pantai Nusa Dua"
-    ],
-    [
-      "baliPantaiPandawa",
-      "Pantai Pandawa"
     ]
   ]
 }

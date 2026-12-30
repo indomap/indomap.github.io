@@ -23,6 +23,7 @@
 "gerejaAyam":{"at": [370240, -157465], "size": 4, "cuts": [[-17, -48, 14, 44, 327]], "reach": 52},
 "ntRinjani":{"at": [1062000, -246484], "size": 36},
 "mandalikaCoast":{"at": [1048102, -300386], "size": 18, "circuit": "mandalika"},
+"pandawaCoast":{"at": [924102, -294458], "size": 6, "coast": "pandawa"},
 "ntTambora":{"at": [1235867, -228466], "size": 32},
 "ntKelimutu":{"at": [1658084, -285836], "size": 12},
 "ntInerie":{"at": [1562131, -297774], "size": 18},

@@ -16,6 +16,7 @@ const rect=(w,d,x=0,z=0)=>[x-w/2,z-d/2,x+w/2,z-d/2,x+w/2,z+d/2,x-w/2,z+d/2];
 // Trace the stepped concourses, pedestals and islets separately so nearby
 // buildings in the corners of their bounding boxes stay visible.
 const outlines={
+  baliPantaiPandawa:[[-398,140,-380,92,-165,-2,-50,-95,30,-182,262,-234,262,-178,42,-115,-42,-34,-148,55,-190,70,-190,64,68,-12,68,35,-194,112,-207,76]],
   diptaGianyar:[Array.from({length:48},(_,i)=>{
     const a=i*Math.PI/24;
     return [118*Math.cos(a),85*Math.sin(a)];
@@ -25,7 +26,7 @@ const outlines={
   ngurahRai:[[-404,-48,24,-48,24,-25,74,-25,74,-46,388,-46,388,47,-404,47]],
   gwkBali:[[-32,-24,32,-24,32,24,12,24,12,33,-12,33,-12,24,-32,24]],
   bajraSandhi:[[-17,-35,17,-35,35,-17,35,17,17,35,-17,35,-35,17,-35,-17]],
-  tanahLot:[[-20,-5,-11,-15,9,-15,20,-6,18,8,7,15,-10,14,-20,6]],
+  tanahLot:[[-22,-5,-11,-23,9,-23,21,-6,18,13,7,23,-10,21,-22,6]],
   ulunBeratan:[[-13,-5,-6,-11,6,-11,13,-5,13,5,6,11,-6,11,-13,5]],
   pelabuhanBenoa:[[-58,-28,58,-28,58,10,48,10,48,39,42,39,42,10,-42,10,-42,39,-48,39,-48,10,-58,10]]
 };

@@ -98,7 +98,11 @@ export function beachGeometry({all,squares},key,kind=()=>0) {
     // The other side of a border between two regions is no sea.
     if(quay(x,n)||near.some(l=>within(l.ring,x+u*34,n+v*34)))return null;
     const inland=kind(x-u*40,n-v*40),muddy=inland===KIND.mangrove||inland===KIND.pond||inland===KIND.salt;
-    const open=[6,24,44].some(d=>mouth(x-u*d,n-v*d)),tone=open?river:muddy?mud:v<-.3&&n<-95000?south:sand,wide=(muddy?6:11)+wave(x,n)*(muddy?7:16);
+    const open=[6,24,44].some(d=>mouth(x-u*d,n-v*d));
+    // The rock shelf at Tanah Lot leaves only a narrow tidal strip.
+    const shelf=Math.max(0,Math.min(1,(125-Math.hypot(x-913242,n+269722))/60));
+    const tone=open?river:muddy?mud:shelf>.5?[0x695e53,0x514940,0x423e3a]:v<-.3&&n<-95000?south:sand;
+    const wide=((muddy?6:11)+wave(x,n)*(muddy?7:16))*(1-.78*shelf);
     const start=pos.length/3;
     for(const [off,y,c] of [[-3-wave(n*2.3,x*2.3)*(muddy?4:14),.72,tone[0]],[0,.8,tone[0]],[wide*.55,-2.6,tone[1]],[wide,-4.72,tone[2]],[wide+5,-4.9,shallow],[wide+21,-5.3,deep]]){
       pos.push(x+u*off-ox,y,-(n+v*off)+on);

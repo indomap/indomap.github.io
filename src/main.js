@@ -8,6 +8,7 @@ import {treeLibrary,treePositions} from './diorama-trees.js';
 import {nightAt,skyColors,sunlight} from './diorama-light.js';
 import {buildingGeometry,inPoly,flatGeometry} from './building-geometry.js';
 import { addBeaches, seaLevel } from './coast.js';
+import { tanahLotCove } from '../regions/bali/regency-tabanan/coast.js';
 import { view as size } from './view-size.js';
 import { decodeJakpus, ll, LON0, LAT0, KX, KY, roadWidths as RW, riverWidths as WW, monasView } from './jakpus.js';
 import { ribbonGeometry, stitchLines, markJunctions, splitLines, streetLampPositions } from './ribbons.js';
@@ -460,6 +461,7 @@ async function extendMap() {
     close:()=>{SURF.uMetro.value=coarse.uMetro;SURF.uMetroXf.value=coarse.uMetroXf;firstGrid.dispose();firstGrid=null;}}];
   const grounds=[];
   for(const part of java.regions) {
+    if(part.id==='bali')tanahLotCove(part.land);
     const uniforms={uMetro:{value:coarse.uMetro},uMetroXf:{value:coarse.uMetroXf}};
     landBase(part.land,cutGround(landOf(texGroundMaterial(groundTex,'#8f8a80','land'),uniforms)));
     grounds.push([part.land,uniforms]);

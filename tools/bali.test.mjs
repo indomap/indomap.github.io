@@ -3,10 +3,34 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { regions, regionView, mapOf } from '../src/regions.js';
-import { tileUrl } from '../src/metro.js';
+import { tileUrl,restoreOutlines } from '../src/metro.js';
+import { tanahLotCove } from '../regions/bali/regency-tabanan/coast.js';
+import { siteCatalog } from '../src/models/sites.js';
 import { readRegions } from './build-regions.mjs';
 
 const bali=regions.find(r=>r.id==='bali');
+test('Tanah Lot sits off the mainland and the cove is applied only once',()=>{
+  const raw=gunzipSync(readFileSync('data/java.bin.gz'));
+  const data=JSON.parse(raw.toString('utf8',4,4+raw.readUInt32LE()));
+  restoreOutlines(data);
+  const rings=data.regions.find(r=>r.id==='bali').land;
+  const original=rings.flat().length;
+  tanahLotCove(rings);
+  assert.equal(rings.flat().length,original+12);
+  tanahLotCove(rings);
+  assert.equal(rings.flat().length,original+12);
+  const {jumps}=siteCatalog({stops:{}});
+  const [x,z]=jumps.get('tanahLot').view;
+  for(const ring of rings){
+    let inside=false;
+    for(let i=0,j=ring.length-2;i<ring.length;j=i,i+=2){
+      if((ring[i+1]>-z)!==(ring[j+1]>-z)&&
+        x<ring[i]+(ring[j]-ring[i])*(-z-ring[i+1])/(ring[j+1]-ring[i+1]))inside=!inside;
+    }
+    assert.equal(inside,false);
+  }
+  assert.ok(jumps.get('baliPantaiPandawa').view[2]<300);
+});
 test('Bali covers all nine municipalities and its camera stays clear of East Java',()=>{
   assert.equal(Object.keys(bali.districts).length,9);
   assert.equal(regionView('baliRaya'),bali.view);
