@@ -1,3 +1,11 @@
+import {treePositions} from './diorama-trees.js';
+import {siteCatalog} from './models/sites.js';
+import {venueBuilding} from './models/venues.js';
+import {middle,roundabout,clearBasin} from './models/bundaran-hi.js';
+import {clearGrounds} from './models/pertamina.js';
+import {officeSteps,clearLots} from './details.js';
+import {fuelLots} from './models/fuel.js';
+import {loadInfrastructure,lotIndex,diningLots} from './infrastructure.js';
 import {railNetwork} from './leaflet-rail.js';
 import {loadOverview,tileUrl,restoreGrades} from './metro.js';
 import {dataUrl} from './data-base.js';
@@ -15,6 +23,8 @@ import {decodeTile,tileScale,tileMaterial,packCoverage} from './details.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import * as T from 'three';
 
+const regionalIds=new Set(regional.flatMap(r=>r.landmarks.map(p=>p.id)));
+let sites;
 const capital='regions/special-capital-region-of-jakarta/';
 const [east,north]=ll(106.82752125,-6.1836195);
 const distance=({x,z},[w,s,e,n])=>Math.hypot(Math.max(w-x,0,x-e),Math.max(s+z,0,-z-n));
@@ -116,8 +126,10 @@ export function mapData(base,refresh,report){
           refresh();
         }).catch(error=>{
           if(job.signal.aborted)return;
+          job.failed=true;
           job.raw=null;
           report('tileerror',error);
+          if(key==='flyovers')refresh();
         });
       }
       return active.get(key).value;
@@ -132,11 +144,42 @@ export function mapData(base,refresh,report){
     state.height=wide?terrain(wide,view,range,request,bytes,decode):flat;
     state.terrainKey=state.height.key??'flat';
     state.rail=state.flyovers=state.grades=null;
-    if(options.roads&&view.height<6000&&Math.hypot(view.x,view.z)<range+140000){
+    state.furniture=state.walks=state.flow=null;
+    const local=Math.hypot(view.x,view.z)<range+140000;
+    const java=view.x>0&&view.x<1000000&&Math.abs(view.z)<350000;
+    if(view.height<6000){
       const json=async(url,s)=>JSON.parse(new TextDecoder().decode(await bytes(url,s)));
-      state.rail=request('rail',async s=>railNetwork(await json(dataUrl('data/transit.bin.gz?v=6'),s)));
-      state.grades=request('grades',async s=>restoreGrades(await json(dataUrl('data/grades.bin.gz'),s)));
-      state.flyovers=request('flyovers',async s=>decodeFlyovers(await json(dataUrl('data/flyovers.bin.gz'),s)));
+      if(local&&options.traffic&&view.height<2200)
+        state.flow=request('flow',s=>json(dataUrl('data/traffic.bin.gz'),s));
+      if(local&&(options.roads||options.traffic))
+        state.grades=request('grades',async s=>restoreGrades(await json(dataUrl('data/grades.bin.gz'),s)));
+      if(local&&(options.roads||options.traffic||options.buses))
+        state.flyovers=request('flyovers',async s=>decodeFlyovers(await json(dataUrl('data/flyovers.bin.gz'),s)));
+      if((local&&(options.trains||options.buses||options.roads))||(java&&options.trains)){
+        if(!active.has('flyovers')||state.flyovers||active.get('flyovers').failed||active.has('rail'))
+          state.rail=request('rail',async s=>railNetwork(await json(dataUrl('data/transit.bin.gz?v=6'),s),state.flyovers??[]));
+      }
+      if(local&&options.pedestrians&&view.height<1150)
+        state.walks=request('walks',async s=>(await json(dataUrl('data/places.bin.gz'),s))[1]);
+      if(local&&options.streetFurniture&&view.height<2600)state.furniture=request('street',async s=>{
+        const data=await loadInfrastructure(base,s);
+        data.lotsToClear={lots:fuelLots(data.fuel),old:data.cleared};
+        data.occupied=lotIndex([...data.lots,...diningLots(data.dining),...data.lotsToClear.lots]);
+        data.razed=new Set(data.razed);
+        return data;
+      });
+      if(options.landmarks){
+        sites??=siteCatalog({stops:{}}).sites.filter(s=>(s.draw||s.plan)&&!regionalIds.has(s.id));
+        for(const s of [...sites,...(state.rail?.stations??[])]){
+          const {min,max}=s.bounds;
+          if(min.x>view.x+range||max.x<view.x-range||min.z>view.z+range||max.z<view.z-range)continue;
+          const fine=view.height<(s.upgrade?1050:2400)&&quality.name!=='low';
+          state.models.push({key:'site:'+s.id+':'+fine,x:s.x,z:s.z,site:s,
+            build:()=>s.plan?venueBuilding(s.plan,fine,s.name):destination(s,fine)});
+        }
+        if(Math.hypot(view.x-middle.x,view.z-middle.z)<range+80)
+          state.models.push({...middle,key:'bundaran-hi',build:roundabout});
+      }
     }
     const candidates=[];
     if(view.height<16000){
@@ -171,6 +214,11 @@ export function mapData(base,refresh,report){
       }
       if(Math.hypot(view.x,view.z)<range+8500){
         state.core=request('core',async s=>decodeJakpus(new Uint8Array(await bytes(dataUrl(capital+'jakarta-pusat/map/core.bin.gz'),s))));
+        if(state.core&&options.trees&&view.height<3800&&!state.core.groves){
+          let seed=7;
+          state.core.groves=treePositions(state.core,()=>false,false,
+            ()=>((seed=seed*1664525+1013904223>>>0)/4294967296)).pts;
+        }
         if(options.landmarks&&view.height<5000){
           const manifest=request('manifest',async s=>{
             const response=await fetch(new URL(dataUrl(capital+'landmarks.json'),base),{signal:s});
@@ -198,8 +246,12 @@ export function mapData(base,refresh,report){
                 return bytes(url,s,true);
               });
               if(!buffer&&k!=='d'&&k!=='c')ready=false;
-              if(buffer)state.models.push({key,x,z,build(){
-                const geometry=decodeTile(buffer,parcel);
+              if(buffer)state.models.push({key:key+(state.furniture?':street':''),x,z,build(){
+                const geometry=decodeTile(buffer,parcel),center=new T.Vector3(x,0,z);
+                clearGrounds(geometry,center,tileScale,parcel);
+                clearBasin(geometry,center,tileScale);
+                if(state.furniture)clearLots(geometry,center,tileScale,parcel,state.furniture.lotsToClear);
+                for(const step of officeSteps(geometry,center,tileScale,parcel))step();
                 const mesh=new T.Mesh(geometry,tileMaterial(parcel?parcelMaterial():landmarkMaterial())[0]);
                 mesh.scale.copy(tileScale);
                 return mesh;

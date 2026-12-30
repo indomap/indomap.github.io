@@ -6,6 +6,8 @@ const $=selector=>document.querySelector(selector);
 const switches={
   buildings:['Bangunan','Buildings'],landmarks:['Landmark','Landmarks'],
   roads:['Jalan','Roads'],trees:['Pohon','Trees'],traffic:['Kendaraan','Traffic'],
+  trains:['Kereta','Trains'],buses:['Bus terjadwal','Scheduled buses'],
+  streetFurniture:['Fasilitas jalan','Street furniture'],lighting:['Lampu malam','Night lighting'],
   pedestrians:['Pejalan kaki','Pedestrians'],terrain:['Relief','Terrain'],shadows:['Bayangan','Shadows']
 };
 for(const [key,[id,en]] of Object.entries(switches)){

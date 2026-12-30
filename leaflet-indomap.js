@@ -2,7 +2,7 @@
 ((L)=>{
   if(!L)throw new Error('Load Leaflet before leaflet-indomap.js');
   const home=new URL('./',document.currentScript.src);
-  const features=['buildings','landmarks','roads','trees','traffic','pedestrians','terrain','shadows'];
+  const features=['buildings','landmarks','roads','trees','traffic','pedestrians','trains','buses','streetFurniture','lighting','terrain','shadows'];
   const defaults=Object.fromEntries(features.map(name=>[name,name!=='pedestrians']));
   const settings=[...features,'time','weather','quality'];
   const validate=(key,value)=>{

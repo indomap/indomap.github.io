@@ -175,7 +175,7 @@ export function elevation(route,x,n,scale=1) {
   return 1.53;
 }
 
-export function createTransit(world,view,data) {
+export function createTransit(world,view,data,{infrastructure=true,enabled=()=>true,ground}={}) {
   const state={mode:'',route:'',revision:0,tracked:null};
   function track(run) {
     if(state.tracked===run)return;
@@ -197,7 +197,7 @@ export function createTransit(world,view,data) {
       x:stop.x,y:Math.max(1,a.y)+(bus?6:12),z:-stop.n,stop};
   };
   const labels=Object.values(data.stops).map(labelOf);
-  buildTransitLayer(world,view,data,active,state,elevation);
+  if(infrastructure)buildTransitLayer(world,view,data,active,state,elevation);
   const coach=createRailFleet(world);
   const meshes=new Set(), running=[], markers=[];
   const schedules=[timetable(data.routes)];
@@ -304,7 +304,7 @@ export function createTransit(world,view,data) {
     for(const mesh of meshes)mesh.count=0;
     for(const s of running) {
       const {path,route,cars,spacing,dir,distance}=s, bus=!cars;
-      if(!active(route) || view.height>(bus?5500:16000))continue;
+      if(!active(route) || !enabled(route) || view.height>(bus?5500:16000))continue;
       samplePath(path,distance,p,bus);
       const centerY=elevation(route,p.x,p.n,view.scale);
       if(!view.visible(p.x,Math.max(2,centerY),-p.n,bus?15:Math.max(110,cars.length*spacing/2+30),false))continue;
@@ -326,7 +326,7 @@ export function createTransit(world,view,data) {
         if(y<1 || !view.visible(x,y+2,-n,12,false) || bus&&y<4&&shut?.(x,-n))continue;
         // The last car of a multiple unit has its cab at the other end.
         const back=!bus&&i===count-1&&route.unit?Math.PI:0;
-        matrix.makeRotationY(Math.atan2(dir*p.dn,dir*p.dx)+back).setPosition(x,y,-n);
+        matrix.makeRotationY(Math.atan2(dir*p.dn,dir*p.dx)+back).setPosition(x,ground?y+ground(x,-n):y,-n);
         if(!bus&&view.height<1500){
           const rise=gradient(x,-n,p.dx,-p.dn,route.mode==='kai');
           matrix.multiply(pitch.makeRotationZ(Math.atan(rise*dir*(back?-1:1))));

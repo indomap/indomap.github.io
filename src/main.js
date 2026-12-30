@@ -3,9 +3,10 @@
 // Data: © OpenStreetMap contributors, Overture Maps Foundation (lihat tools/)
 import {addCentralTracks} from './central-tracks.js';
 import {loadGround,gridTexture,gridFrame,uploadOnce} from './diorama-ground.js';
-import {treeLibrary} from './diorama-trees.js';
+import {parkMaterial} from './diorama-ground.js';
+import {treeLibrary,treePositions} from './diorama-trees.js';
 import {nightAt,skyColors,sunlight} from './diorama-light.js';
-import {buildingGeometry,inPoly,triangulate} from './building-geometry.js';
+import {buildingGeometry,inPoly,flatGeometry} from './building-geometry.js';
 import { addBeaches, seaLevel } from './coast.js';
 import { view as size } from './view-size.js';
 import { decodeJakpus, ll, LON0, LAT0, KX, KY, roadWidths as RW, riverWidths as WW, monasView } from './jakpus.js';
@@ -49,7 +50,6 @@ import nationalDays from './holidays.json' with { type: 'json' };
 import { createLightning } from './lightning.js';
 import { airBoards, airQuality } from './air-quality.js';
 import { masonryTextures } from './materials/architecture.js';
-import { within } from './within.js';
 import { aside, joined } from './aside.js';
 import { surfaceBytes } from './surface-map.js';
 import { holdFleets, releaseFleets } from './models/fleet.js';
@@ -83,7 +83,7 @@ import { decodeOptions, kept, news } from './embed.js';
 import { runoff } from './runoff.js';
 import { CELL, WIDE, buried, clearance, drape, drawRelief, isFine, patched, landGeometry, lookFrom, projectOn, squaresOf, streamRelief } from './relief.js';
 import { streamCover } from './cover.js';
-import { G, buildingMaterial, groundMaterial, waterMaterial, roadMaterial, skyDome, landOf, texGroundMaterial, SURF } from './shaders.js';
+import { G, buildingMaterial, waterMaterial, roadMaterial, skyDome, landOf, texGroundMaterial, SURF } from './shaders.js';
 import { dataUrl } from './data-base.js';
 
 // ------------------------------------------------------------------ konstanta peta
@@ -105,25 +105,6 @@ async function loadData(url) {
 }
 
 // ------------------------------------------------------------------ triangulasi
-// geometri datar dari poligon (koordinat timur/utara) pada ketinggian y
-function flatGeometry(polys, y) {
-  const pos = [], idx = [];
-  for (const rings of polys) {
-    const { flat, idx: t } = triangulate(rings), base = pos.length / 3;
-    for (let i = 0; i < flat.length / 2; i++) pos.push(flat[i * 2], y, -flat[i * 2 + 1]);
-    for (let k = 0; k < t.length; k += 3) {
-      const a = t[k], b = t[k + 1], c = t[k + 2];
-      const cr = (flat[b * 2] - flat[a * 2]) * (flat[c * 2 + 1] - flat[a * 2 + 1]) - (flat[b * 2 + 1] - flat[a * 2 + 1]) * (flat[c * 2] - flat[a * 2]);
-      cr >= 0 ? idx.push(base + a, base + b, base + c) : idx.push(base + a, base + c, base + b);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.userData.home = settle(pos);
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(pos.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3));
-  g.setIndex(idx);
-  return g;
-}
 // pita (jalan/sungai/rel) dari polyline
 const U = G;
 
@@ -384,13 +365,11 @@ async function buildTerrain() {
 
 async function buildParks(texture) {
   groundTex=await texture;
-  const GREENC = ['#c4d0a8', '#d2dcb4', '#c8d8a8', '#b8bca4', '#9aa888', '#d8d2c2'];
-  mats.park = cutGround(texGroundMaterial(groundTex,GREENC[0],'green',1));
+  mats.park = cutGround(parkMaterial(groundTex,0));
   const byCls = {};
   for (const g of D.greens) (byCls[g.cls] ||= []).push(g.rings);
   for (const k in byCls) {
-    const mat=k==5 ? groundMaterial('#a5a7a4',{amt:.24,scale:.24,layer:1,plaza:true})
-      : texGroundMaterial(groundTex,GREENC[k],'green',1);
+    const mat=parkMaterial(groundTex,+k);
     surfaces.flat(byCls[k],.3+k*.05,mat);
   }
   await show();
@@ -660,83 +639,7 @@ async function build() {
 
 // ------------------------------------------------------------------ pohon
 function plantTrees(onDeck) {
-  // grid okupansi 4 m: gedung, jalan, rel, dan air ditandai agar pohon tidak tumbuh di atasnya
-  let X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9;
-  const B = D.boundary;
-  for (let i = 0; i < B.length; i += 2) { X0 = Math.min(X0, B[i]); X1 = Math.max(X1, B[i]); Y0 = Math.min(Y0, B[i + 1]); Y1 = Math.max(Y1, B[i + 1]); }
-  const CS = 4, GW = Math.ceil((X1 - X0) / CS) + 1, GH = Math.ceil((Y1 - Y0) / CS) + 1;
-  let occ = new Uint8Array(GW * GH);
-  const cell = (x, y) => ((y - Y0) / CS | 0) * GW + ((x - X0) / CS | 0);
-  const fillBox = (x0, y0, x1, y1) => {
-    const i0 = clamp((x0 - X0) / CS | 0, 0, GW - 1), i1 = clamp((x1 - X0) / CS | 0, 0, GW - 1), j0 = clamp((y0 - Y0) / CS | 0, 0, GH - 1), j1 = clamp((y1 - Y0) / CS | 0, 0, GH - 1);
-    for (let j = j0; j <= j1; j++) occ.fill(1, j * GW + i0, j * GW + i1 + 1);
-  };
-  for (const b of D.buildings) {
-    const r = b.rings[0]; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
-    fillBox(x0, y0, x1, y1);
-  }
-  const stampLine = (a, hw) => {
-    for (let i = 0; i < a.length / 2 - 1; i++) {
-      const ax = a[i * 2], ay = a[i * 2 + 1], bx = a[i * 2 + 2], by = a[i * 2 + 3], L = Math.hypot(bx - ax, by - ay), n = Math.ceil(L / 3);
-      for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, y = ay + (by - ay) * k / n; fillBox(x - hw, y - hw, x + hw, y + hw); }
-    }
-  };
-  for (const r of D.roads) stampLine(r.pts, RW[r.cls] / 2);
-  for (const r of D.rails) stampLine(r.pts, 4);
-  for (const w of D.waterLines) stampLine(w.pts, 8);
-  // plaza, kolam, dan pelataran Monas tetap kosong
-  const fillPoly = rings => {
-    const r = rings[0], hit = within(r); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
-    for (let y = y0; y < y1; y += CS) for (let x = x0; x < x1; x += CS) if (hit(x, y)) fillBox(x, y, x, y);
-  };
-  for (const g of D.greens) if (g.cls === 5 || g.cls === 1) fillPoly(g.rings);
-  for (const w of D.waterPolys) fillPoly(w);
-  { const [mx, my] = ll(106.82715, -6.17539); fillBox(mx - 75, my - 75, mx + 75, my + 75); }
-  const free = (x, y) => x > X0 && x < X1 && y > Y0 && y < Y1 && !occ[cell(x, y)];
-  const take = (x, y) => { occ[cell(x, y)] = 1; };
-
-  const land = within(B);
-  // Computers show every tree, power saving on phones only a part of them.
-  const pts = [], share = phone ? 1 : .6;
-  const add = (x, y, k) => { if (free(x, y) && land(x, y) && !onDeck(x,y) &&
-      Math.hypot(x + 1341, y + 1522) > 44 &&
-      // Keep the ceremonial lawn south of Istana Merdeka clear.
-      !(Math.abs(x+1208)<33 && Math.abs(y-1143)<31) &&
-      !(Math.max(Math.abs(x + 885), Math.abs(y - 640)) < 215 &&
-        (Math.min(Math.abs(x + 885), Math.abs(y - 640)) < 29 || Math.hypot(x + 885, y - 640) < 155))) { take(x, y); pts.push([x, y, k]); } };
-  // 1. pohon dari peta
-  for (let i = 0; i < D.trees.length / 2; i++) add(D.trees[i * 2], D.trees[i * 2 + 1], 1.1);
-  // 2. taman, hutan kota, makam: kanopi rapat
-  for (const g of D.greens) {
-    if (![0, 2, 3, 4].includes(g.cls)) continue;
-    const r = g.rings[0], hit = within(r);
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); }
-    const n = Math.min(3000, (x1 - x0) * (y1 - y0) / (g.cls === 4 ? 75 : 150) * share);
-    for (let k = 0; k < n; k++) { const x = x0 + rnd() * (x1 - x0), y = y0 + rnd() * (y1 - y0); if (hit(x, y)) add(x, y, 1.15); }
-  }
-  // 3. pohon peneduh di tepi jalan
-  for (const r of D.roads) {
-    if (r.cls > 5) continue;
-    const a = r.pts, off = RW[r.cls] / 2 + 2.2, step = r.cls <= 2 ? 10 : 13;
-    let carry = rnd() * step;
-    for (let i = 0; i < a.length / 2 - 1; i++) {
-      const ax = a[i * 2], ay = a[i * 2 + 1], bx = a[i * 2 + 2], by = a[i * 2 + 3], L = Math.hypot(bx - ax, by - ay);
-      if (!L) continue;
-      const dx = (bx - ax) / L, dy = (by - ay) / L;
-      for (let t = carry; t < L; t += step) {
-        const x = ax + dx * t, y = ay + dy * t;
-        if (rnd() < .8) add(x - dy * off, y + dx * off, .95);
-        if (rnd() < .8) add(x + dy * off, y - dx * off, .95);
-      }
-      carry = ((carry - L) % step + step) % step;
-    }
-  }
-  // 4. pekarangan kampung: pohon acak di lahan kosong
-  for (let k = 0; k < 90000 * share; k++) add(X0 + rnd() * (X1 - X0), Y0 + rnd() * (Y1 - Y0), .8);
-
+  const {X0,Y0,X1,Y1,pts}=treePositions(D,onDeck,phone,rnd);
   surfaceMap(X0, Y0, X1, Y1, pts, RW);
   // acak urutan agar mode Hemat bisa memotong jumlah instance secara merata
   for (let i = pts.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
@@ -789,8 +692,6 @@ function plantTrees(onDeck) {
   }
   mats.tree = material;
   mats.variants = variants;
-  // The tree layers above keep this scope alive.
-  occ = null;
 }
 
 // ------------------------------------------------------------------ peta permukaan untuk shader tanah

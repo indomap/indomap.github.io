@@ -1,5 +1,10 @@
+import {walkLines,walkMaterial} from './pavements.js';
+import {drape} from './relief.js';
+import {furnish} from './leaflet-furniture.js';
+import {walkers} from './leaflet-motion.js';
 import {railway} from './leaflet-rail.js';
-import {buildingGeometry} from './building-geometry.js';
+import {parkMaterial} from './diorama-ground.js';
+import {buildingGeometry,flatGeometry} from './building-geometry.js';
 import {buildingMaterial,groundMaterial,roadMaterial,landOf,texGroundMaterial} from './shaders.js';
 import {ribbonGeometry} from './ribbons.js';
 import {place} from './origin.js';
@@ -7,9 +12,9 @@ import * as T from 'three';
 import {roadWidths,riverWidths} from './jakpus.js';
 
 import {batches,structures,decks,streetLife} from './leaflet-street.js';
-import {regionalDeck} from './flyovers.js';
+import {regionalDeck,deckIndex} from './flyovers.js';
 import {profile} from './leaflet-performance.js';
-const paths=new WeakMap();
+const paths=new WeakMap(),deckIndexes=new WeakMap();
 const widths=[22,20,16,12,9,6,4.5,4.2,9];
 
 export function release(group){
@@ -89,13 +94,16 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     if(!sectors.has(key))sectors.set(key,{cx,cz,buildings:[],trees:[],parcels:[]});
     return sectors.get(key);
   }
+  const sites=(data.models??[]).filter(m=>m.site).map(m=>m.site);
+  const occupied=(a,b,h)=>data.covered?.(a,b)||h<=12&&data.furniture?.occupied(a,-b)||
+    sites.some(s=>s.plan?a===s.x&&b===s.z:h<=s.h+5&&s.contains?.(a,b));
   function addBuilding(a,b,u,v,d,angle){
-    if(data.covered?.(a,b))return;
+    if(occupied(a,b,v))return;
     if(height>5000&&Math.max(u,d,v)<height/360)return;
     bucket(a,b)?.buildings.push([a,b,u,v,d,angle]);
   }
-  function addTree(a,b){
-    if(options.trees&&height<3800)bucket(a,b)?.trees.push([a,b]);
+  function addTree(a,b,k=1){
+    if(options.trees&&height<3800)bucket(a,b)?.trees.push([a,b,k]);
   }
   const park=masked?'#00ff00':'#80b275',water=masked?'#0000ff':'#64aebc';
   const fill=(p,color)=>{ctx.fillStyle=color;ctx.fill(line(p));};
@@ -115,7 +123,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
       const grade=data.grades?.[tile.id]?.[i];
       if(grade&&p.length>=4){bridges.push(regionalDeck(p,grade));continue;}
       if(cls===8)stroke(p,water,9);
-      else rows.push([p,widths[cls]??5,cls]);
+      else rows.push([p,widths[cls]??5,cls,data.flow?.[tile.id]?.[i]]);
     }
     const b=tile.blocks;
     if(options.buildings)for(let j=0;j<b.length;j+=6){
@@ -123,15 +131,37 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
       addBuilding(a,c,b[j+2]/4,b[j+5]/10,b[j+3]/4,b[j+4]/1000);
     }
   }
+  // Split long faces at relief grid boundaries before sampling the height.
+  // A single plane across Monas would otherwise sink beneath the lawn.
+  function followGround(geometry){
+    if(!data.height.key)return geometry;
+    drape(geometry);
+    const p=geometry.attributes.position,{x,z}=geometry.userData.home;
+    for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+data.height(x+p.getX(i),z+p.getZ(i)));
+    return geometry;
+  }
   const core=data.core;
   if(core){
-    for(const {rings} of core.greens)fill(rings[0],park);
+    const parks=new Map();
+    for(const {rings,cls} of core.greens){
+      if(!masked){fill(rings[0],cls===5?'#a5a7a4':park);continue;}
+      if(!visibleLine(rings[0]))continue;
+      if(!parks.has(cls))parks.set(cls,[]);
+      parks.get(cls).push(rings);
+    }
+    for(const [cls,polys] of parks){
+      const geometry=followGround(flatGeometry(polys,.06+cls*.01));
+      const patch=new T.Mesh(geometry,parkMaterial(terrain.tex,cls));
+      patch.receiveShadow=true;
+      group.add(patch);
+    }
     for(const rings of core.waterPolys)fill(rings[0],water);
     for(const {pts,cls} of core.waterLines)stroke(pts,water,riverWidths[cls]??5);
-    for(const {pts,cls} of core.roads)if(visibleLine(pts))rows.push([pts,roadWidths[cls]??5,cls]);
-    for(let i=0;i<core.trees.length;i+=2){
-      const a=core.trees[i],b=-core.trees[i+1];
-      addTree(a,b);
+    for(const [i,{pts,cls}] of core.roads.entries())if(visibleLine(pts))rows.push([pts,roadWidths[cls]??5,cls,data.flow?.core[i]]);
+    if(options.trees&&core.groves){
+      if(data.flyovers&&!deckIndexes.has(data.flyovers))deckIndexes.set(data.flyovers,deckIndex(data.flyovers));
+      const onDeck=deckIndexes.get(data.flyovers);
+      for(const [a,n,k] of core.groves)if(inside(a,-n,cell)&&!onDeck?.(a,n)&&!occupied(a,-n,0))addTree(a,-n,k);
     }
     if(options.buildings)for(const parcel of core.buildings){
       const {rings}=parcel;
@@ -143,10 +173,11 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
         top=Math.min(top,-p[i+1]);bottom=Math.max(bottom,-p[i+1]);
       }
       const a=(left+right)/2,b=(top+bottom)/2;
-      if(data.covered?.(a,b))continue;
+      if(data.furniture?.razed.has(parcel.id)||occupied(a,b,parcel.h))continue;
       bucket(a,b)?.parcels.push(parcel);
     }
   }
+  if(data.furniture)furnish(group,data.furniture,inside,data.height,height,detail);
   if(options.roads){
     railway(group,data,view,quality,w,h);
     for(const [p,size] of rows)stroke(p,masked?'#000':'#e2d6c0',size+(detail?3.6:1.8));
@@ -156,30 +187,34 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
         const lines=rows.filter(([, ,cls])=>(cls===7?'rail':cls<5?'major':'minor')===kind)
           .map(([pts,w])=>({pts,w}));
         if(!lines.length)continue;
-        const geometry=ribbonGeometry(lines,(a,n)=>data.height(a,-n)+layer*.06,kind);
+        if(kind==='major'){
+          const walks=walkLines(lines);
+          if(walks.length){
+            const geo=followGround(ribbonGeometry(walks,()=>.15,'walk'));
+            const walk=place(new T.Mesh(geo,walkMaterial()),geo.userData.home);
+            walk.receiveShadow=true;
+            group.add(walk);
+          }
+        }
+        const geometry=followGround(ribbonGeometry(lines,()=>layer*.07,kind));
         const road=place(new T.Mesh(geometry,roadMaterial(color,kind,layer)),geometry.userData.home);
         road.receiveShadow=true;
         group.add(road);
       }
     }
-    for(const path of data.flyovers??[])if(path.sections.some(([a,n])=>inside(a,-n,60)))bridges.push(path);
   }
+  for(const path of data.flyovers??[])if(path.sections.some(([a,n])=>inside(a,-n,60)))bridges.push(path);
   for(const [p,size,cls] of rows){
     if(cls>=7)continue;
     for(let i=2;i<p.length;i+=2){
       const a=p[i-2],b=-p[i-1],dx=p[i]-a,dz=-p[i+1]-b,length=Math.hypot(dx,dz);
       if(length>22&&inside(a+dx/2,b+dz/2)){
         routes.push({a,b,dx,dz,length,size});
-        if(detail&&options.roads&&cls<5)for(let m=12;m<length;m+=36){
+        if(detail&&options.roads&&options.streetFurniture!==false&&cls<5)for(let m=12;m<length;m+=36){
           lamps.push(a-x+(dx*m+dz*size*.49)/length,b-z+(dz*m-dx*size*.49)/length);
         }
       }
     }
-  }
-  for(const {sections,lanes} of bridges)if(lanes)for(let i=1;i<sections.length;i++){
-    const [a,n,rise,u,v]=sections[i-1],[c,m,end]=sections[i],dx=c-a,dz=n-m;
-    const length=Math.hypot(dx,dz);
-    if(length>5&&inside(a,-n))routes.push({a,b:-n,dx,dz,length,size:2*Math.hypot(u,v),rise:rise+1.2,end:end+1.2});
   }
   const texture=new T.CanvasTexture(canvas);if(!masked)texture.colorSpace=T.SRGBColorSpace;
   const surface=new T.PlaneGeometry(w,h,quality.grid,quality.grid).rotateX(-Math.PI/2);
@@ -191,7 +226,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
   const ground=new T.Mesh(surface,Object.assign(material,{map:texture,side:T.DoubleSide}));
   ground.position.set(x,0,z);ground.receiveShadow=true;
   group.add(ground);
-  decks(group,bridges,data.height,detail);
+  if(options.roads)decks(group,bridges,data.height,detail);
   if(lamps.length){
     const points=[],posts=[];
     for(let i=0;i<lamps.length;i+=2){
@@ -210,7 +245,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     lights.name='lamps';lights.position.set(x,0,z);
     group.add(lights);
   }
-  const signature=[cell,detail,data.coverageKey,height>5000?height:0,data.terrainKey,options.buildings,options.trees,
+  const signature=[cell,detail,!!data.furniture,!!data.flyovers,...sites.map(s=>s.id),data.coverageKey,height>5000?height:0,data.terrainKey,options.buildings,options.trees,
     options.landmarks,!!data.core,...data.tiles.map(t=>t.id).sort()].join('|');
   const retained=new Map();
   for(const [key,{cx,cz,buildings,trees,parcels}] of sectors){
@@ -235,6 +270,13 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     group.add(chunk);
     retained.set(id,chunk);
   }
-  const animate=streetLife(batches(group,x,z,data.height),routes,options,quality,view,detail);
+  const animate=streetLife(batches(group,x,z,data.height),options,quality,view,detail,rows,bridges);
+  if(options.pedestrians&&height<1150){
+    const walks=data.walks??routes.map(({a,b,dx,dz,size,length})=>{
+      const offset=(size/2+.7)/length,u=a+dz*offset,v=b-dx*offset;
+      return ['street',u,v,u+dx,v+dz,.15];
+    });
+    animate.push(walkers(group,view,quality,walks,options,data.height));
+  }
   return {group,animate,retained,signature};
 }

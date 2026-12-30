@@ -1,3 +1,4 @@
+import {siteCatalog} from './models/sites.js';
 import * as T from 'three';
 import {prepareNetwork,elevation} from './transit.js';
 import {buildTransitLayer} from './transit-layer.js';
@@ -6,13 +7,13 @@ import {ribbonGeometry,stitchLines} from './ribbons.js';
 
 // Register the diorama's physical railway batches once. Leaflet supplies its
 // own view bounds and height field instead of the main scene's relief shader.
-export function railNetwork(raw){
-  const {routes,stops}=prepareNetwork(raw);
-  const rail=r=>r.mode!=='tj'&&r.mode!=='bus';
+export function railNetwork(raw,flyovers=[]){
+  const networkData=prepareNetwork(raw,flyovers);
+  const {routes,stops}=networkData;
+  const stations=siteCatalog(networkData).sites.filter(s=>s.stop&&s.draw);
   const network={
-    routes:routes.filter(r=>rail(r)&&r.mode!=='kai'),
-    stops:Object.fromEntries(Object.values(stops).filter(s=>s.anchor&&s.routes.some(rail))
-      .map(s=>[s.id,{...s,routes:s.routes.filter(rail)}]))
+    routes:routes.filter(r=>r.mode!=='kai'),
+    stops:Object.fromEntries(Object.entries(stops).filter(([,s])=>s.anchor))
   };
   const batches=[];
   const adapter={scale:1,batch(parent,items,bounds,build,{level}){
@@ -20,7 +21,7 @@ export function railNetwork(raw){
     batches.push({items:items.map(row=>({row,box:bounds(row)})),build,level});
   }};
   buildTransitLayer(null,adapter,network,()=>false,{},elevation);
-  return batches;
+  return {batches,network:networkData,stations};
 }
 
 export function railway(group,data,view,quality,w,h){
@@ -42,7 +43,7 @@ export function railway(group,data,view,quality,w,h){
     group.add(track);
   });
   const eco=quality.name==='low',camera={height,scale:1,eco,phone:eco};
-  for(const {items,build,level} of data.rail??[]){
+  for(const {items,build,level} of data.rail?.batches??[]){
     const mode=level(camera);
     if(!mode)continue;
     const rows=items.filter(item=>visible(item.box)).map(item=>item.row);

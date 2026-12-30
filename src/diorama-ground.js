@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {groundMaterial,texGroundMaterial} from './shaders.js';
 import {dataUrl} from './data-base.js';
 
 export const uploadOnce=texture=>{texture.onUpdate=()=>{texture.onUpdate=null;texture.image.data=null;};return texture;};
@@ -41,4 +42,10 @@ export function loadGround(opened,base,refresh=()=>{}) {
     return {value:t};
   };
   return {uGndA:layer('albedo',GROUND_A,true),uGndD:layer('data',GROUND_D,false)};
+}
+
+const greens=['#c4d0a8','#d2dcb4','#c8d8a8','#b8bca4','#9aa888','#d8d2c2'];
+export function parkMaterial(texture,cls){
+  return cls===5?groundMaterial('#a5a7a4',{amt:.24,scale:.24,layer:1,plaza:true})
+    :texGroundMaterial(texture,greens[cls],'green',1);
 }

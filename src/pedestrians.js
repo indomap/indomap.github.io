@@ -153,7 +153,7 @@ export function createPedestrians(world, routes) {
   const visible = new Set();
   const seen=[];
   let batch, nearGeometry, farGeometry, rainGear, time = 0, lastDay, wasActive = false;
-  function update(view,changed,dt,hour,day,weather,density,events) {
+  function update(view,changed,dt,hour,day,weather,density,events,ground) {
     time += dt;
     seen.length=0;
     const active = density>0 && view.height < (view.eco ? 420*(view.range??1) : 1150);
@@ -207,7 +207,7 @@ export function createPedestrians(world, routes) {
     let n = 0;
     outer: for (const r of visible) {
       const amount = activity(r.kind,hour,day)*factor;
-      const y = r.base*view.scale + .035;
+      const base = r.base*view.scale + .035;
       for (const p of r.people) {
         if (n >= (view.eco ? 170 : capacity)) break outer;
         if (p.threshold>=amount) continue;
@@ -228,6 +228,7 @@ export function createPedestrians(world, routes) {
           pose.dz = dir*r.dz;
         }
         const {x,z} = pose;
+        const y=base+(ground?.(x,z)??0);
         if (view.eye && view.beyond(x,z,sight) || !view.visible(x,y+1,z,1.3,false)) continue;
         if (events?.occupied(x,z)) continue;
         const heading=Math.atan2(-pose.dz,pose.dx);
