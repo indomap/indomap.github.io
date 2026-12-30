@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { Viewport } from './viewport.js';
 import { dataUrl } from './data-base.js';
 
-async function unpack(url,signal) {
+async function unpack(url,signal,base) {
+  if(base)url=new URL(url,base);
   const response=await fetch(url,{signal});
   if(!response.ok)throw Error('Gagal memuat '+url);
   const raw=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -103,8 +104,8 @@ function pairs(planes) {
 
 // An overview with its grid: 'java' for the whole island, 'metro' or
 // 'metro-<name>' for a region in detail.
-export async function loadOverview(name,signal) {
-  const {meta,raw,offset}=await unpack(dataUrl('data/'+name+'.bin.gz'),signal);
+export async function loadOverview(name,signal,base) {
+  const {meta,raw,offset}=await unpack(dataUrl('data/'+name+'.bin.gz'),signal,base);
   restoreOutlines(meta);
   const [w,h]=meta.grid;
   if(raw.byteLength!==offset+2*w*h)throw Error('Ukuran indeks '+name+' salah');
@@ -168,8 +169,8 @@ export async function loadVenues(entry) {
   entry.venues=(await venues)[entry.id];
 }
 
-export async function loadTile(entry,signal) {
-  const {meta,raw,offset}=await unpack(tileUrl(entry),signal);
+export async function loadTile(entry,signal,base) {
+  const {meta,raw,offset}=await unpack(tileUrl(entry),signal,base);
   return decodeTile(meta,raw,offset,entry.count);
 }
 

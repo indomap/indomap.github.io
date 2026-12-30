@@ -14,7 +14,7 @@ const terrainFiles=['data/java.bin.gz','data/relief.bin.gz',
   ...readdirSync('assets/relief').filter(name=>name.endsWith('.bin.gz')).sort().map(name=>'assets/relief/'+name)];
 const versions=Object.fromEntries(terrainFiles.map(path=>[path,
   createHash('sha256').update(readFileSync(path)).digest('hex').slice(0,10)]));
-const {metafile,outputFiles}=await build({entryPoints:{app:'src/main.js'},bundle:true,minify:true,write:false,
+const {metafile,outputFiles}=await build({entryPoints:{app:'src/main.js','assets/modules/leaflet':'src/leaflet-renderer.js'},bundle:true,minify:true,write:false,
   define:{__TERRAIN_VERSIONS__:JSON.stringify(versions)},
   splitting:true,format:'esm',target:'es2020',outdir:'.',chunkNames:dir+'/[name]-[hash]',metafile:true});
 mkdirSync(dir,{recursive:true});

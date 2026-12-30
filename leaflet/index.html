@@ -136,7 +136,8 @@ footer{font-size:14px;border-top:1px solid var(--line);padding:24px 0 36px;color
     .setView([-6.17539, 106.82715], 17);
 
   const layer = L.indomap({
-    tilt: 30, time: '10:00', weather: 'sun'
+    tilt: 30, time: '10:00', weather: 'sun',
+    buildings: true, landmarks: true, traffic: true
   }).addTo(map);
 
   L.marker(map.getCenter()).addTo(map).bindPopup('Monas');
@@ -148,9 +149,11 @@ footer{font-size:14px;border-top:1px solid var(--line);padding:24px 0 36px;color
     <div class="eyebrow" data-en="Reference">Referensi</div>
     <h2 data-en="3D layer options">Opsi layer 3D</h2>
     <dl>
+      <div><dt>renderer</dt><dd><span lang="id"><code>'native'</code> membuat canvas WebGL langsung di Leaflet. Pilih <code>'iframe'</code> untuk diorama lengkap tanpa kontrol lapisan.</span><span lang="en"><code>'native'</code> draws a WebGL canvas directly in Leaflet. Use <code>'iframe'</code> for the full diorama without layer controls.</span></dd></div>
+      <div><dt data-en="Layers">Lapisan</dt><dd><code>buildings</code>, <code>landmarks</code>, <code>roads</code>, <code>trees</code>, <code>traffic</code>, <code>pedestrians</code>, <code>terrain</code>, <code>shadows</code>. <span lang="id">Semua aktif kecuali pejalan kaki. Ubah saat peta terbuka dengan</span><span lang="en" hidden>All enabled except pedestrians. Change them at runtime with</span> <code>layer.setTraffic(false)</code> <span data-en="or">atau</span> <code>layer.setTrees(true)</code>.</dd></div>
       <div><dt>tilt</dt><dd><span lang="id">Kemiringan kamera dari 0° hingga 45°. Gunakan <code>layer.setTilt(0)</code> untuk melihat dari atas.</span><span lang="en" hidden>Tilt the camera from 0° to 45°. Use <code>layer.setTilt(0)</code> for a top-down view.</span></dd></div>
-      <div><dt>time</dt><dd><span lang="id">Waktu awal dalam format 24 jam (WIB). Coba <code>'19:00'</code> untuk melihat lampu kota.</span><span lang="en" hidden>Set the initial time in 24-hour format (WIB, UTC+7). Try <code>'19:00'</code> to see the city lights.</span></dd></div>
-      <div><dt>weather</dt><dd><span lang="id">Pilih cuaca awal dengan <code>'sun'</code>, <code>'cloud'</code>, <code>'rain'</code>, <code>'storm'</code>, atau <code>'smog'</code>.</span><span lang="en" hidden>Choose the initial weather. Use <code>'sun'</code>, <code>'cloud'</code>, <code>'rain'</code>, <code>'storm'</code> or <code>'smog'</code>.</span></dd></div>
+      <div><dt>time</dt><dd><span lang="id">Waktu awal dalam format 24 jam (WIB). Ubah dengan <code>layer.setTime('19:00')</code>.</span><span lang="en" hidden>Set the initial time in 24-hour format (WIB, UTC+7). Change it with <code>layer.setTime('19:00')</code>.</span></dd></div>
+      <div><dt>weather</dt><dd><span lang="id">Atur pencahayaan dengan <code>layer.setWeather('cloud')</code>. Pilihan cuaca meliputi <code>'sun'</code>, <code>'cloud'</code>, <code>'rain'</code>, <code>'storm'</code>, atau <code>'smog'</code>.</span><span lang="en" hidden>Control lighting with <code>layer.setWeather('cloud')</code>. Choose from <code>'sun'</code>, <code>'cloud'</code>, <code>'rain'</code>, <code>'storm'</code> or <code>'smog'</code>.</span></dd></div>
       <div><dt>url</dt><dd><span lang="id">Alamat dasar diorama. Jika plugin disimpan terpisah, isi URL tempat INDOMAP dihosting dan akhiri dengan <code>/</code>.</span><span lang="en" hidden>The base URL of the diorama. If you host the plugin separately, enter the URL where INDOMAP is hosted, ending with <code>/</code>.</span></dd></div>
     </dl>
     <p data-en="Use the default Leaflet projection (EPSG:3857) and keep the map attribution visible. Markers follow the ground plane. In mountainous areas, switch to a top-down view to check positions.">Gunakan proyeksi bawaan Leaflet (EPSG:3857) dan pertahankan atribusi peta. Marker mengikuti bidang tanah. Pada medan tinggi, gunakan tampak atas untuk memeriksa posisi.</p>

@@ -28,17 +28,37 @@
   #language{position:absolute;bottom:42px;left:12px;z-index:1000;width:auto;margin:0;border:none;box-shadow:0 2px 10px #132f3840;font-weight:600}
   #language[hidden]{display:none}
   body.loading #status{bottom:104px}
+  main{max-height:calc(100dvh - 110px);overflow:auto}
+  details{border-top:1px solid #dfe8e5;margin-top:12px;padding-top:10px}
+  summary{color:#126651;cursor:pointer;font-weight:650}
+  #layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 4px;margin-top:12px;font-size:13px}
+  #layers label{cursor:pointer;gap:5px}
+  #layers input{flex:none;margin:0;width:15px;height:15px}
+  @media(max-width:510px){#layers{grid-template-columns:1fr}}
 </style>
 <body class="loading">
 <div id="map"></div>
 <main>
   <small>Leaflet &middot; 3D</small><strong>INDOMAP</strong>
   <select id="place" aria-label="Lokasi" data-en-label="Location">
-    <option value="-6.17539,106.82715,17">Monas, Jakarta</option>
+    <option value="-6.17539,106.82715,18">Monas, Jakarta</option>
     <option value="-7.60787,110.20375,17">Borobudur, Magelang</option>
     <option value="-3.662910,128.198394,16" data-en="Merah Putih Bridge, Ambon">Jembatan Merah Putih, Ambon</option>
   </select>
-  <label><span data-en="Tilt">Kemiringan</span> <input type="range" id="tilt" min="0" max="45" value="30"><output id="angle">30&deg;</output></label>
+  <label><span data-en="Tilt">Kemiringan</span> <input type="range" id="tilt" min="0" max="45" value="40"><output id="angle">40&deg;</output></label>
+  <details>
+    <summary data-en="Map layers">Lapisan peta</summary>
+    <div id="layers">
+      <label><input type="checkbox" value="Buildings"><span data-en="Buildings">Bangunan</span></label>
+      <label><input type="checkbox" value="Landmarks"><span data-en="Landmarks">Landmark</span></label>
+      <label><input type="checkbox" value="Roads"><span data-en="Roads">Jalan</span></label>
+      <label><input type="checkbox" value="Trees"><span data-en="Trees">Pohon</span></label>
+      <label><input type="checkbox" value="Traffic"><span data-en="Traffic">Kendaraan</span></label>
+      <label><input type="checkbox" value="Pedestrians"><span data-en="Pedestrians">Pejalan kaki</span></label>
+      <label><input type="checkbox" value="Terrain"><span data-en="Terrain">Relief</span></label>
+      <label><input type="checkbox" value="Shadows"><span data-en="Shadows">Bayangan</span></label>
+    </div>
+  </details>
 </main>
 <select id="language" aria-label="Bahasa" data-en-label="Language" translate="no">
   <option value="id" lang="id">Bahasa Indonesia</option>
@@ -62,11 +82,15 @@
   }
   jump();
   marker.addTo(map);
-  const layer=L.indomap().on('load',()=>{document.body.classList.remove('loading');statusBox.hidden=true;})
+  const layer=L.indomap({tilt:document.querySelector('#tilt').valueAsNumber}).on('load',()=>{document.body.classList.remove('loading');statusBox.hidden=true;})
     .on('error',()=>{
       statusBox.firstElementChild.hidden=true;
       statusBox.lastElementChild.hidden=false;
     }).addTo(map);
+  for(const box of document.querySelectorAll('#layers input')){
+    box.checked=layer.options[box.value.toLowerCase()];
+    box.onchange=()=>layer['set'+box.value](box.checked);
+  }
   place.onchange=jump;
   document.querySelector('#tilt').oninput=e=>{
     document.querySelector('#angle').value=e.target.value+'\u00b0';
