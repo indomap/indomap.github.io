@@ -21,7 +21,7 @@ test('Nusa Tenggara model shortcuts replace old labels and open on the right map
     assert.ok(!areas.some(a=>a.places?.[id]),id);
   }
   for(const id of ['ntPuraMeru','ntMasjidHubbulWathan','ntTamanNarmada','ntPuraBatuBolong',
-    'ntSade','ntSirkuitMandalika','ntIstanaDalamLoka','ntBentengAsaKota','ntWaeRebo']){
+    'ntSade','ntSirkuitMandalika','ntIstanaDalamLoka','ntBentengAsaKota','ntWaeRebo','ntPulauPadar','ntDanauKelimutu']){
     assert.equal(places.filter(p=>p.id===id).length,1,id);
   }
 });

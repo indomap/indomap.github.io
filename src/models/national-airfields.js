@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import layouts from './airfields.json' with { type: 'json' };
 export { layouts };
 import { threshold } from './airfield.js';
+import { terminals, passengerHall } from './eastern-terminals.js';
 import { mathildaDropOff, mathildaTerminal } from '../../regions/maluku/regency-kepulauan-tanimbar/terminal.js';
 
 const white=0xf8f6eb,yellow=0xf6c641;
@@ -232,7 +233,10 @@ function pavilion(k,[kind,p,color],field){
 
 
 function draw(k,field){
+  const hall=terminals[field.id];
+  if(hall)passengerHall(k,hall);
   for(const a of field.areas){
+    if(hall&&a[0]==='terminal')continue;
     if(field.id==='WPAS'&&a[0]==='terminal')mathildaTerminal(k);
     else if(['pavilion','hut','tower'].includes(a[0]))pavilion(k,a,field);
     else area(k,a);
@@ -287,8 +291,10 @@ export function addAirfields(add,jumps){
       return lanes.some(([a,b,c,s,l,r])=>Math.abs((u-a)*c-(v-b)*s)<l+margin&&
         Math.abs((u-a)*s+(v-b)*c)<r+margin)||areas.some(([,p])=>inside(p,u,v));
     };
+    const hall=terminals[id];
     jumps.set(key,{name:title,group:'Bandara Indonesia',alias,
-      view:id==='WPAS'?[...field.focus,68,150,13,7]:
+      view:hall?[x+hall[0],z+hall[1],hall[3]*1.27,hall[2]*180/Math.PI+12,19,9]:
+        id==='WPAS'?[...field.focus,68,150,13,7]:
         [...(field.focus??[x,z]),Math.max(300,w*1.55,d*2),20,53,0]});
   }
 }

@@ -1,28 +1,52 @@
-import { site, circle, minaret, drum, roof, wood, white, gold, slate, red, ink, sides, skin, hall, stairs, mosque } from '../../sumatra-architecture.js';
+import { site, circle, minaret, wood, white, gold, slate, red, ink, sides, skin, hall, stairs, mosque } from '../../sumatra-architecture.js';
 
 export const sites=[
   site("baiturrahmanAceh","Masjid Raya Baiturrahman",95.317197,5.553626,1.22,100,133,55,177,k=>{
+    k.box(0xe5dbca,0,.21,52,99,.42,52);
     mosque(k,74,57,14,ink,7,43);
     for(const s of sides)for(let i=0;i<3;i++)for(let j=0;j<2;j++){
       const x=s*(15+i*13),z=46+j*15;
       circle(k,gold,6,.5,12,x,z);
-      k.shape(roof,white,x,12,z,13,3,13);
+      // Folded fabric rises at the mast and at each corner.
+      skin(k,white,(u,v)=>[x+6.4*u,11+3*(1-Math.max(Math.abs(u),Math.abs(v)))+1.3*Math.abs(u*v),z+6.4*v],k.detail?10:3,k.detail?10:3);
+      for(const a of sides)for(const b of sides)
+        k.beam(gold,[x,9,z],[x+6.3*a,12.2,z+6.3*b],.13);
+      k.box(gold,x,14,z,.25,2,.25);
     }
-    k.box(0x58bfc2,0,.4,55,15,.7,32);
+    k.box(white,0,.55,53,16,.4,35);
+    k.box(0x429391,0,.8,53,14,.16,33);
+    for(const s of sides)for(let i=0;i<7;i++)k.box(slate,s*8,.8,38+i*5,.6,.25,4.6);
     minaret(k,0,76,53,ink,8);
   },32),
   site("tsunamiAceh","Museum Tsunami Aceh",95.315207,5.547791,-0.19,106,66,28,126,k=>{
     for(let j=-4;j<=4;j++)for(const s of sides)k.box(slate,j*8,4,s*12,1.4,8,1.4);
-    k.shape(drum,ink,0,14,0,96,17,57);
-    k.shape(drum,slate,0,23,0,101,1.5,61);
-    circle(k,red,24,17,5,16,0);
-    circle(k,ink,26.6,14,.2,16,0);
-    for(let j=0;j<72;j++){
-      const a=j*Math.PI/36,x=50*Math.sin(a),z=30*Math.cos(a);
-      const f=k.frame(x,z,Math.atan2(x/2500,z/900));
-      f(white,0,14,0,.64,18,.65);
-      if(k.detail)for(let i=0;i<6;i++)f(white,i%2?.62:-.62,7+i*2.75,0,2.3,.65,.7);
+    // An asymmetric swept shell on stilts with a rising roof and oculus.
+    const rim=a=>{
+      const x=49*Math.sin(a),z=29*Math.cos(a)*(1+.21*Math.sin(a));
+      return [x,20+4*Math.sin(a+.7)+1.7*Math.cos(2*a),z];
+    };
+    const n=k.detail?96:40;
+    for(let i=0;i<n;i++){
+      const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;
+      const [x,y,z]=rim(a),[u,h,v]=rim(b);
+      const f=k.frame((x+u)/2,(z+v)/2,Math.atan2(z-v,u-x)),l=Math.hypot(u-x,v-z);
+      f(ink,0,(y+5)/2,0,l+.4,y-5,1);
+      f(white,0,y,0,l+.5,1.2,2.1);
+      f(white,0,5,0,l+.35,.7,1.6);
+      for(let j=0;j<5;j++){
+        const lo=5+(y-5)*j/5,hi=lo+(y-5)/5;
+        const p=(t,H)=>[x+(u-x)*t+1.05*Math.sin(a),H,z+(v-z)*t+1.05*Math.cos(a)];
+        k.beam(white,p(0,lo),p(.5,hi),.45);
+        k.beam(white,p(.5,hi),p(1,lo),.45);
+      }
+      const m=k.m,j=m.next;
+      m.c.setHex(0x81837e);
+      m.vertex(14,22,0);m.vertex(x,y,z);m.vertex(u,h,v);
+      m.indices.push(j,j+1,j+2);
     }
+    circle(k,0xa14c39,23,19,9,14,0);
+    circle(k,white,27.5,19.5,.5,14,0);
+    circle(k,ink,27.8,16,.2,14,0);
     stairs(k,0,28,10,5,16);
   },38),
   site("pltdApung","Kapal PLTD Apung",95.306792,5.546418,-1.5,64,22,22,88,k=>{

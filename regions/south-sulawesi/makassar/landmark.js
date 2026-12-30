@@ -35,21 +35,55 @@ export const sites=[
       circle(k,white,65,1,18);
       k.box(red,2,73,0,4,1.5,.2);k.box(white,2,71.5,0,4,1.5,.2);
     }},
-  {id:'losariMakassar',name:'Anjungan Pantai Losari',lon:119.407659,lat:-5.143405,h:21,zoom:168,pitch:46,
+  {id:'losariMakassar',name:'Anjungan Pantai Losari',lon:119.407659,lat:-5.143405,h:21,zoom:147,pitch:31,bearing:342,
     outline:[[-5,-83,53,74,37,83,-8,73,-43,51,-53,38,-43,-26,-20,-56,-28,-74]],draw:k=>{
-      circle(k,0xdba976,.45,76,1,-3,14);
-      circle(k,white,1,58,.3,-3,14);
-      circle(k,0xce7954,1.2,50,.3,-3,14);
-      k.box(slate,-7,2,30,53,2,3);
-      k.text('PANTAI LOSARI',-7,6,32,48,0, '#ae3529');
-      for(let j=-3;j<=3;j++)k.tree(16+j*5,j*15,8);
-      k.beam(wood,[-13,1,-15],[-13,20,-15],.32);
-      for(const s of [-1,1]){
-        for(let i=0;i<10;i++)k.box(s===1?gold:red,-13+s*(1+i*.34),18-i,-15,.6+i*.7,.98,.37);
+      // Paved plaza, inlaid compass and stepped waterfront seating.
+      for(const [width,y,c] of [[77,.45,slate],[75,.71,0xd6b699],[62,.84,white],[59,.96,0xb57651],[48,1.1,0xe9cfaa],[23,1.25,0xb35c43]])
+        circle(k,c,y,width,y<.5?1:.32,-5,12);
+      for(let j=0;j<24;j++){
+        const a=j*Math.PI/12,s=Math.sin(a),c=Math.cos(a);
+        const f=k.frame(-5+33*s,12+33*c,a);
+        f(white,0,1.31,-16,.48,.12,29);
+        if(s<-.22){
+          for(let l=0;l<3;l++)f(l%2?0x935341:0xc98660,0,1.2+l*.26,l*1.4,9.8,.54,1.5);
+          if(j%2)f(slate,0,4,3,.22,6,.22);
+          if(j%2)f(white,0,7,3,.82,.65,.82);
+        }
       }
+      k.box(slate,-5,2,29,50,1.5,3);
+      k.text('PANTAI LOSARI',-5,5.3,30.6,46,0,'#c62f24');
+      for(let j=-4;j<=4;j++){
+        const x=15+j*4.8,z=j*14;
+        k.tree(x,z,9);
+        k.box(wood,x-3,1,z,1,1,5);
+      }
+      // Twin sails and spars of the pinisi.
+      for(const [x,h] of [[-15,20],[-5,16]]){
+        k.beam(wood,[x,1,-12],[x,h,-12],.38);
+        for(let i=0;i<12;i++)k.box(x===-15?red:gold,x-1-i*.29,h-2-i*.84,-12,1+i*.58,.86,.32);
+      }
+      for(let j=-8;j<=8;j++)k.box(wood,j*1.5-12,3+j*j*.025,-12,1.6,2.2,3);
     }},
-  {id:'kubahMakassar',name:'Masjid 99 Kubah',lon:119.404045,lat:-5.143772,h:36,zoom:126,pitch:24,bearing:11,
-    outline:[[-43,-43,43,-43,43,43,-43,43]],draw:mosque},
+  {id:'kubahMakassar',name:'Masjid 99 Kubah',lon:119.404045,lat:-5.143772,h:36,zoom:146,pitch:28,bearing:42,
+    outline:[[-58,-57,58,-57,58,57,-58,57]],draw:k=>{
+      // The CPI forecourt stays inside the circular access road.
+      circle(k,0xc8bca9,.24,115,.48);
+      circle(k,0xe6d5ba,.52,103,.18);
+      for(let i=0;i<32;i++){
+        const a=i*Math.PI/16,s=Math.sin(a),c=Math.cos(a),f=k.frame(50*s,50*c,a);
+        f(0x986749,0,.68,0,i%4?.6:5,.16,14);
+        if(i%4){
+          f(0x758d4b,0,.85,4,9,.56,5);
+          if(i%2)k.tree(54*s,54*c,6);
+        }else{
+          for(const side of [-1,1]){
+            f(slate,side*3.5,3,3,.26,5,.26);
+            f(white,side*3.5,5.6,3,.8,.75,.8);
+          }
+        }
+      }
+      mosque(k);
+    }},
   S.site("phinisiUnm","Menara Phinisi UNM",119.4349,-5.168487,-1.47,128,81,76,202,k=>{
     for(let i=0;i<3;i++)S.hall(k,0,0,105,51,i*4.5,4.5,S.white,null,22);
     for(let i=0;i<15;i++){

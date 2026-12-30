@@ -735,6 +735,18 @@ export function texGroundMaterial(tex, color, mode, layer = 0) {
     base=mix(base,vec3(.035,.093,.099),river);
     base=mix(base,vec3(.46,.427,.34),artery);
     c=mix(c,base,distant);
+    // Dry grass on the Padar ridges and bare mineral slopes at Kelimutu.
+    vec2 worldXZ=P+vHome.xy;
+    if(abs(worldXZ.y-274300.)<4200.&&abs(worldXZ.x-1409250.)<4300.){
+      float dry=smoothstep(.19,.76,vnoise(P*.004)+.14*zone);
+      c=mix(c,vec3(.31,.20,.078)*(.74+.5*zone),.68*dry);
+    }
+    if(abs(worldXZ.x-1657600.)<1050.&&abs(worldXZ.y-285750.)<800.){
+      float rim=min(length((worldXZ-vec2(1657100.,285475.))*vec2(.91,1.)),
+                    length((worldXZ-vec2(1658080.,285850.))*vec2(.94,.69)));
+      float rock=1.-smoothstep(202.,358.,rim+zone*70.);
+      c=mix(c,vec3(.19,.135,.10)*(.6+.75*vnoise(P*.036)),.91*rock);
+    }
     cityGlow=uNight*power(vWPos.xz+vHome.xy)*distant*(vec3(.05,.042,.032)*artery+vec3(.085,.048,.017)*urban);
     #ifdef USE_MAP
       // Leaflet rasterizes its local land, park and water polygons into RGB.

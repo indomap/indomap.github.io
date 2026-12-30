@@ -1,6 +1,15 @@
 import * as N from '../../nusa-architecture.js';
 export const sites=[
-  N.site("ntWaeRebo","Kampung Adat Wae Rebo",120.28398,-8.76932,0,71,71,16,112,k=>{
+  N.site("ntWaeRebo","Kampung Adat Wae Rebo",120.28398,-8.76932,0,95,95,16,137,k=>{
+    N.circle(k,0x788849,.24,68,.48);
+    for(let i=0;i<26;i++){
+      const a=i*2.4,r=38+i%6;
+      k.tree(r*Math.sin(a),r*Math.cos(a),8+i%7);
+    }
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8;
+      k.box(0x64554d,4.7*Math.sin(a),.95,4.7*Math.cos(a),1.9,.7,1,a);
+    }
     N.circle(k,0x84745d,.55,10,1.1);
     for(let i=0;i<7;i++){
       const a=i*Math.PI*2/7,x=24*Math.sin(a),z=24*Math.cos(a),h=i===0?15:12,r=i===0?10:8;
@@ -11,6 +20,11 @@ export const sites=[
       },k.detail?28:14,5);
       for(let j=1;j<5;j++)N.circle(k,N.straw,1.3+(h-1.3)*j/5,2*r*(1-.97*j/5)**.85+.1,.11,x,z);
       k.frame(x,z,a)(N.ink,0,1.25,-r*.9,1.7,2.5,1.6);
+      if(k.detail)for(let j=0;j<16;j++){
+        const u=j*Math.PI/8;
+        k.beam(N.wood,[x+r*Math.sin(u),1.4,z+r*Math.cos(u)],[x,h,z],.14);
+      }
+      for(let j=0;j<4;j++)k.frame(x,z,a)(N.wood,0,.35+j*.17,-r-1.5+j*.36,2,.34+j*.32,.4);
       k.box(N.wood,x,h,z,.3,1.6,.3);
     }
   },46),

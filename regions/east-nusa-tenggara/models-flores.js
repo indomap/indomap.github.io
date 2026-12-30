@@ -9,3 +9,8 @@ import { sites as regencymanggarai } from './regency-manggarai/landmark.js';
 import { province } from '../province-kit.js';
 
 export const {plans,rows}=province("Flores",[...regencymanggarai,...regencymanggaraibarat,...regencyngada,...regencyende,...regencysikka,...regencyflorestimur,...regencymanggaraitimur,...regencynagekeo]);
+// Fit the trail without clearing the vegetation across the entire hillside.
+for(const row of rows){
+  if(row.id==='ntPulauPadar')row.pad=790;
+  if(row.id==='ntDanauKelimutu')row.pad=322;
+}
