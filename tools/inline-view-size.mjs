@@ -13,4 +13,6 @@ const code=buildSync({entryPoints:[fileURLToPath(new URL('../src/view-size.js',i
 const start='<!-- view-size:start -->',end='<!-- view-size:end -->',from=html.indexOf(start),to=html.indexOf(end);
 if(from<0||to<from)throw Error('Penanda view-size tidak ditemukan');
 const output=html.slice(0,from+start.length)+newline+'<script>'+code+'</script>'+newline+html.slice(to);
-writeFileSync(file,writeAbout(output,mapStats(new URL('../',import.meta.url))));
+const meadow=readFileSync(new URL('../src/meadow.webp',import.meta.url)).toString('base64');
+const page=output.replace('url("./meadow.webp")',`url("data:image/webp;base64,${meadow}")`);
+writeFileSync(file,writeAbout(page,mapStats(new URL('../',import.meta.url))));
