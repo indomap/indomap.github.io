@@ -11,9 +11,18 @@ const sumatra=process.argv.includes('--sumatra');
 const kalimantan=process.argv.includes('--kalimantan');
 const sulawesi=process.argv.includes('--sulawesi');
 const malukuPapua=process.argv.includes('--maluku-papua');
-const area=malukuPapua?'maluku-papua':sulawesi?'sulawesi':kalimantan?'kalimantan':sumatra?'sumatra':provinces?'prov':'pilot';
+const baliNusaTenggara=process.argv.includes('--bali-nusa-tenggara');
+const area=baliNusaTenggara?'bali-nusa-tenggara':malukuPapua?'maluku-papua':sulawesi?'sulawesi':kalimantan?'kalimantan':sumatra?'sumatra':provinces?'prov':'pilot';
 const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??`raw/${area}-bench.json`;
-const samples=malukuPapua?[
+const samples=baliNusaTenggara?[
+  ['bali',-8.657,115.217,'Denpasar'],
+  ['lombok',-8.583,116.106,'Mataram'],
+  ['sumbawa',-8.453,118.727,'Bima'],
+  ['flores',-8.843,121.65,'Ende'],
+  ['alor',-8.215,124.515,'Kalabahi'],
+  ['sumba',-9.656,120.264,'Waingapu'],
+  ['timor',-10.163,123.6,'Kupang']
+]:malukuPapua?[
   ['maluku',-3.695,128.182,'Ambon'],
   ['northmaluku',0.792,127.384,'Ternate'],
   ['papua',-2.542,140.706,'Jayapura'],

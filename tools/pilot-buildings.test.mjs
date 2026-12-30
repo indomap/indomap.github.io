@@ -48,7 +48,14 @@ for(const [province,city,view,minimum] of [
   ['highland-papua','regency-jayawijaya','highlandpapua',34500],
   ['south-papua','regency-merauke','southpapua',53000],
   ['west-papua','regency-manokwari','westpapua',42000],
-  ['southwest-papua','sorong','southwestpapua',37000]
+  ['southwest-papua','sorong','southwestpapua',37000],
+  ['bali','regency-gianyar','bali',182891],
+  ['west-nusa-tenggara','regency-lombok-timur','lombok',218907],
+  ['west-nusa-tenggara','regency-sumbawa','sumbawa',98655],
+  ['east-nusa-tenggara','regency-ende','flores',60534],
+  ['east-nusa-tenggara','regency-alor','alor',41635],
+  ['east-nusa-tenggara','regency-sumba-timur','sumba',63917],
+  ['east-nusa-tenggara','regency-timor-tengah-selatan','timor',63603]
 ]){
   test('Overture tiles match both indexes in '+city,()=>{
     const root='regions/'+province+'/'+city;

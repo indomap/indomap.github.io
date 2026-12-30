@@ -19,6 +19,7 @@ def project(stage):
         "kalimantan": ("docs/capacity-kalimantan.csv", (304, 210, 23)),
         "sulawesi": ("docs/capacity-sulawesi.csv", (223, 291, 17)),
         "maluku-papua": ("docs/capacity-maluku-papua.csv", (160, 354, 9)),
+        "bali-nusa-tenggara": ("docs/capacity-bali-nusa-tenggara.csv", (119, 395, 6)),
     }
     inventory_path, expected = stages[stage]
     inventory = read(inventory_path)
@@ -41,6 +42,15 @@ def project(stage):
     if (remaining, len(done), len(gaps)) != expected:
         raise ValueError("Check ADM2 coverage and previously enriched regions")
 
+    # Bali and Nusa Tenggara already have a separate rural building layer.
+    # Keep the previous stage's estimate for Java instead of extrapolating
+    # from a handful of additions and changes to the site version stamps.
+    measured = current
+    if stage == "bali-nusa-tenggara":
+        observed = read("docs/overture-maluku-papua.csv")
+        measured = sum(int(r["published_bytes"]) for r in read(previous))
+        previous = stages["sulawesi"][0]
+
     # Exclude pilots already enriched before the measured stage.
     sample = [r for r in observed if r["slug"] not in {"medan", "pekanbaru", "regency-lampung-tengah"}]
     added = sum(int(r["added"]) for r in sample)
@@ -48,7 +58,7 @@ def project(stage):
     # Historical increase in published size, including overview/index changes.
     if previous:
         baseline = sum(int(r["published_bytes"]) for r in read(previous))
-        cost = (current - baseline) / added
+        cost = (measured - baseline) / added
     else:
         cost = (792276559 - 772264747) / added
     print(
@@ -73,4 +83,5 @@ if __name__ == "__main__":
     area.add_argument("--kalimantan", dest="stage", action="store_const", const="kalimantan")
     area.add_argument("--sulawesi", dest="stage", action="store_const", const="sulawesi")
     area.add_argument("--maluku-papua", dest="stage", action="store_const", const="maluku-papua")
+    area.add_argument("--bali-nusa-tenggara", dest="stage", action="store_const", const="bali-nusa-tenggara")
     project(parser.parse_args().stage)
