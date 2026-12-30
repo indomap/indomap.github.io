@@ -12,23 +12,30 @@ def read(name):
         return list(csv.DictReader(file))
 
 
-def project(sumatra=False):
-    inventory = read("docs/capacity-sumatra.csv" if sumatra else "docs/capacity.csv")
+def project(stage):
+    stages = {
+        "lampung-riau": ("docs/capacity.csv", (486, 28, 36)),
+        "sumatra": ("docs/capacity-sumatra.csv", (360, 154, 28)),
+        "kalimantan": ("docs/capacity-kalimantan.csv", (304, 210, 23)),
+    }
+    inventory_path, expected = stages[stage]
+    inventory = read(inventory_path)
     current = sum(int(r["published_bytes"]) for r in inventory)
     gaps = Counter()
-    observed = read("docs/overture-lampung-riau.csv")
-    done = {(r["province"], r["slug"]) for r in observed}
-    done.add(("north-sumatra", "medan"))
-    if sumatra:
-        observed = read("docs/overture-sumatra.csv")
+    done = {("north-sumatra", "medan")}
+    previous = None
+    for name, (path, _) in stages.items():
+        observed = read(f"docs/overture-{name}.csv")
         done.update((r["province"], r["slug"]) for r in observed)
+        if name == stage:
+            break
+        previous = path
     remaining = 0
     for row in read("docs/overture-kota.csv"):
         if (row["province"], row["slug"]) in done:
             continue
         gaps[row["province"]] += int(row["gap_20m"])
         remaining += 1
-    expected = (360, 154, 28) if sumatra else (486, 28, 36)
     if (remaining, len(done), len(gaps)) != expected:
         raise ValueError("Check ADM2 coverage and previously enriched regions")
 
@@ -37,8 +44,8 @@ def project(sumatra=False):
     added = sum(int(r["added"]) for r in sample)
     rate = added / sum(int(r["before20"]) for r in sample)
     # Historical increase in published size, including overview/index changes.
-    if sumatra:
-        baseline = sum(int(r["published_bytes"]) for r in read("docs/capacity.csv"))
+    if previous:
+        baseline = sum(int(r["published_bytes"]) for r in read(previous))
         cost = (current - baseline) / added
     else:
         cost = (792276559 - 772264747) / added
@@ -58,5 +65,8 @@ def project(sumatra=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--sumatra", action="store_true", help="Use the stage 5A inventory and sample")
-    project(parser.parse_args().sumatra)
+    parser.set_defaults(stage="lampung-riau")
+    area = parser.add_mutually_exclusive_group()
+    area.add_argument("--sumatra", dest="stage", action="store_const", const="sumatra")
+    area.add_argument("--kalimantan", dest="stage", action="store_const", const="kalimantan")
+    project(parser.parse_args().stage)

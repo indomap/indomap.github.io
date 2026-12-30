@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {decodeTile} from '../src/metro.js';
+import {mapPath} from '../src/data-base.js';
 
 function unpack(path){
   const raw=gunzipSync(readFileSync(path));
@@ -26,7 +27,13 @@ for(const [province,city,view,minimum] of [
   ['jambi','jambi','jambi',165000],
   ['bengkulu','bengkulu','bengkulu',133000],
   ['bangka-belitung-islands','pangkal-pinang','bangkabelitung',42000],
-  ['riau-islands','batam','riauislands',180000]
+  ['riau-islands','batam','riauislands',180000],
+  ['west-kalimantan','pontianak','westkalimantan',158000],
+  ['central-kalimantan','palangka-raya','centralkalimantan',100000],
+  ['east-kalimantan','samarinda','eastkalimantan',227000],
+  ['south-kalimantan','banjarmasin','southkalimantan',160000],
+  ['north-kalimantan','tarakan','northkalimantan',54000],
+  ['north-kalimantan','regency-malinau','northkalimantan',27000]
 ]){
   test('Overture tiles match both indexes in '+city,()=>{
     const root='regions/'+province+'/'+city;
@@ -35,7 +42,9 @@ for(const [province,city,view,minimum] of [
     let total=0;
     for(const [index,entry] of source.tiles){
       assert.deepEqual(overview.tiles[index],entry,entry.id);
-      const tile=decodeTile(...unpack(root+'/map/tiles/'+entry.id+'.bin.gz'),entry.count);
+      const path=mapPath('assets/metro-'+view+'/metro-'+entry.id+'.bin.gz');
+      assert.ok(path.startsWith(root+'/map/tiles/'),path);
+      const tile=decodeTile(...unpack(path),entry.count);
       const {blocks}=tile;
       for(let i=0;i<blocks.length;i+=6){
         if(blocks[i+2]<=0||blocks[i+3]<=0||blocks[i+5]<=0)assert.fail(entry.id+' invalid building dimensions');

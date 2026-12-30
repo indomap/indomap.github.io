@@ -1,4 +1,4 @@
-"""Add Overture buildings to existing regional tiles in Sumatra."""
+"""Add Overture buildings to existing regional tiles in Sumatra and Kalimantan."""
 
 import gzip
 import io
@@ -34,6 +34,10 @@ SUMATRA = {
     "bengkulu": "bengkulu",
     "riau-islands": "riauislands",
     "bangka-belitung-islands": "bangkabelitung",
+}
+KALIMANTAN = {
+    f"{side}-kalimantan": f"{side}kalimantan"
+    for side in ("west", "central", "south", "east", "north")
 }
 CACHE = audit.ROOT / "pilot"
 CACHE.mkdir(exist_ok=True)
@@ -322,22 +326,33 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
     area = parser.add_mutually_exclusive_group()
-    area.add_argument("--provinces", action="store_true", help="Process Lampung and Riau")
-    area.add_argument("--sumatra", action="store_true", help="Process the other eight provinces")
+    areas = {
+        "lampung-riau": {"lampung": "lampung", "riau": "riau"},
+        "sumatra": SUMATRA,
+        "kalimantan": KALIMANTAN,
+    }
+    for flag, name, description in [
+        ("--provinces", "lampung-riau", "Lampung and Riau"),
+        ("--sumatra", "sumatra", "the other eight Sumatra provinces"),
+        ("--kalimantan", "kalimantan", "all five Kalimantan provinces"),
+    ]:
+        area.add_argument(
+            flag, dest="area", action="store_const", const=name, help="Process " + description
+        )
     parser.add_argument(
         "--check",
         action="store_true",
         help="Verify that a second pass would add no buildings",
     )
     args = parser.parse_args()
-    if args.provinces or args.sumatra:
-        regions = SUMATRA if args.sumatra else {"lampung": "lampung", "riau": "riau"}
+    if args.area:
+        regions = areas[args.area]
         PILOTS = {
             path.parent.name: regions[path.parents[1].name]
             for path in audit.cities
             if path.parents[1].name in regions
         }
-        CACHE = audit.ROOT / ("sumatra" if args.sumatra else "lampung-riau")
+        CACHE = audit.ROOT / args.area
         CACHE.mkdir(exist_ok=True)
     if args.fetch:
         fetch()
