@@ -1,4 +1,4 @@
-"""Add Overture buildings to existing regional tiles in Sumatra and Kalimantan."""
+"""Add Overture buildings to existing regional tiles in Sumatra, Kalimantan and Sulawesi."""
 
 import gzip
 import io
@@ -39,6 +39,11 @@ KALIMANTAN = {
     f"{side}-kalimantan": f"{side}kalimantan"
     for side in ("west", "central", "south", "east", "north")
 }
+SULAWESI = {
+    f"{side}-sulawesi": f"{side}sulawesi"
+    for side in ("west", "central", "south", "southeast", "north")
+}
+SULAWESI["gorontalo"] = "gorontalo"
 CACHE = audit.ROOT / "pilot"
 CACHE.mkdir(exist_ok=True)
 boundaries = lru_cache(maxsize=1)(audit.boundaries)
@@ -330,11 +335,13 @@ if __name__ == "__main__":
         "lampung-riau": {"lampung": "lampung", "riau": "riau"},
         "sumatra": SUMATRA,
         "kalimantan": KALIMANTAN,
+        "sulawesi": SULAWESI,
     }
     for flag, name, description in [
         ("--provinces", "lampung-riau", "Lampung and Riau"),
         ("--sumatra", "sumatra", "the other eight Sumatra provinces"),
         ("--kalimantan", "kalimantan", "all five Kalimantan provinces"),
+        ("--sulawesi", "sulawesi", "all six Sulawesi provinces"),
     ]:
         area.add_argument(
             flag, dest="area", action="store_const", const=name, help="Process " + description
