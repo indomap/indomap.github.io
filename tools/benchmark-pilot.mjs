@@ -7,8 +7,14 @@ import assert from 'node:assert/strict';
 const require=createRequire(import.meta.url);
 const {chromium}=require(require.resolve('playwright-core',{paths:['.','./raw']}));
 const provinces=process.argv.includes('--provinces');
-const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??(provinces?'raw/prov-bench.json':'raw/pilot-bench.json');
-const samples=provinces?[
+const sumatra=process.argv.includes('--sumatra');
+const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??(sumatra?'raw/sumatra-bench.json':provinces?'raw/prov-bench.json':'raw/pilot-bench.json');
+const samples=sumatra?[
+  ['aceh',5.553,95.318,'Banda Aceh'],
+  ['southsumatra',-2.992,104.757,'Palembang'],
+  ['bangkabelitung',-2.131,106.116,'Pangkal Pinang'],
+  ['riauislands',1.129,104.055,'Batam']
+]:provinces?[
   ['lampung',-5.427,105.267,'Bandar Lampung'],
   ['riau',1.666,101.45,'Dumai'],
   ['lampung',-5.11533,105.30888,'Metro'],

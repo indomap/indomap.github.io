@@ -1,4 +1,4 @@
-"""Add Overture buildings to the Sumatra pilots or Lampung and Riau."""
+"""Add Overture buildings to existing regional tiles in Sumatra."""
 
 import gzip
 import io
@@ -24,6 +24,16 @@ PILOTS = {
     "regency-lampung-tengah": "lampung",
     "medan": "northsumatra",
     "pekanbaru": "riau",
+}
+SUMATRA = {
+    "aceh": "aceh",
+    "north-sumatra": "northsumatra",
+    "west-sumatra": "westsumatra",
+    "south-sumatra": "southsumatra",
+    "jambi": "jambi",
+    "bengkulu": "bengkulu",
+    "riau-islands": "riauislands",
+    "bangka-belitung-islands": "bangkabelitung",
 }
 CACHE = audit.ROOT / "pilot"
 CACHE.mkdir(exist_ok=True)
@@ -213,6 +223,17 @@ def supplement(m, rows, nearby, stats):
     return packed[good]
 
 
+@lru_cache(maxsize=1)
+def tile_paths(region):
+    return {
+        k: Path(folder) / (k + ".bin.gz")
+        for folder, names in json.loads(Path("src/map-files.json").read_bytes()).items()
+        if "/tiles/" in folder
+        for k in names.split()
+        if k.startswith(region)
+    }
+
+
 def build_city(slug, region, all_rows, *, check=False):
     idx = next(i for i, p in enumerate(audit.cities) if p.parent.name == slug)
     city = audit.cities[idx].parent
@@ -222,13 +243,7 @@ def build_city(slug, region, all_rows, *, check=False):
     layer = city / "layers" / f"metro-{region}.bin.gz"
     meta, body = audit.unpack(layer)
     entries = {e["id"]: e for _, e in meta["tiles"]}
-    paths = {
-        k: Path(folder) / (k + ".bin.gz")
-        for folder, names in json.loads(Path("src/map-files.json").read_bytes()).items()
-        if "/tiles/" in folder
-        for k in names.split()
-        if k.startswith(region)
-    }
+    paths = tile_paths(region)
 
     @lru_cache(48)
     def load(key):
@@ -306,20 +321,23 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--provinces", action="store_true", help="Process Lampung and Riau")
+    area = parser.add_mutually_exclusive_group()
+    area.add_argument("--provinces", action="store_true", help="Process Lampung and Riau")
+    area.add_argument("--sumatra", action="store_true", help="Process the other eight provinces")
     parser.add_argument(
         "--check",
         action="store_true",
         help="Verify that a second pass would add no buildings",
     )
     args = parser.parse_args()
-    if args.provinces:
+    if args.provinces or args.sumatra:
+        regions = SUMATRA if args.sumatra else {"lampung": "lampung", "riau": "riau"}
         PILOTS = {
-            path.parent.name: path.parent.parent.name
+            path.parent.name: regions[path.parents[1].name]
             for path in audit.cities
-            if path.parent.parent.name in ("lampung", "riau")
+            if path.parents[1].name in regions
         }
-        CACHE = audit.ROOT / "lampung-riau"
+        CACHE = audit.ROOT / ("sumatra" if args.sumatra else "lampung-riau")
         CACHE.mkdir(exist_ok=True)
     if args.fetch:
         fetch()
