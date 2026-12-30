@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INDOMAP 3D &middot; Leaflet</title>
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<link rel="icon" href="../assets/icons/favicon.svg">
+<style>
+  #map .leaflet-control-attribution{max-width:calc(100vw - 14px);font:10px/1.4 system-ui;text-align:right}
+  #map .leaflet-control-zoom{border:0;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #132f3840}
+  #map .leaflet-control-zoom a{color:#10384a;width:36px;height:36px;line-height:36px}
+  body.loading #map{background:url(../assets/preview.jpg) 66% 50%/auto max(100%, 90vw) no-repeat #123b38}
+  body.loading main,body.loading .leaflet-pane,body.loading .leaflet-control-zoom{visibility:hidden}
+  @media(max-width:510px){
+    main small,main strong{display:none}
+    main #place{margin-top:0}
+    body main{width:min(210px,100vw - 100px);padding:10px}
+    body #status{width:max-content;max-width:75vw;font-size:13px}
+  }
+  body{margin:0;font:14px system-ui;color:#142d31;background:#dce8df}
+  #map{height:100vh;height:100dvh}
+  main,#status{position:absolute;z-index:1000;background:white;border-radius:14px;box-shadow:0 3px 18px #12262e30}
+  main{top:12px;left:12px;padding:14px 16px;width:min(240px,100vw - 110px)}
+  strong{font-size:17px;letter-spacing:.04em} small{float:right;color:#18725c;font-weight:700;line-height:24px}
+  select{display:block;width:100%;margin:12px 0;padding:8px;border:1px solid #bacbc6;border-radius:7px;background:white;color:inherit;font:inherit}
+  label{display:flex;align-items:center;gap:8px}input{min-width:0;flex:1;accent-color:#147760}
+  #status{bottom:44px;left:50%;transform:translateX(-50%);padding:10px 16px;text-align:center}
+  #language{position:absolute;bottom:42px;left:12px;z-index:1000;width:auto;margin:0;border:none;box-shadow:0 2px 10px #132f3840;font-weight:600}
+  #language[hidden]{display:none}
+  body.loading #status{bottom:104px}
+</style>
+<body class="loading">
+<div id="map"></div>
+<main>
+  <small>Leaflet &middot; 3D</small><strong>INDOMAP</strong>
+  <select id="place" aria-label="Lokasi" data-en-label="Location">
+    <option value="-6.17539,106.82715,17">Monas, Jakarta</option>
+    <option value="-7.60787,110.20375,17">Borobudur, Magelang</option>
+    <option value="-3.662910,128.198394,16" data-en="Merah Putih Bridge, Ambon">Jembatan Merah Putih, Ambon</option>
+  </select>
+  <label><span data-en="Tilt">Kemiringan</span> <input type="range" id="tilt" min="0" max="45" value="30"><output id="angle">30&deg;</output></label>
+</main>
+<select id="language" aria-label="Bahasa" data-en-label="Language" translate="no">
+  <option value="id" lang="id">Bahasa Indonesia</option>
+  <option value="en" lang="en">English</option>
+</select>
+<div id="status" role="status">
+  <span data-en="Loading 3D map…">Memuat peta 3D&hellip;</span>
+  <span hidden data-en="Map failed to load. Check your connection and WebGL support.">Peta gagal dimuat. Periksa koneksi internet dan dukungan WebGL.</span>
+</div>
+<script src="../assets/leaflet/leaflet.js"></script>
+<script src="../leaflet-indomap.js"></script>
+<script>
+  const map=L.map('map',{minZoom:6,maxZoom:20,maxBounds:[[-11.2,94.5],[6.3,141.1]],zoomControl:false,scrollWheelZoom:window===top});
+  L.control.zoom({position:'topright'}).addTo(map);
+  const place=document.querySelector('#place'),statusBox=document.querySelector('#status');
+  const marker=L.marker([0,0]);
+  function jump(){
+    const [lat,lng,zoom]=place.value.split(',').map(Number);
+    map.setView([lat,lng],zoom,{animate:false});
+    marker.setLatLng([lat,lng]).bindPopup(place.selectedOptions[0].text);
+  }
+  jump();
+  marker.addTo(map);
+  const layer=L.indomap().on('load',()=>{document.body.classList.remove('loading');statusBox.hidden=true;})
+    .on('error',()=>{
+      statusBox.firstElementChild.hidden=true;
+      statusBox.lastElementChild.hidden=false;
+    }).addTo(map);
+  place.onchange=jump;
+  document.querySelector('#tilt').oninput=e=>{
+    document.querySelector('#angle').value=e.target.value+'\u00b0';
+    layer.setTilt(e.target.valueAsNumber);
+  };
+</script>
+<script type="module">
+  import {setupLanguage} from './language.js';
+  setupLanguage(lang=>{
+    const en=lang==='en';
+    marker.setPopupContent(place.selectedOptions[0].text);
+    marker.getElement().alt=en?'Location marker':'Penanda lokasi';
+    for(const [selector,label] of [
+      ['.leaflet-control-zoom-in',en?'Zoom in':'Perbesar'],
+      ['.leaflet-control-zoom-out',en?'Zoom out':'Perkecil']
+    ]){
+      const control=document.querySelector(selector);
+      control.title=label;
+      control.setAttribute('aria-label',label);
+    }
+    const close=document.querySelector('.leaflet-popup-close-button');
+    if(close)close.setAttribute('aria-label',en?'Close popup':'Tutup popup');
+  });
+  marker.on('popupopen',()=>{
+    document.querySelector('.leaflet-popup-close-button').setAttribute('aria-label',
+      document.documentElement.lang==='en'?'Close popup':'Tutup popup');
+  });
+</script>
+</body>
+</html>

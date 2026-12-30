@@ -80,6 +80,43 @@ Workflow memasang dependensi dari lockfile, menjalankan `npm run build`, dan men
 
 Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview.jpg`. Media sosial membutuhkan alamat lengkap, jadi perbarui tag `canonical` dan `og:` di `src/index.html` jika alamat situs berubah. Tangkapan layar untuk README ada di `docs/` dan tidak ikut diterbitkan.
 
+## Leaflet dengan WebGL 3D
+
+Setelah `npm run build` dan `npm start`, buka [panduan Leaflet](http://127.0.0.1:8080/leaflet/) atau [demo layar penuh](http://127.0.0.1:8080/leaflet/demo.html).
+Demo memakai Leaflet 1.9.4 yang disalin saat build. Contoh berikut berlaku dari direktori publik yang sama.
+
+```html
+<link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+<div id="map" style="height:480px"></div>
+<script src="./assets/leaflet/leaflet.js"></script>
+<script src="./leaflet-indomap.js"></script>
+<script>
+  const map = L.map('map', {minZoom: 6, maxZoom: 20})
+    .setView([-6.17539, 106.82715], 17);
+  const layer = L.indomap({tilt: 30, time: '10:00', weather: 'sun'})
+    .on('error', () => console.warn('Periksa koneksi dan WebGL 2'))
+    .addTo(map);
+  L.marker(map.getCenter()).addTo(map).bindPopup('Monas');
+</script>
+```
+
+Untuk situs lain, muat Leaflet lebih dulu lalu gunakan URL lengkap skrip plugin dari situs INDOMAP
+yang sudah dipublikasikan. Secara bawaan plugin membuka direktori skrip sebagai URL diorama.
+Jika skrip disalin terpisah, tetapkan `url` ke alamat diorama lengkap dengan garis miring terakhir.
+Izinkan asal diorama pada `frame-src` jika situs menerapkan Content Security Policy.
+Pertahankan atribusi Leaflet dan sumber data.
+
+Plugin ini adalah satu `L.Layer` dengan renderer Three.js dalam iframe. Leaflet menangani input,
+marker dan popup. Diorama memuat petak biner sendiri. Gunakan CRS bawaan EPSG:3857.
+Panggil `layer.setTilt(0)` untuk tampak atas atau pilih 0–45 derajat dari vertikal.
+Pilihan cuaca adalah `sun`, `cloud`, `rain`, `storm`, dan `smog`. Waktu awal mengikuti jam aplikasi (WIB).
+Peristiwa `load` menandakan renderer siap, sementara petak detail masih dapat dimuat.
+Gunakan `map.removeLayer(layer)` untuk melepas renderer.
+
+Utara tetap di atas. Skala Mercator dihitung di pusat tampilan. Posisi marker mengacu pada
+bidang tanah sehingga bisa bergeser terhadap puncak bangunan, medan tinggi, atau tepi peta
+saat melihat area luas. Gunakan tampak atas untuk mencocokkan posisi di medan berbukit.
+
 ## Memasang di situs lain
 
 Muat `embed.js`, lalu pakai elemen `<indo-map>`:

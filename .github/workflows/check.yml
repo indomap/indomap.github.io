@@ -31,7 +31,8 @@ jobs:
       - name: Check the size of the site
         run: |
           mkdir _site
-          cp index.html 404.html favicon.ico visits.js embed.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
+          cp index.html 404.html favicon.ico visits.js embed.js leaflet-indomap.js leaflet.html app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
+          cp --parents leaflet/index.html leaflet/demo.html leaflet/language.js _site/
           cp -R assets data _site/
           find regions -path 'regions/*/*/map/*.bin.gz' -type f -exec cp --parents -t _site/ {} +
           cp --parents regions/special-capital-region-of-jakarta/coverage.bin.gz regions/special-capital-region-of-jakarta/landmarks.json _site/

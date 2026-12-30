@@ -1,6 +1,12 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+
+// Local Leaflet distribution for the standalone Pages demo.
+mkdirSync('assets/leaflet',{recursive:true});
+for(const file of ['leaflet.js','leaflet.css','images'])
+  cpSync('node_modules/leaflet/dist/'+file,'assets/leaflet/'+file,{recursive:true});
+cpSync('node_modules/leaflet/LICENSE','assets/leaflet/LICENSE.txt');
 
 const dir='assets/modules';
 // The browser may still have the previous island outlines after a deployment.

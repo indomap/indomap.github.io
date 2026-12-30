@@ -75,6 +75,7 @@ import { encodeView, decodeView, shareLink, toast } from './share.js';
 import { decodeChallenge } from './challenge.js';
 import { createGuide } from './guide.js';
 import { setupLanguage } from './language.js';
+import { leafletCamera } from './leaflet-camera.js';
 import { decodeOptions, kept, news } from './embed.js';
 import { runoff } from './runoff.js';
 import { CELL, WIDE, buried, clearance, drape, drawRelief, isFine, patched, landGeometry, lookFrom, projectOn, squaresOf, streamRelief } from './relief.js';
@@ -473,6 +474,8 @@ if (asked.hide) hideParts(asked.hide);
 const shared = decodeView(location.hash), invited = decodeChallenge(location.hash);
 if (invited) toast(invited.score ? 'Ada tantangan dari temanmu. Menyiapkan kota…' : 'Menyiapkan permainan…', 120000);
 const sharedView = v => vista(v.x,v.z,v.height,v.bearing,v.elevation,v.y,false);
+const leaflet = window !== parent && new URLSearchParams(location.hash.slice(1)).has('leaflet')
+  ? leafletCamera(controls,camera) : null;
 const HOME = shared ? sharedView(shared) : homeView();
 camera.position.copy(HOME.pos); controls.target.copy(HOME.tgt);
 const clouds=cloudLayer(G);
@@ -483,7 +486,7 @@ const showAir = airBoards(scene);
 const ortho = new THREE.OrthographicCamera();
 // `realistic` is the button of that name: a wide lens, no blur.
 let realistic = false;
-let finish = null, tiltOn = true, photo = null, interact = null, props = null, games = null;
+let finish = null, tiltOn = !leaflet, photo = null, interact = null, props = null, games = null;
 // A video is drawn at its own size, whatever the screen and power saving say.
 let fineScale = 0, resolution = 1;
 const automatic=adaptiveQuality();
@@ -1812,7 +1815,8 @@ function overSlopes(now) {
 const flashFog = new THREE.Color('#b9c6ea'), lerp = THREE.MathUtils.lerp;
 const lastView = {active:camera, height:1};
 function prepareView(now,lens,reading,storm,cover=0,haze=0,flash=0) {
-  if(!lens)controls.update();
+  if(leaflet)leaflet.position();
+  else if(!lens)controls.update();
   lookFrom(lens?.position ?? controls.target);
   const dist = camera.position.distanceTo(controls.target);
   camera.near = Math.max(3, dist * .19); camera.far = dist * 6 + 20000; camera.updateProjectionMatrix();
@@ -1847,12 +1851,13 @@ function prepareView(now,lens,reading,storm,cover=0,haze=0,flash=0) {
   // depth buffer needs more than 5 m between land and sea from very high up.
   const centre=lens?.position ?? controls.target;
   sea?.position.set(home(centre.x),-5-clamp((dist-60000)*1e-4,0,120)-Math.max(0,dist-2e6)*4e-5,home(centre.z));
-  const active = lens ?? (state.ortho ? ortho : overSlopes(now));
+  const active = lens ?? (leaflet || state.ortho ? ortho : overSlopes(now));
   sky.position.copy((state.ortho&&!lens?camera:active).position); sky.scale.setScalar((lens??camera).far * .9);
   if(lens){scene.fog.near=reading?.fog?45:lens.far*.36;scene.fog.far=reading?.fog?280:lens.far*.98;
     if(haze){scene.fog.near=lerp(scene.fog.near,30,haze);scene.fog.far=lerp(scene.fog.far,Math.max(620,lens.position.y*5),haze);}}
-  const height = lens ? Math.max(35,lens.position.y*1.8) : dist * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  if (!lens && state.ortho) {
+  const height = leaflet?.height || (lens ? Math.max(35,lens.position.y*1.8) : dist * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  if (leaflet?.height) leaflet.project(ortho);
+  else if (!lens && (leaflet || state.ortho)) {
     ortho.position.copy(camera.position);
     ortho.quaternion.copy(camera.quaternion);
     ortho.top = height / 2; ortho.bottom = -ortho.top;
