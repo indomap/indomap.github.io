@@ -10,9 +10,19 @@ const provinces=process.argv.includes('--provinces');
 const sumatra=process.argv.includes('--sumatra');
 const kalimantan=process.argv.includes('--kalimantan');
 const sulawesi=process.argv.includes('--sulawesi');
-const area=sulawesi?'sulawesi':kalimantan?'kalimantan':sumatra?'sumatra':provinces?'prov':'pilot';
+const malukuPapua=process.argv.includes('--maluku-papua');
+const area=malukuPapua?'maluku-papua':sulawesi?'sulawesi':kalimantan?'kalimantan':sumatra?'sumatra':provinces?'prov':'pilot';
 const output=process.argv.slice(2).find(arg=>!arg.startsWith('--'))??`raw/${area}-bench.json`;
-const samples=sulawesi?[
+const samples=malukuPapua?[
+  ['maluku',-3.695,128.182,'Ambon'],
+  ['northmaluku',0.792,127.384,'Ternate'],
+  ['papua',-2.542,140.706,'Jayapura'],
+  ['centralpapua',-3.364,135.495,'Nabire'],
+  ['highlandpapua',-4.096,138.945,'Wamena'],
+  ['southpapua',-8.493,140.396,'Merauke'],
+  ['westpapua',-0.862,134.077,'Manokwari'],
+  ['southwestpapua',-0.881,131.284,'Sorong']
+]:sulawesi?[
   ['southsulawesi',-5.139,119.413,'Makassar'],
   ['northsulawesi',1.488,124.842,'Manado'],
   ['centralsulawesi',-0.9,119.87,'Palu'],
