@@ -7,8 +7,8 @@ import {decodeTile} from '../src/metro.js';
 test('Pages tiles preserve road vertices and signed building fields in both formats',()=>{
   const x=3749911,y=-403270;
   const roads=Array.from({length:150},(_,i)=>[i%6,[x+i,y-i,x-200+i,y+300-i]]);
-  const blocks=Int16Array.from({length:600},(_,i)=>i%6===0?-i:i);
-  for(const meta of [{x,y,roads,count:100},{x,y,roads:[],count:100},{x,y,roads,count:0}]){
+  const blocks=Int16Array.from({length:6000},(_,i)=>i%6===0?-i:i);
+  for(const meta of [{x,y,roads,count:1000},{x,y,roads:[],count:100},{x,y,roads,count:0}]){
     const header=Buffer.from(JSON.stringify(meta));
     const length=header.length+header.length%2;
     const raw=Buffer.alloc(4+length+12*meta.count,32);

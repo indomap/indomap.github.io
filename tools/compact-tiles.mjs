@@ -35,7 +35,13 @@ export function compact(original){
   const data=Buffer.alloc(blocks+body.length);
   data.writeUInt32LE(json.length);json.copy(data,4);data.set(roads,offset);
   for(let i=0;i<12;i++)for(let j=0;j<meta.count;j++)data[blocks+i*meta.count+j]=body[j*12+i];
-  const out=gzipSync(data,{level:9});
+  let out=gzipSync(data,{level:9});
+  // Smaller deflate blocks adapt to the different byte distributions of
+  // coordinates, dimensions, angles and heights without changing the decoder.
+  if(meta.count>=128){
+    const small=gzipSync(data,{level:9,memLevel:4});
+    if(small.length<out.length)out=small;
+  }
   if(out.length>=original.length)return original;
   const decoded=decodeTile(JSON.parse(json),data.buffer,offset,meta.count);
   const bytes=Buffer.from(decoded.blocks.buffer,decoded.blocks.byteOffset,decoded.blocks.byteLength);

@@ -209,7 +209,7 @@ test('a fine overview comes near its region and goes far away from it',async()=>
   assert(shown.has('metro-cirebon')&&shown.has('metro'));
   // The whole island uses the coarse grid and asks for nothing.
   const before=asked.length;
-  await go(345000,-110000,706000);
+  await go(0,0,706000);
   assert.equal(asked.length,before);assert(shown.size===0);
   // Leaving while it loads drops the answer.
   await go(0,0,3000);
@@ -222,9 +222,33 @@ test('tiles of a region leave the stream with it',()=>{
   const tile=(id,x)=>({id,count:1,bounds:[x,0,x+10,10]}),asked=[],a=tile('a',0),b=tile('b',50);
   const update=streamDistricts([a],()=>()=>{},async(entry,signal)=>{asked.push([entry.id,signal]);return {};});
   update.add([b]);update(view,origin,true);
-  update.drop([b]);update(view,origin,false);
+  update.drop([b]);
   assert.deepEqual(asked.map(r=>r[0]),['a','b']);
   assert(asked[1][1].aborted&&!asked[0][1].aborted);
+  assert(update(view,origin,false));
+});
+
+test('dropping a mounted district disposes it once and allows a fresh load',async()=>{
+  const tile={id:'a',bounds:[0,0,10,10]};
+  let loads=0,disposed=0;
+  const update=streamDistricts([tile],()=>()=>disposed++,async()=>({n:++loads}));
+  update(view,origin,true);
+  await Promise.resolve();
+  update(view,origin,false);
+  update.drop([tile]);
+  assert.equal(disposed,1);
+  assert(!update.busy());
+  update.add([tile]);
+  update(view,origin,false);
+  assert.equal(loads,2);
+  assert.equal(disposed,1);
+});
+
+test('distant entries skip box allocation and padded boundary tiles remain visible',()=>{
+  const boxes=new Map();
+  const entries=[15180,15181,-50000].map(x=>({bounds:[x,0,x+10,10]}));
+  assert.deepEqual(selectTiles(entries,origin,view,boxes).map(t=>t.distance),[15000]);
+  assert.equal(boxes.size,1);
 });
 
 test('new tiles join the stream while the camera stands still',()=>{
