@@ -1,0 +1,7 @@
+slug,x,y,mapped,reference,outside50,below36,median_m2,source,score,other,far25,far16,imagery
+regency-bogor,208927,135760,0,269,247,5,40.7,236,3,3,1,1,https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/135760/208927
+regency-buleleng,214921,136979,2,82,42,42,10.2,0,0,0,0,0,https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/136979/214921
+makassar,218074,134834,4,230,154,143,15.5,0,11,0,1,2,https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/134834/218074
+regency-yahukimo,232618,134151,0,28,25,25,20.0,0,0,0,0,0,https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/134151/232618
+regency-kampar,204919,130763,0,133,133,16,61.8,0,48,69,1,1,https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/130763/204919
+regency-kubu-raya,210715,131070,0,97,97,21,64.9,0,17,59,0,1,https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/131070/210715

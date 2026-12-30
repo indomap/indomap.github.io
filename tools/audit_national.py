@@ -247,6 +247,11 @@ def download():
 
 
 def locate(files, layer):
+    batches = (np.memmap(f, mode="r", dtype="<f4").reshape(-1, 2) for f in files)
+    locate_rows(batches, ROOT / layer)
+
+
+def locate_rows(batches, folder):
     # Assign both sources by center, not by the owner of a border tile.
     polys = sh.transform(
         boundaries(),
@@ -258,16 +263,14 @@ def locate(files, layer):
     sh.prepare(polys)
     tree = sh.STRtree(polys)
     bounds = sh.bounds(polys)
-    folder = ROOT / layer
     folder.mkdir(exist_ok=True)
     counts = np.zeros(len(cities) + 1, dtype=int)
     handles = {}
     try:
-        for file in files:
-            data = np.memmap(file, mode="r", dtype="<f4").reshape(-1, 2)
+        for data in batches:
             for offset in range(0, len(data), 50000):
                 points = data[offset : offset + 50000]
-                x, y = points.T
+                x, y = points[:, :2].T
                 used = np.zeros(len(points), bool)
                 for i in sorted(tree.query(sh.box(x.min(), y.min(), x.max(), y.max()))):
                     a, b, c, d = bounds[i]
@@ -288,7 +291,11 @@ def locate(files, layer):
     finally:
         for handle in handles.values():
             handle.close()
-    print(layer, counts.sum(), counts[-1], flush=True)
+    # A city that became empty must not retain points from an earlier run.
+    for i in range(len(cities)):
+        if i not in handles:
+            (folder / f"{i}.xy").unlink(missing_ok=True)
+    print(folder.name, counts.sum(), counts[-1], flush=True)
     (folder / "counts.json").write_text(json.dumps(counts.tolist()))
 
 
