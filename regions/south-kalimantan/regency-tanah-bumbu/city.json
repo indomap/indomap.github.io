@@ -2,6 +2,22 @@
   "name": "Kab. Tanah Bumbu",
   "adm2": "Tanah Bumbu",
   "coverage": ["southkalimantan"],
-  "places": {"klAreaTanahBumbu": ["Kab. Tanah Bumbu", 115.71246, -3.45641, 65000]},
-  "menu": [["klAreaTanahBumbu", "Kab. Tanah Bumbu"]]
+  "places": {
+    "klBatulicin": ["Batulicin", 116.00224, -3.44891, 3500],
+    "klPagatan": ["Pagatan", 115.93627, -3.60907, 3500],
+    "klMasjidAlFalah": ["Masjid Agung Al-Falah", 115.99599, -3.40697, 750],
+    "klPantaiPagatan": ["Pantai Pagatan", 115.9342, -3.6116, 1800],
+    "klMuseumPagatan": ["Museum Pagatan", 115.93353, -3.60849, 500],
+    "klPantaiAngsana": ["Pantai Angsana", 115.5776, -3.7749, 1800],
+    "klAreaTanahBumbu": ["Kab. Tanah Bumbu", 115.71246, -3.45641, 65000]
+  },
+  "menu": [
+    ["klBatulicin", "Batulicin"],
+    ["klPagatan", "Pagatan"],
+    ["klMasjidAlFalah", "Masjid Agung Al-Falah"],
+    ["klPantaiPagatan", "Pantai Pagatan"],
+    ["klMuseumPagatan", "Museum Pagatan"],
+    ["klPantaiAngsana", "Pantai Angsana"],
+    ["klAreaTanahBumbu", "Kab. Tanah Bumbu"]
+  ]
 }

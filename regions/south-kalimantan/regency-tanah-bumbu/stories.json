@@ -1,0 +1,34 @@
+{
+  "southkalimantan": {
+    "masjidAlFalah": {
+      "id": "Masjid Agung Al-Falah Batulicin berdiri di Desa Gunung Antasari, Kecamatan Simpang Empat, di atas lahan seluas 1,6 hektare. Pembangunannya dimulai April 2014 dan diresmikan 18 Maret 2016. Masjid bergaya Timur Tengah ini memiliki kubah emas dan dua menara ramping, dengan unsur Kalimantan Selatan di bagian interiornya.",
+      "en": "Masjid Agung Al-Falah Batulicin stands in Gunung Antasari village, Simpang Empat, on a 1.6-hectare site. Construction began in April 2014 and the mosque was inaugurated on 18 March 2016. Its Middle Eastern style features a golden dome and two slender minarets, with South Kalimantan elements inside.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Masjid_Agung_Al-Falah_Batulicin",
+        "https://apkasi.tanahbumbukab.go.id/wisata/masjid-al-falah-batulicin",
+        "https://commons.wikimedia.org/wiki/File:Masjid_Agung_Al-Falah.jpg",
+        "https://www.openstreetmap.org/way/796866008"
+      ]
+    },
+    "pantaiPagatan": {
+      "id": "Pantai Pagatan berada di Kecamatan Kusan Hilir, Kabupaten Tanah Bumbu. Ombaknya tenang dan tepiannya dihiasi deretan pohon, sehingga cocok untuk bersantai bersama keluarga. Setiap tahun masyarakat Bugis Pagatan menggelar Pesta Laut Mappanretasi, tradisi syukur para nelayan yang menjadi daya tarik wisata budaya di pesisir selatan Kalimantan.",
+      "en": "Pagatan Beach lies in Kusan Hilir, Tanah Bumbu. Its calm waves and rows of trees make it a relaxed spot for families. Every year the Bugis community of Pagatan holds the Mappanretasi sea festival, a fishermen's thanksgiving tradition that draws visitors to the south coast of Kalimantan.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Pantai_Pagatan",
+        "https://nativeindonesia.com/pantai-pagatan",
+        "https://kalsel.bpk.go.id/profil-kabupaten-tanah-bumbu",
+        "https://www.openstreetmap.org/way/400384366"
+      ]
+    },
+    "museumPagatan": {
+      "id": "Museum Pagatan atau Museum Tanah Bumbu berdiri di Jalan 7 Februari, Kota Pagatan, Kecamatan Kusan Hilir. Diresmikan Bupati Zairullah Azhar pada 16 Februari 2022, museum ini menjadi tempat mengumpulkan bukti sejarah Tanah Bumbu. Gedungnya juga dipakai sebagai sekretariat Lembaga Adat Ade Ogi Pagatan.",
+      "en": "Museum Pagatan, also called Museum Tanah Bumbu, stands on Jalan 7 Februari in Pagatan, Kusan Hilir. Inaugurated by Regent Zairullah Azhar on 16 February 2022, it gathers historical evidence from Tanah Bumbu. The building also houses the secretariat of the Ade Ogi Pagatan customary council.",
+      "sources": [
+        "https://id.wikipedia.org/wiki/Museum_Pagatan",
+        "https://mc.tanahbumbukab.go.id/bupati-resmikan-gedung-museum-tanah-bumbu",
+        "https://www.openstreetmap.org/way/1356464952",
+        "https://commons.wikimedia.org/wiki/File:Museum_Pagatan.jpg"
+      ]
+    }
+  }
+}

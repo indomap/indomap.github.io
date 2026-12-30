@@ -3,13 +3,21 @@
   "adm2": "Kota Baru",
   "coverage": ["southkalimantan"],
   "places": {
+    "klSiringLaut": ["Siring Laut", 116.2282, -3.2353, 700],
+    "klBukitMamake": ["Bukit Mamake", 116.26047, -3.24321, 1600],
+    "klPantaiGedambaan": ["Pantai Gedambaan", 116.2665, -3.2916, 1600],
     "klGunungSebatung": ["Gunung Sebatung", 116.21667, -3.36667, 4300],
+    "klPulauSembilan": ["Pulau Sembilan", 115.8012, -4.3674, 12000],
     "klPulauLaut": ["Pulau Laut", 116.21, -3.58, 55000],
     "klPulauSebuku": ["Pulau Sebuku", 116.368, -3.498, 9500],
     "klAreaKotaBaru": ["Kab. Kotabaru", 115.85622, -2.79423, 65000]
   },
   "menu": [
+    ["klSiringLaut", "Siring Laut"],
+    ["klBukitMamake", "Bukit Mamake"],
+    ["klPantaiGedambaan", "Pantai Gedambaan"],
     ["klGunungSebatung", "Gunung Sebatung"],
+    ["klPulauSembilan", "Pulau Sembilan"],
     ["klPulauLaut", "Pulau Laut"],
     ["klPulauSebuku", "Pulau Sebuku"],
     ["klAreaKotaBaru", "Kab. Kotabaru"]
