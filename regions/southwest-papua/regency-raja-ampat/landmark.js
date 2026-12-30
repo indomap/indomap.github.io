@@ -2,7 +2,15 @@ import * as N from '../../eastern-sites.js';
 import { wood } from '../../province-kit.js';
 
 export const sites=[
-  {id:'piaynemo',name:'Gardu Pandang Piaynemo',lon:130.2705962,lat:-0.5641724,h:10,zoom:60,pitch:38,bearing:323,
+  {id:'wayag',name:'Kepulauan Wayag',alias:['Wayag','Raja Ampat'],lon:130.04,lat:.16,h:12,zoom:1750,pitch:31,bearing:215,
+    outline:[[-106,-50,106,-50,106,28,-106,28]],draw:k=>{
+      for(let i=0;i<80;i++){
+        const x=102*Math.sin(i*2.4),z=34*Math.cos(i*.61)-12;
+        k.tree(x,z,7+i%4);
+      }
+    }},
+
+  {id:'piaynemo',name:'Gardu Pandang Piaynemo',lon:130.2705962,lat:-0.5641724,h:10,zoom:890,pitch:36,bearing:112,
     outline:[[-16.5,-17,16.5,-17,16.5,17,-16.5,17]],draw:k=>{
       for(let i=0;i<20;i++){
         k.box(wood,0,1+i*.3,14-i*.85,3.3,.35,1);

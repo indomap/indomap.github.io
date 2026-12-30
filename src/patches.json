@@ -82,5 +82,11 @@
 "pmPuncakJaya":{"at": [3355916, 232486], "size": 22},
 "pmPuncakTrikora":{"at": [3524360, 212147], "size": 22},
 "pmPuncakMandala":{"at": [3703097, 162735], "size": 22},
-"pmKarstPiaynemo":{"at": [2593667, 620904], "size": 22}
+"pmKarstPiaynemo":{"at": [2593667, 620904], "size": 22, "coast":"piaynemo"},
+"wayagCoast":{"at":[2568147,700954],"size":24,"coast":"wayag"},
+"uluwatuCoast":{"at":[912962,-292730],"size":6,"coast":"ulu"},
+"melastiCoast":{"at":[921660,-294821],"size":6,"coast":"mel"},
+"kelingkingCoast":{"at":[955990,-284097],"size":6,"coast":"kel"},
+"diamondCoast":{"at":[972392,-286771],"size":6,"coast":"dia"},
+"brokenCoast":{"at":[953528,-282067],"size":6,"coast":"bro"}
 }

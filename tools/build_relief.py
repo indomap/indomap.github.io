@@ -253,6 +253,36 @@ def patch(item,grid,water,rows,spans,site):
     ground = ground.reshape(count+8,4,count+8,4).mean((1,3))[4:-4,4:-4].astype(float)
     axis = np.arange(count)*cell
     x,n = np.meshgrid(west+axis,south+axis)
+    coast = item.get('coast')
+    if coast in ('wayag','piaynemo','ulu','bro','dia','kel','mel'):
+        # The radar surface smooths narrow limestone ridges into the sea.
+        # Blend an estimated profile into the DEM within the coastal window.
+        u,v = x-item['at'][0],item['at'][1]-n
+        if coast in ('wayag','piaynemo'):
+            rings = json.loads(Path('regions/coastal-outlines.json').read_bytes())[coast]
+            points = shapely.points(x,n)
+            profile = np.zeros_like(x)
+            for r in rings:
+                island = shapely.Polygon(np.reshape(r,(-1,2)))
+                a,b,c,d = island.bounds
+                near = (x>a-24)&(x<c+24)&(n>b-24)&(n<d+24)
+                dist = shapely.distance(island.boundary,points[near])
+                inset = np.where(shapely.contains(island,points[near]),dist,-dist)
+                profile[near] = np.maximum(profile[near],np.clip((inset+18)*.98,0,80))
+            ground = np.maximum(ground,profile)
+        elif coast=='ulu':
+            ground = np.maximum(ground,65-np.hypot(u,v)*.065)
+        elif coast=='bro':
+            ground = np.maximum(ground,24-np.maximum(0,np.hypot(u,v)-120)*.1)
+        elif coast=='kel':
+            ridge = shapely.LineString([(33,-95),(8,65),(-20,146),(-90,213),(-206,229)])
+            dist = shapely.distance(ridge,shapely.points(u,v))
+            crest = np.interp(v,[0,150,220,280],[102,46,72,20])
+            ground = np.maximum(ground,np.maximum(0,crest-dist*1.25))
+        elif coast=='dia':
+            ground = np.maximum(ground,68-np.hypot(u,v+55)*.54)
+        elif coast=='mel':
+            ground = np.minimum(ground,np.maximum(2,3-v*.32))
     if item.get('coast') == 'pandawa':
         # Keep the beach below the descending Kutuh road. The coarser DSM
         # blends the terrace into the plateau above the limestone cutting.

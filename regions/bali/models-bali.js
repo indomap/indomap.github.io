@@ -16,6 +16,8 @@ const rect=(w,d,x=0,z=0)=>[x-w/2,z-d/2,x+w/2,z-d/2,x+w/2,z+d/2,x-w/2,z+d/2];
 // Trace the stepped concourses, pedestals and islets separately so nearby
 // buildings in the corners of their bounding boxes stay visible.
 const outlines={
+  puraUluwatu:[rect(63,29)],baliPantaiMelasti:[rect(60,45,0,-10)],
+  baliPantaiKelingking:[rect(16,12,38,-34)],baliDiamondBeach:[rect(12,12,0,-107)],
   baliPantaiPandawa:[[-398,140,-380,92,-165,-2,-50,-95,30,-182,262,-234,262,-178,42,-115,-42,-34,-148,55,-190,70,-190,64,68,-12,68,35,-194,112,-207,76]],
   diptaGianyar:[Array.from({length:48},(_,i)=>{
     const a=i*Math.PI/24;
@@ -27,7 +29,7 @@ const outlines={
   gwkBali:[[-32,-24,32,-24,32,24,12,24,12,33,-12,33,-12,24,-32,24]],
   bajraSandhi:[[-17,-35,17,-35,35,-17,35,17,17,35,-17,35,-35,17,-35,-17]],
   tanahLot:[[-22,-5,-11,-23,9,-23,21,-6,18,13,7,23,-10,21,-22,6]],
-  ulunBeratan:[[-13,-5,-6,-11,6,-11,13,-5,13,5,6,11,-6,11,-13,5]],
+  ulunBeratan:[rect(16,14,4,-24),[-13,-5,-6,-11,6,-11,13,-5,13,5,6,11,-6,11,-13,5]],
   pelabuhanBenoa:[[-58,-28,58,-28,58,10,48,10,48,39,42,39,42,10,-42,10,-42,39,-48,39,-48,10,-58,10]]
 };
 const sites=[badung,denpasar,jembrana,gianyar,tabanan,karangasem,klungkung,bangli,buleleng].flat();
@@ -43,6 +45,7 @@ export const rows=sites.map(({id,name,lon,lat,w,d,h,draw,angle=0,pad,alias,kind=
   }
   const view={zoom:zoom??Math.max(34,w*1.32,d*1.2,h*2),bearing:bearing??(angle*180/Math.PI+18),
     pitch:pitch??(h>w?24:38),scaled:false};
-  return {group:'Bali',id,name,kind,pad,alias,parts,h,draw,view,minY:['goaGajah','giriPutri','goaLawah','tanahLot','pelabuhanBenoa'].includes(id)?-7:undefined};
+  const reach={puraUluwatu:235,baliPantaiMelasti:370,baliPantaiKelingking:220,baliDiamondBeach:165};
+  return {group:'Bali',id,name,kind,pad:reach[id]??pad,alias,parts,h,draw,view,minY:id==='pasihUug'?-27:['baliPantaiKelingking','baliDiamondBeach','goaGajah','giriPutri','goaLawah','tanahLot','pelabuhanBenoa'].includes(id)?-7:undefined};
 });
 Object.assign(footprints,plans);

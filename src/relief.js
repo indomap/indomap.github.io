@@ -594,7 +594,14 @@ export function landGeometry(rings,x0,n0,size,cell,home,depth,[top,bottom]) {
         if(on(p=>p.x)||on(p=>p.y)||on(p=>p.x-edge)||on(p=>p.y-edge)||on(p=>p.x-p.y))continue;
         const [l,r]=turned?[b,a]:[a,b],p=[l.x+x-home.x,-(l.y+n)-home.z],q=[r.x+x-home.x,-(r.y+n)-home.z];
         wall.push(p[0],-depth,p[1],q[0],-depth,q[1],q[0],0,q[1],p[0],-depth,p[1],q[0],0,q[1],p[0],0,p[1]);
-        shade.push(...bottom,...bottom,...top,...bottom,...top,...top);
+        const limestone=(Math.abs(n+287000)<7000&&(
+          Math.hypot(x-912962,n+292730)<790||Math.hypot(x-953528,n+282067)<350||
+          Math.hypot(x-955990,n+284097)<530||Math.hypot(x-972392,n+286771)<520));
+        const karst=Math.abs(x-2593667)<2100&&Math.abs(n-620904)<2100||
+          Math.abs(x-2568147)<3300&&Math.abs(n-700954)<3300;
+        const upper=limestone?[132,117,87]:karst?[28,55,13]:top;
+        const lower=limestone||karst?[39,35,29]:bottom;
+        shade.push(...lower,...lower,...upper,...lower,...upper,...upper);
       }
     }
   };

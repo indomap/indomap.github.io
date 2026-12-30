@@ -1,4 +1,4 @@
-import { bale,gate,meru,shrine,terrace,temple,grotto,drum,oval,stone,water,ivory,thatch,gold } from './architecture.js';
+import { bale,gate,meru,shrine,terrace,grotto,drum,oval,stone,water,ivory,thatch,gold } from './architecture.js';
 
 export function baths(k){
   for(const s of [-1,1]){
@@ -36,10 +36,19 @@ export function safari(k){
   k.text('BALI SAFARI',0,9,5,15);
 }
 export function lakeTemple(k){
-  k.shape(drum,stone,0,.7,0,26,2,23);
-  k.shape(drum,0x829742,0,1.8,0,25,.4,22);
+  for(const [x,z,w,d] of [[0,0,26,23],[4,-24,16,14]]){
+    k.shape(drum,stone,x,.7,z,w,2,d);
+    k.shape(drum,0x829742,x,1.8,z,w-1,.4,d-1);
+    for(let i=0;i<32;i++){
+      const a=i*Math.PI/16,u=x+(w/2-1)*Math.sin(a),v=z+(d/2-1)*Math.cos(a);
+      k.box(0x48632d,u,2.23,v,1.3,.62,w*.102,-a);
+      if(k.detail)k.shape(oval,i%3?0xeb9831:0xc8483b,u,2.6,v,.56,.32,.56);
+    }
+  }
   meru(k,0,0,11,2);
+  meru(k,4,-24,3,2);
   bale(k,-8,2,4,4,2,thatch);
+  bale(k,7,3,4,4,2,thatch);
 }
 export function hero(k){
   terrace(k,0,0,27,27,1);
@@ -47,14 +56,30 @@ export function hero(k){
   for(const s of [-1,1])for(const t of [-1,1])shrine(k,s*10,t*10,6);
 }
 export function motherTemple(k){
-  temple(80,98,11,9)(k);
-  for(const s of [-1,1]){
-    meru(k,s*12,-17,7);
-    meru(k,s*20,-36,5);
-    bale(k,s*25,33,16,9,0,thatch);
+  for(const [z,d,h,w] of [[44,42,1,98],[4,38,7,90],[-39,48,12,82]]){
+    terrace(k,0,z,w,d,h);
+    for(const side of [-1,1]){
+      k.box(stone,side*w/2,h+1,z,1,2,d);
+      k.box(0x923f25,side*(w/4+3),h+1,z+d/2,w/2-6,2,1);
+      bale(k,side*(w/2-10),z,13,9,h,thatch);
+    }
   }
-  for(let i=0;i<16;i++)k.box(stone,0,.5+i*.18,35-i,11,.5,1.1);
-  gate(k,0,18,16,4,stone);
+  for(const [front,y,rise] of [[43,1,6],[5,7,5]]){
+    for(let i=0;i<30;i++){
+      const h=(i+1)*rise/30,z=front-(i+.5)*2/3;
+      k.box(0x887c6d,0,y+h/2,z,10,h,.7);
+      for(const s of [-1,1])k.box(stone,5*s,y+h+.44,z,.8,1,.74);
+    }
+    gate(k,0,front-20,y+rise+11,6,stone);
+  }
+  meru(k,0,-49,11,12);
+  for(const s of [-1,1]){
+    meru(k,s*15,-48,9,12);
+    meru(k,s*28,-51,7,12);
+    meru(k,s*15,-28,5,12);
+    meru(k,s*20,2,7,7);
+    for(let i=0;i<5;i++)k.tree(s*(14+i*6),56,8+i%3);
+  }
 }
 export function heaven(k){
   for(let j=0;j<10;j++)k.box(stone,0,.12+j*.17,13-j,21-j,.25,1.1);
