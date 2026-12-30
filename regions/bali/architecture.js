@@ -97,13 +97,37 @@ export function grotto(k){
   }
   for(let i=-3;i<=3;i++)k.box(stone,i*.8,5.7,2.7,.7,1.1,.7);
 }
+const octagon=new THREE.CylinderGeometry(.5,.5,1,8);
 export function waterGarden(k){
-  k.box(0xcbb48f,0,.23,0,64,.46,50);
+  k.box(0xb69f80,0,.49,0,76,.98,66);
   for(const s of [-1,1]){
-    k.box(water,15*s,.52,0,27,.2,44);
-    for(let i=-4;i<=4;i++)k.shape(drum,ivory,15*s+Math.sin(i)*5,.68,i*4,2,.4,2);
-    bale(k,25*s,-17,8,7,.6,thatch);
+    k.box(water,18*s,1.04,2,32,.2,48);
+    bale(k,24*s,-26,9,7,1,thatch);
+    for(let i=0;i<9;i++)k.tree(36*s,i*6-24,5+i%3);
+    for(let i=0;i<20;i++){
+      const a=i*Math.PI/10,x=s*18+10*Math.sin(a),z=2+17*Math.cos(a);
+      k.shape(octagon,stone,x,1.19,z,2,.46,2);
+      k.shape(octagon,ivory,x,1.45,z,2.2,.12,2.2);
+      if(k.detail)k.shape(oval,i%3?0xf07929:ivory,x+1.6,1.15,z,.4,.12,.93,a);
+    }
+    for(let i=-2;i<=2;i++){
+      const x=s*14,z=2+i*5;
+      k.box(stone,x,1.16,z,1.4,1.2,1.4);
+      k.shape(octagon,stone,x,2.42,z,.88,1.5,.88);
+      k.shape(octagon,stone,x,3.36,z,.58,.64,.58);
+    }
+    for(let i=-6;i<=6;i++){
+      const x=5.2*s+i*.8,y=2.28-.028*i*i;
+      k.box(stone,x,y,12,.82,.44,3);
+      for(const t of [-1,1])k.box(stone,x,y+.66,12+t*1.4,.82,1.3,.26);
+    }
   }
-  for(let i=0;i<10;i++)k.shape(drum,stone,0,1+i*1.1,0,7-i*.55,.5,7-i*.55);
-  k.shape(drum,stone,0,6,0,1.5,12,1.5);
+  k.shape(drum,stone,0,1,-9,9,1.4,9);
+  k.shape(drum,stone,0,7,-9,1,12,1);
+  for(let i=0;i<11;i++){
+    const w=6-i*.46;
+    k.shape(drum,stone,0,2+i,-9,w,.4,w);
+    k.shape(drum,water,0,2.22+i,-9,w-.28,.06,w-.28);
+  }
+  k.shape(octagon,gold,0,13,-9,.6,1.4,.6);
 }

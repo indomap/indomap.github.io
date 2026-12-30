@@ -3,7 +3,12 @@ import { justice, hero, batCave } from '../precincts.js';
 import { temple, grotto } from '../architecture.js';
 import { port } from '../transport.js';
 
+import { kelingking, diamond, broken } from '../coastal-sites.js';
 export const sites=[
+  {id:'baliPantaiKelingking',name:'Pantai Kelingking',lon:115.473132,lat:-8.751264,w:490,d:510,h:13,draw:kelingking,zoom:505,bearing:211,pitch:39,alias:['Kelingking Beach']},
+  {id:'baliDiamondBeach',name:'Diamond Beach',lon:115.62133,lat:-8.775456,w:330,d:340,h:34,draw:diamond,zoom:340,bearing:62,pitch:33,alias:['Pantai Diamond']},
+  {id:'pasihUug',name:'Broken Beach',lon:115.45088,lat:-8.7329,w:146,d:175,h:4,draw:broken,zoom:224,bearing:12,pitch:31,alias:['Pasih Uug']},
+
   {id:'giriPutri',name:'Pura Goa Giri Putri',lon:115.586064,lat:-8.708808,w:34,d:28,h:14,draw:grotto},
   {id:'kerthaGosa',name:'Taman Kertha Gosa',lon:115.403336,lat:-8.535571,w:60,d:48,h:15,draw:justice,alias:["Kerta Gosa","Bale Kambang"]},
   {id:'puputanKlungkung',name:'Monumen Puputan Klungkung',lon:115.403459,lat:-8.534854,w:38,d:38,h:22,draw:hero},

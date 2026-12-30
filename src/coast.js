@@ -95,6 +95,14 @@ export function beachGeometry({all,squares},key,kind=()=>0) {
     const [x,n]=walk(ring,i,t,0),a=walk(ring,i,t,-26),b=walk(ring,i,t,26),dx=b[0]-a[0],dn=b[1]-a[1],length=Math.hypot(dx,dn);
     if(length<8)return null;
     const u=dn/length*out,v=-dx/length*out;
+    // Limestone walls meet the water directly. Keep the strips of sand
+    // along the coves, away from the vertical walls and offshore stacks.
+    if((Math.abs(x-2593667)<2100&&Math.abs(n-620904)<2100)||
+       (Math.abs(x-2568147)<3300&&Math.abs(n-700954)<3300)||
+       Math.hypot(x-912962,n+292730)<770||Math.hypot(x-953528,n+282067)<350)return null;
+    const kelingking=Math.hypot(x-955990,n+284097)<510;
+    const diamond=Math.hypot(x-972392,n+286771)<500;
+    if(kelingking&&(n< -284211||x>955987)||diamond&&x>972370)return null;
     // The other side of a border between two regions is no sea.
     if(quay(x,n)||near.some(l=>within(l.ring,x+u*34,n+v*34)))return null;
     const inland=kind(x-u*40,n-v*40),muddy=inland===KIND.mangrove||inland===KIND.pond||inland===KIND.salt;
@@ -105,7 +113,9 @@ export function beachGeometry({all,squares},key,kind=()=>0) {
     const wide=((muddy?6:11)+wave(x,n)*(muddy?7:16))*(1-.78*shelf);
     const start=pos.length/3;
     for(const [off,y,c] of [[-3-wave(n*2.3,x*2.3)*(muddy?4:14),.72,tone[0]],[0,.8,tone[0]],[wide*.55,-2.6,tone[1]],[wide,-4.72,tone[2]],[wide+5,-4.9,shallow],[wide+21,-5.3,deep]]){
-      pos.push(x+u*off-ox,y,-(n+v*off)+on);
+      // Sand at the foot of the cliff stays at sea level.
+      const level=kelingking||diamond?Math.min(y,-4.18):y;
+      pos.push(x+u*off-ox,level,-(n+v*off)+on);
       color.setHex(c);
       colors.push(color.r,color.g,color.b);
     }

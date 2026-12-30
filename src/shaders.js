@@ -310,6 +310,12 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     float swell=sin(sea.y*.155+t*1.31+2.*sin(sea.x*.023)+.7*sin(sea.x*.081+t*.4));
     float foam=smoothstep(.85,1.,swell)*south*(1.-smoothstep(2.,15.,fwidth(p.y)));
     foam*=smoothstep(.25,.85,vnoise(sea*vec2(.011,.038)+t*.12));
+    // Shallow limestone lagoons of Raja Ampat.
+    float lagoon=min(distance(sea,vec2(2593667.,-620904.)),distance(sea,vec2(2568147.,-700954.)));
+    if(lagoon<2900.){
+      float clarity=(1.-smoothstep(850.,2900.,lagoon))*(.48+.52*vnoise(sea*.006));
+      totalEmissiveRadiance+=vec3(.004,.24,.185)*clarity*(1.-.97*uNight);
+    }
     // Surf breaking across the tidal rock shelf around Pura Tanah Lot.
     vec2 reef=sea-vec2(913242.4,269722.2);
     if(dot(reef,reef)<6400.){
