@@ -31,3 +31,9 @@ Skrip mengganti geometri petak z14 kolom 14166–14171 dan baris 8550–8557. Ja
 Tapak tambahan memakai skor deteksi minimal 0,8 dan luas minimal 30 m². Skrip menyaring model yang berpotongan dengan bangunan lain, koridor jalan atau aliran air, dan danau. Tinggi tanpa data pengukuran merupakan perkiraan. Jumlah model tidak mewakili sensus bangunan.
 
 [Kontribusi di issue #134](https://github.com/indomap/indomap.github.io/issues/134#issuecomment-8214177676) menjadi sumber cerita dan titik pandang Saumlaki, Danau Lorulun, dan Bandara Mathilda Batlayeri. Label kota dan danau mengikuti `city.json` dengan kamera di `src/landmark-list.js`. Titik pandang bandara memakai `focus` (x, z dalam meter) di `tools/airfield-plans.json` agar sumbu landasan tetap mengikuti OSM. Koordinat [Ilngei](https://www.openstreetmap.org/node/1308656968) dan [RSUD](https://www.openstreetmap.org/way/788164954) berasal dari OSM.
+
+## Terminal Mathilda Batlayeri
+
+Model di `terminal.js` memakai koordinat lokal bandara `WPAS` (SXK/WAPS). Sumbu panjang fasad mengikuti tepi terminal pada denah OSM. Sisi apron menghadap ke timur laut, sedangkan kanopi antar-jemput menghadap ke barat daya. Jalur taksi, kedua apron dan landasan tetap memakai geometri katalog bandara.
+
+Rujukan visual meliputi [fasad apron](https://mathilda-airport.com/wp-content/uploads/2021/04/BARU-TERMINAL1-1280x636.jpg), [detail kaca dan huruf](https://static.republika.co.id/uploads/member/images/news/r567n5kagi.jpg), [pintu masuk sisi darat](https://assets.kompasiana.com/items/album/2024/09/15/img20180826110607-66e67841c925c40b4b722502.jpg?t=o&v=770) dan [citra Esri World Imagery](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/136805/226706). Tinggi atap, detail fasad dan marka merupakan perkiraan visual.

@@ -2,6 +2,7 @@ import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
 import { regions } from './regions.js';
 import { crossing, overBridges } from './relief.js';
 import { railLines } from './ribbons.js';
+import { serviceApproaches } from '../regions/west-nusa-tenggara/regency-lombok-tengah/crossings.js';
 import { covers, kindAt, monthOf } from './cover.js';
 import { loadTile, loadVenues, streamDistricts } from './metro.js';
 import { addFlyovers, joinDecks, regionalDeck } from './flyovers.js';
@@ -247,6 +248,8 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
       const layer = cls <= 4 ? 0 : cls <= 6 ? 1 : cls - 5;
       if(cls===7 && hasYard){
         for(const part of clipYard(pts,yard))lines[layer].push({pts:part,w:widths[cls]});
+      }else if(cls===6 && slot.entry.id==='lombok13485-8598' && sites.some(s=>s.id==='ntSirkuitMandalika'&&s.draw)){
+        for(const part of serviceApproaches(pts))lines[layer].push({pts:part,w:widths[cls]});
       }else lines[layer].push({pts,w:widths[cls]});
       if (cls < 5) roads.push({pts,cls,flow:slot.entry.flow?.[i]});
     }

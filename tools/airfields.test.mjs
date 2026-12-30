@@ -58,6 +58,31 @@ test('Saumlaki searches lead to Mathilda Batlayeri at the SXK site, not former O
   assert.ok(Math.abs(Math.hypot(u-x,v-z)-2300)<10);
 });
 
+test('SXK keeps its tall central ridge, low wings and an apron-facing camera',()=>{
+  const site=sites.get('airportWPAS');
+  const [,,span,bearing]=jumps.get(site.id).view;
+  assert.ok(span<100&&bearing>135&&bearing<170);
+  for(const detail of [false,true]){
+    const model=destination(site,detail);
+    let ridge=0,wing=0;
+    model.traverse(o=>{
+      if(!o.isMesh)return;
+      const p=o.geometry.attributes.position;
+      for(let i=0;i<p.count;i++){
+        const x=p.getX(i)+329,z=p.getZ(i)-125.5;
+        const u=.903*x+.429*z,v=.903*z-.429*x;
+        if(Math.abs(v)>24)continue;
+        if(Math.abs(u)<1)ridge=Math.max(ridge,p.getY(i));
+        if(Math.abs(u)>21&&Math.abs(u)<29)wing=Math.max(wing,p.getY(i));
+      }
+    });
+    assert.ok(ridge>17&&wing>5&&wing<8,JSON.stringify({ridge,wing}));
+  }
+  // Reserve the drop-off for pedestrians without deleting mapped buildings.
+  assert.equal(site.contains(site.x-343,site.z+155,5),true);
+  assert.equal(site.contains(site.x-343,site.z+155),false);
+});
+
 test('all airfield meshes have finite vertices, valid views and clear runway centres',()=>{
   for(const f of layouts){
     const id='airport'+f.id.replaceAll('-',''),site=sites.get(id);
