@@ -1,0 +1,19 @@
+{
+  "flores": {
+    "benaNgada": {
+      "id": "Kampung Adat Bena berada di Kabupaten Ngada, Nusa Tenggara Timur. Dua barisan rumah mengapit ngadhu dan bhaga. Rumah-rumah tersusun di sepanjang sisi pelataran. Di tengah kampung tampak ngadhu berupa tiang dengan atap seperti payung dan bhaga yang menyerupai rumah kecil dengan bubungan yang tinggi.",
+      "en": "Kampung Adat Bena is in Kabupaten Ngada, Nusa Tenggara Timur. Two facing rows of houses follow a long court. Look for the umbrella roofs of the ngadhu beside the smaller bhaga shrines.",
+      "sources": [
+        "https://www.openstreetmap.org/node/4975134851",
+        "https://eprints.itn.ac.id/11259/1/0422019.pdf#page=69"
+      ]
+    },
+    "lebijaga": {
+      "id": "Stadion Lebijaga berada di Kabupaten Ngada, Nusa Tenggara Timur. Tribun di dataran tinggi Bajawa. Dua bagian tribun di sisi panjang lapangan memiliki penutup yang melengkung mengikuti garis tempat duduk. Di kedua ujung lapangan, deretan kursi berbelok mengitari area belakang gawang.",
+      "en": "Stadion Lebijaga is in Kabupaten Ngada, Nusa Tenggara Timur. A striped oval of seating surrounds the pitch. The roofs shade the central rows on the two long sides.",
+      "sources": [
+        "https://www.openstreetmap.org/way/69367946"
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import * as N from '../../nusa-architecture.js';
 import { justice, hero, batCave } from '../precincts.js';
 import { temple, grotto } from '../architecture.js';
 import { port } from '../transport.js';
@@ -9,5 +10,10 @@ export const sites=[
   {id:'goaLawah',name:'Pura Goa Lawah',lon:115.468969,lat:-8.551522,w:40,d:40,h:18,draw:batCave,alias:["Bat Cave Temple"]},
   {id:'dalemPed',name:'Pura Dalem Ped',lon:115.439320,lat:-8.690185,w:46,d:48,h:19,draw:temple(44,46,7),alias:["Pura Penataran Ped"]},
   {id:'pelabuhanSampalan',name:'Pelabuhan Sampalan',lon:115.553808,lat:-8.672696,w:80,d:82,h:14,draw:port('ferry'),alias:["Nusa Penida"],angle:3.14,kind:'transit'},
-  {id:'pelabuhanKusamba',name:'Pelabuhan Kusamba',lon:115.456390,lat:-8.561702,w:64,d:84,h:16,draw:port('fast'),kind:'transit'}
+  {id:'pelabuhanKusamba',name:'Pelabuhan Kusamba',lon:115.456390,lat:-8.561702,w:64,d:84,h:16,draw:port('fast'),kind:'transit'},
+  N.site("gunarsa","Museum Seni Lukis Klasik Bali Nyoman Gunarsa",115.38689,-8.551864,-0.14,48,36,14,76,k=>{
+    N.hall(k,0,-7,39,14,0,9,N.brick,N.tile,9);
+    for(const s of N.sides)N.bale(k,s*15,7,10,9);
+    N.gate(k,0,14,14);
+  },30)
 ];

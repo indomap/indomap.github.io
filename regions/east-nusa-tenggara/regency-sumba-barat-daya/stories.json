@@ -1,0 +1,19 @@
+{
+  "sumba": {
+    "ratenggaro": {
+      "id": "Kampung Adat Ratenggaro berada di Kabupaten Sumba Barat Daya, Nusa Tenggara Timur. Menara alang-alang di dekat muara Sungai Waiha. Bentuk rumah menara atau uma mbatangu terlihat dari pertemuan atap rendah di atas beranda dan puncak ramping yang sangat tinggi. Di halaman kampung tampak susunan kubur batu.",
+      "en": "Kampung Adat Ratenggaro is in Kabupaten Sumba Barat Daya, Nusa Tenggara Timur. Tall thatched roofs rise above a coastal village. Wide eaves curve inwards and narrow to a short ridge high above each veranda.",
+      "sources": [
+        "https://www.openstreetmap.org/node/6746819170",
+        "https://repositori.kemendikdasmen.go.id/11090/1/Uma%20Mbatangu%2C%20Rumah%20Tradisional%20Sumba-Lukman%20S-Final.pdf#page=52"
+      ]
+    },
+    "rumahBudayaSumba": {
+      "id": "Rumah Budaya Sumba berada di Kabupaten Sumba Barat Daya, Nusa Tenggara Timur. Galeri dan rumah menara di Tambolaka. Bentuk atap tradisional menjulang di samping bangunan pameran yang lebih memanjang. Dari halaman terlihat perbedaan antara tinggi bubungan galeri dan puncak rumah adat yang meruncing di tengah.",
+      "en": "Rumah Budaya Sumba is in Kabupaten Sumba Barat Daya, Nusa Tenggara Timur. A tall thatched house stands beside a gallery with a much lower roof. A short terrace marks the approach to the collection.",
+      "sources": [
+        "https://www.openstreetmap.org/node/6033278098"
+      ]
+    }
+  }
+}

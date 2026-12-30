@@ -70,6 +70,41 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-8.580501&mlon=115.343887#map=18/-8.580501/115.343887"
       ]
+    },
+    "diptaGianyar": {
+      "id": "Stadion Kapten I Wayan Dipta berada di Kabupaten Gianyar, Bali. Tribun merah mengelilingi lapangan sepak bola di Gianyar. Dua kanopi memanjang saling berhadapan di sisi lapangan. Dari udara terlihat perbedaan lebar antara tribun di belakang gawang dan tempat duduk di sepanjang garis samping.",
+      "en": "Stadion Kapten I Wayan Dipta is in Kabupaten Gianyar, Bali. Red seating runs around the pitch. Look for the gap between the two roofs above the long stands.",
+      "sources": [
+        "https://www.openstreetmap.org/way/415445820"
+      ]
+    },
+    "blancoUbud": {
+      "id": "Museum Blanco Renaissance berada di Kabupaten Gianyar, Bali. Gerbang emas di halaman galeri pelukis Campuhan. Tangga lebar mengantar pengunjung dari taman ke pintu galeri. Sayap rendah di kedua sisi menonjolkan bangunan tengah yang lebih tinggi dengan hiasan keemasan di puncaknya.",
+      "en": "Museum Blanco Renaissance is in Kabupaten Gianyar, Bali. A golden gateway opens onto a garden below a terraced studio. Two wings frame the raised centre of the gallery.",
+      "sources": [
+        "https://www.openstreetmap.org/node/2031494034"
+      ]
+    },
+    "rudanaUbud": {
+      "id": "Museum Rudana berada di Kabupaten Gianyar, Bali. Tiga lantai galeri di kawasan Peliatan. Garis mendatar di antara lantai membagi fasad panjang menjadi tiga bagian. Pasangan daun gerbang di halaman depan membingkai pandangan ke arah pintu utama bangunan museum ini. Perhatikan susunan bangunan ini dari atas, lalu turunkan kamera untuk melihat detail bagian depannya.",
+      "en": "Museum Rudana is in Kabupaten Gianyar, Bali. Three gallery levels are stacked above one another. Terracotta eaves separate the floors and a split gate marks the entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/node/5481834621"
+      ]
+    },
+    "gedongArca": {
+      "id": "Museum Gedong Arca berada di Kabupaten Gianyar, Bali. Deretan balai koleksi arkeologi di Pejeng. Balai kecil di kedua sisi membatasi halaman memanjang. Di bagian tengah halaman terlihat ruang terbuka yang menjadi pemisah antara deretan paviliun dengan gerbang masuk berbahan bata.",
+      "en": "Museum Gedong Arca is in Kabupaten Gianyar, Bali. Open pavilions border a long courtyard in Pejeng. The central approach passes between the raised bases of two brick gate halves.",
+      "sources": [
+        "https://www.openstreetmap.org/way/491032246"
+      ]
+    },
+    "istanaTampaksiring": {
+      "id": "Istana Tampaksiring berada di Kabupaten Gianyar, Bali. Wisma putih di perbukitan dekat Tirta Empul. Atap genteng yang lebar menaungi teras di depan deretan jendela. Selasar yang lebih rendah menghubungkan dua massa bangunan dan menyisakan ruang taman di antara kedua sayapnya.",
+      "en": "Istana Tampaksiring is in Kabupaten Gianyar, Bali. A covered walk links two wings of the presidential retreat. Broad low roofs project over the walls and shaded verandas.",
+      "sources": [
+        "https://www.openstreetmap.org/way/541244533"
+      ]
     }
   }
 }

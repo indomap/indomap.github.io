@@ -1,0 +1,26 @@
+{
+  "lombok": {
+    "ntSade": {
+      "id": "Desa Adat Sade berada di Kabupaten Lombok Tengah, Nusa Tenggara Barat. Lumbung berbentuk lonceng di antara rumah Sasak. Deretan rumah beratap alang-alang mengapit jalan kecil yang melewati kampung. Di tengahnya terlihat lumbung bertiang dengan lengkungan tinggi di puncak dan sisi atap yang melebar di bagian bawah.",
+      "en": "Desa Adat Sade is in Kabupaten Lombok Tengah, Nusa Tenggara Barat. Curved granaries line a footpath through the village. Their raised floors contrast with the low walls under the thatch of nearby houses.",
+      "sources": [
+        "https://www.openstreetmap.org/node/413462407"
+      ]
+    },
+    "agungPraya": {
+      "id": "Masjid Agung Praya berada di Kabupaten Lombok Tengah, Nusa Tenggara Barat. Kubah dan sepasang menara di pusat Lombok Tengah. Dua menara menandai sisi depan ruang salat. Cincin di bawah kubah utama menjulang di antara kubah pendamping yang lebih kecil pada keempat sudut bidang atap masjid.",
+      "en": "Masjid Agung Praya is in Kabupaten Lombok Tengah, Nusa Tenggara Barat. Two towers flank the approach to a wide prayer hall. Small domes mark the corners around the large central crown.",
+      "sources": [
+        "https://www.openstreetmap.org/way/202368519"
+      ]
+    },
+    "ntSirkuitMandalika": {
+      "id": "Sirkuit Internasional Mandalika berada di Kabupaten Lombok Tengah, Nusa Tenggara Barat. Lintasan balap berkelok di pesisir selatan Lombok. Lintasan utama berkelok melewati tujuh belas tikungan. Di bagian lurus, deretan garasi dan tribun mengapit garis start. Jalur pit memisah dari lintasan sebelum kembali menyatu di ujungnya.",
+      "en": "Sirkuit Internasional Mandalika is in Kabupaten Lombok Tengah, Nusa Tenggara Barat. Follow the long starting straight past the grandstand. The separate pit lane rejoins the track before the first tight turn.",
+      "sources": [
+        "https://www.openstreetmap.org/way/942267289",
+        "https://www.motogp-indonesia.com/id/sejarah-sirkuit"
+      ]
+    }
+  }
+}

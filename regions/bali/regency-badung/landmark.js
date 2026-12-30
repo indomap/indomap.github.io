@@ -1,3 +1,4 @@
+import * as N from '../../nusa-architecture.js';
 import { airport } from '../transport.js';
 import { garuda, plazaWisnu, plazaGaruda } from '../gwk.js';
 import { memorial } from '../sculpture.js';
@@ -12,5 +13,12 @@ export const sites=[
   {id:'tamanAyun',name:'Pura Taman Ayun',lon:115.172494,lat:-8.541852,w:64,d:76,h:26,draw:temple(62,74,11,9),alias:["Mengwi"]},
   {id:'bomBali',name:'Monumen Ground Zero Bali',lon:115.174490,lat:-8.717319,w:16,d:13,h:10,draw:memorial,alias:["Monumen Bom Bali"]},
   {id:'petitenget',name:'Pura Petitenget',lon:115.152673,lat:-8.682088,w:38,d:40,h:17,draw:temple(36,38,5)},
-  {id:'pasifikaBali',name:'Museum Pasifika',lon:115.230757,lat:-8.799901,w:54,d:42,h:13,draw:museum,alias:["Nusa Dua"]}
+  {id:'pasifikaBali',name:'Museum Pasifika',lon:115.230757,lat:-8.799901,w:54,d:42,h:13,draw:museum,alias:["Nusa Dua"]},
+  N.site("ogohMengwi","Museum Ogoh-Ogoh Bali",115.170619,-8.543737,0.0,43,17,10,68,k=>{
+    N.gallery(k,42,16,6,N.brick,N.tile,9);
+    N.gate(k,-12,7,8);
+  },30),
+  N.site("ibnuBatutah","Masjid Agung Ibnu Batutah",115.213398,-8.800367,-0.47,39,39,26,62,k=>{
+    N.mosque(k,38,26,N.gold,N.green,2);
+  },30)
 ];

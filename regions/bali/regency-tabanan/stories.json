@@ -34,6 +34,14 @@
       "sources": [
         "https://www.openstreetmap.org/?mlat=-8.545289&mlon=115.138119#map=18/-8.545289/115.138119"
       ]
+    },
+    "alasKedaton": {
+      "id": "Pura Alas Kedaton berada di Kabupaten Tabanan, Bali. Empat gerbang di tengah hutan monyet Kukuh. Halaman tengah terletak lebih rendah daripada tepian kompleks. Pengunjung bisa mengenali empat jalan masuk yang berada pada sisi berbeda dari pelataran dan mengarah ke ruang terbuka di tengah.",
+      "en": "Pura Alas Kedaton is in Kabupaten Tabanan, Bali. Four entrances lead into a low inner courtyard. A pair of open pavilions faces the central space under dark thatch.",
+      "sources": [
+        "https://www.openstreetmap.org/node/990948344",
+        "https://www.aspaba.com/alas-kedaton/"
+      ]
     }
   }
 }
