@@ -39,7 +39,8 @@ const contains=(r,x,n)=>{
 
 test('tourist landscapes preserve shores, islands, trails and valid planting positions',()=>{
   for(const id of ['pik1','pik2','ragunan','tmii','scientia','aviary','kebun']){
-    const [{landscape:a,walks}]=unpack('assets/metro/metro-'+id+'.bin.gz');
+    const [{landscape:a,walks,count}]=unpack('assets/metro/metro-'+id+'.bin.gz');
+    assert.equal(count,0,id+' is a landscape overlay');
     assert(index.tiles.some(t=>t.id===id),id);
     assert(a.lawn.length && a.trees.length && a.walk.length && walks.length,id);
     for(const [x,n] of a.trees)assert(!a.pond.some(([r,...holes])=>
@@ -57,6 +58,7 @@ test('tourist landscapes preserve shores, islands, trails and valid planting pos
 
 test('Ancol preserves the Ecopark islands and clears the former solid lake and duplicate lawns',()=>{
   const [tile]=unpack('assets/metro/metro-ancol.bin.gz');
+  assert.equal(tile.count,0,'Ancol is a landscape overlay');
   assert(index.tiles.some(t=>t.id==='ancol'));
   const {pond,pool,walk,edges,trees}=tile.ancol;
   const island=r=>contains(r,135,6140);
