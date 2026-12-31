@@ -84,10 +84,10 @@ Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview
 
 Setelah `npm run build` dan `npm start`, buka [panduan Leaflet](http://127.0.0.1:8080/leaflet/) atau [demo layar penuh](http://127.0.0.1:8080/leaflet/demo.html).
 
-Demo dan playground dibuka dengan renderer `iframe`. Pilih **Native WebGL** untuk
+Demo dan playground dibuka dengan **Native WebGL** untuk
 mengatur arah kamera, kualitas, dan lapisan. Mengganti renderer mempertahankan pusat
-peta, zoom, dan penanda. Tambahkan `?renderer=native` pada URL untuk langsung membuka
-mode native. Pada iframe, perubahan jam atau cuaca memuat ulang diorama.
+peta, zoom, dan penanda. Tambahkan `?renderer=iframe` pada URL untuk membuka
+diorama lengkap. Pada iframe, perubahan jam atau cuaca memuat ulang diorama.
 
 Di [playground](http://127.0.0.1:8080/leaflet/playground.html), cari lokasi atau masukkan
 koordinat seperti `-6.17539, 106.82715`. Atur kamera, lapisan, kualitas, jam, dan cuaca.

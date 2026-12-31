@@ -67,11 +67,11 @@ export function rendererControls(map,onLayer=()=>{}){
   }
   if(north)north.onclick=()=>change('bearing',0);
   picker.onchange=mount;
-  function reset(renderer='iframe'){
+  function reset(renderer='native'){
     picker.value=renderer;
     settings={...initial};
     mount();
   }
-  reset(new URLSearchParams(location.search).get('renderer')==='native'?'native':'iframe');
+  reset(new URLSearchParams(location.search).get('renderer')==='iframe'?'iframe':'native');
   return {options,reset};
 }

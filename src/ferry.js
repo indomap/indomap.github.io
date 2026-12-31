@@ -141,8 +141,12 @@ function harbourMouth(material){
 function board(id,trips,selected,watch){
   const panel=document.getElementById(id),list=panel.querySelector('select');
   for(const r of trips)list.add(new Option(time(r.depart)+'  '+r.from+' → '+r.to+'  ·  '+time(r.arrive),r.depart));
-  panel.ontoggle=()=>{if(panel.open)list.value=selected();};
-  const [play,follow]=panel.querySelectorAll('button');
+  panel.ontoggle=()=>{
+    if(!panel.open)return;
+    list.value=selected();
+    list.dispatchEvent(new Event('change'));
+  };
+  const [play,follow]=panel.querySelectorAll('div > button');
   play.onclick=()=>watch(+list.value);
   follow.onclick=()=>watch();
   return panel.querySelector('output');

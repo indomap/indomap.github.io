@@ -66,7 +66,7 @@ test('Leaflet camera accepts parent only and keeps ground points aligned across 
   }
 });
 
-test('demo and playground start in iframe mode and restore native controls on switching back',t=>{
+test('demo and playground start in native mode and restore native controls on switching back',t=>{
   const inputs={
     '#renderer':{},'#status':{firstElementChild:{},lastElementChild:{}},
     '#tilt':{type:'range',nextElementSibling:{}},'#bearing':{type:'range',nextElementSibling:{}},
@@ -90,10 +90,9 @@ test('demo and playground start in iframe mode and restore native controls on sw
     assert.equal(active.size,1);
     assert.deepEqual([...active][0].options,controls.options());
   };
-  const initial={renderer:'iframe',tilt:40,weather:'sun',time:'10:00'};
+  const iframe={renderer:'iframe',tilt:40,weather:'sun',time:'10:00'};
+  const initial={...iframe,renderer:'native',bearing:0,quality:'auto',roads:true};
   assert.deepEqual(controls.options(),initial);
-  assert.ok(roads.disabled);
-  select('native');
   assert.equal(roads.disabled,false);
   for(const [key,value] of [['tilt',60],['bearing',125]]){
     const input=inputs['#'+key];
@@ -103,16 +102,22 @@ test('demo and playground start in iframe mode and restore native controls on sw
   roads.checked=false;
   roads.onchange();
   select('iframe');
-  assert.deepEqual(controls.options(),{...initial,tilt:45});
+  assert.deepEqual(controls.options(),{...iframe,tilt:45});
   assert.ok(inputs['#bearing'].disabled);
   inputs['#weather'].value='rain';
   inputs['#weather'].onchange();
   assert.equal([...active][0].options.weather,'rain');
   select('native');
-  assert.deepEqual(controls.options(),{...initial,renderer:'native',tilt:60,bearing:125,
-    quality:'auto',roads:false,weather:'rain'});
+  assert.deepEqual(controls.options(),{...initial,tilt:60,bearing:125,roads:false,weather:'rain'});
   controls.reset();
   assert.deepEqual(controls.options(),initial);
+  active.clear();
+  location.search='?renderer=iframe';
+  const linked=rendererControls({});
+  assert.deepEqual(linked.options(),iframe);
+  assert.ok(roads.disabled);
+  linked.reset();
+  assert.deepEqual(linked.options(),initial);
 });
 
 test('the playground index has usable locations across Indonesia',async()=>{

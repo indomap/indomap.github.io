@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { searchPlaces } from '../src/place-search.js';
+import { panelSearchKey } from '../src/region-picker.js';
+
+test('panel searches match route names and whole ferry times in either notation',()=>{
+  assert.equal(panelSearchKey('KRL · Jakarta Kota – Bogor'),'krl jakarta kota bogor');
+  const trip=panelSearchKey('07:00  Ujung → Kamal  ·  08:30');
+  for(const time of ['7.00','07:00','0700','8:30'])assert.ok(trip.includes(panelSearchKey(time)));
+  assert.ok(!trip.includes(panelSearchKey('07:30')));
+  assert.equal(panelSearchKey('  '),'');
+});
 
 test('online search encodes the query and only returns named Indonesian points',async t=>{
   const signal=new AbortController().signal;

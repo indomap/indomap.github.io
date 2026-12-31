@@ -97,7 +97,7 @@
     --text:#132e2d;--muted:#4c6660;--deep:#0d2523;--accent:#1a6a58;--track:#b7c6bf;
     --bottom:max(29px,env(safe-area-inset-bottom));--panel-shadow:0 8px 30px #071d2340,0 2px 5px #031f2926}
   [hidden]{display:none!important}
-  :is(#ui,#mapbox,#cameraTools,#explorePanel,#placeCard,#gameBar,#dialog,#regionMenu,#cgkPanel){color-scheme:light}
+  :is(#ui,#mapbox,#cameraTools,#explorePanel,#placeCard,#gameBar,#dialog,.searchMenu,#cgkPanel){color-scheme:light}
   button{display:flex;align-items:center;justify-content:center;font:inherit;color:inherit;background:none;border:0;cursor:pointer;
     white-space:nowrap;padding:0;border-radius:12px;gap:6px;touch-action:manipulation}
   button svg,.link svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
@@ -147,25 +147,25 @@
   .sheet h2{position:sticky;top:0;z-index:2;background:var(--panel);font-size:calc(18px * var(--type,1));line-height:34px;letter-spacing:-.015em;margin:0 -18px;padding:12px 18px 10px;font-weight:700}
   .dismiss{float:right;position:sticky;top:12px;z-index:3;width:34px;height:34px;margin:12px -6px 0 0;border-radius:10px;color:var(--muted)}
   .dismiss svg,#closeExplore svg,#placeClose svg,#gameClose svg{width:18px;height:18px}
-  #regionMenu{position:fixed;z-index:10;width:min(344px,calc(100*var(--vw)) - 24px);display:flex;flex-direction:column;
+  .searchMenu{position:fixed;z-index:10;width:min(344px,calc(100*var(--vw)) - 24px);display:flex;flex-direction:column;
     background:var(--panel);color:var(--text);padding:10px;border:1px solid var(--edge);border-radius:20px;
     font:500 calc(14px * var(--type,1))/1.35 "Segoe UI",system-ui,sans-serif;box-shadow:var(--panel-shadow)}
-  #regionMenu label{display:flex;align-items:center;gap:9px;padding:0 13px;border-radius:12px;background:var(--well);border:1px solid var(--edge)}
-  #regionMenu label:focus-within{border-color:#08736b;outline:2px solid #08736b;outline-offset:-2px}
-  #regionMenu svg{width:17px;height:17px;flex:none;stroke:var(--accent);stroke-width:2;fill:none}
-  #regionMenu #regionSearch{flex:1;min-width:0;height:44px;padding:0;outline:none;border:0;background:none;color:inherit;font:inherit}
-  #regionSearch::placeholder,#saveView input::placeholder,#gameExtra input::placeholder{color:var(--muted);opacity:1}
-  #regionOptions{margin-top:8px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-  #regionOptions [role=group]>span{display:block;padding:14px 11px 5px;color:var(--muted);font-size:calc(12px * var(--type,1));font-weight:600}
-  #regionOptions [role=option]{padding:9px 11px;cursor:pointer;border-radius:10px}
-  #regionOptions [aria-selected=true]{background:var(--text);color:var(--lime)}
-  #regionEmpty{text-align:center;padding:12px 6px;color:var(--muted)}
+  .searchMenu label{display:flex;align-items:center;gap:9px;padding:0 13px;border-radius:12px;background:var(--well);border:1px solid var(--edge)}
+  .searchMenu label:focus-within{border-color:#08736b;outline:2px solid #08736b;outline-offset:-2px}
+  .searchMenu svg{width:17px;height:17px;flex:none;stroke:var(--accent);stroke-width:2;fill:none}
+  .searchMenu .pickerSearch{flex:1;min-width:0;height:44px;padding:0;outline:none;border:0;background:none;color:inherit;font:inherit}
+  .pickerSearch::placeholder,#saveView input::placeholder,#gameExtra input::placeholder{color:var(--muted);opacity:1}
+  .searchOptions{margin-top:8px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .searchOptions [role=group]>span{display:block;padding:14px 11px 5px;color:var(--muted);font-size:calc(12px * var(--type,1));font-weight:600}
+  .searchOptions [role=option]{padding:9px 11px;cursor:pointer;border-radius:10px}
+  .searchOptions [aria-selected=true]{background:var(--text);color:var(--lime)}
+  .pickerEmpty{text-align:center;padding:12px 6px;color:var(--muted)}
   #regionOnline{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;background:var(--well);color:var(--accent);font:inherit;font-weight:650}
   #regionOnline:hover{box-shadow:inset 0 0 0 1px currentColor}
   #regionCredit{text-align:center;font-size:12px;margin:9px 0 2px;color:var(--muted)}
   #regionCredit a{color:inherit}
-  #regionOptions small{display:block;opacity:.82;margin-top:2px}
-  @media(pointer:coarse){#regionMenu #regionSearch{font-size:max(16px,calc(16px * var(--type,1)))}#regionOptions [role=option]{padding-block:13px}}
+  .searchOptions small{display:block;opacity:.82;margin-top:2px}
+  @media(pointer:coarse){.searchMenu .pickerSearch{font-size:max(16px,calc(16px * var(--type,1)))}.searchOptions [role=option]{padding-block:13px}}
   .choices{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;margin:0 0 10px;border-radius:14px}
   .choices button{height:40px;font-size:calc(13px * var(--type,1));font-weight:600;border-radius:11px}
   #weather,#days,#modes{grid-auto-flow:row}
@@ -190,8 +190,8 @@
   .event-sites>div{display:flex;gap:10px;align-items:center}
   .event-sites>div+div{border-top:1px solid var(--rule)}
   .event-sites button+button{height:36px;font-weight:650;padding:0 10px;flex:none;background:var(--raised);border-radius:10px}
-  .event-sites .switch{height:54px;flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding-right:48px;text-align:left}
-  .event-sites small{max-width:100%;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:calc(12px * var(--type,1));font-weight:500}
+  .event-sites .switch{height:auto;min-height:54px;flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:10px 48px 10px 0;text-align:left;line-height:1.35;overflow-wrap:anywhere}
+  .event-sites small{max-width:100%;white-space:normal;color:var(--muted);font-size:calc(12px * var(--type,1));font-weight:500}
   #flowNote{position:fixed;z-index:3;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:3px 10px;
     max-width:min(430px,calc(100*var(--vw) - 24px));width:max-content;padding:7px 12px;border-radius:12px;background:#fff;color:#1d2b33;font-size:calc(12px * var(--type,1));box-shadow:0 3px 14px #0003;pointer-events:none}
   @media(max-width:600px){#flowNote{left:12px;transform:none;max-width:calc(100*var(--vw) - 84px)}}
@@ -316,7 +316,12 @@
   #modes [data-mode][data-icon] svg{stroke:currentColor;height:16px}
   #modes [data-mode=krl]{--logo:9px}#modes [data-mode=mrt]{--logo:10px}#modes [data-mode=whoosh]{--logo:7.5px}#modes [data-mode=kai]{--logo:8.5px}
   #modes [data-mode]:not([data-mode=""]).on{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
-  #route{width:100%;height:46px;font:inherit;font-weight:600;color:inherit;background:var(--well);border:1px solid var(--edge);padding:0 10px;border-radius:12px}
+  .pickerButton{justify-content:space-between;gap:10px;text-align:left}
+  .pickerButton span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .pickerButton::after{content:"";flex:none;width:7px;height:7px;margin:0 5px 4px 0;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .pickerButton[aria-expanded=true]::after{transform:rotate(225deg);margin-block:4px 0}
+  .pickerButton:disabled{opacity:.5;cursor:default}
+  #routePicker{width:100%;height:46px;font:inherit;font-weight:600;color:inherit;background:var(--well);border:1px solid var(--edge);padding:0 10px;border-radius:12px}
   #routeSummary{display:flex;align-items:center;justify-content:space-between;min-height:42px;font-weight:600}
   #reverseRoute{color:var(--accent);padding:7px;font-weight:650}
   #exitTransit{position:fixed;left:16px;top:69px;z-index:3;background:var(--lime);color:var(--deep);font:600 calc(12px * var(--type,1)) system-ui;padding:7px 12px;border-radius:16px;max-width:min(310px,calc(85*var(--vw)));box-shadow:0 2px 8px #10232235}
@@ -330,7 +335,7 @@
   .ferry{margin:8px 0 12px;border-radius:14px;background:var(--well);padding:11px 12px}
   .ferry summary{cursor:pointer;color:var(--accent);font-weight:700}
   .ferry output{display:block;margin-top:9px;font-size:calc(13px * var(--type,1))}
-  .ferry select{width:100%;height:40px;margin:9px 0;background:var(--raised);color:inherit;font:inherit;border:1px solid var(--edge);border-radius:10px;padding:0 7px}
+  .ferry .pickerButton{width:100%;height:40px;margin:9px 0;background:var(--raised);color:inherit;font:inherit;border:1px solid var(--edge);border-radius:10px;padding:0 7px}
   .ferry div{display:flex;gap:8px;margin-bottom:8px}
   .ferry button{flex:1;min-height:40px;background:var(--raised);border-radius:10px;font-weight:650;padding:5px}
   .ferry button:first-child{background:var(--deep);color:var(--lime)}
@@ -342,8 +347,7 @@
   #stopList button:before{content:"";width:8px;height:8px;flex:none;background:white;border:3px solid var(--route);border-radius:50%}
   #stopList button[aria-current]{background:var(--raised)}
   #stopList button:after{content:"›";margin-left:auto}
-  #labelCategory{font:inherit;color:inherit;max-width:62%;background:var(--well);border:1px solid var(--edge);border-radius:10px;padding:8px}
-  #labelCategory:disabled{opacity:.5}
+  #labelCategoryPicker{font:inherit;color:inherit;max-width:62%;background:var(--well);border:1px solid var(--edge);border-radius:10px;padding:8px}
   .tag:hover{background:var(--lime);color:black}
   /* The build inlines the first WebGL meadow so it appears before the renderer loads. */
   body[data-start]{background:var(--grass,white) url("./meadow.webp") center / max(100%,177.78*var(--dvh)) 100% no-repeat;background-blend-mode:multiply}
@@ -434,12 +438,13 @@
     #cameraTools{display:flex}#cameraTools i{width:1px;height:20px}
   }
   #explorePanel,#ride,#pilot,#windscreen{position:fixed;z-index:5;font:600 calc(13px * var(--type,1)) "Segoe UI",system-ui,sans-serif}
-  #explorePanel{left:80px;bottom:calc(var(--bottom) + 80px);width:364px;max-height:calc(100*var(--dvh) - 180px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
-    color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:20px;padding:16px 18px 18px;box-shadow:var(--panel-shadow)}
-  #explorePanel>strong{font-size:calc(18px * var(--type,1));line-height:34px;letter-spacing:-.015em}
-  #closeExplore{float:right;width:34px;height:34px;border-radius:10px;margin-right:-6px;color:var(--muted)}
+  #explorePanel{left:80px;bottom:calc(var(--bottom) + 80px);width:364px;max-height:calc(100*var(--dvh) - 180px);display:flex;flex-direction:column;overflow:hidden;
+    color:var(--text);background:var(--panel);border:1px solid var(--edge);border-radius:20px;box-shadow:var(--panel-shadow)}
+  #exploreHeading{display:flex;align-items:center;justify-content:space-between;flex:none;padding:16px 18px 6px;font-size:calc(18px * var(--type,1));line-height:34px;letter-spacing:-.015em}
+  #closeExplore{width:34px;height:34px;border-radius:10px;margin-right:-6px;color:var(--muted)}
   #explorePanel h3{margin:18px 0 8px;font-size:calc(12px * var(--type,1));font-weight:600;color:var(--muted)}
-  #explorePanel>strong+h3{margin-top:8px}
+  #exploreContent{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 18px 18px;scroll-padding-block:8px}
+  #exploreContent .dailyOpen{margin-top:4px}
   #modesCamera{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   #modesCamera button{height:70px;flex-direction:column;gap:7px;border-radius:12px;background:var(--raised);font-size:calc(12px * var(--type,1))}
   #modesCamera svg{width:22px;height:22px;color:var(--accent)}
@@ -733,7 +738,7 @@
   @media(max-width:680px){#arcade[data-kind=lever] #arcDock{bottom:auto;top:calc(31% + 60px)}#arcade[data-kind=lever] #arcSpeed{left:112px;bottom:calc(150px + env(safe-area-inset-bottom))}#arcStats b{font-size:calc(14px * var(--type,1))}#arcStats span{padding:4px 8px 5px}#arcMeter{margin-top:9px}#arcStats{margin-top:9px;gap:5px}#arcade[data-kind=steer] #arcSpeed{left:14px;transform:none;bottom:calc(122px + env(safe-area-inset-bottom));min-width:84px;padding:7px 12px 8px}}
   @media(prefers-reduced-motion:reduce){#arcade *,#gameBar *,#arcade:before{animation:none!important}}
   @media(max-height:530px){#arcMap{width:124px;height:124px}#arcSay{top:42%}#arcade[data-kind=lever] #arcStick{height:210px}#arcGoal{width:min(340px,calc(56*var(--vw)))}#arcStick{left:max(18px,env(safe-area-inset-left))}#arcPads{right:max(18px,env(safe-area-inset-right))}}
-  :is(#gameBar,#explorePanel,#regionMenu,#cgkPanel) :focus-visible{outline:3px solid #098c88;outline-offset:2px}
+  :is(#gameBar,#explorePanel,#cgkPanel) :focus-visible{outline:3px solid #098c88;outline-offset:2px}
   #dialog{box-sizing:border-box;width:min(370px,calc(100*var(--vw) - 32px));margin:auto;padding:22px;border:1px solid var(--edge);border-radius:22px;
     background:var(--panel);color:var(--text);box-shadow:0 14px 50px #0009;font:500 calc(14px * var(--type,1))/1.5 "Segoe UI",system-ui,sans-serif}
   #dialog::backdrop{background:#04100fb0}
@@ -923,8 +928,8 @@
 
   :root[data-text-size=small]{--type:.92}
   :root[data-text-size=large]{--type:1.2}
-  :is(button,select,input,summary,a,[tabindex]):not(:where(#regionSearch)):focus-visible{outline:3px solid #08736b!important;outline-offset:-3px;box-shadow:0 0 0 2px white}
-  :is(.sheet,#gameBar,#explorePanel,#about,#regionMenu){overflow-wrap:anywhere;scroll-padding-block:60px 12px}
+  :is(button,select,input,summary,a,[tabindex]):not(:where(.pickerSearch)):focus-visible{outline:3px solid #08736b!important;outline-offset:-3px;box-shadow:0 0 0 2px white}
+  :is(.sheet,#gameBar,#explorePanel,#about,.searchMenu){overflow-wrap:anywhere;scroll-padding-block:60px 12px}
   :is(.sheet,#gameBar,#explorePanel) button{min-width:0;white-space:normal}
   .sheet .choices button{height:auto;min-height:40px}
   #weather.choices button{min-height:62px}
@@ -950,7 +955,6 @@
   }
   #phase{line-height:1.15}
   @media(max-width:480px){#languages button,#textSizes button{flex-direction:column}}
-  .sheet .event-sites small{white-space:normal;overflow:visible}
   @media(max-width:480px){
     #body button{font-size:min(calc(10px * var(--type,1)),calc(3.1 * var(--vw)));white-space:nowrap;height:42px;min-height:42px}
     #gameBar .choice button{white-space:normal;height:auto;min-height:38px}
@@ -1030,13 +1034,20 @@
     <optgroup label="Kepulauan Seribu"><option value="seribu">Pulau Pramuka</option>
     <option value="tidung">Pulau Tidung</option><option value="pari">Pulau Pari</option><option value="sebira">Pulau Sebira</option></optgroup>
     </select><span id="coords"></span></div></header>
-<section id="regionMenu" aria-label="Pilih kawasan" hidden>
+<template id="panelPicker">
+  <section class="searchMenu panelPicker" hidden>
+    <label data-icon="search"><input class="pickerSearch" type="search" role="combobox" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-autocomplete="list" aria-expanded="false"></label>
+    <div class="searchOptions" role="listbox"></div>
+    <div class="pickerEmpty" role="status" hidden>Pilihan tidak ditemukan.</div>
+  </section>
+</template>
+<section id="regionMenu" class="searchMenu" aria-label="Pilih kawasan" hidden>
   <label data-icon="search">
-    <input id="regionSearch" type="search" role="combobox" autocomplete="off" spellcheck="false" enterkeyhint="go"
+    <input id="regionSearch" class="pickerSearch" type="search" role="combobox" autocomplete="off" spellcheck="false" enterkeyhint="go"
       aria-label="Cari kawasan atau lokasi" placeholder="Cari kawasan atau lokasi…" aria-autocomplete="list" aria-expanded="false" aria-controls="regionOptions">
   </label>
-  <div id="regionOptions" role="listbox" aria-label="Kawasan dan lokasi"></div>
-  <div id="regionEmpty" role="status" hidden>Lokasi tidak ditemukan.</div>
+  <div id="regionOptions" class="searchOptions" role="listbox" aria-label="Kawasan dan lokasi"></div>
+  <div id="regionEmpty" class="pickerEmpty" role="status" hidden>Lokasi tidak ditemukan.</div>
   <button id="regionOnline" data-icon="search" hidden>Cari online dengan Photon</button>
   <div id="regionCredit" hidden>Photon &middot; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">&copy; OpenStreetMap contributors</a></div>
 </section>
@@ -1056,7 +1067,8 @@
   </div>
 </aside>
 <section id="explorePanel" hidden aria-label="Jelajah">
-  <button id="closeExplore" data-icon="close" title="Tutup jelajah"></button><strong>Jelajah</strong>
+  <div id="exploreHeading"><strong>Jelajah</strong><button id="closeExplore" data-icon="close" title="Tutup jelajah"></button></div>
+  <div id="exploreContent">
   <button class="dailyOpen" data-daily data-icon="calendar"><span>Jawa hari ini<small>Cuaca 12 kota, gempa, pasang surut</small></span></button>
   <h3>Cara melihat</h3>
   <div id="modesCamera">
@@ -1093,6 +1105,7 @@
   <button id="shareView" data-icon="share">Bagikan tampilan ini</button>
   <button id="install" data-icon="install" hidden>Pasang aplikasi</button>
   <button id="aboutOpen" data-icon="info">Tentang diorama ini</button>
+  </div>
 </section>
 <section id="placeCard" hidden aria-label="Tempat yang dipilih">
   <div role="status"><strong id="placeName"></strong><span id="placeKind"></span> <span id="placeDetail"></span></div>
@@ -1267,7 +1280,7 @@
     <button id="ortho" data-icon="cube" class="switch">Kamera ortografis</button>
     <button id="real" data-icon="spark" class="switch">Mode realistis</button>
     <button id="labels" data-icon="tag" class="switch on">Label lokasi</button>
-    <label for="labelCategory">Kategori<select id="labelCategory"><option value="">Semua lokasi</option></select></label>
+    <label for="labelCategory">Kategori<select id="labelCategory" aria-label="Kategori"><option value="">Semua lokasi</option></select></label>
     <button id="pointer" data-icon="pointer" class="switch">Koordinat kursor</button>
     <label for="hscale">Skala tinggi gedung<output id="hval" for="hscale">1.0×</output></label>
     <input id="hscale" type="range" min="1" max="3" step="0.1" value="1">
