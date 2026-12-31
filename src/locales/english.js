@@ -12,7 +12,8 @@ export function translate(value,exact=false){
   const key=value.trim();
   if(!/[a-z]/i.test(key))return value;
   if(dictionary.has(key))return value.replace(key,()=>dictionary.get(key));
-  return exact?value:value.replace(/(\d) dari (?=\d)/g,'$1 of ').replace(phrases,s=>dictionary.get(s));
+  return exact?value:value.replace(/(\d) dari (?=\d)/g,'$1 of ')
+    .replace(/(\d),(\d+)(?= menit\b)/g,'$1.$2').replace(phrases,s=>dictionary.get(s));
 }
 
 // Preserve original text and event handlers, including when a live panel

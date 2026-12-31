@@ -26,7 +26,7 @@ export function cabPosition(run,scale){
   return {x,y:elevation(run.route,x,n,scale)+2.65,z:-n,dx:d*p.dx,dz:-d*p.dn};
 }
 
-export function explorer(camera,controls,canvas,transit,traffic,vista,move,cancel,scale){
+export function explorer(camera,controls,canvas,transit,traffic,vista,move,cancel,scale,walkStart){
   const lens=new THREE.PerspectiveCamera(70,1,.26,740);
   const panel=$('explorePanel'),form=$('saveView'),keys=new Set();
   const eye=new THREE.Vector3(),forward=new THREE.Vector3(),delta=new THREE.Vector3();
@@ -132,6 +132,14 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
     yaw=Math.atan2(forward.x,-forward.z);
     pitch=mode==='drone'?-.45:-.045;
     eye.copy(controls.target);eye.y=mode==='drone'?Math.max(55,eye.y+55):2.87;
+    if(mode==='walk'){
+      const path=walkStart(controls.target);
+      if(path){
+        if(path.d>8)yaw=Math.atan2(eye.x-path.x,path.z-eye.z);
+        pitch=path.pitch??pitch;
+        eye.set(path.x,eye.y,path.z);
+      }
+    }
     if(mode==='walk'||mode==='drone'){
       $('pilot').hidden=false;
       $('rideName').textContent+=' · Geser untuk melihat';

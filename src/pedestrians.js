@@ -148,6 +148,29 @@ export function createPedestrians(world, routes) {
     return ()=>{for(const cell of extra)cells.delete(cell);};
   }
   addWalks([...courtyards(),...routes]);
+  // The orbit target can be inside a landmark. Start on a nearby footpath
+  // without using the animated crowd, which may be turned off.
+  function walkStart(target){
+    // From the inner paths the plinth fills the view. Use the southeast
+    // corner of the outer courtyard when the target is inside Monas.
+    if(Math.hypot(target.x+884,target.z+640)<38){
+      const x=-821,z=-575;
+      return {x,z,d:Math.hypot(x-target.x,z-target.z),pitch:.48};
+    }
+    let best=75,point=null;
+    for(const cell of cells){
+      const {min,max}=cell.box;
+      if(target.x<min.x||target.x>max.x||target.z<min.z||target.z>max.z)continue;
+      for(const r of cell.items){
+        if(!r.length||r.base>1.5)continue;
+        const along=(target.x-r.x)*r.dx+(target.z-r.z)*r.dz;
+        const t=Math.max(0,Math.min(r.length,along));
+        const x=r.x+t*r.dx,z=r.z+t*r.dz,d=Math.hypot(x-target.x,z-target.z);
+        if(d<best){best=d;point={x,z,d};}
+      }
+    }
+    return point;
+  }
   const loops = gbkLanes(), pose = {};
   const matrix = new THREE.Matrix4(), scale = new THREE.Vector3(), color = new THREE.Color();
   const visible = new Set();
@@ -258,5 +281,5 @@ export function createPedestrians(world, routes) {
       attr.needsUpdate=true;
     }
   }
-  return Object.assign(update,{addWalks,seen});
+  return Object.assign(update,{addWalks,seen,walkStart});
 }

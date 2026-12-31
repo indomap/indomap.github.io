@@ -173,7 +173,7 @@
   #days #today,#weather #realtime{grid-column:1/-1;height:auto;min-height:58px;justify-content:flex-start;text-align:left;gap:12px;padding:9px 13px;white-space:normal}
   :is(#today,#realtime) svg{flex:none}
   :is(#today,#realtime) small{display:block;font-size:calc(12px * var(--type,1));font-weight:500;line-height:1.45;margin-top:1px;opacity:.8}
-  #todayMode{margin-left:auto;font-size:calc(12px * var(--type,1));border:1px solid currentColor;border-radius:8px;padding:3px 8px;white-space:nowrap}
+  #todayMode{flex:none;margin-left:auto;font-size:calc(12px * var(--type,1));border:1px solid currentColor;border-radius:8px;padding:3px 8px;white-space:nowrap}
   #weather{grid-template-columns:repeat(3,minmax(0,1fr))}
   #weather button{height:62px;flex-direction:column;gap:6px;font-size:calc(12px * var(--type,1))}
   #weather svg{width:24px;height:24px}
@@ -223,7 +223,7 @@
   .block>input[type=range]{margin-bottom:10px}
   .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .tiles.two{grid-template-columns:1fr 1fr}
-  .tiles .switch{height:76px;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:11px 12px;border:0;border-radius:13px;background:var(--well);color:var(--muted);font-size:calc(13px * var(--type,1))}
+  .tiles .switch{height:auto;min-height:76px;gap:8px;text-align:left;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:11px 12px;border:0;border-radius:13px;background:var(--well);color:var(--muted);font-size:calc(13px * var(--type,1))}
   .tiles .switch.on{background:#d5e9dc;color:var(--text)}
   .tiles .switch:before{right:11px;top:12px;width:30px;height:18px}
   .tiles .switch:after{right:26px;top:15px;width:12px;height:12px}
@@ -415,7 +415,13 @@
     body.sheet-open :is(#mapbox,#cameraTools),#mapbox.expanded~#cameraTools{visibility:hidden}
   }
   @media(max-width:375px){
-    header div{max-width:calc(100*var(--vw) - 204px)}#coords{font-size:calc(9px * var(--type,1))}
+    #mapbox.expanded~#attr{visibility:hidden}
+    #modes [data-mode]:not([data-mode=""]){height:auto;min-height:48px;flex-direction:column;justify-content:center;gap:4px;padding:6px 3px;white-space:normal}
+    #days #today{gap:7px;padding-inline:9px}
+    #days button:not(#today),#mapLinks button{flex-direction:column;gap:3px;height:auto;min-height:48px;padding:5px 3px;white-space:normal}
+    #mapLinks{width:calc(100*var(--vw) - 24px);box-sizing:border-box}
+    #mapLinks button{flex:auto}
+    header div{max-width:calc(100*var(--vw) - 174px)}#coords{font-size:calc(9px * var(--type,1))}
     .transport{gap:7px;padding-right:33px}#play{width:38px;height:38px}
     #clock{font-size:calc(18px * var(--type,1))}.time-display{width:68px}#live{min-width:46px}
     .timeline div{font-size:calc(9px * var(--type,1))}.timeline div span:nth-child(even){display:none}
@@ -518,6 +524,7 @@
   #gameBar{position:fixed;z-index:4;left:50%;bottom:var(--bottom);transform:translateX(-50%);box-sizing:border-box;width:min(500px,calc(100*var(--vw) - 24px));
     max-height:calc(100*var(--dvh) - 190px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
     padding:15px 16px 16px;border-radius:20px;background:var(--panel);color:var(--text);border:1px solid var(--edge);box-shadow:var(--panel-shadow);font:500 calc(13px * var(--type,1))/1.45 "Segoe UI",system-ui,sans-serif}
+  body:not([data-arcade]) #gameHeading{position:sticky;top:-15px;z-index:1;margin:-15px -16px 0;padding:15px 16px 8px;min-height:44px;box-sizing:border-box;background:var(--panel)}
   #gameTitle{display:block;font-size:calc(12px * var(--type,1));font-weight:600;color:var(--accent);padding-right:38px}
   #gameText{margin:3px 38px 0 0;font-size:calc(15px * var(--type,1));font-weight:600}
   #gameText:empty{display:none}
@@ -839,7 +846,7 @@
   #about dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:14px 0;border:solid var(--rule);border-width:1px 0}
   #about dt{font-size:calc(20px * var(--type,1));line-height:1.2;font-weight:750;letter-spacing:-.02em}
   #about dd{margin:2px 0 0;font-size:calc(12px * var(--type,1));color:var(--muted)}
-  #statsToggle{min-height:44px;margin-top:8px;padding:0 14px;border:1px solid var(--edge);border-radius:12px}
+  #statsToggle{min-height:44px;max-width:100%;white-space:normal;margin-top:8px;padding:7px 14px;border:1px solid var(--edge);border-radius:12px}
   #aboutActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   #aboutActions>*{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;min-height:46px;padding:0 10px;border-radius:12px;background:var(--raised);color:var(--text);font-weight:650;text-align:center;text-decoration:none}
   #aboutActions a:first-child{background:var(--lime);color:var(--deep)}
@@ -867,7 +874,8 @@
   .guided:is(button){background:var(--lime)!important;color:var(--deep)!important}
   body:is([data-ride],[data-photo],[data-game],[data-start]) #guide{visibility:hidden}
   @media(prefers-reduced-motion:reduce){#guide{animation:none}}
-  #toast{position:fixed;z-index:9;left:50%;top:76px;transform:translateX(-50%);padding:10px 17px;border-radius:20px;background:#102e2bf5;
+  body.sheet-open #toast.discovery,#explorePanel:not([hidden])~#toast.discovery,body[data-game] #toast.discovery{visibility:hidden}
+  #toast{position:fixed;box-sizing:border-box;width:max-content;z-index:9;left:50%;top:76px;transform:translateX(-50%);padding:10px 17px;border-radius:20px;background:#102e2bf5;
     color:#fff;font:600 calc(13px * var(--type,1)) system-ui;box-shadow:0 3px 14px #0006;pointer-events:none;max-width:calc(88*var(--vw))}
   #photoBar{position:fixed;z-index:6;left:50%;bottom:var(--bottom);transform:translateX(-50%);box-sizing:border-box;width:min(560px,calc(100*var(--vw) - 24px));
     display:grid;grid-template-columns:1fr auto;gap:9px 14px;align-items:center;padding:12px 14px;border-radius:20px;background:var(--panel);border:1px solid var(--edge);color:var(--text);
@@ -956,6 +964,8 @@
   #phase{line-height:1.15}
   @media(max-width:480px){#languages button,#textSizes button{flex-direction:column}}
   @media(max-width:480px){
+    #recordDialog .setting{flex-direction:column;align-items:stretch;gap:4px;margin-bottom:10px}
+    body[data-game=build] #gameExtra{grid-template-columns:repeat(2,1fr)}
     #body button{font-size:min(calc(10px * var(--type,1)),calc(3.1 * var(--vw)));white-space:nowrap;height:42px;min-height:42px}
     #gameBar .choice button{white-space:normal;height:auto;min-height:38px}
     .cards span,.sheet button span{min-width:0}
@@ -1120,7 +1130,7 @@
 <div id="bubble" hidden></div>
 <div id="cover" hidden></div>
 <section id="gameBar" hidden aria-label="Permainan dan tur">
-  <strong id="gameTitle"></strong><button id="gameClose" data-icon="close" title="Tutup panel"></button>
+  <div id="gameHeading"><strong id="gameTitle"></strong><button id="gameClose" data-icon="close" title="Tutup panel"></button></div>
   <p id="gameText" role="status"></p><div id="gameExtra" hidden></div><div id="gameButtons"></div>
 </section>
 <section id="guide" role="status" aria-label="Panduan singkat" hidden>
