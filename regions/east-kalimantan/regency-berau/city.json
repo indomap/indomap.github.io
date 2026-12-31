@@ -4,7 +4,6 @@
   "coverage": ["eastkalimantan"],
   "places": {
     "klTanjungRedeb": ["Tanjung Redeb", 117.496, 2.157, 3500],
-    "klPulauDerawan": ["Pulau Derawan", 118.24342, 2.28379, 1550],
     "klPulauMaratua": ["Pulau Maratua", 118.56716, 2.2416, 14500],
     "klPulauKakaban": ["Pulau Kakaban", 118.54, 2.13946, 7800],
     "klPulauSangalaki": ["Pulau Sangalaki", 118.3998, 2.0857, 1150],
@@ -12,7 +11,6 @@
   },
   "menu": [
     ["klTanjungRedeb", "Tanjung Redeb"],
-    ["klPulauDerawan", "Pulau Derawan"],
     ["klPulauMaratua", "Pulau Maratua"],
     ["klPulauKakaban", "Pulau Kakaban"],
     ["klPulauSangalaki", "Pulau Sangalaki"],

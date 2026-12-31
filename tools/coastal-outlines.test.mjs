@@ -42,3 +42,25 @@ test('Raja Ampat viewpoints sit on land and repeated loads keep one copy of each
   for(const island of [...outlines.piaynemo,...outlines.wayag])assert.ok(rings.includes(island));
   assert.deepEqual(refinedShore('southwestpapua',rings),rings);
 });
+
+test('Barelang and Youtefa keep both approaches on land and the centre over water',()=>{
+  for(const [id,x,n,angle] of [['riauislands',-309170,791768,.942],['papua',3749408,396463,-1.304]]){
+    const original=data.regions.find(r=>r.id===id).land;
+    const rings=refinedShore(id,original);
+    for(const t of [-310,0,310]){
+      const land=rings.some(r=>inPoly(r,x+t*Math.cos(angle),n-t*Math.sin(angle)));
+      assert.equal(land,t!==0,id+' at '+t);
+    }
+    assert.deepEqual(refinedShore(id,rings),rings);
+  }
+});
+
+test('Derawan, Belitung and Ratenggaro replace coarse edges without adding duplicate islands',()=>{
+  for(const id of ['eastkalimantan','bangkabelitung','sumba']){
+    const original=data.regions.find(r=>r.id===id).land;
+    const rings=refinedShore(id,original);
+    assert.equal(rings.length,original.length);
+    assert.ok(rings.some((r,i)=>r.length>original[i].length),id);
+    assert.deepEqual(refinedShore(id,rings),rings);
+  }
+});

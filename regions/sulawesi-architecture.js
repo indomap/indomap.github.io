@@ -46,7 +46,7 @@ export function church(k,w,d,h,body,tiles,twin){
 }
 
 export function blessing(k,lean){
-  const paint=lean?0xd7d9d2:0xdbc6a2,base=lean?20:12;
+  const paint=lean?0xe8e6df:0xf8efe2,base=lean?20:12;
   if(lean){
     for(let i=0;i<5;i++)k.shape(robe,0x71695e,0,2+i*4,-i*.9,22-i*2,5,18-i*2);
     for(let i=0;i<13;i++){
@@ -56,12 +56,13 @@ export function blessing(k,lean){
   }else{
     for(let i=0;i<3;i++)circle(k,i===1?0x97745b:slate,2+i*4,21-i*4,4);
   }
-  const angle=lean?35*Math.PI/180:0;
+  const angle=lean?25*Math.PI/180:0;
   const pos=(x,y,z)=>[x,base+y*Math.cos(angle)-z*Math.sin(angle),y*Math.sin(angle)+z*Math.cos(angle)-(lean?4:0)];
   const limb=(a,b,r)=>k.beam(paint,pos(...a),pos(...b),r);
-  const gown=robe.clone().scale(12,22,9).rotateX(angle);
-  k.shape(gown,paint,...pos(0,10,0),1,1,1);
-  gown.dispose();
+  skin(k,paint,(u,v)=>{
+    const t=(v+1)/2,a=u*Math.PI,r=6-2.6*t+1.4*t**6+(.46-.28*t)*Math.sin(13*a+t*2);
+    return pos(r*Math.sin(a),21*t,r*.78*Math.cos(a));
+  },k.detail?64:32,7);
   k.shape(globe,paint,...pos(0,21,0),10,6,7);
   k.shape(globe,paint,...pos(0,26,0),5.8,7,5.8);
   const hair=lean?0xb6b4a9:0xb8a281;
@@ -75,6 +76,13 @@ export function blessing(k,lean){
       for(let i=0;i<4;i++)limb([s*15,lean?24:28,1.55+i*.33],[s*(16.2+i*.12),lean?24.4:28.4,1.55+i*.33],.16);
     }
     const y=lean?22:26;
+    skin(k,paint,(u,v)=>{
+      const t=(v+1)/2,a=u*Math.PI;
+      return pos(s*(3+7*t),19+(y-20)*t+(3.5-t)*Math.cos(a),.9+(2.5-t*.45)*Math.sin(a));
+    },14,4);
+    for(let i=0;i<5;i++){
+      limb([s*(5-i),2,3-i*.3],[s*(3-i*.65),17,2.75-i*.19],.4);
+    }
     limb([s*3,21,0],[s*10,y,1],2.25);
     limb([s*10,y,1],[s*15,y+2,2],1);
     k.shape(globe,paint,...pos(s*15,y+2,2),2.3,3,1.6);

@@ -253,6 +253,19 @@ def patch(item,grid,water,rows,spans,site):
     ground = ground.reshape(count+8,4,count+8,4).mean((1,3))[4:-4,4:-4].astype(float)
     axis = np.arange(count)*cell
     x,n = np.meshgrid(west+axis,south+axis)
+    if item.get('canyon'):
+        # Recover the sharp Sianok escarpment softened by the 32 m DSM.
+        # Only steep cross-sections change, within their local elevation range.
+        low = ndimage.minimum_filter(ground, 7)
+        high = ndimage.maximum_filter(ground, 7)
+        fraction = np.clip((ground-low)/np.maximum(1, high-low)*2.6-.8, 0, 1)
+        weight = np.clip((high-low-42)/40, 0, 1)
+        ground += weight*(low+fraction*(high-low)-ground)
+    if 'terrace' in item:
+        # Keep the monument and its forecourt on the same level.
+        distance = np.hypot(x-item['at'][0], n-item['at'][1])
+        level = np.median(ground[distance<=item['terrace']])
+        ground += (level-ground)*np.clip((item['terrace']+60-distance)/44,0,1)
     coast = item.get('coast')
     if coast in ('wayag','piaynemo','ulu','bro','dia','kel','mel'):
         # The radar surface smooths narrow limestone ridges into the sea.

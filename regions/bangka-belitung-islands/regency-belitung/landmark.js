@@ -1,19 +1,43 @@
 import * as THREE from 'three';
 import { site, hall, red, circle, cone, white, slate, ink, glass } from '../../sumatra-architecture.js';
 
-const mound=new THREE.SphereGeometry(.5,14,5,0,Math.PI*2,0,Math.PI/2);
-const rock=new THREE.SphereGeometry(.5,7,3,0,Math.PI*2,0,Math.PI/2);
+import { granite,palm,boat,jetty } from '../../island-kit.js';
+const mound=new THREE.SphereGeometry(.5,36,6,0,Math.PI*2,0,Math.PI/2);
+const edge=mound.attributes.position;
+for(let i=0;i<edge.count;i++){
+  const a=Math.atan2(edge.getZ(i),edge.getX(i)),r=1+.09*Math.sin(3*a)+.065*Math.sin(7*a+1);
+  edge.setX(i,edge.getX(i)*r);
+  edge.setZ(i,edge.getZ(i)*r);
+}
+mound.computeVertexNormals();
 
 export const sites=[
-  site("lengkuas","Mercusuar Pulau Lengkuas",107.62091,-2.53728,0,172,136,62,154,k=>{
+  {id:'smPantaiTanjungTinggi',name:'Pantai Tanjung Tinggi',lon:107.71385,lat:-2.55108,h:21,zoom:294,bearing:196,pitch:21,
+    outline:[[-167,-100,167,-100,167,100,-167,100]],draw:k=>{
+      // Two granite headlands framing the small sandy cove.
+      for(const [cx,cz,r] of [[-102,-24,36],[-114,29,22],[88,-42,39],[129,-78,22],[-24,-35,11]]){
+        for(let i=0;i<(k.detail?36:19);i++){
+          const a=i*2.4,t=Math.sqrt(i/36),w=5+(1-t)*17+3*Math.sin(i*7);
+          granite(k,cx+r*t*Math.sin(a),cz+r*t*Math.cos(a),w,4+(1-t)*16,w*.82,a);
+        }
+      }
+      for(let i=0;i<18;i++)palm(k,i*10-85,59+7*Math.sin(i),10+i%5);
+      for(let j=0;j<6;j++)k.building(j*16-46,74,11,7,4,white,red);
+      boat(k,35,-25,.5,0x258394);
+    }},
+  site("lengkuas","Mercusuar Pulau Lengkuas",107.62091,-2.53728,0,244,176,62,232,k=>{
     // The small island falls below the resolution of the regional coastline.
     k.shape(mound,0xe8d19e,2,-.5,0,171,4,126,.26);
     k.shape(mound,0x77974c,5,.34,0,143,3,100,.26);
-    for(let i=0;i<55;i++){
-      const a=i*2.4,r=1+.12*Math.sin(5*a);
-      k.shape(k.detail?mound:rock,0xb9ae99,74*r*Math.sin(a),-.35,53*r*Math.cos(a),9+i%8,4+i%9,8+i%6,a);
-      if(i%5&&(k.detail||i%2))k.tree(54*Math.sin(a),33*Math.cos(a),8+i%9);
+    for(const [x,z,r] of [[-68,24,32],[53,-43,29],[86,6,24],[-29,-51,15],[59,47,21],[-92,-17,14]]){
+      for(let i=0;i<(k.detail?19:11);i++){
+        const a=i*2.4,t=Math.sqrt(i/19);
+        granite(k,x+r*t*Math.sin(a),z+r*t*Math.cos(a),21-t*10,14-t*9,15-t*6,a);
+      }
     }
+    for(let i=0;i<25;i++)palm(k,52*Math.sin(i*2.4),32*Math.cos(i*2.4),10+i%7);
+    jetty(k,-10,40,-18,84,0);
+    boat(k,-26,81,.2,0x326faa);
     for(const x of [-25,25])hall(k,x,-11,19,9,1.6,4,white,red,5);
     for(let i=0;i<15;i++){
       const d=9-i*.26;

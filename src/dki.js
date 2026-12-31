@@ -1,6 +1,6 @@
 import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
 import { regions } from './regions.js';
-import { crossing, overBridges } from './relief.js';
+import { crossing, overBridges, heightAt } from './relief.js';
 import { railLines } from './ribbons.js';
 import { serviceApproaches } from '../regions/west-nusa-tenggara/regency-lombok-tengah/crossings.js';
 import { covers, kindAt, monthOf } from './cover.js';
@@ -96,6 +96,13 @@ export function landWithin(rings,[west,south,east,north],inside) {
     return odd;
   });
 }
+// Leave the exposed walls of Sianok clear. Sample the active terrain only
+// inside the canyon, so the detailed and distant tree layers agree.
+function bareCliff(x,n){
+  if(Math.abs(x+716512)>1450||Math.abs(n-649885)>1450)return false;
+  return Math.hypot(heightAt(x+16,-n)-heightAt(x-16,-n),heightAt(x,16-n)-heightAt(x,-16-n))>14;
+}
+
 // Where a tree fits: on land, outside of buildings, roads, water and other trees.
 function clearings(tile,inside,land) {
   const [west,south,east,north]=tile.bounds;
@@ -305,7 +312,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
         if(view.eco)step=!view.phone || view.height>=2450 ? 3 : view.height<1400 ? 1 : 2;
         for(let i=0;i<trees.length;i+=step){
           const [e,n]=trees[i];
-          if(!view.visible(e,10,-n,24,false)||inHut(e,n))continue;
+          if(!view.visible(e,10,-n,24,false)||bareCliff(e,n)||inHut(e,n))continue;
           const s=.8+(i%7)*.08;
           mesh.put(matrix.makeScale(s,s,s).setPosition(e-x,0,y-n),view.eco?PLAIN_TREE:treeDetail(view.span(e,6,-n)));
         }
@@ -326,7 +333,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
           const trees=mesh.userData.trees,step=view.eco||view.height>1700?4:2;
           for(let i=0;i<trees.length;i+=step){
             const e=trees[i],n=trees[i+1];
-            if(!view.visible(e,10,-n,24,false)||onDeck(e,n)||inIcon(e,-n)||inSite(e,-n)||inHut(e,n))continue;
+            if(!view.visible(e,10,-n,24,false)||bareCliff(e,n)||onDeck(e,n)||inIcon(e,-n)||inSite(e,-n)||inHut(e,n))continue;
             const s=.85+(i%14)*.045;
             mesh.put(matrix.makeScale(s,s,s).setPosition(e-x,0,y-n),view.eco?PLAIN_TREE:treeDetail(view.span(e,6,-n)));
           }

@@ -4,8 +4,7 @@
   "coverage": ["westsumatra"],
   "places": {
     "smJamGadang": ["Jam Gadang", 100.3694, -0.3052, 3500],
-    "smNgaraiSianok": ["Ngarai Sianok", 100.361, -0.302, 3500],
     "smAreaKotaBukittinggi": ["Bukittinggi", 100.37191, -0.29839, 16000]
   },
-  "menu": [["smJamGadang", "Jam Gadang"], ["smNgaraiSianok", "Ngarai Sianok"], ["smAreaKotaBukittinggi", "Bukittinggi"]]
+  "menu": [["smJamGadang", "Jam Gadang"], ["smAreaKotaBukittinggi", "Bukittinggi"]]
 }

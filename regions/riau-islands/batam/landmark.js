@@ -1,8 +1,16 @@
 import { site, circle, minaret, arcade, roof, globe, white, gold, slate, red, cream, sides, hall, stairs, bridge } from '../../sumatra-architecture.js';
 
 export const sites=[
-  site("barelang","Jembatan Barelang I",104.041595,0.981541,-0.942,648,29,119,633,k=>{
+  site("barelang","Jembatan Barelang I",104.041595,0.981541,-0.942,648,29,119,810,k=>{
     bridge(k,640,350,116,true);
+    for(const s of sides){
+      for(const y of [29,71,90])k.box(white,s*175,y,0,4,2.2,28*(116-y)/110);
+      for(let j=0;j<14;j++){
+        const x=s*(10+j*22),y=Math.max(1,12-Math.max(0,Math.abs(x)-195)*.11);
+        k.box(slate,x,y+4,s*8.5,.2,8,.2);
+        k.box(white,x,y+8,s*7.6,.35,.25,2);
+      }
+    }
   },27),
   site("dutaMaitreya","Maha Vihara Duta Maitreya",104.034725,1.129439,0.08,89,57,21,117,k=>{
     for(let i=0;i<3;i++)hall(k,0,0,78,40,6*i,6,cream,null,17);

@@ -1,7 +1,33 @@
 import { site, wood, white, ink, sides, clock, gonjong } from '../../sumatra-architecture.js';
 
 export const sites=[
-  site("jamGadang","Jam Gadang",100.369546,-0.305204,-0.59,11,11,29,46,k=>{
+  {id:'smNgaraiSianok',name:'Ngarai Sianok',lon:100.3582,lat:-0.3046,h:12,zoom:1180,bearing:252,pitch:24,
+    outline:[[-36,-22,36,-22,36,22,-36,22]],draw:k=>{
+      for(let j=-6;j<=6;j++){
+        k.box(wood,j*5,1,0,5.1,.5,4);
+        for(const s of sides)k.box(wood,j*5,1.9,s*1.9,5.1,.17,.2);
+        for(const s of sides)k.box(wood,j*5,1.4,s*1.9,.25,2.8,.25);
+      }
+      for(const x of [-24,24])k.building(x,6,8,7,7,wood,ink);
+      for(let i=-5;i<=5;i++)k.tree(i*5,14,5+i%3);
+    }},
+  site("jamGadang","Jam Gadang",100.369546,-0.305204,-0.59,59,56,29,91,k=>{
+    k.box(0xc89972,0,.14,0,58,.28,55);
+    for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){
+      const x=i*8,z=j*7.5;
+      k.box((i+j)%2?0xd8c4ac:0xe8d5ba,x,.32,z,7.8,.2,7.3);
+      if(Math.abs(i)===3&&j%2){
+        k.box(white,x,.7,z,6,1,7);
+        k.box(0x698839,x,1.3,z,5.4,.4,6.4);
+        k.tree(x,z,8);
+      }
+    }
+    for(let i=0;i<3;i++)k.box(i%2?ink:white,0,.5+.27*i,0,16-i*2,.4,16-i*2);
+    for(const s of sides)for(let j=-2;j<=2;j++){
+      k.box(ink,s*19,3,j*11,.22,5.5,.22);
+      k.box(white,s*19,5.8,j*11,.75,.9,.75);
+      k.box(wood,s*17,.92,j*11,1,.75,4);
+    }
     for(let i=0;i<4;i++){
       const w=6.7-i*.36;
       k.box(white,0,3+i*5.6,0,w,5.6,w);

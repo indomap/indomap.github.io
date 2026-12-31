@@ -1,4 +1,5 @@
 import outlines from './coastal-outlines.json' with {type:'json'};
+import shores from './island-shores.json' with {type:'json'};
 import padar from './east-nusa-tenggara/padar.json' with {type:'json'};
 
 // OSM seafront between the southern and northern ends of Anjungan Losari.
@@ -18,8 +19,19 @@ export function refinedShore(id,rings){
     return next.some(r=>r.some((x,i)=>!(i%2)&&Math.abs(x-2568147)<2250&&Math.abs(r[i+1]-700954)<2250))
       ?next:next.concat(outlines.wayag);
   }
-  if(id!=='bali'&&id!=='southsulawesi')return rings;
-  const cuts=id==='southsulawesi'?[losari]:[outlines.ulu,outlines.mel,outlines.kel,outlines.dia,outlines.bro];
+  // Local OSM shorelines in projected metres. Add Tonton, replace Derawan
+  // and splice the four mainland coasts at existing overview vertices.
+  const patch=shores[id];
+  if(patch?.op==='replace'){
+    const {start,line}=patch;
+    return rings.map(r=>r[0]===start[0]&&r[1]===start[1]?line:r);
+  }
+  if(patch?.islands){
+    const missing=patch.islands.filter(line=>!rings.some(r=>r[0]===line[0]&&r[1]===line[1]));
+    rings=rings.concat(missing);
+  }
+  if(!patch&&id!=='bali'&&id!=='southsulawesi')return rings;
+  const cuts=patch?[patch.line]:id==='southsulawesi'?[losari]:[outlines.ulu,outlines.mel,outlines.kel,outlines.dia,outlines.bro];
   return rings.map(r=>{
     for(const line of cuts){
       const a=r.findIndex((v,i)=>!(i%2)&&v===line[0]&&r[i+1]===line[1]);
