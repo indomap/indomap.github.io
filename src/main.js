@@ -47,6 +47,8 @@ import { calendarDays } from './timetable.js';
 import { navigation, setupPanel, reportWeather, updateDay } from './hud.js';
 import { createLocalWeather, drying, sceneWeather } from './weather.js';
 import { cloudLayer } from './clouds.js';
+import {worldActivity} from './city-life.js';
+import {cameraZone,shiftMinutes,zoneName} from './dynamic-world.js';
 import { midnightOf, moonAt, skyHour, sunAt, sunTimes } from './sky.js';
 import nationalDays from './holidays.json' with { type: 'json' };
 import { createLightning } from './lightning.js';
@@ -795,20 +797,22 @@ const PHASES = [[4, 'Dini hari'], [5.5, 'Subuh'], [10, 'Pagi'], [15, 'Siang'], [
 const phaseAt = h => PHASES.find(([e]) => h < e)[1];
 
 let minutes = asked.minutes ?? 7 * 60 + 41, raining = false, showLabels = true, shadows = true, lastSky = -99, lastShadow = null;
+const zoneAt=cameraZone();
+let offset=0,localMinutes=minutes,frameTime=Date.now();
 let lastCloud = -1, lastHaze = 0;
 // Sun and moon of today above the middle of the view, each minute of the clock.
 const heaven = {stamp:'',day:'',times:[360,1080],sun:null,moon:null};
 function lookUp() {
   const lon=Math.round((LON0+controls.target.x/KX)*4)/4, lat=Math.round((LAT0-controls.target.z/KY)*2)/2;
-  const start=midnightOf(Date.now()), day=start+','+lat+','+lon, stamp=day+','+Math.round(minutes*2);
+  const start=midnightOf(frameTime,offset), day=start+','+lat+','+lon, stamp=day+','+Math.round(localMinutes*2);
   if(stamp===heaven.stamp)return heaven;
-  if(day!==heaven.day)heaven.times=sunTimes(start,lat,lon);
-  const now=start+minutes*60000;
+  if(day!==heaven.day)heaven.times=sunTimes(start,lat,lon,offset);
+  const now=start+localMinutes*60000;
   return Object.assign(heaven,{stamp,day,sun:sunAt(now,lat,lon),moon:moonAt(now,lat,lon)});
 }
 function applyTime(cloud,haze=0) {
   const {times,sun:sunny,moon} = lookUp();
-  const h = minutes / 60, painted = skyHour(minutes,times), night = nightAt(painted), day = 1 - night;
+  const h = localMinutes / 60, painted = skyHour(localMinutes,times), night = nightAt(painted), day = 1 - night;
   // Keep the darker end of the filmic curve legible after sunset.
   renderer.toneMappingExposure=1.18+night*1.55;
   U.uNight.value = night;
@@ -871,7 +875,7 @@ function ui() {
   }
   $('eco').classList.toggle('on',eco);
   syncTilt();
-  $('time').addEventListener('input', e => { minutes = +e.target.value; });
+  $('time').addEventListener('input', e => { minutes = shiftMinutes(+e.target.value,-offset); });
   state.events = setupEvents(scene, site => {
     if(site.view){
       // Arrive at the right moment, with the sky of the scene and the clock at its own pace.
@@ -894,6 +898,12 @@ function ui() {
   });
   const onLand=p=>region.land.some(r=>inPoly(r,p.x,-p.z));
   cityAudio = setupPanel(state, () => transit.track(null), {
+    visit(id){
+      const preset=destinations.jumps.get(id);
+      if(!preset)return;
+      explore.exit();
+      move(vista(...preset.view));
+    },
     async covered(results){
       await extended;
       if(!overviews)throw Error('Map unavailable');
@@ -1154,7 +1164,7 @@ function ui() {
     if(performance.now()<askAgain)return Promise.reject();
     return asking=import('./today.js').then(({createToday})=>today=createToday({world,uniforms:clouds.uniforms,events:()=>state.events,
       onOpen(){explore.close();guide.end();},
-      realtime(){document.querySelector('#weather [data-mode="realtime"]').click();$('live').click();},
+      realtime(){document.querySelector('#weather [data-mode="realtime"]').click();$('weatherNow').click();},
       // Without a place: the whole island.
       go(v){
         explore.exit();
@@ -1545,6 +1555,20 @@ function stepDone() {
   return !steps.hold;
 }
 
+function displayClock(minutes){
+  const m = Math.floor(minutes);
+  if(m!==displayedMinute){
+    displayedMinute=m;
+    $('clockMinute').textContent = String((m / 60) | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    $('time').value=m;
+  }
+  const second=Math.floor(minutes*60)%60;
+  if(second!==displayedSecond){
+    displayedSecond=second;
+    $('clockSeconds').textContent=String(second).padStart(2,'0');
+  }
+}
+
 function loop(now, first=false) {
   requestAnimationFrame(loop);
   const clip = tour?.clip;
@@ -1562,11 +1586,14 @@ function loop(now, first=false) {
   const time=clip ? steps.date : Date.now()-Math.max(0,performance.now()-now);
   if (state.clock === 'live') minutes = (time / 60000 + 420) % 1440;
   if (state.clock === 'play') minutes = (minutes + state.speed * ms / 60000) % 1440;
+  frameTime=time;
+  offset=zoneAt(controls.target.x,controls.target.z);
+  localMinutes=shiftMinutes(minutes,offset);
   const reading = localWeather(state.weather==='realtime' && state.weatherSource,
     LAT0-controls.target.z/KY,LON0+controls.target.x/KX,minutes,state.clock==='live',time);
   // From high up the island has its own clouds everywhere, not those of one place.
   const wide=today?.far>.5&&state.weather==='realtime';
-  const {mode:weather,wet,cloud,haze=0}=wide?{mode:'sun',wet:false,cloud:.12}:sceneWeather(state.weather,minutes,reading);
+  const {mode:weather,wet,cloud,haze=0}=wide?{mode:'sun',wet:false,cloud:.12}:sceneWeather(state.weather,localMinutes,reading);
   const storm = weather === 'storm';
   G.uFlood.value=runoff(G.uFlood.value,storm||reading?.drops>1,dt);
   raining = rain.visible = wet;
@@ -1574,8 +1601,8 @@ function loop(now, first=false) {
   rainSlow = storm ? .32 : raining ? .55 : 1;
   const wind = Number.isFinite(reading?.wind) ? clamp(reading.wind/12,0,3) : storm ? 3 : 1;
   G.uWind.value = state.wind ? wind : 0;
-  const day=updateDay(state.day,minutes,transit.data.holidays,time);
-  transit.setClock(minutes,state.day,state.clock==='live',time);
+  const day=updateDay(state.day,localMinutes,transit.data.holidays,time,offset);
+  transit.setClock(minutes,state.day,state.clock==='live'&&state.day==='today',time);
   const lens=explore.update(dt);
   speedTest?.frame(ms,now);
   helicopter.update(dt);
@@ -1630,7 +1657,7 @@ function loop(now, first=false) {
     today.update(dt,{height,pixels:size.h,ratio:renderer.getPixelRatio(),time:at,live:state.weather==='realtime'});
     seaLevel(today.tide(LAT0-controls.target.z/KY,LON0+controls.target.x/KX,at));
   }
-  updateNature?.(dt,controls.target,height,minutes/60,G.uNight.value,eco);
+  updateNature?.(dt,controls.target,height,localMinutes/60,G.uNight.value,eco);
   cgk.camera(active);
   // Lapisan simulasi yang baru ditambahkan juga perlu sinkronisasi awal.
   const changed=first || cameraChanged || rangeChanged;
@@ -1651,14 +1678,14 @@ function loop(now, first=false) {
   const sound=cityAudio.sample();
   controlsRoad.begin(minutes*60,transit.running);
   state.events.update(active,viewport,dt,{minutes,night:G.uNight.value,boom:cityAudio.boom,drum:cityAudio.drum,bell:cityAudio.bell,power:cityAudio.power,port:cityAudio.port,play:cityAudio.play});
-  const vehicles=traffic.update(viewport,changed,controls.target,dt,density,minutes/60,day,rainSlow,transit,sound,state.events,pedestrianDensity,G.uFlood.value,state.clock==="live"?null:state.preview);
-  controlsRoad.end(dt,minutes/60);
+  const vehicles=traffic.update(viewport,changed,controls.target,dt,density,localMinutes/60,day,rainSlow,transit,sound,state.events,pedestrianDensity,G.uFlood.value,state.clock==="live"?null:state.preview);
+  controlsRoad.end(dt,localMinutes/60);
   showFlow(dt,height);
   updateSites(dt,null,fly?.strip);
   updateFerry(minutes);
   state.followingFerry=fly?.ferry;
-  if (sound) cityAudio.update(sound,weather,minutes/60,height,reading?.drops);
-  updatePedestrians(viewport,changed||tilesChanged,dt,minutes/60,day,weather,pedestrianDensity,state.events);
+  if (sound) cityAudio.update(sound,weather,localMinutes/60,height,reading?.drops);
+  updatePedestrians(viewport,changed||tilesChanged,dt,localMinutes/60,day,weather,pedestrianDensity,state.events);
   if(!$('options').hidden) $('vehicleCount').textContent=vehicles.toLocaleString(document.documentElement.lang==='en'?'en-GB':'id-ID');
   if (raining) updateRain(now / (storm ? 580 : 1000),storm,reading?.drops,lens);
   interact.update(dt,active);
@@ -1670,22 +1697,24 @@ function loop(now, first=false) {
   updateLabels(viewport,changed||tilesChanged,showLabels,state.events);
   captureActivity?.();
   helicopterLabel(active,height,lens);
-  const m = Math.floor(minutes);
-  if(m!==displayedMinute){
-    displayedMinute=m;
-    $('clockMinute').textContent = String((m / 60) | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-    $('time').value=m;
+  if(!$('daySheet').hidden){
+    const visit=$('worldVisit');
+    const id=worldActivity(minutes/60,state.events.active);
+    const place=id&&destinations.jumps.get(id);
+    visit.hidden=!place;
+    if(place&&visit.dataset.place!==id){
+      visit.dataset.place=id;
+      visit.textContent='Lihat · '+place.name;
+    }
   }
-  const second=Math.floor(minutes*60)%60;
-  if(second!==displayedSecond){
-    displayedSecond=second;
-    $('clockSeconds').textContent=String(second).padStart(2,'0');
-  }
+  displayClock(localMinutes);
+  const zone=zoneName(offset);
+  if($('clockZone').textContent!==zone)$('clockZone').textContent=zone;
   const phase=reading?.name==='Gerimis' ? 'Gerimis' : storm ? 'Badai' : raining ? 'Hujan' :
-    haze ? 'Polusi' : weather==='cloud' ? 'Berawan' : phaseAt(minutes / 60);
+    haze ? 'Polusi' : weather==='cloud' ? 'Berawan' : phaseAt(localMinutes / 60);
   if($('phase').textContent!==phase)$('phase').textContent=phase;
   // No figure for Realtime: the providers do not report the air quality.
-  const air=state.weather==='realtime'?null:airQuality(weather,minutes);
+  const air=state.weather==='realtime'?null:airQuality(weather,localMinutes);
   showAir(air,height);
   const airText=weather==='smog'?`ISPU ${air.value} · ${air.name.toLowerCase()} · PM2,5 ${air.dust} µg/m³ (angka simulasi)`:'';
   if($('airQuality').textContent!==airText){$('airQuality').textContent=airText;$('airQuality').hidden=!airText;}

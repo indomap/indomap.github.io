@@ -33,10 +33,10 @@ export function nextMoon(now,age) {
   for(let i=0;i<4;i++)t+=(turn((age-moonAt(t,-7,110).age)*360+180)-180)/360*29.53*DAY;
   return t;
 }
-export const midnightOf=now=>Math.floor((now+WIB)/DAY)*DAY-WIB;
-// Minutes of the Jakarta day when the upper edge of the sun rises and sets.
-export function sunTimes(now,lat,lon) {
-  const start=midnightOf(now);
+export const midnightOf=(now,offset=0)=>Math.floor((now+WIB+offset*60000)/DAY)*DAY-WIB-offset*60000;
+// Minutes of the local day when the upper edge of the sun rises and sets.
+export function sunTimes(now,lat,lon,offset=0) {
+  const start=midnightOf(now,offset);
   return [6,18].map(guess=>{
     let a=(guess-1.6)*60,b=(guess+1.6)*60;
     const above=m=>(sunAt(start+m*6e4,lat,lon).y>sin(-.833))===(guess<12);

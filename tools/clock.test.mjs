@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 
 test('small seconds follow simulation time, pause and minute rollover',()=>{
   const source=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
-  const code=source.slice(source.indexOf('  const m = Math.floor(minutes);'),source.indexOf('  const phase=reading'));
+  const code=source.slice(source.indexOf('  const m = Math.floor(minutes);'),source.indexOf('\n}',source.indexOf('function displayClock(')));
   const nodes=Object.fromEntries(['clockMinute','clockSeconds','time'].map(id=>[id,{}]));
   const context={minutes:0,displayedMinute:-1,displayedSecond:-1,$:id=>nodes[id]};
   for(const [minutes,clock,seconds] of [[748,'12:28','00'],[748.5,'12:28','30'],[748.5,'12:28','30'],[748+59/60,'12:28','59'],[749,'12:29','00'],[0,'00:00','00']]){
