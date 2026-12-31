@@ -446,6 +446,16 @@ Ujung timur Jawa bisa dicoba sebelum petanya ada. `node tools/fake-region.mjs FO
 - `visits.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `indomap.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
 - `npm run build` membuat `sw.js` dari `src/sw.js` dan mengisi baris versinya dari isi `data/` dan `assets/`.
 
+## Ruang Belajar
+
+Buka **Jelajah → Ruang Belajar**. Pilih ibu kota provinsi, geografi, bentang alam, sejarah, budaya daerah, atau latihan kebencanaan.
+
+- **Kuis** memilih 8 dari 38 ibu kota atau 4 soal untuk topik lain. Setiap jawaban membuka pembahasan. Nilai terbaik tersimpan di peramban. Mengulang soal yang keliru tidak mengubah rekor.
+- **Tur kelas** memberi guru kendali atas perpindahan kamera. Diskusikan pertanyaan, pilih **Bahas**, lalu lanjut ke lokasi berikutnya. Tur ibu kota mencakup semua provinsi. Tur kelas tidak mencatat skor.
+- **Latihan kebencanaan** memakai skenario pilihan tindakan berdasarkan [panduan BMKG](https://content.bmkg.go.id/wp-content/uploads/Petunjuk-keselamatan-gembabumi-tsunami_171024.pdf). Diorama tidak menyediakan rute evakuasi nyata.
+
+Selama belajar, label dan kartu tempat disembunyikan. Tutup Ruang Belajar untuk membuka Cerita lagi. Pertanyaan dan pembahasan di `src/lessons.js` terpisah dari narasi Cerita dan Tur bertema.
+
 ## Kontrol
 
 - **Cerita tempat** ada di `regions/<province>/<city>/stories.json` dan digabung saat build menjadi `src/stories/<region>.json`: teks Indonesia 40–80 kata, teks Inggris, dan tautan sumber. Berkas wilayah baru dimuat saat kartu tempat dibuka. Tahun dan angka hanya ditulis bila ada di sumbernya, dan `tools/stories.test.mjs` menolak cerita tanpa sumber atau yang terlalu panjang. **Bacakan** memakai suara bawaan perangkat dan tersembunyi bila suara untuk bahasa itu tidak ada.

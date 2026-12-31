@@ -59,9 +59,9 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   const bar=$('gameBar'),text=$('gameText'),extra=$('gameExtra'),buttons=$('gameButtons');
   let mode='',current=null,hints=0,album=false,queue=[],score=0,answered=false,seed=0,goal=null,roll=Math.random,city='',scope='jawa',known=places.length;
 
-  const button=(label,action,name='')=>{
+  const button=(label,action,name='',picture)=>{
     const b=document.createElement('button');
-    write(b,label);b.className=name;b.onclick=action;
+    write(b,label,picture);b.className=name;b.onclick=action;
     return b;
   };
   function paint(title,body,actions,middle=[]){
@@ -86,6 +86,9 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
     if(mode==='tour'&&next!=='tour')tour.close();
     if(mode==='tema'&&next!=='tema')themes?.close();
     if(starts[mode]&&next!==mode)arcade.close();
+    bar.toggleAttribute('data-learning',next==='education');
+    if(next==='education')bar.setAttribute('translate','no');
+    else bar.removeAttribute('translate');
     mode=next;
     document.body.toggleAttribute('data-arcade',!!starts[mode]);
     if(mode)document.body.dataset.game=mode;
@@ -301,6 +304,20 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   }
   $('gameClose').onclick=leave;
   $('playHunt').onclick=()=>{set('hunt');next();};
+  async function learn(){
+    set('education');
+    paint('Ruang Belajar','...',[]);
+    let module;
+    try{module=await import('./education.js');}
+    catch{
+      if(mode==='education')paint('Ruang Belajar',document.documentElement.lang==='en'?'Unable to load lessons.':'Materi belum bisa dimuat.',
+        [button(document.documentElement.lang==='en'?'Retry':'Coba lagi',learn,'main','redo')]);
+      return;
+    }
+    if(mode==='education')module.openEducation({places:[...places,...peaks],paint,button,store,shuffle:shuffled,sound,
+      visit:view=>move(vista(...raised(view,size.w/size.h)))});
+  }
+  $('playEducation').onclick=learn;
   $('playQuiz').onclick=()=>{set('quiz');choose();};
   $('playCollection').onclick=()=>{set('koleksi');city='';drawCollection();};
   $('playTour').onclick=()=>{set('tour');tour.open({paint,button});};

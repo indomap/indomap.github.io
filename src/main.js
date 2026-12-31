@@ -1138,7 +1138,7 @@ function ui() {
     }});
   interact=createInteraction({canvas,world,tall,viewport,mats,transit,traffic,photo,games,props,places:spots,
     pedestrians:updatePedestrians,labels:updateLabels,buildings:()=>D.buildings,
-    sound:cityAudio.effect,view:()=>lastView,blocked:()=>!!explore.mode||games.mode==='quiz',
+    sound:cityAudio.effect,view:()=>lastView,blocked:()=>!!explore.mode||games.mode==='quiz'||games.mode==='education',
     zoom:{
       enabled:()=>controls.enabled&&controls.enableZoom&&controls.enablePan,
       distance:viewDistance,minimum:()=>controls.minDistance/reach,
@@ -1704,7 +1704,7 @@ function loop(now, first=false) {
     visit.hidden=!place;
     if(place&&visit.dataset.place!==id){
       visit.dataset.place=id;
-      visit.textContent='Lihat · '+place.name;
+      visit.querySelector('span').textContent='Lihat · '+place.name;
     }
   }
   displayClock(localMinutes);
