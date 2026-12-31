@@ -17,26 +17,41 @@ function tower(k){
   for(let i=0;i<3;i++){
     const y=1+5*i;
     k.box(0x335268,0,y+2,0,10,4.6,23);
-    k.box(wood,0,y,0,15,.65,30);
+    k.box(0xc75a2e,0,y,0,15,.85,30);
+    for(const s of [-1,1]){
+      k.box(white,0,y+.48,15*s,15,.18,.2);
+      for(let j=-5;j<=5;j++)k.box(white,j*1.36,y+.94,15*s,.1,.94,.1);
+      k.box(gold,0,y+1.42,15*s,15,.14,.14);
+      for(let j=-10;j<=10;j++)k.box(white,7*s,y+.93,j*1.4,.1,.95,.1);
+    }
     for(const s of [-1,1]){
       for(let j=-3;j<=3;j++)k.box(white,s*6,y+2.4,4*j,.58,4.9,.58);
       k.box(gold,s*7,y+1.1,0,.27,.23,29);
       for(let j=-2;j<=2;j++)k.box(wood,j*3,y+2.4,13*s,.48,4.9,.48);
     }
   }
-  for(let i=-1;i<=1;i++){
-    const y=i?16:18;
-    k.box(wood,0,y-1,10*i,13,2,10);
-    k.shape(roof,slate,0,y+3,10*i,17,6,14);
-    k.shape(roof,0x8d4a35,0,y+6,10*i,9,6,8);
-    k.beam(gold,[0,y+8,10*i],[0,y+10,10*i],.17);
+  k.box(white,0,16,0,14,.7,29);
+  for(let j=-1;j<=1;j++)k.shape(roof,white,0,17.8,j*6,12,3.6,6.4);
+  // The two open towers flank the three tent roofs on the river side.
+  for(const s of K.sides){
+    const z=s*13;
+    k.box(0xc66a25,0,10.2,z,5,20,4.2);
+    for(let j=1;j<=10;j++)k.box(white,0,j*2,z,5.8,.22,4.8);
+    for(const t of K.sides){
+      k.box(slate,t*2.5,11,z,.4,21,1.6);
+      k.beam(0xe18318,[0,20,z],[t*4,23,z+s*2],.7);
+      k.beam(0xe18318,[0,20,z],[t*4,23,z-s*2],.7);
+      for(const u of K.sides)k.box(wood,2*t,22,z+u*1.5,.35,5,.35);
+    }
+    k.shape(roof,slate,0,25,z,7,3.5,6);
+    k.beam(gold,[0,26,z],[0,28,z],.14);
+    for(const t of K.sides)k.beam(0xdd8624,[-2,20,z],[-4.5,23.5,z+4*t],.45);
   }
-  k.text('SIRING',0,13,13.5,8);
 }
 export const sites=[
   {id:'sabilalMuhtadin',name:'Masjid Raya Sabilal Muhtadin',lon:114.591279,lat:-3.318967,angle:-.34,h:46,zoom:206,draw:sabilal,
     outline:[[-48,-48,41,-48,41,-69,53,-69,53,48,-48,48]]},
-  {id:'menaraSiring',name:'Menara Pandang Siring',alias:['Siring Martapura'],lon:114.593121,lat:-3.317037,angle:-.16,h:29,zoom:69,bearing:58,draw:tower,
+  {id:'menaraSiring',name:'Menara Pandang Siring',alias:['Siring Martapura'],lon:114.593121,lat:-3.317037,angle:-.16,h:29,zoom:90,pitch:22,bearing:-104,draw:tower,
     outline:[[-8,-17,8,-17,8,17,-8,17]]},
   {id:'museumWasaka',name:'Museum Wasaka',lon:114.609086,lat:-3.303851,h:18,zoom:53,draw:k=>{
     k.box(wood,0,4,0,17,6,21);

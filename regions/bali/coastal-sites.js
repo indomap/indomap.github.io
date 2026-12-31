@@ -52,15 +52,15 @@ export function melasti(k){
   const m=k.m;
   let last;
   for(let j=0;j<=95;j++){
-    const x=-366+j*5,z=-92-28*Math.cos(j*.067),h=18+6*Math.sin(j*.16)+2*Math.sin(j*3);
+    const x=-366+j*5,z=-92-28*Math.cos(j*.067),h=18+6*Math.sin(j*.16)+1.4*Math.sin(j*.79);
     const base=m.next;
-    for(const [dy,dz,c] of [[0,16,0x736859],[.46,13,0xbba98d],[.52,9,0xa89373],[1,3,0xc2b496],[1,-14,0x60783c],[0,-25,0x687c41]]){
+    for(const [dy,dz,c] of [[0,16,0x4c473d],[.28,14,0x8f8069],[.38,13,0x736653],[.4,10,0x514330],[.56,9,0x978873],[.78,8,0x756551],[.82,6,0x544934],[1,3,0x978a77],[1,-14,0x435930],[0,-25,0x556334]]){
       m.c.setHex(c);
-      m.vertex(x,h*dy,z+dz+2*Math.sin(j*1.7));
+      m.vertex(x,h*dy,z+dz+1.4*Math.sin(j*.68+dy*.65));
     }
-    if(j)for(let i=0;i<5;i++)m.indices.push(last+i,base+i,base+i+1,last+i,base+i+1,last+i+1);
+    if(j)for(let i=0;i<9;i++)m.indices.push(last+i,base+i,base+i+1,last+i,base+i+1,last+i+1);
     last=base;
-    if(j%3)k.shape(leaf,j%2?0x507539:0x678641,x,h,z-6,14,6+j%5,21);
+    if(j%5!==0)k.shape(leaf,j%2?0x314924:0x45572d,x,h-1,z-7+4*Math.sin(j),11+j%9,5+j%7,12+j%12);
   }
 }
 export function kelingking(k){
@@ -74,7 +74,7 @@ export function kelingking(k){
 export function diamond(k){
   trail(k,[[4,-118],[26,-93],[32,-69],[15,-38],[9,-13],[6,13]]);
   for(const [x,z,h,r] of [[84,86,34,18],[137,32,22,13],[82,148,12,9]]){
-    const rock=new THREE.CylinderGeometry(r*.17,r,h+5,9,4);
+    const rock=new THREE.CylinderGeometry(r*.24,r,h+5,12,8);
     const p=rock.attributes.position;
     for(let i=0;i<p.count;i++){
       const t=p.getY(i)/(h+5),scale=1+.18*Math.sin(t*10+p.getZ(i)*.45);
@@ -84,30 +84,39 @@ export function diamond(k){
     rock.computeVertexNormals();
     k.shape(rock,0xb1a590,x,(h-5)/2,z,1,1,1);
     rock.dispose();
-    k.shape(leaf,0x547332,x+r*.21,h-3,z,r*.77,6,r*.77);
+    for(let j=0;j<8;j++){
+      const a=j*2.4;
+      k.shape(leaf,j%2?0x475931:0x677641,x+r*(.21+.23*Math.sin(a)),h-3-j*.53,z+r*.24*Math.cos(a),r*.54,6,r*.5);
+    }
   }
   bale(k,0,-107,7,5,0,thatch);
 }
 export function broken(k){
   // The natural opening cuts through the south rim of the lagoon.
   const m=k.m;
-  for(let i=0;i<24;i++){
-    const x=-32+i*64/24,u=x+64/24;
-    const soffit=a=>-25+17*Math.sqrt(Math.max(0,1-(a/23)**2));
-    for(const z of [45,82]){
-      const j=m.next;
-      m.c.setHex(i%3?0x827461:0x938674);
-      for(const a of [x,u])for(const y of [soffit(a),.5])m.vertex(a,y,z);
-      if(z===45)m.indices.push(j,j+1,j+2,j+2,j+1,j+3);
-      else m.indices.push(j,j+2,j+1,j+2,j+3,j+1);
+  // Blend into both banks where the narrow channel meets the lagoon.
+  const arch=x=>{
+    const inner=51-.009*x*x+1.1*Math.sin(x*.61);
+    const outer=76+.004*x*x+2*Math.cos(.31*x)+1.3*Math.sin(.79*x);
+    const y=-26+18*Math.sqrt(Math.max(0,1-(x/21)**2))+.64*Math.sin(.78*x);
+    return [[inner,y],[inner-1,y*.67],[inner+.4,-2],[inner,0],
+      [inner+4,.33],[outer-4,.52],[outer,0],[outer+.86,-2],[outer-1,y*.64],[outer,y]];
+  };
+  const colors=[0x574b41,0x796d5c,0x88775f,0x525538,0x435e2e,0x475f32,0x82735f,0x746757,0x4e4339,0x40372f];
+  for(let i=0;i<=32;i++){
+    const x=-32+2*i,section=arch(x),start=m.next;
+    for(let j=0;j<section.length;j++){
+      const [z,y]=section[j];
+      m.c.setHex(colors[j]);
+      m.vertex(x,y,z);
     }
-    const j=m.next;
-    for(const a of [x,u])for(const z of [45,82])m.vertex(a,soffit(a),z);
-    m.indices.push(j,j+2,j+1,j+1,j+2,j+3);
-    k.box(0x648339,(x+u)/2,.45,63.5,2.75,.8,37);
+    if(i)for(let j=0;j<section.length;j++){
+      const a=start+j,b=start+(j+1)%section.length,n=section.length;
+      m.indices.push(a-n,b-n,a,a,b-n,b);
+    }
   }
   for(let i=0;i<40;i++){
-    const a=i*Math.PI/20+.065*Math.sin(i*3);
-    k.shape(leaf,0x698038,(64+i%13)*Math.sin(a),1,(63+i%9)*Math.cos(a),9+i%7,3+i%5,12);
+    const a=i*Math.PI/20+.26*Math.sin(i*3.8);
+    k.shape(leaf,i%3?0x364c25:0x5a592e,(61+i%20)*Math.sin(a),.4,(63+i%16)*Math.cos(a),4+i%11,2+i%6,5+i%10);
   }
 }

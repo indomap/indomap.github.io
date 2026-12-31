@@ -45,6 +45,11 @@ export function lakeTemple(k){
       if(k.detail)k.shape(oval,i%3?0xeb9831:0xc8483b,u,2.6,v,.56,.32,.56);
     }
   }
+  for(const s of [-1,1]){
+    k.box(stone,s*8.7,2.6,0,.6,1.2,12);
+    k.box(stone,0,2.6,s*6,18,1.2,.6);
+    for(const t of [-1,1])shrine(k,s*8,t*6,5);
+  }
   meru(k,0,0,11,2);
   meru(k,4,-24,3,2);
   bale(k,-8,2,4,4,2,thatch);
@@ -58,6 +63,15 @@ export function hero(k){
 export function motherTemple(k){
   for(const [z,d,h,w] of [[44,42,1,98],[4,38,7,90],[-39,48,12,82]]){
     terrace(k,0,z,w,d,h);
+    k.box(0x897765,0,h+.13,z,w-.6,.08,d-.6);
+    for(const s of [-1,1]){
+      k.box(0x554b40,s*(w/4+3),h+2.1,z+d/2,w/2-5,.48,1.5);
+      for(const t of [-1,1]){
+        const x=s*(w/2-10),v=z+t*(d/2-7);
+        bale(k,x,v,10,6,h,thatch);
+        if(k.detail)shrine(k,x-s*9,v,h+6);
+      }
+    }
     for(const side of [-1,1]){
       k.box(stone,side*w/2,h+1,z,1,2,d);
       k.box(0x923f25,side*(w/4+3),h+1,z+d/2,w/2-6,2,1);

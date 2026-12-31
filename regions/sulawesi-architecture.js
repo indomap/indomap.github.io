@@ -46,7 +46,7 @@ export function church(k,w,d,h,body,tiles,twin){
 }
 
 export function blessing(k,lean){
-  const paint=lean?0xe8e6df:0xf8efe2,base=lean?20:12;
+  const paint=lean?0xd6cfb7:0xe2dcd0,base=lean?20:12;
   if(lean){
     for(let i=0;i<5;i++)k.shape(robe,0x71695e,0,2+i*4,-i*.9,22-i*2,5,18-i*2);
     for(let i=0;i<13;i++){
@@ -54,7 +54,14 @@ export function blessing(k,lean){
       k.beam(i%2?0x85766b:0x75675d,[9*Math.cos(a),1,7*Math.sin(a)],[4*Math.cos(a),18+i%3,3*Math.sin(a)-4],1.8);
     }
   }else{
-    for(let i=0;i<3;i++)circle(k,i===1?0x97745b:slate,2+i*4,21-i*4,4);
+    for(let i=0;i<3;i++){
+      circle(k,0x9c8977,2+i*4,19-i*4,4);
+      circle(k,white,3.6+i*4,23-i*4,.8);
+      for(let j=0;j<16;j++){
+        const f=k.frame(0,0,j*Math.PI/8);
+        f(slate,0,1.9+i*4,9.5-i*2,1.3,2,.36);
+      }
+    }
   }
   const angle=lean?25*Math.PI/180:0;
   const pos=(x,y,z)=>[x,base+y*Math.cos(angle)-z*Math.sin(angle),y*Math.sin(angle)+z*Math.cos(angle)-(lean?4:0)];
@@ -71,11 +78,14 @@ export function blessing(k,lean){
   k.shape(globe,paint,...pos(0,25,2.6),1.1,1.9,1.2);
   for(const s of sides){
     k.shape(globe,hair,...pos(s*2.53,25,-.25),1.65,6.7,3.2);
+    const y=lean?22:26,hand=lean?30:28;
+    limb([s*1.5,18,3.5],[s*4,22,2.1],.6);
     if(k.detail){
-      k.shape(globe,hair,...pos(s*1,26.1,2.72),.94,.28,.28);
-      for(let i=0;i<4;i++)limb([s*15,lean?24:28,1.55+i*.33],[s*(16.2+i*.12),lean?24.4:28.4,1.55+i*.33],.16);
+      k.shape(globe,0x776c61,...pos(s*1,26.1,2.72),.94,.28,.28);
+      for(let j=0;j<4;j++)k.beam(hair,pos(s*(1+j*.36),29-j*.5,1.6),pos(s*(2+j*.4),23,.9-j*.32),.52);
+      k.beam(hair,pos(0,24.6,3),pos(s*1.35,24.1,2.52),.36);
+      for(let i=0;i<4;i++)limb([s*15,hand,1.55+i*.33],[s*(16.2+i*.12),hand+(lean?1.7:.4),1.55+i*.33],.16);
     }
-    const y=lean?22:26;
     skin(k,paint,(u,v)=>{
       const t=(v+1)/2,a=u*Math.PI;
       return pos(s*(3+7*t),19+(y-20)*t+(3.5-t)*Math.cos(a),.9+(2.5-t*.45)*Math.sin(a));
@@ -84,8 +94,12 @@ export function blessing(k,lean){
       limb([s*(5-i),2,3-i*.3],[s*(3-i*.65),17,2.75-i*.19],.4);
     }
     limb([s*3,21,0],[s*10,y,1],2.25);
-    limb([s*10,y,1],[s*15,y+2,2],1);
-    k.shape(globe,paint,...pos(s*15,y+2,2),2.3,3,1.6);
+    limb([s*10,y,1],[s*15,hand,2],1.3);
+    if(lean)skin(k,paint,(u,v)=>{
+      const t=(v+1)/2,a=u*Math.PI;
+      return pos(s*(10+4*t+1.6*Math.cos(a)),y+6*t-2*Math.cos(a),1+t+1.9*Math.sin(a));
+    },12,3);
+    k.shape(globe,paint,...pos(s*15,hand,2),2.3,3,1.6);
     for(let i=0;i<4;i++)limb([s*(i+1)*1.1,0,3.6-i*.32],[s*i*.85,20,3-i*.33],.28);
     if(k.detail)for(let i=0;i<4;i++)limb([s*4,20+i*.4,2],[s*9,y-1+i*.6,2.8],.24);
   }

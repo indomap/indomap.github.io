@@ -169,6 +169,24 @@ const bends=(g,cell)=>{const p=g.attributes.position,i=g.index.array,h=g.userDat
     worst=Math.max(worst,Math.abs(heightAt((p.getX(a)+p.getX(b))/2+h.x,(p.getZ(a)+p.getZ(b))/2+h.z)-(f(a)+f(b))/2));}
   return worst;};
 
+test('limestone shading only marks cliff faces near the Bali cuts',()=>{
+  for(const [x,n,cliff] of [[912962,-292730,true],[953528,-282067,true],[86963,402797,false]]){
+    const ring=[x-40,n-40,x+40,n-40,x+40,n+40,x-40,n+40];
+    let vertices=0;
+    squaresOf([ring],16384,(part,x0,n0)=>{
+      const {shore}=landGeometry([part],x0,n0,16384,CELL,{x:x0,z:-n0},260,[[1,2,3],[4,5,6]]);
+      if(!shore)return;
+      vertices+=shore.attributes.position.count;
+      assert.equal(shore.hasAttribute('limestone'),cliff);
+      if(cliff){
+        assert.equal(shore.attributes.limestone.count,shore.attributes.position.count);
+        assert.ok(shore.attributes.limestone.array.every(v=>v===1));
+      }
+    });
+    assert.ok(vertices>0);
+  }
+});
+
 test('the ground covers its outline and follows the grid',async()=>{
   const p=at(107.617,-6.812);
   await go(p);

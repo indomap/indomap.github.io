@@ -1,3 +1,4 @@
+import { wordmark } from '../../../src/models/state-companies/kit.js';
 import * as S from '../../sulawesi-architecture.js';
 import { circle, slate, wood, white, red, gold, poles } from '../../province-kit.js';
 import { mosque } from './kubah.js';
@@ -51,7 +52,7 @@ export const sites=[
         }
       }
       k.box(slate,-5,2,29,50,1.5,3);
-      k.text('PANTAI LOSARI',-5,5.3,30.6,46,0,'#c62f24');
+      wordmark(k,'PANTAI LOSARI',-5,5.4,29,6.8);
       for(let j=-4;j<=4;j++){
         const x=15+j*4.8,z=j*14;
         k.tree(x,z,9);

@@ -1,3 +1,4 @@
+import {pitch,bend} from '../../pitch.js';
 import * as N from '../../eastern-sites.js';
 import { white, wood, red, slate, green, roof, poles } from '../../province-kit.js';
 import { wall, stone, cream } from '../../eastern-architecture.js';
@@ -47,9 +48,34 @@ export const sites=[
     ],4.4,3);
     N.circle(k,N.stone,.6,4,1.2);
   },51),
-  N.site("kieRaha","Stadion Gelora Kie Raha",127.382175,0.786002,1.49,190,127,18,300,k=>{
-    N.stadium(k,190,127,18,N.red,0.62,true);
-  },49),
+  {...N.site("kieRaha","Stadion Gelora Kie Raha",127.382175,0.786002,1.49,190,127,18,266,k=>{
+    pitch(k,0xc4b7a0,43,35);
+    for(const s of N.sides){
+      for(const t of N.sides){
+        k.box(N.ink,s*72,8,t*51,.75,16,.75);
+        k.box(N.slate,s*72,16,t*51,6,3,.8);
+        for(let j=-2;j<=2;j++)k.box(N.white,s*72+j,16,t*50.5,.82,2.4,.25);
+      }
+      for(let i=0;i<12;i++){
+        const h=1+i*.66,r=43+i*1.28,c=i===5||i===6?N.white:0x972324;
+        k.box(c,0,h/2,s*(r+.64),70,h,1.3);
+        if(i<7||s>0)bend(k,s,35,r,r+1.3,h,c);
+        for(let j=-2;j<=2;j++)k.box(N.stone,j*14,h+.04,s*(r+.64),1.2,.1,1.3);
+      }
+      k.box(N.white,0,4,s*59,70,8,2);
+      k.box(N.red,0,6,s*60,70,1.2,.4);
+      k.box(N.red,s*10,1.9,38,11,.42,3);
+    }
+    N.hall(k,0,56,69,10,1,10,N.white,null,13);
+    for(let j=-6;j<=6;j++){
+      k.box(N.slate,j*6,8,58,.5,16,.5);
+      k.beam(N.slate,[j*6,12,58],[j*6,16,39],.22);
+      k.box(0x863835,j*6,16.4,49,6,.65,22);
+    }
+    for(const s of N.sides)k.box(N.slate,89,5,s*6,.6,10,.6);
+    k.box(N.ink,89,10,0,2,6,16);
+    k.text('GELORA KIE RAHA',0,8,61.2,32);
+  },44),bearing:-74,keep:(x,z)=>Math.abs(x)<54&&z<-63&&z>-72},
   N.site("yaniTernate","Pelabuhan Ahmad Yani Ternate",127.388347,0.780099,0,120,46,23,190,k=>{
     N.pier(k,120,46,N.sea,true);
   },41)

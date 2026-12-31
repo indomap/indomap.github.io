@@ -23,6 +23,15 @@ export const sites=[
       }
     }
     for(let i=0;i<3;i++)k.box(i%2?ink:white,0,.5+.27*i,0,16-i*2,.4,16-i*2);
+    for(const s of sides){
+      for(let i=0;i<9;i++)k.box(white,0,1.2+.27*i,s*(8-i*.47),4.8,.34,.53);
+      for(const t of sides)k.beam(white,[t*2.4,1.9,s*8],[t*2.4,4.1,s*4],.4);
+      for(let i=-1;i<=1;i++){
+        const x=i*11;
+        k.box(0x557337,x,.64,s*21,9,.54,4.8);
+        for(const t of sides)k.box(0x374e2a,x,1,s*21+t*2.1,9,.72,.68);
+      }
+    }
     for(const s of sides)for(let j=-2;j<=2;j++){
       k.box(ink,s*19,3,j*11,.22,5.5,.22);
       k.box(white,s*19,5.8,j*11,.75,.9,.75);

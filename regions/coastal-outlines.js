@@ -19,8 +19,8 @@ export function refinedShore(id,rings){
     return next.some(r=>r.some((x,i)=>!(i%2)&&Math.abs(x-2568147)<2250&&Math.abs(r[i+1]-700954)<2250))
       ?next:next.concat(outlines.wayag);
   }
-  // Local OSM shorelines in projected metres. Add Tonton, replace Derawan
-  // and splice the four mainland coasts at existing overview vertices.
+  // Local OSM shorelines in projected metres. At Sota the overview
+  // clips land at the PNG border. Extend the land beyond the road there.
   const patch=shores[id];
   if(patch?.op==='replace'){
     const {start,line}=patch;

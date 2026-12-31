@@ -101,11 +101,23 @@ const octagon=new THREE.CylinderGeometry(.5,.5,1,8);
 export function waterGarden(k){
   k.box(0xb69f80,0,.49,0,76,.98,66);
   for(const s of [-1,1]){
-    k.box(water,18*s,1.04,2,32,.2,48);
+    k.box(0x275d56,18*s,1.04,2,32,.2,48);
+    for(const t of [-1,1]){
+      k.box(stone,s*18,1.15,2+t*24,33,.41,.65);
+      k.box(stone,s*18+16*t,1.15,2,.65,.41,48);
+    }
     bale(k,24*s,-26,9,7,1,thatch);
     for(let i=0;i<9;i++)k.tree(36*s,i*6-24,5+i%3);
-    for(let i=0;i<20;i++){
-      const a=i*Math.PI/10,x=s*18+10*Math.sin(a),z=2+17*Math.cos(a);
+    if(s<0){
+      // Long garden island separating the two channels.
+      k.box(stone,-20,1.2,2,7,.7,37);
+      k.box(0x638238,-20,1.6,2,6,.24,36);
+      for(let i=-3;i<=3;i++){
+        k.tree(-20,2+i*5,4+i%2);
+        for(const t of [-1,1])k.box(0x3c632e,-20+t*2.6,2,2+i*5,1,1,4.8);
+      }
+    }else for(let i=0;i<24;i++){
+      const a=i*Math.PI/12,x=18+10*Math.sin(a)+2*Math.sin(3*a),z=2+17*Math.cos(a);
       k.shape(octagon,stone,x,1.19,z,2,.46,2);
       k.shape(octagon,ivory,x,1.45,z,2.2,.12,2.2);
       if(k.detail)k.shape(oval,i%3?0xf07929:ivory,x+1.6,1.15,z,.4,.12,.93,a);

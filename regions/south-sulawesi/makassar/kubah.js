@@ -1,5 +1,5 @@
 // The outer colonnade is separated from the rising prayer hall by an open court.
-const cream=0xfff5dc,brick=0xc57350,shade=0x81432f,red=0xaf1733,
+const cream=0xfff5dc,brick=0x9a4636,shade=0x672f29,red=0xaf1733,
   orange=0xf56815,yellow=0xffba15,glass=0x384042,roof=0x775946;
 const tau=2*Math.PI;
 
@@ -26,7 +26,7 @@ export function mosque({m,detail,frame}){
     const n=main?64:detail?16:8;
     const profile=main?
       [[.95,0],[1,.18,red],[.975,.34,orange],[.91,.5,yellow],[.8,.64,yellow],
-        [.62,.79,cream],[.4,.9,cream],[.16,.96,cream],[0,1,cream]]:
+        [.62,.79,orange],[.4,.9,orange],[.16,.96,yellow],[0,1,yellow]]:
       detail?[[.9,0],[1,.21,red],[.97,.4,orange],[.82,.62,yellow],[.45,.87,cream],[0,1.2,cream]]:
         [[1,0],[.88,.54,orange],[0,1.17,cream]];
     for(let i=1;i<profile.length;i++){

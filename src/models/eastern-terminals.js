@@ -67,10 +67,17 @@ function pattimura({box,beam,panel,label,frame}){
       beam(ivory,[x,2,57],[x+s*12,14,57],.9);
     }
     panel(glass,[x-16,14,53],[x+16,14,53],[x,h,53]);
+    for(let i=-4;i<=4;i++){
+      const r=(h-14)*(1-Math.abs(i)/5);
+      box(steel,x+i*3.2,14+r/2,53.4,.36,r,.4);
+    }
   }
   for(let i=-10;i<=10;i++){
     const a=i*.068,x=79*Math.sin(a),v=79*Math.cos(a)-15;
-    frame(x,v,a)(glass,0,7,0,5.5,13,.6);
+    const f=frame(x,v,a);
+    f(glass,0,7,0,5.5,13,.6);
+    f(brick,0,13.8,0,5.6,1.1,1);
+    for(let j=0;j<4;j++)f(steel,0,6.4+j*1.7,.5,5.6,.28,.4);
     box(ivory,x,7,v,.3,13,.8);
     box(steel,x,5,v+3,5.6,.45,9);
   }
@@ -95,8 +102,13 @@ function sentani({box,beam,panel,label,w}){
   for(const x of [-30,-13,13,30])for(const s of [-1,1])
     beam(ivory,[x,0,31],[x+s*4,15,31],1);
   for(const s of [-1,1]){
-    panel(0x498091,[0,23,32],[s*18,6,32],[0,6,39]);
-    beam(ivory,[0,23,32],[s*18,6,32],.6);
+    panel(0x245165,[0,25.6,35],[s*18,6,32],[0,6,39]);
+    beam(steel,[0,25.6,35],[s*18,6,32],.65);
+    for(let j=0;j<6;j++){
+      const t=j/6;
+      beam(steel,[0,25.6-19.6*t,35+4*t],[s*18*t,25.6-19.6*t,35-3*t],.25);
+    }
+    box(ivory,s*60,6,28,33,1,9);
     for(let i=0;i<8;i++)box(i%2?brick:0xe39939,s*(47+i*4),9,25,2,8,.6);
   }
   box(0x245387,0,5.4,32,140,.6,17);

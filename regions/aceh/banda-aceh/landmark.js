@@ -4,6 +4,21 @@ export const sites=[
   site("baiturrahmanAceh","Masjid Raya Baiturrahman",95.317197,5.553626,1.22,100,133,55,177,k=>{
     k.box(0xe5dbca,0,.21,52,99,.42,52);
     mosque(k,74,57,14,ink,7,43);
+    // The three white entrance gables project beyond the arcade.
+    for(const x of [-22.2,0,22.2]){
+      k.box(white,x,13.6,30,14.8,2.8,3);
+      for(const s of sides){
+        k.beam(white,[x+s*7,14,30],[x,19,30],1.5);
+        k.box(white,x+s*6.8,8,30,1.35,16,1.7);
+      }
+      if(k.detail){
+        skin(k,white,(u,v)=>[x+7*u,14+(1-Math.abs(u))*2.45*(1+v),30],2,1);
+        for(const t of sides)for(let j=0;j<10;j++){
+          const p=a=>[x+3.42*t+3.2*Math.cos(a),8+4.5*Math.sin(a),30.5];
+          k.beam(white,p(j*Math.PI/10),p((j+1)*Math.PI/10),.88);
+        }
+      }
+    }
     for(const s of sides)for(let i=0;i<3;i++)for(let j=0;j<2;j++){
       const x=s*(15+i*13),z=46+j*15;
       circle(k,gold,6,.5,12,x,z);
@@ -14,8 +29,8 @@ export const sites=[
       k.box(gold,x,14,z,.25,2,.25);
     }
     k.box(white,0,.55,53,16,.4,35);
-    k.box(0x429391,0,.8,53,14,.16,33);
-    for(const s of sides)for(let i=0;i<7;i++)k.box(slate,s*8,.8,38+i*5,.6,.25,4.6);
+    k.box(0x204847,0,.8,53,14,.16,33);
+    for(const s of sides)k.box(slate,s*8,.8,53,.6,.25,35);
     minaret(k,0,76,53,ink,8);
   },32),
   site("tsunamiAceh","Museum Tsunami Aceh",95.315207,5.547791,-0.19,106,66,28,126,k=>{
@@ -30,7 +45,8 @@ export const sites=[
       const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;
       const [x,y,z]=rim(a),[u,h,v]=rim(b);
       const f=k.frame((x+u)/2,(z+v)/2,Math.atan2(z-v,u-x)),l=Math.hypot(u-x,v-z);
-      f(ink,0,(y+5)/2,0,l+.4,y-5,1);
+      f(0x574f49,0,(y+5)/2,0,l+.4,y-5,1);
+      if(k.detail)for(let j=1;j<5;j++)f(0xd5cfc5,0,5+(y-5)*j/5,1,l+.12,.23,.48);
       f(white,0,y,0,l+.5,1.2,2.1);
       f(white,0,5,0,l+.35,.7,1.6);
       for(let j=0;j<5;j++){
@@ -44,7 +60,7 @@ export const sites=[
       m.vertex(14,22,0);m.vertex(x,y,z);m.vertex(u,h,v);
       m.indices.push(j,j+1,j+2);
     }
-    circle(k,0xa14c39,23,19,9,14,0);
+    circle(k,0x746f69,23,19,9,14,0);
     circle(k,white,27.5,19.5,.5,14,0);
     circle(k,ink,27.8,16,.2,14,0);
     stairs(k,0,28,10,5,16);

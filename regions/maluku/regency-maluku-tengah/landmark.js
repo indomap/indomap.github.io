@@ -49,7 +49,7 @@ export const sites=[
     k.box(N.wood,-3,10,0,.4,2,.4);
     N.hall(k,5,0,6,9,0,2.8,N.wood,N.bronze,2);
   },30),
-  N.site("duurstede","Benteng Duurstede",128.6588015,-3.5753415,0,70,124,9,196,k=>{
+  {...N.site("duurstede","Benteng Duurstede",128.6588015,-3.5753415,0,91,162,15,190,k=>{
     N.rampart(k,[
       [-16,-42],[-11,-40],[-33,-5],[-24,36],[-27,36],[-27,42],[-25,48],
       [-21,54],[-15,58],[-9,60],[-2,60],[5,58],[10,54],[14,49],
@@ -57,9 +57,32 @@ export const sites=[
       [30,-40],[29,-44],[28,-47],[26,-50],[24,-53],[21,-55],[18,-57],
       [15,-59],[11,-60],[8,-60],[4,-60],[0,-59],[-4,-58],[-7,-55],
       [-10,-53],[-13,-50],[-15,-46],[-16,-42]
-    ],7.4,3);
-    N.hall(k,0,9,24,10,0,5,N.cream,N.red,5);
-  },51),
+    ],10.4,3,7.4);
+    N.hall(k,0,9,24,10,7.4,4,N.cream,N.red,5);
+    // White gate above the stone approach on the landward side.
+    for(let j=0;j<22;j++){
+      const h=(22-j)*.34;
+      k.box(stone,3,h/2,-61-j*.81,7,h,.86);
+      for(const s of N.sides)k.box(cream,3+s*3.5,h/2+.45,-61-j*.81,.6,h+.9,.86);
+    }
+    k.box(slate,3,9,-61.6,4,3.3,.3);
+    for(const s of N.sides){
+      k.box(white,3+s*2.45,9.4,-61.5,1.6,4.3,2.7);
+      k.beam(slate,[3+s*3.5,8.5,-61],[3+s*3.5,1.4,-78],.1);
+      k.beam(white,[3+s*3.5,11.6,-63],[3,13.4,-63],.25);
+    }
+    k.box(white,3,11.5,-61.5,7,1.3,3);
+    N.skin(k,white,(u,v)=>[3+1.75*u*(1-v),12.1+.65*(v+1),-62.9],1,1);
+    for(let j=0;j<10;j++){
+      const a=j*Math.PI/10,b=a+Math.PI/10;
+      k.beam(cream,[3+1.8*Math.cos(a),9.4+1.8*Math.sin(a),-63],
+        [3+1.8*Math.cos(b),9.4+1.8*Math.sin(b),-63],.35);
+    }
+    for(const x of [-16,16])for(let j=0;j<3;j++){
+      k.box(wood,x,8,12*j-16,3,1.5,2);
+      k.beam(N.ink,[x,9,12*j-16],[x+Math.sign(x)*4,9.6,12*j-16],.4);
+    }
+  },34),bearing:173},
   N.site("nassauBanda","Benteng Nassau",129.897625,-4.52808,0,162,148,6,256,k=>{
     N.rampart(k,[
       [-9,-37],[-20,-41],[-13,-60],[-40,-72],[-50,-46],[-38,-38],[-55,6],

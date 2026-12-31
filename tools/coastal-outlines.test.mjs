@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {restoreOutlines} from '../src/metro.js';
+import {dryLand} from '../src/dki.js';
 import {inPoly} from '../src/building-geometry.js';
 import {refinedShore} from '../regions/coastal-outlines.js';
 import outlines from '../regions/coastal-outlines.json' with {type:'json'};
@@ -62,5 +63,34 @@ test('Derawan, Belitung and Ratenggaro replace coarse edges without adding dupli
     assert.equal(rings.length,original.length);
     assert.ok(rings.some((r,i)=>r.length>original[i].length),id);
     assert.deepEqual(refinedShore(id,rings),rings);
+  }
+});
+test('Sota has land on both sides of the border and Duurstede has a dry courtyard',()=>{
+  for(const [id,x,n,offsets] of [
+    ['southpapua',3783237,-248421,[-100,0,150,800]],
+    ['maluku',2415286,288050,[-28,0,28]]
+  ]){
+    const original=data.regions.find(r=>r.id===id).land;
+    const rings=refinedShore(id,original);
+    for(const dx of offsets)assert.ok(rings.some(r=>inPoly(r,x+dx,n)),id+' at '+dx);
+    if(id==='maluku')assert.ok(!rings.some(r=>inPoly(r,x,n-100)));
+    assert.deepEqual(refinedShore(id,rings),rings);
+  }
+});
+
+test('trees and yards respect the six mapped channels across tile boundaries',()=>{
+  for(const [name,x,n,dx,dn] of [
+    ['Batanghari',-356464,508053,150,-175],
+    ['Musi',-229251,352530,0,0],
+    ['Kapuas',278068,680309,-200,0],
+    ['Mahakam',1138230,627726,400,-400],
+    ['Martapura',858597,316603,-50,0],
+    ['Agats',3464401,72822,-200,0]
+  ]){
+    const base=[x-1000,n-1000,x+1000,n-1000,x+1000,n+1000,x-1000,n+1000];
+    const dry=dryLand([base],[x-500,n-500,x+500,n+500],inPoly);
+    assert.equal(dry(x+dx,n+dn),false,name);
+    const bank=name==='Musi'?[x,n+300]:name==='Agats'?[x+200,n]:[x,n];
+    assert.equal(dry(...bank),true,name+' bank');
   }
 });

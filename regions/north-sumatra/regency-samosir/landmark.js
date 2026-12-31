@@ -17,14 +17,19 @@ export const sites=[
     },k.detail?80:36,8);
     k.shape(globe,white,0,42,0,13,10,9);
     k.shape(globe,white,0,50,0,7,9,7);
-    const hair=0xd5cdb9;
+    const hair=0xc4bcad;
     k.shape(globe,hair,0,51,-1,7.4,9,6);
     k.shape(globe,hair,0,47.5,2,5,4.3,3.2);
     k.shape(globe,white,0,50,3.3,1.1,2.2,1.2);
     for(const s of sides){
       k.shape(globe,hair,s*3,49,-.2,2,8,4);
+      k.beam(hair,[0,49,3.6],[s*1.8,48.4,3.1],.42);
+      for(let i=0;i<4;i++){
+        k.beam(hair,[s*(1+i*.59),53.4-i*.31,1.55],[s*(2.4+i*.46),45,1.7-i*.45],.62);
+        k.beam(white,[s*(2+i),43,3.65-i*.45],[s*(i*.76),35-i,3.4],.56);
+      }
       k.shape(globe,0x897c6e,s*1.22,50.9,3.16,1.2,.29,.32);
-      if(k.detail)for(let i=0;i<5;i++)k.beam(white,[s*21,49,1.2+i*.38],[s*22,51-i*.13,1.2+i*.43],.25);
+      if(k.detail)for(let i=0;i<5;i++)k.beam(white,[s*21,45,1.2+i*.38],[s*22,46.6-i*.13,1.2+i*.43],.25);
       skin(k,white,(u,v)=>{
         const t=(v+1)/2,a=u*Math.PI;
         return [s*(3+12*t),40+5*t+(4.5-t)*Math.cos(a),1+(3.6-1.1*t)*Math.sin(a)];
@@ -32,8 +37,8 @@ export const sites=[
     }
     for(const s of sides){
       k.shape(globe,white,s*15,45,1,3,6,4);
-      k.beam(white,[s*15,46,1],[s*21,49,2],1.3);
-      k.shape(globe,white,s*21,49,2,3,4,2);
+      k.beam(white,[s*15,45,1],[s*21,45,2],1.3);
+      k.shape(globe,white,s*21,45,2,3,4,2);
 
     }
   },18),

@@ -7,9 +7,9 @@ const globe=new IcosahedronGeometry(.5,0);
 // Jukung sit in staggered groups, leaving a lane through the market.
 function market(k){
   const water=.6; // Same level as the water polygons in src/dki.js.
-  for(let i=0;i<(k.detail?36:24);i++){
-    const row=Math.floor(i/6),x=(i%6-2.5)*8+2*Math.cos(i),z=(row-2)*4.2+Math.sin(i*7)*1.3;
-    const a=Math.sin(i*17)*.31,f=k.frame(x,z,a),paint=[green,red,0x317bc1,gold][i%4];
+  for(let i=0;i<48;i++){
+    const row=Math.floor(i/6),x=(i%6-2.5)*7.6+2*Math.cos(row),z=(row-3.5)*3.3+Math.sin(i*7)*.47+(row<4?-1:1);
+    const a=Math.sin(i*17)*.23+(i%3===0?Math.PI:0),f=k.frame(x,z,a),paint=[green,red,0x317bc1,gold][i%4];
     f(wood,0,water+.19,0,5.3,.42,1.22);
     if(k.detail)for(const s of [-1,1])for(let j=0;j<4;j++)
       f(wood,s*(2.6+j*.24),water+.37+j*.1,0,.28,.5,1.2-j*.27);

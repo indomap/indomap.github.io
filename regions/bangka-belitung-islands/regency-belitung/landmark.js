@@ -17,8 +17,9 @@ export const sites=[
       // Two granite headlands framing the small sandy cove.
       for(const [cx,cz,r] of [[-102,-24,36],[-114,29,22],[88,-42,39],[129,-78,22],[-24,-35,11]]){
         for(let i=0;i<(k.detail?36:19);i++){
-          const a=i*2.4,t=Math.sqrt(i/36),w=5+(1-t)*17+3*Math.sin(i*7);
-          granite(k,cx+r*t*Math.sin(a),cz+r*t*Math.cos(a),w,4+(1-t)*16,w*.82,a);
+          const a=i*2.4+.32*Math.sin(cx+i),t=Math.sqrt(i/36);
+          const w=(6+(1-t)*18)*(1+.35*Math.sin(i*7+cz));
+          granite(k,cx+r*t*Math.sin(a),cz+r*t*Math.cos(a),w,4+(1-t)*(12+4*Math.cos(i)),w*(.6+.26*Math.cos(i)),a);
         }
       }
       for(let i=0;i<18;i++)palm(k,i*10-85,59+7*Math.sin(i),10+i%5);
@@ -36,6 +37,10 @@ export const sites=[
       }
     }
     for(let i=0;i<25;i++)palm(k,52*Math.sin(i*2.4),32*Math.cos(i*2.4),10+i%7);
+    for(let i=0;i<(k.detail?65:18);i++){
+      const a=i*2.4,r=Math.sqrt((i+1)/(k.detail?65:18));
+      k.tree(-8+49*r*Math.cos(a),-24+17*r*Math.sin(a),9+i%9);
+    }
     jetty(k,-10,40,-18,84,0);
     boat(k,-26,81,.2,0x326faa);
     for(const x of [-25,25])hall(k,x,-11,19,9,1.6,4,white,red,5);
