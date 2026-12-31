@@ -5,6 +5,7 @@
   "places": {
     "pmSaumlaki": ["Saumlaki", 131.311115, -7.968899, 3500],
     "pmIlngei": ["Ilngei", 131.2846135, -7.882951, 1500],
+    "pmPermukimanIlngei": ["Permukiman Ilngei", 131.289704, -7.8608475, 540],
     "pmLorulun": ["Lorulun", 131.3786902, -7.850949, 1500],
     "pmTumbur": ["Tumbur", 131.3655117, -7.8680896, 1500],
     "pmWowonda": ["Wowonda", 131.358251, -7.9072806, 1500],
@@ -15,6 +16,7 @@
   "menu": [
     ["pmSaumlaki", "Saumlaki"],
     ["pmIlngei", "Ilngei"],
+    ["pmPermukimanIlngei", "Permukiman Ilngei"],
     ["pmLorulun", "Lorulun"],
     ["pmTumbur", "Tumbur"],
     ["pmWowonda", "Wowonda"],

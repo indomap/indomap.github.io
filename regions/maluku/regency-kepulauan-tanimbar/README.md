@@ -4,7 +4,7 @@ Jalankan dari akar repositori setelah membangun peta Maluku. Gunakan lingkungan 
 
 1. Simpan [ekstrak Maluku dari Geofabrik](https://download.geofabrik.de/asia/indonesia/maluku.html) sebagai `raw/tanimbar-261229.osm.pbf`. Versi ini memakai data 29 Desember 2026 dari [kontributor OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Gunakan ekstrak baru untuk mengambil suntingan berikutnya.
 2. Simpan [petak 2d3](https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_4_gzip/2d3_buildings.csv.gz) dari [Google Research Open Buildings v3](https://sites.research.google/gr/open-buildings/) sebagai `raw/tanimbar-google.gz`. Tapaknya disederhanakan menjadi model balok berdasarkan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-3. Untuk mereproduksi pembaruan 30 Desember 2026, unduh [suntingan Ilngei 194008743](https://api.openstreetmap.org/api/0.6/changeset/194008743/download) sebagai `raw/194008743.osc`. Gabungkan dengan ekstrak 29 Desember menggunakan PyOsmium. Jika memakai ekstrak lebih baru yang sudah memuat suntingan ini, gunakan langsung berkas tersebut pada langkah 4.
+3. Untuk mereproduksi pembaruan 31 Desember 2026, unduh [suntingan Ilngei 194008743](https://api.openstreetmap.org/api/0.6/changeset/194008743/download) sebagai `raw/194008743.osc` dan [suntingan 194014169](https://api.openstreetmap.org/api/0.6/changeset/194014169/download) sebagai `raw/194014169.osc`. Gabungkan dengan ekstrak 29 Desember menggunakan PyOsmium. Jika memakai ekstrak lebih baru yang sudah memuat suntingan ini, gunakan langsung berkas tersebut pada langkah 4.
 
 ```python
 from contextlib import closing
@@ -12,21 +12,24 @@ import osmium
 
 changes = osmium.MergeInputReader()
 changes.add_file("raw/194008743.osc")
+changes.add_file("raw/194014169.osc")
 with osmium.io.Reader("raw/tanimbar-261229.osm.pbf") as source:
-    with closing(osmium.io.Writer("raw/tanimbar-194008743.osm.pbf")) as output:
+    with closing(osmium.io.Writer("raw/tanimbar-194014169.osm.pbf")) as output:
         changes.apply_to_reader(source, output)
 ```
 
 4. Bangun petak, gabungkan indeks, lalu perbarui peta nasional.
 
 ```sh
-python tools/build_tanimbar.py raw/tanimbar-194008743.osm.pbf raw/tanimbar-google.gz
+python tools/build_tanimbar.py raw/tanimbar-194014169.osm.pbf raw/tanimbar-google.gz --tile 14167 8550
 node tools/build-regions.mjs
 python tools/build_java.py
 npm test
 ```
 
-Skrip mengganti geometri petak z14 kolom 14166–14171 dan baris 8550–8557. Jalan, aliran air, danau, serta bangunan utama mengikuti OSM. Poligon permukiman ikut menentukan kepadatan pada peta ikhtisar. Indeks petak lama tetap, sedangkan petak baru masuk di akhir indeks Maluku.
+Opsi `--tile 14167 8550` membatasi penulisan petak detail pada permukiman Ilngei. Penanda desa asli berada sekitar 2,5 km di selatan dua kelompok bangunan. Pintasan **Permukiman Ilngei** mengarah ke titik tengah kedua kelompok agar kesepuluh bangunan OSM terlihat. Tapak OSM menggantikan deteksi tambahan yang beririsan.
+
+Tanpa opsi itu, skrip mengganti geometri petak z14 kolom 14166–14171 dan baris 8550–8557. Jalan, aliran air, danau, serta bangunan utama mengikuti OSM. Poligon permukiman ikut menentukan kepadatan pada peta ikhtisar. Indeks petak lama tetap, sedangkan petak baru masuk di akhir indeks Maluku.
 
 Tapak tambahan memakai skor deteksi minimal 0,8 dan luas minimal 30 m². Skrip menyaring model yang berpotongan dengan bangunan lain, koridor jalan atau aliran air, dan danau. Tinggi tanpa data pengukuran merupakan perkiraan. Jumlah model tidak mewakili sensus bangunan.
 

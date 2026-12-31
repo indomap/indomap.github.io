@@ -65,7 +65,7 @@ def osm(pbf):
             yield from rows(path)
 
 
-def build(pbf, buildings):
+def build(pbf, buildings, only=None):
     layer, body = read(LAYER)
     entries = {entry["id"]: entry for _, entry in layer["tiles"]}
     # New tiles go at the end of the province-wide index. Never renumber other cities.
@@ -94,6 +94,7 @@ def build(pbf, buildings):
     for code, kind, rank in [
         ("pmSaumlaki", "city", 2),
         ("pmIlngei", "city", 3),
+        ("pmPermukimanIlngei", "city", 3),
         ("pmDanauLorulun", "landmark", 2),
         ("pmRsudSaumlaki", "health", 2),
     ]:
@@ -193,6 +194,8 @@ def build(pbf, buildings):
             add_house(list(rect.exterior.coords), 0, True)
 
     for key, t in tiles.items():
+        if only is not None and key != only:
+            continue
         name = f"maluku{key[0]}-{key[1]}"
         if name not in entries:
             if not (
@@ -239,4 +242,13 @@ def build(pbf, buildings):
 
 
 if __name__ == "__main__":
-    build(*sys.argv[1:])
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pbf")
+    parser.add_argument("buildings")
+    parser.add_argument("--tile", nargs=2, type=int, metavar=("X", "Y"))
+    args = parser.parse_args()
+    if args.tile and tuple(args.tile) not in AREA:
+        parser.error("Tile outside the Saumlaki area")
+    build(args.pbf, args.buildings, tuple(args.tile) if args.tile else None)
