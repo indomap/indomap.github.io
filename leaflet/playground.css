@@ -50,6 +50,8 @@ label.mode{margin:0;font-weight:650}
 .toggle input:checked:before{margin-left:auto}
 .preview{position:relative;isolation:isolate;min-height:0;min-width:0}
 #map{height:100%;background:#d7e7de}
+body.loading #map{background:url(../assets/leaflet-loading.jpg) center/cover no-repeat #123b38}
+body.loading .leaflet-pane,body.loading .leaflet-control-zoom{visibility:hidden}
 #map .leaflet-control-zoom,#north,#status{background:white;box-shadow:0 2px 12px #12262e33;border:0;border-radius:12px;overflow:hidden}
 #map .leaflet-control-zoom{margin:14px}
 #map .leaflet-control-zoom a{color:var(--ink);width:38px;height:38px;line-height:38px}

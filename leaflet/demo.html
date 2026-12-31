@@ -9,7 +9,7 @@
   #map .leaflet-control-attribution{max-width:calc(100vw - 14px);font:10px/1.4 system-ui;text-align:right}
   #map .leaflet-control-zoom{border:0;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #132f3840}
   #map .leaflet-control-zoom a{color:#10384a;width:36px;height:36px;line-height:36px}
-  body.loading #map{background:url(../assets/preview.jpg) 66% 50%/auto max(100%, 90vw) no-repeat #123b38}
+  body.loading #map{background:url(../assets/leaflet-loading.jpg) center/cover no-repeat #123b38}
   body.loading .leaflet-pane,body.loading .leaflet-control-zoom{visibility:hidden}
   body[data-renderer=iframe] [data-native]{display:none}
   #renderer{width:64%}
@@ -59,8 +59,8 @@
   </select>
   <label class="setting"><span>Renderer</span>
         <select id="renderer" autocomplete="off" translate="no">
-          <option value="iframe" selected>iframe</option>
-          <option value="native">Native WebGL</option>
+          <option value="iframe">iframe</option>
+          <option value="native" selected>Native WebGL</option>
         </select></label>
   <label><span data-en="Tilt">Kemiringan</span> <input type="range" id="tilt" min="0" max="45" value="40"><output id="angle">40&deg;</output></label>
   <label data-native><span data-en="Bearing">Arah</span> <input type="range" id="bearing" min="0" max="359" value="0"><output id="heading">0&deg;</output></label>

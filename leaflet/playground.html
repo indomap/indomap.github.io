@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="./playground.css">
 </head>
-<body>
+<body class="loading">
 <header>
   <a class="brand" href="./"><img width="33" height="33" src="../assets/icons/favicon.svg" alt="">INDOMAP</a>
   <h1>Playground</h1>
@@ -34,8 +34,8 @@
     <section>
       <label class="row mode"><span>Renderer</span>
         <select id="renderer" autocomplete="off" translate="no">
-          <option value="iframe" selected>iframe</option>
-          <option value="native">Native WebGL</option>
+          <option value="iframe">iframe</option>
+          <option value="native" selected>Native WebGL</option>
         </select></label>
       <small data-iframe data-en="Choose Native WebGL for rotation, quality and layer controls.">Pilih Native WebGL untuk mengatur arah, kualitas, dan lapisan peta.</small>
     </section>

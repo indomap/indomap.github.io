@@ -1,7 +1,7 @@
 import { levelRay } from './relief.js';
 import { view as size } from './view-size.js';
 import * as THREE from 'three';
-import { setupRegionPicker } from './region-picker.js';
+import { setupRegionPicker, setupPanelPickers } from './region-picker.js';
 import { setupCityAudio } from './city-audio.js';
 import { mapOf, regions } from './regions.js';
 import { jakartaDate, todayMode } from './timetable.js';
@@ -32,6 +32,7 @@ export function updateDay(selected,minutes,holidays,now) {
 }
 
 export function setupPanel(state, stopFollowing, places) {
+  setupPanelPickers();
   document.querySelectorAll('[data-icon]').forEach(b => icon(b, b.dataset.icon));
   setupRegionPicker(places);
   const ui=$('ui'), atlas=$('mapbox');
@@ -79,11 +80,11 @@ export function setupPanel(state, stopFollowing, places) {
     trigger.onclick=e=>{
       mapSize(false);
       sheet(active===trigger?null:trigger);
-      if(active && e.detail===0) panel.querySelector('summary,button:not(.dismiss),select,input')?.focus();
+      if(active && e.detail===0) panel.querySelector('summary,button:not(.dismiss),input')?.focus();
     };
   }
   document.addEventListener('pointerdown',e=>{
-    if(active && !ui.contains(e.target)) sheet(null);
+    if(active && !ui.contains(e.target) && !e.target.closest('.panelPicker')) sheet(null);
     if(atlas.classList.contains('expanded') && !atlas.contains(e.target)) mapSize(false);
   });
   document.addEventListener('keydown',e=>{
