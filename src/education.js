@@ -1,3 +1,4 @@
+import {openDisaster} from './disaster.js';
 import {capitals,capitalCard,topics} from './lessons.js';
 
 export function openEducation({places,paint,button,visit,store,shuffle,sound}){
@@ -26,7 +27,8 @@ export function openEducation({places,paint,button,visit,store,shuffle,sound}){
       return b;
     });
     show(t('Ruang Belajar|Learning room'),t(classroom?'Tur kelas · Diskusikan pertanyaan, lalu buka pembahasannya bersama.|Class tour · Discuss each question, then reveal the explanation together.':'Kuis · Pilih topik dan amati peta. Soal ibu kota diacak dari 38 provinsi.|Quiz · Choose a topic and explore the map. Capitals are drawn from 38 provinces.'),
-      [action(classroom?'Beralih ke kuis|Switch to quiz':'Tur kelas tanpa skor|Class tour without scores',()=>{classroom=!classroom;menu();},'main')],choices);
+      [action(classroom?'Beralih ke kuis|Switch to quiz':'Tur kelas tanpa skor|Class tour without scores',()=>{classroom=!classroom;menu();},'main'),
+       action('Simulasi bencana|Disaster simulation',()=>openDisaster({show,action,back,t}),'','spark')],choices);
   }
   function start(key){
     const cards=key==='capitals'?(classroom?capitals:shuffle(capitals).slice(0,8)).map(row=>capitalCard(row,shuffle)):
