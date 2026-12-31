@@ -546,6 +546,12 @@
   #gameBar #gameButtons .warn{color:#b0341a}
   #gameExtra{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
   #gameExtra>button{min-height:46px;border-radius:11px;background:var(--raised);font-weight:650;font-size:calc(13px * var(--type,1));line-height:1.25;white-space:normal;padding:6px 8px}
+  #gameBar[data-learning] #gameExtra .lesson{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px;text-align:left;padding:10px}
+  #gameBar[data-learning] .lesson svg{grid-row:1/3;color:var(--accent);width:18px;height:18px}
+  #gameBar[data-learning] .lesson small{grid-column:2}
+  #gameBar[data-learning] .lesson small{font-size:calc(11px * var(--type,1));color:var(--muted);font-weight:500}
+  #gameBar[data-learning] a{color:var(--accent);padding:6px 0}
+  #gameBar[data-learning] #gameButtons button{white-space:normal}
   #gameExtra .on{background:var(--text);color:var(--lime)}
   #gameExtra .right{background:#a9e6b8;color:#0a3521}#gameExtra .wrong{background:#ffb8a6;color:#5a1407}
   #gameExtra input{grid-column:1/-1;height:44px;box-sizing:border-box;border:1px solid var(--edge);border-radius:11px;padding:0 12px;font:inherit;font-size:calc(16px * var(--type,1));color:inherit;background:var(--well)}
@@ -609,7 +615,7 @@
     body[data-game] #cameraTools{bottom:calc(var(--bottom) + var(--game,150px) + 10px)}
   }
   @media(max-height:530px){body[data-game] :is(#mapbox,#cameraTools){visibility:hidden}#gameBar{max-height:calc(100*var(--dvh) - 90px)}}
-  body[data-game=quiz] :is(#mapbox,#cameraTools,#labels-layer,header div,#cgkPanel,#cgkPanel *,#heliWatch,.demo-pin,#releaseCamera){visibility:hidden}
+  body:is([data-game=quiz],[data-game=education]) :is(#mapbox,#cameraTools,#labels-layer,header div,#cgkPanel,#cgkPanel *,#heliWatch,.demo-pin,#releaseCamera){visibility:hidden}
   body:is([data-ride],[data-photo]) #gameBar{visibility:hidden}
   body[data-ride=arcade] :is(#heliWatch,#cgkPanel,#cgkPanel *,#exitTransit,#releaseCamera,#toast){visibility:hidden}
   #gameExtra>button:has(small){flex-direction:column;gap:0}
@@ -1091,6 +1097,7 @@
   <div id="exploreHeading"><strong>Jelajah</strong><button id="closeExplore" data-icon="close" title="Tutup jelajah"></button></div>
   <div id="exploreContent">
   <button class="dailyOpen" data-daily data-icon="calendar"><span>Jawa hari ini<small>Cuaca 12 kota, gempa, pasang surut</small></span></button>
+  <button class="dailyOpen" id="playEducation" data-icon="book"><span>Ruang Belajar<small>Kuis peta dan tur kelas</small></span></button>
   <h3>Cara melihat</h3>
   <div id="modesCamera">
     <button data-view="walk" data-icon="walk">Jalan kaki</button><button data-view="drone" data-icon="drone">Drone bebas</button>
@@ -1241,7 +1248,7 @@
   <section class="sheet" id="daySheet" aria-labelledby="dayTitle" hidden>
     <h2 id="dayTitle">Hari dan lalu lintas</h2>
     <p id="worldSummary">Live mengikuti jam dan hari setempat. Cuaca aktual bisa diaktifkan di menu Cuaca.</p>
-    <button id="worldVisit" hidden></button>
+    <button id="worldVisit" data-icon="pin" hidden><span></span></button>
     <div class="choices" id="days" role="group" aria-label="Pilih hari">
       <button id="today" data-icon="calendar" data-mode="today" title="Ikuti tanggal setempat dan jam simulasi">
         <span>Hari ini<small id="todayDate"></small></span><span id="todayMode"></span>
