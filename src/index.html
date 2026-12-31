@@ -825,6 +825,18 @@
   #noScript{position:fixed;z-index:9;top:50%;left:50%;transform:translate(-50%,-50%);width:min(340px,calc(90*var(--vw)));margin:0;padding:20px;border-radius:16px;background:#102e2b;font-size:calc(15px * var(--type,1));line-height:1.5;text-align:center}
   .dailyOpen{display:flex;align-items:center;justify-content:flex-start;gap:11px;width:100%;min-height:54px;margin-top:10px;padding:7px 14px;border-radius:14px;background:var(--well);color:var(--text);text-align:left;font-weight:650}
   .dailyOpen svg{flex:none;width:22px;height:22px;color:var(--accent)}.dailyOpen small{display:block;font-size:calc(12px * var(--type,1));font-weight:500;color:var(--muted)}
+  #placeSuggest,#communityOpen{min-height:38px;width:100%;margin-top:6px;color:var(--accent);font-weight:650}
+  #community{width:min(440px,calc(94 * var(--vw)));box-sizing:border-box;max-height:calc(92 * var(--dvh));overflow:auto;overscroll-behavior:contain;margin:auto;padding:20px;border:1px solid var(--edge);border-radius:20px;background:var(--panel);color:var(--text);box-shadow:var(--panel-shadow);font:500 calc(14px * var(--type,1))/1.45 system-ui}
+  #community::backdrop{background:#091e2699}
+  #community h2{margin:0 0 5px;font-size:1.3em}
+  #community small{display:block;color:var(--muted)}
+  #community label{display:block;margin-top:12px;font-weight:650}
+  #community :is(input,select,textarea){display:block;width:100%;box-sizing:border-box;margin:4px 0;padding:9px;border:1px solid var(--edge);border-radius:10px;background:var(--well);color:inherit;font:400 16px system-ui}
+  #community textarea{resize:vertical}
+  #community a{color:var(--accent)}
+  #community footer{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+  #community footer>*{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:42px;padding:0 10px;font-weight:650;background:var(--raised);border-radius:12px}
+  #community footer>.main{background:var(--lime);color:var(--deep)}
   #aboutOpen{width:100%;min-height:44px;margin-top:6px;color:var(--muted)}
   /* Keep the controls below the compass aligned with its centre. */
   #attr button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;color:#fff}
@@ -1151,6 +1163,7 @@
   <div id="favorites"></div><small id="exploreNote" role="status"></small>
   <button id="shareView" data-icon="share">Bagikan tampilan ini</button>
   <button id="install" data-icon="install" hidden>Pasang aplikasi</button>
+  <button id="communityOpen" data-icon="pin">Kontribusi peta</button>
   <button id="aboutOpen" data-icon="info">Tentang diorama ini</button>
   </div>
 </section>
@@ -1163,7 +1176,9 @@
     <div><button id="storyMore" data-icon="down" aria-expanded="false" aria-controls="storyText">Selengkapnya</button><button id="storyRead" data-icon="sound" aria-pressed="false" hidden>Bacakan</button></div>
   </div>
   <div id="placeActions"><button id="placeGo" data-icon="go">Lihat dekat</button><button id="placeSave" data-icon="save">Simpan</button><button id="placeShare" data-icon="share">Bagikan</button></div>
+  <button id="placeSuggest" data-icon="pin">Usulkan perbaikan</button>
 </section>
+<dialog id="community" translate="no" aria-labelledby="communityTitle"></dialog>
 <div id="bubble" hidden></div>
 <div id="cover" hidden></div>
 <section id="gameBar" hidden aria-label="Permainan dan tur">

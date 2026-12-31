@@ -1,0 +1,90 @@
+name: OSM incremental update
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Nomor issue kontribusi (atau isi changesets)"
+        type: string
+      changesets:
+        description: "1–5 nomor changeset dipisahkan spasi, menggantikan daftar di issue"
+        type: string
+      open_pr:
+        description: "Buat draft PR untuk perubahan yang lolos pemeriksaan"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ISSUE: ${{ inputs.issue }}
+      CHANGESETS: ${{ inputs.changesets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+      - name: Install map tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/map"
+          echo "$RUNNER_TEMP/map/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/map/bin/pip" install 'shapely>=2.1,<3' numpy mercantile requests mapbox-vector-tile osmium zopfli
+      - name: Read contribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p raw
+          if [[ -n "$ISSUE" ]]; then
+            [[ "$ISSUE" =~ ^[1-9][0-9]*$ ]] || exit 1
+            gh issue view "$ISSUE" --json body --jq .body > raw/issue.txt
+          fi
+      - name: Detect tiles and stage changes in the runner
+        run: |
+          python tools/test_osm_increment.py
+          if [[ -n "$CHANGESETS" ]]; then
+            [[ "$CHANGESETS" =~ ^[0-9]+(\ [0-9]+){0,4}$ ]] || exit 1
+            read -ra ids <<< "$CHANGESETS"
+            python tools/osm_increment.py --apply "${ids[@]}"
+          else
+            test -f raw/issue.txt
+            python tools/osm_increment.py --apply --issue raw/issue.txt
+          fi
+          cat raw/osm-review/report.md >> "$GITHUB_STEP_SUMMARY"
+          git diff --binary -- regions > raw/osm-review/changes.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: osm-review
+          path: raw/osm-review
+      - name: Verify modified map
+        id: verify
+        run: |
+          if git diff --quiet -- regions; then exit 0; fi
+          npm ci
+          npm test
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Create a draft pull request
+        if: inputs.open_pr && steps.verify.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="osm/review-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git apply --cached raw/osm-review/changes.patch
+          git commit -m "Perbarui petak OSM dari kontribusi komunitas"
+          gh auth setup-git
+          git push origin "$branch"
+          if [[ -n "$ISSUE" ]]; then echo "Terkait #$ISSUE" >> raw/osm-review/report.md; fi
+          echo "Pratinjau ada di artefak osm-review pada $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> raw/osm-review/report.md
+          gh pr create --draft --base main --head "$branch" --title "Perbarui petak OSM dari kontribusi komunitas" --body-file raw/osm-review/report.md

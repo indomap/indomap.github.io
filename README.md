@@ -446,6 +446,36 @@ Ujung timur Jawa bisa dicoba sebelum petanya ada. `node tools/fake-region.mjs FO
 - `visits.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `indomap.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
 - `npm run build` membuat `sw.js` dari `src/sw.js` dan mengisi baris versinya dari isi `data/` dan `assets/`.
 
+## Kontribusi peta
+
+Pilih bangunan atau tempat lalu tekan **Usulkan perbaikan**. Untuk titik yang belum punya objek, geser peta dan buka **Jelajah → Kontribusi peta**. Formulir menampilkan koordinat titik yang dilaporkan. Tautan kamera menyimpan tampilan saat formulir dibuka. Koordinat titik dan pusat kamera bisa berbeda.
+
+Pilih kategori, jelaskan perubahan, lalu tambahkan tautan sumber atau foto yang boleh dibagikan. Untuk **Pembaruan OSM**, masukkan 1–5 nomor atau tautan changeset OpenStreetMap. Nama untuk kredit publik bersifat opsional. Buka **Tinjau draf** untuk memeriksa atau menyalin isinya. **Buka GitHub** membuka draf issue di tab baru. Masuk ke GitHub untuk mengirimnya atau menambahkan lampiran. Draf panjang perlu disalin ke kolom deskripsi. Kontribusi bersifat publik setelah dikirim. Formulir tidak menyimpan draf setelah ditutup.
+
+Pengelola memeriksa sumber dan persetujuan sebelum mencantumkan kredit daerah di `src/community.js`. Laporan label, cerita, landmark, dan foto tetap melalui tinjauan editorial.
+
+### Pembaruan petak OSM
+
+Di **Actions → OSM incremental update → Run workflow**, pilih `main`, lalu masukkan nomor issue kontribusi. Untuk issue lama atau kontribusi dari komentar, isi **changesets** dengan nomor yang dipisahkan spasi. Daftar ini mengesampingkan nomor di deskripsi issue. Proses dimulai oleh pengelola. Membuka issue tidak menjalankan kode maupun mengubah peta.
+
+1. Jalankan dengan **open_pr** nonaktif. Unduh artefak `osm-review`. Buka `index.html` untuk membandingkan geometri sebelum dan sesudah pada skala yang sama. Jingga menunjukkan bangunan baru dan hijau menunjukkan jalan baru. Periksa daftar objek yang perlu ditinjau di `report.md`. Berkas `changes.patch` memuat perubahan biner.
+2. Jika sesuai, jalankan ulang dengan nomor changeset yang sama dan aktifkan **open_pr**. Workflow menjalankan build dan tes jika ada perubahan, lalu membuka draft PR. Repositori perlu mengizinkan GitHub Actions membuat PR. Periksa kembali artefak run tersebut sebelum merge. Duplikat tidak menghasilkan PR.
+3. Penerbitan tetap mengikuti alur Pages setelah merge. Ikhtisar kepadatan nasional dan jaringan transportasi terpisah diperbarui melalui proses data regional.
+
+Jalankan secara lokal dari akar repositori dengan Python 3.11+ di lingkungan pembuat peta.
+
+```sh
+python -m pip install "shapely>=2.1,<3" numpy mercantile requests mapbox-vector-tile osmium zopfli
+python tools/test_osm_increment.py
+python tools/osm_increment.py 194008743 194014169
+python tools/osm_increment.py --issue raw/issue.txt
+python tools/osm_increment.py raw/194008743.osc raw/194014169.osc
+```
+
+Perintah pemeriksaan hanya menulis laporan dan diagram di `raw/osm-review/`. Opsi `--issue` membaca baris `OSM changesets: 194008743, 194014169` dari berkas teks. Tambahkan `--apply` pada perintah pilihan untuk menulis petak dan indeksnya, lalu jalankan `npm test`. Contoh Ilngei sudah masuk ke peta dan bisa dipakai untuk menguji deteksi duplikat.
+
+**Cakupan otomatis.** Alat membaca perubahan dari [OpenStreetMap](https://www.openstreetmap.org/copyright) dan memproses bangunan serta jalan baru dengan koordinat lengkap pada petak detail z14 yang sudah memiliki satu pemilik dan indeks yang cocok. Maksimal 64 petak per proses. Petak terpotong, geometri bertumpuk, jalan bertingkat, referensi tidak lengkap, dan perubahan atau penghapusan objek lama memerlukan tinjauan. Data biner tidak menyimpan identitas OSM setiap objek. Untuk kasus tersebut, gunakan pembuat peta daerah dengan ekstrak sumber terkini, misalnya [panduan Tanimbar](regions/maluku/regency-kepulauan-tanimbar/README.md).
+
 ## Simulasi bencana 3D
 
 Buka **Jelajah → Simulasi bencana 3D**, pilih skenario, radius, dan intensitas. Geser lokasi yang diinginkan ke tengah layar lalu pilih **Tengah peta**, atau gunakan contoh bawaan. Semua efek bersifat rekaan. Besaran, waktu, kerusakan, dan gerak warga tidak dapat dipakai sebagai prediksi, peringatan, atau petunjuk evakuasi.

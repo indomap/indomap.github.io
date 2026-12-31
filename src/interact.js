@@ -67,7 +67,7 @@ export function tapZoom(previous,x,y,time,type,distance,minimum){
 }
 
 export function createInteraction({canvas,world,tall,viewport,mats,buildings,transit,traffic,pedestrians,labels,sound,view,
-  blocked,photo,games,props,places,go,save,share,zoom}){
+  blocked,photo,games,props,places,go,save,share,suggest,zoom}){
   const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),point=new THREE.Vector3();
   const birds=createBirds(world);
   const card=$('placeCard'),bubble=$('bubble');
@@ -142,13 +142,14 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
   }
   $('placeClose').onclick=close;
   $('placeGo').onclick=()=>go(current);
+  $('placeSuggest').onclick=()=>suggest(current);
   $('placeShare').onclick=()=>share(current);
   $('placeSave').onclick=()=>{
     save(current);
     $('placeSave').lastChild.textContent='Tersimpan';
     $('placeSave').disabled=true;
   };
-  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('community').open)close();});
 
   function say(text,at,follow){
     bubble.textContent=text;
