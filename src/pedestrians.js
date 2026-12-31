@@ -253,12 +253,13 @@ export function createPedestrians(world, routes) {
           pose.dx = dir*r.dx;
           pose.dz = dir*r.dz;
         }
+        const running=events?.drill?.evacuate(p,pose,r);
         const {x,z} = pose;
         const y=base+(ground?.(x,z)??0);
         if (view.eye && view.beyond(x,z,sight) || !view.visible(x,y+1,z,1.3,false)) continue;
         if (events?.occupied(x,z)) continue;
         const heading=Math.atan2(-pose.dz,pose.dx);
-        const umbrella=wet&&p.clip!==CLIP_JOG&&p.seed24%4!==0;
+        const umbrella=!running&&wet&&p.clip!==CLIP_JOG&&p.seed24%4!==0;
         if(umbrella)rainGear.draw(x,y,z,heading,p.scale,p.seed24);
         p.x=x;p.z=z;
         seen.push(p);
@@ -267,8 +268,8 @@ export function createPedestrians(world, routes) {
         people.setMatrixAt(n,matrix);
         people.setColorAt(n,color.fromArray(p.rgb));
         const phase = p.phase+(p.idle ? time*.4 : travel/(CLIP_STRIDE_CYCLE_M[p.clip]*p.scale));
-        anim.setXYZW(n,waving?CLIP_IDLE:p.clip,(waving?p.phase+time*.4:phase)%1,0,0);
-        upper.setXYZW(n,waving?UPPER_HAIL_WAVE:umbrella?UPPER_UMBRELLA:p.upper,waving||umbrella?1:p.upper ? .85 : 0,0,0);
+        anim.setXYZW(n,running?CLIP_JOG:waving?CLIP_IDLE:p.clip,(running?events.drill.time*2+p.phase:waving?p.phase+time*.4:phase)%1,0,0);
+        upper.setXYZW(n,running?0:waving?UPPER_HAIL_WAVE:umbrella?UPPER_UMBRELLA:p.upper,waving||umbrella?1:p.upper ? .85 : 0,0,0);
         meta.setXYZW(n,p.seed24,packAgeBuildRain(p.ageNorm,p.buildNorm,wet ? 1 : 0),p.traitWord,p.speed*.8);
         shadows.setMatrixAt(n,matrix.makeScale(1.6,1,1.05).setPosition(x,y+.015,z));
         n++;

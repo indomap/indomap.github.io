@@ -236,7 +236,19 @@ export function setupRecording(canvas,sound,closeMenu){
       }
       const source=s.video||canvas;
       const ratio=options.shape==='auto'?(s.video?source.videoWidth/source.videoHeight:view.w/view.h):options.shape==='wide'?16/9:9/16;
-      const overlay=!s.video&&(options.places||options.vehicles)?ctx=>labels(ctx,options):null;
+      const drill=document.body.dataset.game==='disaster';
+      const overlay=!s.video&&(options.places||options.vehicles||drill)?ctx=>{
+        if(options.places||options.vehicles)labels(ctx,options);
+        if(drill){
+          ctx.save();
+          const unit=ctx.canvas.width/720;
+          ctx.setTransform(unit,0,0,unit,0,0);
+          ctx.fillStyle='#182832e6';ctx.fillRect(14,14,180,32);
+          ctx.fillStyle='white';ctx.font='bold 16px system-ui';ctx.textAlign='left';ctx.textBaseline='middle';
+          ctx.fillText(document.documentElement.lang==='en'?'FICTIONAL DRILL':'SIMULASI REKAAN',24,30);
+          ctx.restore();
+        }
+      }:null;
       const audio=options.audio&&videoType(true)?sound():null;
       if(options.audio&&!audio)toast('Suara kota tidak aktif. Video direkam tanpa suara.');
       for(const quality of options.quality==='1080'?['1080','720']:['720']){

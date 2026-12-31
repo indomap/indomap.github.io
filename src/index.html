@@ -538,6 +538,12 @@
   body:not([data-arcade]) #gameHeading{position:sticky;top:-15px;z-index:1;margin:-15px -16px 0;padding:15px 16px 8px;min-height:44px;box-sizing:border-box;background:var(--panel)}
   #gameTitle{display:block;font-size:calc(12px * var(--type,1));font-weight:600;color:var(--accent);padding-right:38px}
   #gameText{margin:3px 38px 0 0;font-size:calc(15px * var(--type,1));font-weight:600}
+  body[data-game=disaster] #gameExtra>label{display:grid;gap:4px;min-width:0}
+  body[data-game=disaster] #gameExtra select{width:100%;height:36px;background:var(--raised);color:inherit;border:1px solid var(--edge);border-radius:10px;padding:4px}
+  body[data-game=disaster] #gameBar button{white-space:normal}
+  body[data-game=disaster] #gameExtra>button{min-height:38px}
+  body[data-game=disaster] #gameText{font-size:13px;margin-right:0}
+  body[data-game=disaster] #gameExtra,body[data-game=disaster] #gameButtons{margin-top:7px}
   #gameText:empty{display:none}
   body[data-game=tour] #gameRecord{display:none}
   body:not([data-game=tour]) #gameTitle{padding-right:78px}
@@ -1110,6 +1116,7 @@
   <div id="exploreHeading"><strong>Jelajah</strong><button id="closeExplore" data-icon="close" title="Tutup jelajah"></button></div>
   <div id="exploreContent">
   <button class="dailyOpen" data-daily data-icon="calendar"><span>Jawa hari ini<small>Cuaca 12 kota, gempa, pasang surut</small></span></button>
+  <button class="dailyOpen" id="playDisaster" data-icon="spark"><span>Simulasi bencana 3D<small>Efek rekaan di diorama</small></span></button>
   <button class="dailyOpen" id="playEducation" data-icon="book"><span>Ruang Belajar<small>Kuis peta dan tur kelas</small></span></button>
   <h3>Cara melihat</h3>
   <div id="modesCamera">

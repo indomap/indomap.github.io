@@ -446,6 +446,20 @@ Ujung timur Jawa bisa dicoba sebelum petanya ada. `node tools/fake-region.mjs FO
 - `visits.js` mengirim statistik ke Google Analytics 4 (`G-EDVVEDZBGN`), hanya di `indomap.github.io` dan setelah diorama siap. Fitur yang dipakai dicatat sebagai peristiwa `select_content` dengan `content_type` seperti `acara`, `cuaca`, `permainan`, atau `kota`. Pengunjung bisa mematikannya di popup Tentang.
 - `npm run build` membuat `sw.js` dari `src/sw.js` dan mengisi baris versinya dari isi `data/` dan `assets/`.
 
+## Simulasi bencana 3D
+
+Buka **Jelajah → Simulasi bencana 3D**, pilih skenario, radius, dan intensitas. Geser lokasi yang diinginkan ke tengah layar lalu pilih **Tengah peta**, atau gunakan contoh bawaan. Semua efek bersifat rekaan. Besaran, waktu, kerusakan, dan gerak warga tidak dapat dipakai sebagai prediksi, peringatan, atau petunjuk evakuasi.
+
+- **Banjir** di Monas memperlihatkan muka air naik relatif terhadap ketinggian tanah. Hujan mempercepat kenaikannya.
+- **Gempa** di Jakarta menampilkan guncangan kamera, perubahan sementara pada fasad yang mendukungnya, puing, dan debu.
+- **Tsunami** di Ancol bergerak sesuai arah pilihan. Untuk lokasi lain, pilih arah dari laut menuju daratan.
+- **Erupsi** di Bromo memperlihatkan kolom abu, lontaran material, serta aliran lava yang mengikuti relief.
+- **Kebakaran** di Jakarta merambat di antara atap yang terdeteksi. Angin dan hujan memengaruhi lajunya. Pilih area permukiman jika tidak ada gedung yang terdeteksi.
+
+**Ikuti** menggerakkan kamera secara otomatis. **Fokus** mengembalikan pandangan ke lokasi. **Jeda** dan kecepatan 1×, 2×, 4× mengatur simulasi saja. Jika pengurangan gerak aktif, adegan dimulai dalam keadaan jeda tanpa guncangan kamera. **Atur**, **Reset**, atau menutup panel membersihkan efek dan pembatasan jalan. Kamera tetap di lokasi terakhir.
+
+Pada jarak dekat, warga di jalur pejalan kaki lurus berlari menjauh hingga ujung jalur. Lalu lintas memakai mekanisme penutupan jalan yang sudah ada. Mobil pemadam muncul bila ada ruas yang sesuai di dekat gedung pertama. Efek ini mengikuti cakupan data dan tingkat detail diorama. Gunakan ikon video untuk merekam adegan, atau buka latihan evakuasi 2D di Ruang Belajar dari daftar skenario.
+
 ## Ruang Belajar
 
 Buka **Jelajah → Ruang Belajar**. Pilih ibu kota provinsi, geografi, bentang alam, sejarah, budaya daerah, atau latihan kebencanaan.

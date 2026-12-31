@@ -343,6 +343,7 @@ export function streamDistricts(tiles,mount,load=loadTile) {
     entries=entries.filter(e=>!gone.has(e.id));
     grown=true;
   };
+  update.loadedBlocks=()=>Array.from(active.values(),slot=>slot.roofs).filter(Boolean);
   update.busy=()=>wanted.some(({entry})=>{
     const slot=active.get(entry.id);
     return slot&&(slot.layers?slot.layers.waiting:!(slot.retry>performance.now()));

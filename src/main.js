@@ -842,7 +842,7 @@ function vehicleOrbit(on){
   controls.mouseButtons.LEFT=on?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;
   controls.touches.ONE=on?THREE.TOUCH.ROTATE:THREE.TOUCH.PAN;
 }
-let captureActivity,activitySpeed=1;
+let captureActivity,activitySpeed=1,disaster;
 let fly = null, interacting = false, tour, explore, cgk, helicopter, speedTest;
 const viewOf = (tgt, dist) => ({tgt, pos: tgt.clone().addScaledVector(camera.position.clone().sub(controls.target).normalize(), dist * reach)});
 function flyTo(tgt, dist) {
@@ -1175,7 +1175,12 @@ function ui() {
   const themed=()=>import('./theme-tour.js').then(m=>m.createThemes({places:[...spots,...peaks],tour,stopOf:v=>measure(vista(...v))}));
   games=createGames({arcade,tour,themed,icons:known(hunt),places:spots,peaks,props,sound:cityAudio.effect,
     move,vista,target:()=>controls.target,
+    simulation:{open(create,panel){
+      disaster=create({...panel,world,buildings:D.buildings,tiles:()=>districts.loadedBlocks(),scale:()=>tall.scale.y});
+      disaster.menu();
+    }},
     onMode(mode){
+      if(disaster){disaster.close();disaster=null;state.events.drill=null;}
       explore.close();
       interact.close();
       if(!mode)return;
@@ -1184,7 +1189,7 @@ function ui() {
     }});
   interact=createInteraction({canvas,world,tall,viewport,mats,transit,traffic,photo,games,props,places:spots,
     pedestrians:updatePedestrians,labels:updateLabels,buildings:()=>D.buildings,
-    sound:cityAudio.effect,view:()=>lastView,blocked:()=>!!explore.mode||games.mode==='quiz'||games.mode==='education',
+    sound:cityAudio.effect,view:()=>lastView,blocked:()=>!!explore.mode||games.mode==='quiz'||games.mode==='education'||games.mode==='disaster',
     zoom:{
       enabled:()=>controls.enabled&&controls.enableZoom&&controls.enablePan,
       distance:viewDistance,minimum:()=>controls.minDistance/reach,
@@ -1725,6 +1730,7 @@ function loop(now, first=false) {
   const sound=cityAudio.sample();
   controlsRoad.begin(minutes*60,transit.running);
   state.events.update(active,viewport,dt*activitySpeed,{minutes,night:G.uNight.value,boom:cityAudio.boom,drum:cityAudio.drum,bell:cityAudio.bell,power:cityAudio.power,port:cityAudio.port,play:cityAudio.play});
+  state.events.drill=disaster?.update(dt,raining,G.uWind.value);
   const vehicles=traffic.update(viewport,changed,controls.target,dt*activitySpeed,density,localMinutes/60,day,rainSlow,transit,sound,state.events,pedestrianDensity,G.uFlood.value,state.clock==="live"?null:state.preview);
   controlsRoad.end(dt,localMinutes/60);
   showFlow(dt,height);
@@ -1737,7 +1743,10 @@ function loop(now, first=false) {
   if (raining) updateRain(now / (storm ? 580 : 1000),storm,reading?.drops,lens);
   interact.update(dt,active);
   props.update(dt);
-  drawScene(now,active,height,lens);
+  const shake=disaster?.shake()||0;
+  if(shake)active.position.x+=shake;
+  try{drawScene(now,active,height,lens);}
+  finally{if(shake){active.position.x-=shake;active.updateMatrixWorld();}}
   if (!clip || stepDone()) tour.capture();
   updateLogo(viewport.waiting||loading(),performance.now());
   updateMap(active, height);
