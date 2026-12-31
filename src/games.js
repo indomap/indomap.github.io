@@ -67,7 +67,7 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   function paint(title,body,actions,middle=[]){
     $('gameTitle').textContent=title;
     text.textContent=body;
-    extra.replaceChildren(...middle);extra.scrollTop=0;
+    extra.replaceChildren(...middle);extra.scrollTop=0;bar.scrollTop=0;
     extra.hidden=!middle.length;
     buttons.replaceChildren(...actions);
     buttons.hidden=!actions.length;
@@ -162,7 +162,7 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   // ---------------------------------------------------------- collection
   const collection=createCollection({places:[...places,...peaks],old:places.slice(0,first),store,
     onNew(p,n,all,level){
-      toast(level?cities[p.city]+' '+level+'! '+n+' dari '+all:'Koleksi baru: '+p.name+' · '+cities[p.city]+' '+n+' dari '+all);
+      toast(level?cities[p.city]+' '+level+'! '+n+' dari '+all:'Koleksi baru: '+p.name+' · '+cities[p.city]+' '+n+' dari '+all,2600,true);
       sound('bell');
       if(mode==='koleksi')drawCollection();
     },

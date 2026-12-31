@@ -29,8 +29,9 @@ export function decodeView(hash){
 }
 
 let timer;
-export function toast(text,ms=2600){
+export function toast(text,ms=2600,discovery=false){
   const el=document.getElementById('toast');
+  el.classList.toggle('discovery',discovery);
   el.textContent=text;
   el.hidden=false;
   clearTimeout(timer);

@@ -92,6 +92,6 @@ pre{padding:15px;background:#0c2934;color:#e0fff2;border-radius:10px;overflow:au
 @media(max-width:390px){
   header{padding-inline:8px;gap:5px}
   .brand img{display:none}
-  #language{width:85px}
+  #language{width:100px;padding-inline:5px}
   .actions{gap:10px}
 }

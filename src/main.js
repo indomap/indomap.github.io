@@ -954,7 +954,7 @@ function ui() {
     move(vista(p.x,p.z,89,119,23,p.y));
     Object.assign(fly,{ferry:name,follow:target,elapsed:0});
   });
-  explore=explorer(camera,controls,canvas,transit,traffic,vista,move,()=>{fly=null;},()=>tall.scale.y);
+  explore=explorer(camera,controls,canvas,transit,traffic,vista,move,()=>{fly=null;},()=>tall.scale.y,updatePedestrians.walkStart);
   // Orbit and zoom around the vehicle until the user releases the camera.
   transit.onTrack = run => {
     if (!run) fly = null;
@@ -1507,7 +1507,7 @@ function helicopterLabel(active,height,lens){
   projectOn(heliScreen.copy(helicopter.position),active);
   const x=following?size.w/2:(1+heliScreen.x)*size.w/2;
   const y=following?98:(1-heliScreen.y)*size.h/2-19*hudScale-4*size.h/height;
-  const hidden=!following&&(Math.abs(heliScreen.z)>1||x<70||x>size.w-70||y<76||y>size.h-150);
+  const hidden=!following&&(Math.abs(heliScreen.z)>1||x<70||x>size.w-70||y<76||(y<175*hudScale&&x>size.w-145*hudScale)||y>size.h-150);
   if(heliButton.hidden!==hidden)heliButton.hidden=hidden;
   if(hidden)return;
   heliButton.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%) scale('+hudScale+')';

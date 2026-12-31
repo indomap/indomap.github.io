@@ -9,6 +9,21 @@ import { Viewport } from '../src/viewport.js';
 import { categories } from '../src/places.js';
 import { activity, createPedestrians } from '../src/pedestrians.js';
 
+test('walk starts on the Monas courtyard or a loaded path near the target',()=>{
+  const {walkStart,addWalks}=createPedestrians(new THREE.Group(),[]);
+  const start=walkStart({x:-884,z:-640});
+  assert.deepEqual([start.x,start.z],[-821,-575]);
+  assert.ok(start.pitch>0);
+  assert.equal(walkStart({x:-833,z:-640}).d,0);
+  const target={x:9000,z:8010};
+  assert.equal(walkStart(target),null);
+  const unload=addWalks([['park',8990,8000,9020,8000]]);
+  assert.deepEqual(walkStart(target),{x:9000,z:8000,d:10});
+  assert.equal(walkStart({x:9100,z:8000}),null);
+  unload();
+  assert.equal(walkStart(target),null);
+});
+
 const [places,routes] = JSON.parse(gunzipSync(readFileSync(new URL('../data/places.bin.gz',import.meta.url))));
 
 test('named DKI locations and local walking routes have valid coordinates and categories',()=>{
