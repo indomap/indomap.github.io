@@ -109,7 +109,8 @@ export async function encoding(width,height,fps){
   const key=[width,height,fps].join();
   if(known.has(key))return known.get(key);
   const list=[];
-  for(const way of ways)for(const codec of codecs){
+  const candidates=width*height>2073600||Math.max(width,height)>1920?['avc1.640034','avc1.640033']:codecs;
+  for(const way of ways)for(const codec of candidates){
     const config={codec,width,height,framerate:fps,bitrate:bitrateFor(width,height,fps),avc:{format:'avc'},...way};
     try{if((await VideoEncoder.isConfigSupported(config)).supported){list.push(config);break;}}catch{}
   }

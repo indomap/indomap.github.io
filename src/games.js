@@ -320,7 +320,8 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   $('playEducation').onclick=learn;
   $('playQuiz').onclick=()=>{set('quiz');choose();};
   $('playCollection').onclick=()=>{set('koleksi');city='';drawCollection();};
-  $('playTour').onclick=()=>{set('tour');tour.open({paint,button});};
+  $('gameRecord').onclick=tour.activity;
+  $('playTour').onclick=()=>{set('tour');tour.open({paint,button,leave});};
   $('playThemes').onclick=()=>openThemes();
   $('playBuild').onclick=()=>{set('build');build();};
   for(const [id,name] of Object.entries(starts))$(name).onclick=()=>{set(id);arcade.open(id,{paint,button,close:()=>set('')});};

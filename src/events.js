@@ -176,6 +176,12 @@ export function setupEvents(scene, focusSite) {
   }
   return {
     active,
+    preview(id){
+      const site=sites.find(s=>s.id===id);
+      if(!site||active.has(site))return;
+      site.toggle();
+      return ()=>{if(active.has(site)&&!site.started)site.toggle();};
+    },
     open(id) { sites.find(s=>s.id===id).open(true); },
     // Roads ask this during the exodus how busy they are.
     get mood() { for(const site of active){if(site.id==='homecoming'||site.id==='one-way')return ways?.outward??exodus;if(site.id==='arusbalik'&&ways)return ways.homeward;if(site.id==='matchDay'&&matchDay.traffic)return matchDay.traffic;} },

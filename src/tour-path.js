@@ -1,3 +1,4 @@
+import {pose,sceneFields} from './video-scenes.js';
 // The camera flight between the stops of a tour, without any drawing. A stop is
 // what the camera sees: a point, the height of the picture in metres and the
 // two angles in degrees.
@@ -14,7 +15,7 @@ export function validStops(rows){
   if(!Array.isArray(rows))return [];
   return rows.filter(s=>s&&typeof s.name==='string'&&[s.x,s.y,s.z,s.height,s.bearing,s.elevation].every(Number.isFinite)&&
     Math.abs(s.x)<3.9e6&&Math.abs(s.z)<1.5e6&&Math.abs(s.y)<5200&&s.height>=8&&s.height<=4e5&&s.elevation>=5&&s.elevation<=90)
-    .slice(0,maxStops).map(({name,x,y,z,height,bearing,elevation,thumb})=>({name:name.slice(0,60),x,y,z,height,bearing,elevation,...picture(thumb)}));
+    .slice(0,maxStops).map(({name,x,y,z,height,bearing,elevation,thumb,...scene})=>({name:name.slice(0,60),x,y,z,height,bearing,elevation,...picture(thumb),...sceneFields(scene)}));
 }
 
 // Zoom out while travelling and in again on arrival, so that the ground passes
@@ -51,16 +52,26 @@ export function timeline(stops,tempo=1,calm=false,rest=0){
   let end=0;
   const add=(seconds,index,view,rest=false)=>{parts.push({from:end,seconds,index,view,rest});end+=seconds;};
   stops.forEach((stop,i)=>{
-    if(i&&!calm){
-      const l=leg(stops[i-1],stop);
-      add(l.seconds/tempo,i,l.view);
+    if(i&&!calm&&stop.transition!=='cut'){
+      const prev=pose(stops[i-1],1),l=leg(prev,stop);
+      const move=t=>{
+        if(stop.transition==='dissolve')return stop;
+        if(['black','white'].includes(stop.transition))return t<.5?prev:stop;
+        const v=l.view(t);
+        if(stop.transition==='zoom')v.height*=1+.8*Math.sin(Math.PI*t);
+        if(stop.transition==='whip')v.bearing+=360*ease(t);
+        return v;
+      };
+      add((stop.travel??l.seconds)/tempo,i,move);
     }
-    add((rest||(i===stops.length-1?2.2:1.5))/tempo,i,()=>stop,true);
+    add((rest||stop.duration||(i===stops.length-1?2.2:1.5))/tempo,i,t=>calm?stop:pose(stop,t),true);
     leave[i]=end;
   });
   // leave: when the camera moves on from each stop.
   return {seconds:end,leave,at(time){
     const part=parts.findLast(p=>p.from<=time)??parts[0];
-    return {index:part.index,rest:part.rest,view:part.view((time-part.from)/part.seconds)};
+    const progress=clamp((time-part.from)/part.seconds,0,1),scene=stops[part.index];
+    const shade=!part.rest&&['black','white'].includes(scene.transition)?1-Math.abs(progress*2-1):0;
+    return {index:part.index,rest:part.rest,view:part.view(progress),progress,scene,shade};
   }};
 }

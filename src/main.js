@@ -842,7 +842,7 @@ function vehicleOrbit(on){
   controls.mouseButtons.LEFT=on?THREE.MOUSE.ROTATE:THREE.MOUSE.PAN;
   controls.touches.ONE=on?THREE.TOUCH.ROTATE:THREE.TOUCH.PAN;
 }
-let captureActivity;
+let captureActivity,activitySpeed=1;
 let fly = null, interacting = false, tour, explore, cgk, helicopter, speedTest;
 const viewOf = (tgt, dist) => ({tgt, pos: tgt.clone().addScaledVector(camera.position.clone().sub(controls.target).normalize(), dist * reach)});
 function flyTo(tgt, dist) {
@@ -1029,7 +1029,53 @@ function ui() {
   props=createProps(world,tall,()=>{lastShadow=null;});
   const known=rows=>resolveLandmarks(rows,destinations,icons,venueViews), spots=ordered(known(registered()));
   captureActivity=setupRecording(canvas,cityAudio.record,()=>explore.close());
-  tour=createTour({canvas,area:()=>$('area').textContent,
+  tour=createTour({canvas,activity:captureActivity.open,
+    environment(){
+      const old={weather:state.weather,clock:state.clock,minutes,density,pedestrianDensity};
+      let event,resetEvent,following,train;
+      return (scene,progress=0,rest=false)=>{
+        activitySpeed=scene?.speed??1;
+        if(event!==scene?.event){
+          resetEvent?.();event=scene?.event;
+          resetEvent=event?state.events.preview(event):null;
+        }
+        const subject=rest?scene:null;
+        if(subject!==following){
+          following=subject;train=null;
+          traffic.follow=subject?.motion==='car'?{moto:false,last:null}:null;
+        }
+        let target=subject?.motion==='car'?traffic.follow?.last:null;
+        if(subject?.motion==='train'){
+          if(!train){
+            let nearest=2000;
+            for(const run of transit.running)if(run.cars&&transit.active(run.route)){
+              const p=transit.locate(run),distance=Math.hypot(p.x-scene.x,-p.n-scene.z);
+              if(distance<nearest){nearest=distance;train=run;}
+            }
+          }
+          if(train){
+            const p=transit.locate(train);
+            target={x:p.x,z:-p.n};
+          }
+        }
+        if(target){
+          camera.position.x+=target.x-controls.target.x;
+          camera.position.z+=target.z-controls.target.z;
+          controls.target.x=target.x;controls.target.z=target.z;
+        }
+        state.weather=scene?.weather??old.weather;
+        density=scene?.cars??old.density;
+        pedestrianDensity=scene?.people??old.pedestrianDensity;
+        if(scene?.time!=null||scene?.motion==='lapse'){
+          const start=scene.time??360;
+          const span=scene.motion==='lapse'?((scene.until??1080)-start+1440)%1440:0;
+          minutes=shiftMinutes(start+span*progress,-zoneAt(controls.target.x,controls.target.z));
+          state.clock='paused';
+        }else if(state.clock!==old.clock||old.clock==='paused'){
+          minutes=old.minutes;state.clock=old.clock;
+        }
+      };
+    },area:()=>$('area').textContent,
     current:()=>measure({pos:camera.position,tgt:controls.target}),
     phone,
     resolution(scale){fineScale=scale;sizeAll();},
@@ -1586,6 +1632,7 @@ function loop(now, first=false) {
   const time=clip ? steps.date : Date.now()-Math.max(0,performance.now()-now);
   if (state.clock === 'live') minutes = (time / 60000 + 420) % 1440;
   if (state.clock === 'play') minutes = (minutes + state.speed * ms / 60000) % 1440;
+  if(explore.mode==='film')explore.update(dt);
   frameTime=time;
   offset=zoneAt(controls.target.x,controls.target.z);
   localMinutes=shiftMinutes(minutes,offset);
@@ -1603,7 +1650,7 @@ function loop(now, first=false) {
   G.uWind.value = state.wind ? wind : 0;
   const day=updateDay(state.day,localMinutes,transit.data.holidays,time,offset);
   transit.setClock(minutes,state.day,state.clock==='live'&&state.day==='today',time);
-  const lens=explore.update(dt);
+  const lens=explore.mode==='film'?undefined:explore.update(dt);
   speedTest?.frame(ms,now);
   helicopter.update(dt);
   if(!updateTransport && !retryTransport && loadTransport){
@@ -1677,15 +1724,15 @@ function loop(now, first=false) {
   updateDetails(controls.target,viewport,changed,defer);
   const sound=cityAudio.sample();
   controlsRoad.begin(minutes*60,transit.running);
-  state.events.update(active,viewport,dt,{minutes,night:G.uNight.value,boom:cityAudio.boom,drum:cityAudio.drum,bell:cityAudio.bell,power:cityAudio.power,port:cityAudio.port,play:cityAudio.play});
-  const vehicles=traffic.update(viewport,changed,controls.target,dt,density,localMinutes/60,day,rainSlow,transit,sound,state.events,pedestrianDensity,G.uFlood.value,state.clock==="live"?null:state.preview);
+  state.events.update(active,viewport,dt*activitySpeed,{minutes,night:G.uNight.value,boom:cityAudio.boom,drum:cityAudio.drum,bell:cityAudio.bell,power:cityAudio.power,port:cityAudio.port,play:cityAudio.play});
+  const vehicles=traffic.update(viewport,changed,controls.target,dt*activitySpeed,density,localMinutes/60,day,rainSlow,transit,sound,state.events,pedestrianDensity,G.uFlood.value,state.clock==="live"?null:state.preview);
   controlsRoad.end(dt,localMinutes/60);
   showFlow(dt,height);
   updateSites(dt,null,fly?.strip);
   updateFerry(minutes);
   state.followingFerry=fly?.ferry;
   if (sound) cityAudio.update(sound,weather,localMinutes/60,height,reading?.drops);
-  updatePedestrians(viewport,changed||tilesChanged,dt,localMinutes/60,day,weather,pedestrianDensity,state.events);
+  updatePedestrians(viewport,changed||tilesChanged,dt*activitySpeed,localMinutes/60,day,weather,pedestrianDensity,state.events);
   if(!$('options').hidden) $('vehicleCount').textContent=vehicles.toLocaleString(document.documentElement.lang==='en'?'en-GB':'id-ID');
   if (raining) updateRain(now / (storm ? 580 : 1000),storm,reading?.drops,lens);
   interact.update(dt,active);

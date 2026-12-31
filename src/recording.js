@@ -172,7 +172,7 @@ export function setupRecording(canvas,sound,closeMenu){
     if(dialog.querySelector('video'))closePreview();
     else preview();
   };
-  $('playRecord').onclick=()=>{
+  const open=()=>{
     closeMenu();
     if(session)return;
     if(result)preview();
@@ -262,9 +262,10 @@ export function setupRecording(canvas,sound,closeMenu){
       tick();s.timer=setInterval(tick,300);
     }catch(e){finish(s,e);}
   }
-  return ()=>{
+  const capture=()=>{
     const s=session;
     if(!s?.rec||s.ending||s.paused||s.video&&s.video.readyState<2)return;
     try{s.rec.frame();}catch(e){finish(s,e);}
   };
+  return Object.assign(capture,{open});
 }

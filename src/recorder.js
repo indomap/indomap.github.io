@@ -13,7 +13,7 @@ export function videoSize(width,height){
 
 // Copy the map to a canvas of the chosen shape. Panels and labels are page
 // elements, so they never end up in the video.
-function picture(source,shape,width,height,overlay){
+function picture(source,shape,width,height,overlay,caption){
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
   Object.assign(canvas,{width,height});
   return {canvas,draw(){
@@ -36,6 +36,7 @@ function picture(source,shape,width,height,overlay){
       overlay(ctx);
       ctx.restore();
     }
+    caption?.(ctx);
   }};
 }
 
@@ -47,16 +48,23 @@ export function renderScale(width,height,ratio,phone){
 
 // Encode one finished picture at a time. The video runs at its own pace, no
 // matter how long each picture takes to draw.
-export async function createRenderer(source,ratio,fps,phone){
+export async function createRenderer(source,ratio,fps,phone,options={}){
   const shape=ratio||view.w/view.h,scale=renderScale(view.w,view.h,ratio,phone),f=cropFrame(view.w,view.h,shape);
-  const [width,height]=videoSize(f.w*scale,f.h*scale);
+  const k=options.uhd?Math.min(3840/Math.max(f.w,f.h),2160/Math.min(f.w,f.h)):scale;
+  if(options.uhd&&view.w*view.h*k*k>(phone?9e6:18e6))return null;
+  const [width,height]=options.uhd?[f.w,f.h].map(v=>Math.max(2,2*Math.round(v*k/2))):videoSize(f.w*k,f.h*k);
   const found=await encoding(width,height,fps);
   if(!found)return null;
-  const {canvas,draw}=picture(source,shape,width,height);
+  const {canvas,draw}=picture(source,shape,width,height,null,options.caption);
   const frames=[];
-  let count=0,failure=null,description=null;
+  let bytes=0,count=0,failure=null,description=null;
   const encoder=new VideoEncoder({
     output(chunk,meta){
+      bytes+=chunk.byteLength;
+      if(bytes>(phone?256:768)*1024*1024){
+        failure=Error('Video terlalu besar. Persingkat tur atau turunkan resolusi.');
+        return;
+      }
       const data=new Uint8Array(chunk.byteLength);
       chunk.copyTo(data);
       const d=meta?.decoderConfig?.description;
@@ -67,11 +75,12 @@ export async function createRenderer(source,ratio,fps,phone){
   });
   encoder.configure(found.config);
   return {
-    width,height,scale,fps,sharp:found.quality>=clear,
+    cancel(){if(encoder.state!=='closed')encoder.close();},
+    width,height,scale:k,fps,sharp:found.quality>=clear,
     get seconds(){return count/fps;},
     get failed(){return !!failure;},
     // The encoder is behind. Drawing more now would only fill the memory.
-    get full(){return encoder.encodeQueueSize>4;},
+    get full(){return !failure&&encoder.encodeQueueSize>(options.uhd?2:4);},
     frame(){
       if(failure)return;
       draw();
@@ -84,7 +93,7 @@ export async function createRenderer(source,ratio,fps,phone){
       if(!failure)await encoder.flush();
       if(encoder.state!=='closed')encoder.close();
       if(failure||!frames.length||!description)throw failure??Error('Video kosong');
-      return new Blob(mp4({frames,width,height,fps,config:description}),{type:'video/mp4'});
+      return new Blob(mp4({frames,width,height,fps,audio:options.audio,config:description}),{type:'video/mp4'});
     }
   };
 }
@@ -93,7 +102,7 @@ export async function createRenderer(source,ratio,fps,phone){
 export function createRecorder(source,ratio,sound,options={}){
   const shape=ratio||view.w/view.h,first=cropFrame(view.w,view.h,shape),scale=source.width/view.w;
   const dimensions=options.size??videoSize(first.w*scale,first.h*scale);
-  const {canvas,draw}=picture(source,shape,...dimensions,options.overlay);
+  const {canvas,draw}=picture(source,shape,...dimensions,options.overlay,options.caption);
   const stream=canvas.captureStream(30);
   if(sound)stream.addTrack(sound.track);
   const type=videoType(!!sound)||videoType(false);

@@ -539,6 +539,10 @@
   #gameTitle{display:block;font-size:calc(12px * var(--type,1));font-weight:600;color:var(--accent);padding-right:38px}
   #gameText{margin:3px 38px 0 0;font-size:calc(15px * var(--type,1));font-weight:600}
   #gameText:empty{display:none}
+  body[data-game=tour] #gameRecord{display:none}
+  body:not([data-game=tour]) #gameTitle{padding-right:78px}
+  #gameRecord{position:absolute;right:49px;top:10px;width:34px;height:34px;border-radius:10px;color:var(--accent)}
+  #gameRecord svg{width:18px;height:18px}
   #gameClose{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:10px;color:var(--muted)}
   #gameButtons{display:flex;gap:6px;margin-top:12px}
   #gameButtons button{flex:1;min-height:42px;border-radius:11px;background:var(--raised);font-weight:650;font-size:calc(13px * var(--type,1));padding:0 6px}
@@ -575,6 +579,14 @@
   body[data-game=tour] #gameExtra{grid-template-columns:minmax(0,1fr);gap:12px}
   body[data-game=tour] #gameButtons button{min-height:46px;border-radius:13px;font-size:calc(14px * var(--type,1))}
   #gameExtra video{width:100%;max-height:min(300px,calc(38*var(--dvh)));border-radius:14px;background:#0b1514}
+  .studio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .studio label{display:grid;gap:4px;min-width:0;color:var(--muted);font-weight:600}
+  .studio :is(input,select){box-sizing:border-box;width:100%;min-width:0;padding:8px;border-radius:10px;border:1px solid var(--edge);color:var(--text);background:var(--well);font:inherit}
+  .studio option{color:CanvasText;background:Canvas}
+  .studio .wide{grid-column:1/-1}
+  #gameExtra .studio button{min-height:38px;white-space:normal;background:var(--well);border-radius:12px;gap:6px;font-weight:600}
+  .studio input[type=range]{accent-color:var(--accent);padding:0}
+  #movieText{position:fixed;z-index:3;pointer-events:none}
   .strip{display:flex;align-items:flex-start;gap:10px}
   .stops{display:flex;align-items:flex-start;gap:8px;flex:0 1 auto;min-width:0;margin-left:-16px;padding:3px 4px 5px 16px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--track) transparent}
   .strip .stop{position:relative;flex:none;width:112px;padding:0;display:block;text-align:left;border-radius:12px;background:none;color:var(--text)}
@@ -1123,8 +1135,7 @@
   <h3>Membuat</h3>
   <div class="games" role="group" aria-label="Membuat">
     <button id="playThemes" data-icon="tour"><span>Tur bertema<small>Enam perjalanan dengan cerita</small></span></button>
-    <button id="playTour" data-icon="film"><span>Tur sendiri<small>Tandai lokasi, putar, jadikan video</small></span></button>
-    <button id="playRecord" data-icon="film"><span>Rekam video<small>Rekam aktivitas di peta dengan atau tanpa panel</small></span></button>
+    <button id="playTour" data-icon="film"><span>Editor video<small>Tur sendiri dan rekam aktivitas di peta</small></span></button>
     <button id="playBuild" data-icon="build"><span>Taruh benda<small>Pohon, gerobak, balon, papan nama</small></span></button>
   </div>
   <h3>Lokasi favorit</h3>
@@ -1148,7 +1159,7 @@
 <div id="bubble" hidden></div>
 <div id="cover" hidden></div>
 <section id="gameBar" hidden aria-label="Permainan dan tur">
-  <div id="gameHeading"><strong id="gameTitle"></strong><button id="gameClose" data-icon="close" title="Tutup panel"></button></div>
+  <div id="gameHeading"><strong id="gameTitle"></strong><button id="gameRecord" data-icon="film" title="Rekam aktivitas" aria-label="Rekam aktivitas"></button><button id="gameClose" data-icon="close" title="Tutup panel"></button></div>
   <p id="gameText" role="status"></p><div id="gameExtra" hidden></div><div id="gameButtons"></div>
 </section>
 <section id="guide" role="status" aria-label="Panduan singkat" hidden>
