@@ -8,6 +8,29 @@ import { HOME_VERTEX, shift } from './origin.js';
 import { COVER, DRAINED, coverUniforms } from './cover.js';
 import { GENERATORS, POWER, night, outage } from './outage.js';
 
+export function limestoneShader(shader){
+  // Eroded bedding and dark tidal notches. Use lifted height above sea
+  // level so the strata stay horizontal across terrain triangles.
+  const vary='varying vec4 vCliff;\n';
+  shader.vertexShader=vary+'attribute float limestone;\n'+shader.vertexShader.replace(
+    '#include <project_vertex>', '#include <project_vertex>\n'+
+    'vCliff=vec4(position.xz,position.y+reliefY+uReliefBase,limestone);');
+  shader.fragmentShader=vary+NOISE+shader.fragmentShader.replace('#include <color_fragment>',`
+    #include <color_fragment>
+    if(vCliff.w>.5){
+      vec2 p=vCliff.xy;
+      float h=vCliff.z;
+      vec2 face=vec2(p.x+.61*p.y,h);
+      float crack=vnoise(p*.36+h*.025);
+      float bed=h+3.*vnoise(p*.052)+.75*crack;
+      float strata=vnoise(vec2(face.x*.068,bed*.7));
+      float grain=fbm(face*.52+vec2(p.y*.4,crack));
+      diffuseColor.rgb*=vec3(.93,.81,.71)*(.2+.45*strata+.52*grain+.34*crack)
+        *mix(.21,1.,smoothstep(-2.,9.,bed));
+    }
+  `);
+}
+
 // uniform bersama, diperbarui tiap frame dari main.js
 export const G = {
   uFlood:{value:0}, uHour: { value: 7.68 }, uWet: { value: 0 },
@@ -273,16 +296,19 @@ export function groundMaterial(color, { amt = .12, scale = .08, big = .06, layer
 }
 
 // ------------------------------------------------------------------ air
-export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, tinted = false) {
+export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, tinted = false, channel = false) {
   const m = new THREE.MeshLambertMaterial({ color, polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer * 2 });
   const river = biome === 0;
   return patch(m, {
     vBegin: river ? 'transformed.y+=.37*uFlood+.05*uWet;' : '',
     vHead: river ? 'attribute vec3 aRd; varying vec3 vRd;' : '',
     vBody: river ? 'vRd = aRd;' : '',
-    fHead: river ? 'varying vec3 vRd;' : layer === 0 ? '' : DRAINED,
+    fHead: river ? 'varying vec3 vRd;' : layer === 0 || channel ? '' : DRAINED,
     uniforms: coverUniforms,
-    color: layer === 0 ? '' : `${river ? '' : 'if(drained(vWPos.xz)&&distance(vWPos.xz+vHome.xy,vec2(869543.,-318891.))>480.)discard;'}
+    color: layer === 0 ? '' : `${river || channel ? '' : 'if(drained(vWPos.xz)&&distance(vWPos.xz+vHome.xy,vec2(869543.,-318891.))>480.)discard;'}
+      // Broken Beach opens to the sea. The old inland water polygon
+      // floats on the plateau above the new inlet.
+      if(distance(vWPos.xz+vHome.xy,vec2(953528.,282067.))<95.)discard;
       float _wType = ${biome.toFixed(1)};
       vec3 vWRoad = ${river ? 'vec3(2.*vRd.z,0.,0.)' : 'vec3(0.)'};
       vec2 vWRoad2 = ${river ? 'vec2(0.,1.)' : 'vec2(0.)'};
@@ -317,8 +343,23 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     float reefDistance=min(min(length(sea-vec2(86963.,-402797.))/510.,
       length(sea-vec2(97260.,-401280.))/660.),min(length(sea-vec2(1262586.,-935718.))/960.,
       length(sea-vec2(1507050.,-63020.))/1040.));
+    // Reef shelves below the Bukit and Nusa Penida cliffs.
+    if(sea.x>910000.&&sea.x<975000.&&sea.y>280000.&&sea.y<296000.){
+      vec2 melasti=(sea-vec2(921530.,294880.))/vec2(690.,270.);
+      reefDistance=min(reefDistance,min(length(melasti),min(
+        min(length(sea-vec2(912962.,292730.))/360.,length(sea-vec2(953528.,282067.))/190.),
+        min(length(sea-vec2(955990.,284097.))/450.,length(sea-vec2(972392.,286771.))/365.))));
+      foam*=.35;
+    }
     if(reefDistance<1.)totalEmissiveRadiance+=vec3(.01,.32,.25)*(1.-smoothstep(.25,1.,reefDistance))
       *(.62+.38*vnoise(sea*.016))*(1.-.98*uNight);
+    // Narrow reef flats in the three bays at Padar.
+    if(abs(sea.x-1407800.)<2100.&&abs(sea.y-275000.)<1700.){
+      float edge=min(length(sea-vec2(1406920.,274455.)),min(
+        length(sea-vec2(1407000.,275485.)),length(sea-vec2(1407910.,275405.))));
+      totalEmissiveRadiance+=vec3(.004,.17,.15)*(1.-smoothstep(170.,620.,edge))
+        *(.45+.55*vnoise(sea*.013))*(1.-.97*uNight);
+    }
     // Shallow limestone lagoons of Raja Ampat.
     float lagoon=min(distance(sea,vec2(2593667.,-620904.)),distance(sea,vec2(2568147.,-700954.)));
     if(lagoon<2900.){
@@ -748,18 +789,19 @@ export function texGroundMaterial(tex, color, mode, layer = 0) {
     // Exposed tuff along the steep faces of Ngarai Sianok.
     if(distance(worldXZ,vec2(-716512.,-649885.))<1540.){
       float slope=vRise.y;
-      c=mix(c,vec3(.36,.27,.16)*(.7+.6*zone),smoothstep(.28,.62,slope));
+      c=mix(c,vec3(.27,.235,.19)*(.42+.62*zone+.53*vnoise(P*vec2(.14,.032))),smoothstep(.28,.62,slope));
     }
     // Dry grass on the Padar ridges and bare mineral slopes at Kelimutu.
     if(abs(worldXZ.y-274300.)<4200.&&abs(worldXZ.x-1409250.)<4300.){
       float dry=smoothstep(.19,.76,vnoise(P*.004)+.14*zone);
-      c=mix(c,vec3(.31,.20,.078)*(.74+.5*zone),.68*dry);
+      c=mix(c,vec3(.24,.15,.054)*(.64+.5*zone),.76*dry);
+      c=mix(c,vec3(.075,.06,.044)*(.62+.8*zone),smoothstep(.34,.75,vRise.y));
     }
     if(abs(worldXZ.x-1657600.)<1050.&&abs(worldXZ.y-285750.)<800.){
       float rim=min(length((worldXZ-vec2(1657100.,285475.))*vec2(.91,1.)),
                     length((worldXZ-vec2(1658080.,285850.))*vec2(.94,.69)));
-      float rock=1.-smoothstep(202.,358.,rim+zone*70.);
-      c=mix(c,vec3(.19,.135,.10)*(.6+.75*vnoise(P*.036)),.91*rock);
+      float rock=1.-smoothstep(265.,455.,rim+zone*70.);
+      c=mix(c,vec3(.175,.093,.052)*(.41+.82*vnoise(P*.036)),.91*rock);
     }
     cityGlow=uNight*power(vWPos.xz+vHome.xy)*distant*(vec3(.05,.042,.032)*artery+vec3(.085,.048,.017)*urban);
     #ifdef USE_MAP

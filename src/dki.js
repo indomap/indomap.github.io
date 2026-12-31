@@ -1,4 +1,5 @@
 import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
+import riverbanks from '../regions/riverbanks.json' with {type:'json'};
 import { regions } from './regions.js';
 import { crossing, overBridges, heightAt } from './relief.js';
 import { railLines } from './ribbons.js';
@@ -96,6 +97,20 @@ export function landWithin(rings,[west,south,east,north],inside) {
     return odd;
   });
 }
+// Limit the river test to tiles that intersect the mapped channels.
+const channels=Object.values(riverbanks).flatMap(({rings})=>rings.map(ring=>{
+  const x=ring.filter((_,i)=>!(i%2)),n=ring.filter((_,i)=>i%2);
+  return {ring,w:Math.min(...x),s:Math.min(...n),e:Math.max(...x),n:Math.max(...n)};
+}));
+export function dryLand(rings,bounds,inside){
+  const land=landWithin(rings,bounds,inside);
+  const [west,south,east,north]=bounds;
+  const nearby=channels.filter(b=>b.w<east&&b.e>west&&b.s<north&&b.n>south);
+  if(!nearby.length)return land;
+  const wet=landWithin(nearby.map(b=>b.ring),bounds,inside);
+  return (x,n)=>land(x,n)&&!wet(x,n);
+}
+
 // Leave the exposed walls of Sianok clear. Sample the active terrain only
 // inside the canyon, so the detailed and distant tree layers agree.
 function bareCliff(x,n){
@@ -196,6 +211,12 @@ export {roofOf};
 const joinBlocks=(a,b)=>{const out=new Int16Array(a.length+b.length);out.set(a);out.set(b,a.length);return out;};
 
 export function addDistricts(region, root, world, tall, mats, {surfaces,rail,inside,onDeck,traffic,addPlaces,addWalks,sites,inLot}) {
+  // OSM riverbanks across tile boundaries. The cover raster mistakes these
+  // broad channels for ponds. Keep their surface above stream centrelines
+  // and below roads, leaving the pond mask enabled on the surrounding land.
+  for(const {color,rings} of Object.values(riverbanks)){
+    surfaces.flat(rings.map(r=>[r]),.72,waterMaterial(2,color,.36,1,true,true),root);
+  }
   // Classify fragments by their bounding centres, including split crater lakes.
   const tints=regions.flatMap(r=>r.lakeTints??[]);
   const lakes=new Map();
@@ -283,7 +304,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
       for(const ring of tile.water)surfaces.flat([[ring]],.6,lakeMaterial(ring),viewport);
     }else surfaces.flat(tile.water.map(p=>[p]),.6,mats.water,viewport);
     if(joined.length)addFlyovers(world,viewport,joined);
-    const land=landWithin(region.land,tile.bounds,inside);
+    const land=dryLand(region.land,tile.bounds,inside);
     const removeRoads=traffic.addRoads(slot.entry.id,roads,decks);
     const removePlaces=tile.places && addPlaces(tile.places);
     const removeUrbanLayer=mountUrbanLayer(city,viewport,world,addPlaces);

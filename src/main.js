@@ -85,7 +85,7 @@ import { decodeOptions, kept, news } from './embed.js';
 import { runoff } from './runoff.js';
 import { CELL, WIDE, buried, clearance, drape, drawRelief, isFine, patched, landGeometry, lookFrom, projectOn, squaresOf, streamRelief } from './relief.js';
 import { streamCover } from './cover.js';
-import { G, buildingMaterial, waterMaterial, roadMaterial, skyDome, landOf, texGroundMaterial, SURF } from './shaders.js';
+import { G, limestoneShader, buildingMaterial, waterMaterial, roadMaterial, skyDome, landOf, texGroundMaterial, SURF } from './shaders.js';
 import { dataUrl } from './data-base.js';
 
 // ------------------------------------------------------------------ konstanta peta
@@ -414,7 +414,7 @@ function landBase(rings,material) {
       viewport.add(world,box,step=>{
         const {ground,shore}=landGeometry(parts,x,n,size,Math.abs(step),centre,SLAB,shades),mesh=surfaceMesh(ground,material);
         if(shore){
-          const cliff=new THREE.Mesh(shore,mats.soil);
+          const cliff=new THREE.Mesh(shore,shore.hasAttribute('limestone')?mats.limestone:mats.soil);
           cliff.receiveShadow=true;
           mesh.add(cliff);
         }
@@ -503,6 +503,9 @@ async function buildLand(texture) {
   if(groundTex)mats.land=cutGround(texGroundMaterial(groundTex,'#8f8a80','land'));
   mats.soil=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   mats.soil.defines={RELIEF_SKIRT:''};
+  mats.limestone=mats.soil.clone();
+  mats.limestone.defines={RELIEF_SKIRT:''};
+  mats.limestone.onBeforeCompile=limestoneShader;
   landBase(region.land,mats.land);
   slopes=slopeOf(texGroundMaterial(groundTex,'#8f8a80','land'));
   createHills(world,viewport,region.hills,slopes);

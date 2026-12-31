@@ -281,7 +281,11 @@ def patch(item,grid,water,rows,spans,site):
                 near = (x>a-24)&(x<c+24)&(n>b-24)&(n<d+24)
                 dist = shapely.distance(island.boundary,points[near])
                 inset = np.where(shapely.contains(island,points[near]),dist,-dist)
-                profile[near] = np.maximum(profile[near],np.clip((inset+18)*.98,0,80))
+                # Steeper wooded cones on the small stacks. Round off the
+                # crest instead of clipping all wide ridges at one height.
+                rise = np.maximum(0, inset+14)
+                crest = 118*(1-np.exp(-rise/54))
+                profile[near] = np.maximum(profile[near],crest)
             ground = np.maximum(ground,profile)
         elif coast=='ulu':
             ground = np.maximum(ground,65-np.hypot(u,v)*.065)

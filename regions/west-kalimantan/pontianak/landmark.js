@@ -56,10 +56,25 @@ export const sites=[
     for(const s of K.sides)k.box(K.yellow,s*3,2.5,23,1.3,5,1.3);
     K.tier(k,0,23,5,10,4,2,K.iron,K.yellow);
   },30),
-  K.site("jamiPontianak","Masjid Jami Sultan Syarif Abdurrahman",109.347671,-0.026769,-0.3,38,32,27,69,k=>{
-    K.tajug(k,38,32,4,K.yellow,K.iron);
+  {...K.site("jamiPontianak","Masjid Jami Sultan Syarif Abdurrahman",109.347671,-0.026769,-0.3,38,32,27,69,k=>{
+    K.tajug(k,38,32,4,0xdfc693,0x403733);
+    for(const s of K.sides){
+      k.box(K.wood,0,1,s*14,36,.6,4);
+      for(let i=0;i<4;i++){
+        const ratio=1-i*.76/3;
+        k.box(K.green,0,6.2+i*4.2,s*16*ratio,38*ratio,.4,.33);
+      }
+      for(const t of K.sides)k.beam(K.white,[t*5,5.7,s*16],[0,8.6,s*16],.28);
+      k.box(K.green,0,5.7,s*16,10,.4,.4);
+      k.box(K.green,0,2.4,s*15,35,.24,.26);
+      for(let j=-7;j<=7;j++){
+        k.box(K.wood,j*2.4,.5,s*15,.34,1,.34);
+        k.box(K.yellow,j*2.4,3.6,s*15,.28,4.9,.28);
+        k.box(K.green,j*2.4,5.7,s*15,.55,.45,.55);
+      }
+    }
     for(const s of K.sides)for(const t of K.sides)K.tier(k,s*10,t*8,11,5,5,3,K.iron,K.yellow);
-  },30),
+  },24),bearing:-46},
   K.site("radakng","Rumah Radakng",109.319142,-0.04687,0.06,139,44,17,214,k=>{
     K.lamin(k,134,30,K.red,6);
   },22),

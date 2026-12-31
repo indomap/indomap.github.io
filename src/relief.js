@@ -569,6 +569,7 @@ export function landGeometry(rings,x0,n0,size,cell,home,depth,[top,bottom]) {
   // Counted in the smallest cells of this square.
   const unit=near?DETAIL:cell,big=cell/unit,count=Math.round(size/unit);
   const pos=[],index=[],nodes=new Map(),wall=[],shade=[];
+  const limestoneFaces=[];
   const node=(i,j)=>{
     const key=j*4096+i;
     if(!nodes.has(key)){nodes.set(key,pos.length/3);pos.push(x0+i*unit-home.x,0,-(n0+j*unit)-home.z);}
@@ -599,6 +600,7 @@ export function landGeometry(rings,x0,n0,size,cell,home,depth,[top,bottom]) {
           Math.hypot(x-955990,n+284097)<530||Math.hypot(x-972392,n+286771)<520));
         const karst=Math.abs(x-2593667)<2100&&Math.abs(n-620904)<2100||
           Math.abs(x-2568147)<3300&&Math.abs(n-700954)<3300;
+        if(limestone)limestoneFaces.push(wall.length/3-6);
         const upper=limestone?[132,117,87]:karst?[28,55,13]:top;
         const lower=limestone||karst?[39,35,29]:bottom;
         shade.push(...lower,...lower,...upper,...lower,...upper,...upper);
@@ -642,6 +644,11 @@ export function landGeometry(rings,x0,n0,size,cell,home,depth,[top,bottom]) {
     shore=new THREE.BufferGeometry();
     shore.setAttribute('position',new THREE.Float32BufferAttribute(wall,3));
     shore.setAttribute('color',new THREE.Uint8BufferAttribute(shade,3,true));
+    if(limestoneFaces.length){
+      const mask=new Uint8Array(wall.length/3);
+      for(const i of limestoneFaces)mask.fill(1,i,i+6);
+      shore.setAttribute('limestone',new THREE.Uint8BufferAttribute(mask,1));
+    }
     shore.computeVertexNormals();
     shore.userData.home=home;
   }

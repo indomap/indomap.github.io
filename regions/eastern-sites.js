@@ -5,13 +5,13 @@ import {white,gold,wood,slate,red,green,globe,cone,circle,site,hall,stairs,sides
 export {white,gold,wood,slate,red,green,globe,cone,circle,site,hall,stairs,sides,skin,ink,cream,figure,cross,gable,tier,cupola,minaret,stadium,stilt,bronze,sea,church,stone};
 
 // Surveyed perimeter in local metres. The last vertex closes the wall.
-export function rampart(k,ring,height,depth){
+export function rampart(k,ring,height,depth,floor=.55){
   // The simplified shoreline can cut through the courtyard. Use the wall
   // perimeter as a floor, including the projecting corners of each bastion.
   const path=ring.slice(0,-1).map(([x,z])=>new Vector2(x,z));
   const base=k.m.next;
   k.m.c.setHex(0x96945f);
-  for(const p of path)k.m.vertex(p.x,.55,p.y);
+  for(const p of path)k.m.vertex(p.x,floor,p.y);
   for(const [a,b,c] of ShapeUtils.triangulateShape(path,[]))
     k.m.indices.push(base+a,base+c,base+b);
   for(let i=1;i<ring.length;i++){

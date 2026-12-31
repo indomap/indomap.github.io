@@ -30,7 +30,7 @@ export const sites=[
       }
     }
     k.box(0xb6a17a,0,.08,0,74,.16,17);
-    for(let i=0;i<6;i++)S.tongkonan(k,(i-2.5)*11.4,-14,1,i%3?S.teak:0x884333);
-    for(let i=0;i<12;i++)S.tongkonan(k,(i-5.5)*5.8,12,.56,S.wood);
+    for(let i=0;i<6;i++)S.tongkonan(k,(i-2.5)*11.4,-14,1,[0x694936,0x503d2f,0x76523a][i%3]);
+    for(let i=0;i<12;i++)S.tongkonan(k,(i-5.5)*5.8,12,.56,i%2?0x624735:0x544435);
   },43)
 ];

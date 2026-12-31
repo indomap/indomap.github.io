@@ -3,8 +3,20 @@ import { arcade,cupola,minaret,gold,white,green } from '../../kalimantan.js';
 
 function islamicCenter(k){
   k.box(0xd9cab2,0,.4,0,158,.8,152);
-  arcade(k,104,92,22,0xb6794d);
-  cupola(k,0,0,23,54,25,0xb77946);
+  arcade(k,104,92,22,0x245b57);
+  cupola(k,0,0,23,54,25,0x22645d);
+  // Diamond mosaic over the turquoise dome, narrowing at the finial.
+  const m=k.m,n=k.detail?40:20;
+  function vertex(i,j){
+    const a=i*2*Math.PI/n,t=j*Math.PI/16,r=27.5*Math.cos(t);
+    m.vertex(r*Math.sin(a),30.02+25.5*Math.sin(t),r*Math.cos(a));
+  }
+  for(let i=0;i<n;i++)for(let j=1;j<8;j++){
+    const u=i+(j%2)*.5,b=m.next;
+    m.c.setHex(j%2?white:(i+j)%3?0x309691:0xb46239);
+    vertex(u,j-1);vertex(u+.5,j);vertex(u,j+1);vertex(u-.5,j);
+    m.indices.push(b,b+1,b+2,b,b+2,b+3);
+  }
   for(const s of [-1,1]){
     for(const t of [-1,1]){
       minaret(k,s*64,t*58,70,gold,10);

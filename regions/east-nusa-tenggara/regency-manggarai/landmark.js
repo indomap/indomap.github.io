@@ -12,13 +12,14 @@ export const sites=[
     }
     N.circle(k,0x84745d,.55,10,1.1);
     for(let i=0;i<7;i++){
-      const a=i*Math.PI*2/7,x=24*Math.sin(a),z=24*Math.cos(a),h=i===0?15:12,r=i===0?10:8;
+      const a=[0,.86,1.73,2.48,3.83,4.61,5.47][i],radius=[26,25,28,30,28,24,26][i];
+      const x=radius*Math.sin(a),z=radius*Math.cos(a),h=i===0?15:12+i%3,r=i===0?10:8;
       N.circle(k,N.wood,1,r*1.8,2,x,z);
-      N.skin(k,i%2?N.palm:0x49372c,(u,v)=>{
+      N.skin(k,i%2?0x302825:0x3e322c,(u,v)=>{
         const t=(1+v)/2,b=r*(1-.97*t)**.85;
         return [x+b*Math.sin(u*Math.PI),1.3+t*(h-1.3),z+b*Math.cos(u*Math.PI)];
       },k.detail?28:14,5);
-      for(let j=1;j<5;j++)N.circle(k,N.straw,1.3+(h-1.3)*j/5,2*r*(1-.97*j/5)**.85+.1,.11,x,z);
+      for(let j=1;j<5;j++)N.circle(k,0x584638,1.3+(h-1.3)*j/5,2*r*(1-.97*j/5)**.85+.1,.11,x,z);
       k.frame(x,z,a)(N.ink,0,1.25,-r*.9,1.7,2.5,1.6);
       if(k.detail)for(let j=0;j<16;j++){
         const u=j*Math.PI/8;
