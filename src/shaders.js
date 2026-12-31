@@ -36,6 +36,7 @@ export function limestoneShader(shader){
 
 // uniform bersama, diperbarui tiap frame dari main.js
 export const G = {
+  uDrillDamage:{value:new THREE.Vector4()},
   uFlood:{value:0}, uHour: { value: 7.68 }, uWet: { value: 0 },
   uWind: { value: 1 },
   uTime: { value: 0 },
@@ -189,7 +190,24 @@ float roofType(float h) {
 
 function architectureMaterial(vHead, vBody, fHead, color, vBegin = '') {
   return patch(new THREE.MeshStandardMaterial({roughness:.78}), {
-    vHead, vBody, vBegin, fHead: fHead + architecture, color,
+    vHead:'uniform vec4 uDrillDamage; varying float vDamage;\n'+vHead,
+    vBody, vBegin:vBegin+`
+      vDamage=0.;
+      if(uDrillDamage.z>0.){
+        vec4 localDrill=vec4(transformed,1.);
+        #ifdef USE_INSTANCING
+        localDrill=instanceMatrix*localDrill;
+        #endif
+        vec2 offset=(modelMatrix*localDrill).xz+uShift-uDrillDamage.xy;
+        vDamage=(1.-smoothstep(.25,1.,length(offset)/uDrillDamage.z))*uDrillDamage.w;
+        transformed.y*=1.-vDamage*(.36+.15*sin(offset.x*.42+offset.y*.17));
+      }`,
+    fHead:'varying float vDamage;\n'+fHead + architecture,
+    color:color+`
+      if(vDamage>0.){
+        float crack=abs(sin(vWPos.y*1.2+vWPos.x*.61+vWPos.z*.51+sin(vWPos.y*3.)));
+        diffuseColor.rgb*=1.-vDamage*(.24+.65*(1.-smoothstep(.02,.09,crack)));
+      }`,
     // Every pane hangs a little differently, so a tower mirrors the sky in pieces.
     emissive: `totalEmissiveRadiance += illumination(normalize(vFacadeN));
       normal = normalize(normal + uFine*winMask*.05*(vec3(hash12(windowCell+seed),hash12(windowCell+seed+3.1),.5)-.5));`,

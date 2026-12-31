@@ -453,6 +453,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
         }
       });
     };
+    if(count)slot.roofs={x,y,blocks};
     if(count)build(blocks,typical,()=>settle().rows);
     if(look){
       // The small houses come once the camera is close, and fit around the rest.

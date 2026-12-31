@@ -53,7 +53,7 @@ export function raised([x,z,height,bearing,pitch,y=0],aspect){
   return [x+Math.sin(b)*d,z+Math.cos(b)*d,height,bearing,pitch,y];
 }
 
-export function createGames({icons,places,peaks,move,vista,target,props,sound,onMode,tour,themed,arcade}){
+export function createGames({icons,places,peaks,move,vista,target,props,sound,onMode,tour,themed,arcade,simulation}){
   const found=store('jabodetabek.hunt.v1',[]),best=store('jabodetabek.quiz.v1',0);
   if(!Array.isArray(found.value))found.set([]);
   const bar=$('gameBar'),text=$('gameText'),extra=$('gameExtra'),buttons=$('gameButtons');
@@ -87,7 +87,7 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
     if(mode==='tema'&&next!=='tema')themes?.close();
     if(starts[mode]&&next!==mode)arcade.close();
     bar.toggleAttribute('data-learning',next==='education');
-    if(next==='education')bar.setAttribute('translate','no');
+    if(next==='education'||next==='disaster')bar.setAttribute('translate','no');
     else bar.removeAttribute('translate');
     mode=next;
     document.body.toggleAttribute('data-arcade',!!starts[mode]);
@@ -304,20 +304,33 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   }
   $('gameClose').onclick=leave;
   $('playHunt').onclick=()=>{set('hunt');next();};
-  async function learn(){
+  async function learn(drill=false){
     set('education');
     paint('Ruang Belajar','...',[]);
     let module;
     try{module=await import('./education.js');}
     catch{
       if(mode==='education')paint('Ruang Belajar',document.documentElement.lang==='en'?'Unable to load lessons.':'Materi belum bisa dimuat.',
-        [button(document.documentElement.lang==='en'?'Retry':'Coba lagi',learn,'main','redo')]);
+        [button(document.documentElement.lang==='en'?'Retry':'Coba lagi',()=>learn(drill),'main','redo')]);
       return;
     }
-    if(mode==='education')module.openEducation({places:[...places,...peaks],paint,button,store,shuffle:shuffled,sound,
+    if(mode==='education')module.openEducation({drill,places:[...places,...peaks],paint,button,store,shuffle:shuffled,sound,
       visit:view=>move(vista(...raised(view,size.w/size.h)))});
   }
-  $('playEducation').onclick=learn;
+  $('playEducation').onclick=()=>learn();
+  let launch=0;
+  $('playDisaster').onclick=async()=>{
+    set('disaster');
+    const id=++launch;
+    paint('Simulasi bencana 3D','…',[]);
+    try{
+      const {createDisaster}=await import('./disaster-scene.js');
+      if(mode==='disaster'&&id===launch)simulation.open(createDisaster,{paint,button,move,vista,target,lesson:()=>learn(true)});
+    }catch(error){
+      console.warn(error);
+      if(mode==='disaster'&&id===launch)paint('Simulasi bencana 3D','Simulasi belum bisa dimuat.',[button('Coba lagi',$('playDisaster').onclick)]);
+    }
+  };
   $('playQuiz').onclick=()=>{set('quiz');choose();};
   $('playCollection').onclick=()=>{set('koleksi');city='';drawCollection();};
   $('gameRecord').onclick=tour.activity;
@@ -339,7 +352,7 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   }
   $('explore').addEventListener('click',()=>{badges();arcade.ready().then(badges,()=>{});});
   addEventListener('keydown',e=>{
-    if(e.key!=='Escape'||!mode||e.defaultPrevented||document.body.dataset.ride||'photo' in document.body.dataset)return;
+    if(e.key!=='Escape'||!mode||e.defaultPrevented||$('recordDialog')?.open||document.body.dataset.ride||'photo' in document.body.dataset)return;
     // The same key press would close the question again.
     e.preventDefault();
     leave();

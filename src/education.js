@@ -1,7 +1,7 @@
 import {openDisaster} from './disaster.js';
 import {capitals,capitalCard,topics} from './lessons.js';
 
-export function openEducation({places,paint,button,visit,store,shuffle,sound}){
+export function openEducation({drill,places,paint,button,visit,store,shuffle,sound}){
   const en=document.documentElement.lang==='en';
   const t=s=>s.split('|')[+en]??s;
   const saved=store('indomap.education.v1',{});
@@ -86,5 +86,5 @@ export function openEducation({places,paint,button,visit,store,shuffle,sound}){
     }
     ask();
   }
-  menu();
+  if(drill)openDisaster({show,action,back,t});else menu();
 }

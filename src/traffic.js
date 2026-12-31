@@ -260,7 +260,8 @@ export function createTraffic(world,roads,glow,routes,flyovers=[],onDeck,control
     const player=api.player;
     // Streets taken by a scene, or given to pedestrians.
     const cfd=day==='cfd',scenes=!!activity&&view.height<650;
-    const closed=space.closed=cfd||scenes?(x,n,y)=>cfd&&Math.abs(x+1340)<75&&-n>-250&&-n<3300||
+    const drill=events?.drill;
+    const closed=space.closed=cfd||scenes||drill?(x,n,y)=>drill?.closed(x,-n,y)||cfd&&Math.abs(x+1340)<75&&-n>-250&&-n<3300||
       scenes&&y<2.5&&activity.covers(x,-n):null;
     const finish=()=>{
       if(player&&activity){
@@ -339,6 +340,7 @@ export function createTraffic(world,roads,glow,routes,flyovers=[],onDeck,control
     let best=Infinity,candidate;
     fleet.reset();water.begin();
     people();
+    if(drill&&activity&&view.height<1000)drill.respond(activity.actors,nearby);
     let count=0, detail=0, hk=0;
     const limit=view.eco ? 2600 : capacity;
     const close=view.height<(view.eco ? 380*(view.range??1) : 1050);
