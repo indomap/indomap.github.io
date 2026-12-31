@@ -153,6 +153,12 @@ function vehicleLabels(wrap,transit,places) {
   };
 }
 
+// Airport codes stay visible even when a long airport name needs ellipsis.
+export function placeTag(name){
+  const suffix=name.match(/ · [A-Z]{3}\/[A-Z]{4}$/)?.[0]??'';
+  return {suffix,maxWidth:suffix?300:202};
+}
+
 export function createLabels(landmarks, places, wrap, filter, go, transit) {
   for (const [key,[label]] of Object.entries(categories)) filter.add(new Option(label, key));
   const rows = landmarks.filter(([name])=>name!=='Stasiun Gambir').map(([name,p,d]) => ({name,x:p.x,y:p.y,z:p.z,d,kind:types[name] || 'landmark',rank:0}));
@@ -175,10 +181,11 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
   function update(view, changed, enabled, events) {
     const category = filter.value;
     const {w,h,hudScale}=size;
+    const textSize=document.documentElement.dataset.textSize;
     const focused = transit.state.mode || transit.state.route;
     // The name of a stadium would hang in front of the show inside it.
     const shows = events ? [...events.active].filter(s=>s.kind==='matchDay'||s.kind==='concert') : [];
-    const key = [enabled,category,w,h,hudScale,transit.state.revision,shows.map(s=>s.id)].join('/');
+    const key = [enabled,category,w,h,hudScale,textSize,transit.state.revision,shows.map(s=>s.id)].join('/');
     if (!changed && key === previous) return vehicles(view,enabled,category);
     previous = key;
     const candidates = [];
@@ -200,7 +207,13 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
         point.set(r.x,r.y * (r.stop ? 1 : view.scale)+liftAt(r.x,r.z),r.z).applyMatrix4(view.previous);
         if (Math.abs(point.z)>1 || Math.abs(point.x)>1 || Math.abs(point.y)>1) continue;
         const x = (point.x+1)*w/2, y = (1-point.y)*h/2;
-        r.baseWidth ??= Math.min(202,Math.ceil(measure.measureText(r.name).width)+30);
+        if(!r.baseWidth||r.textSize!==textSize){
+          r.tag=placeTag(r.name);
+          r.textSize=textSize;
+          const scale=({small:.92,large:1.2})[textSize]??1;
+          measure.font='600 '+11*scale+'px system-ui';
+          r.baseWidth=Math.min(r.tag.maxWidth,Math.ceil(measure.measureText(r.name).width)+30);
+        }
         r.width = r.baseWidth*hudScale;
         const half = r.width/2 + 5;
         if (x < half || x > w-half || y < 28 || y > h-15 ||
@@ -227,6 +240,14 @@ export function createLabels(landmarks, places, wrap, filter, go, transit) {
         const span = document.createElement('span');
         span.textContent = r.name;
         el.append(span);
+        if(r.tag.suffix){
+          el.style.maxWidth=r.tag.maxWidth+'px';
+          const name=document.createElement('span');
+          name.textContent=r.name.slice(0,-r.tag.suffix.length);
+          span.replaceChildren(name,r.tag.suffix);
+          span.style.display='flex';
+          span.style.whiteSpace='pre';
+        }
         const [title,color] = categories[r.kind];
         el.title = title+' · '+r.name;
         el.style.setProperty('--dot',r.stop?.routes[0].color || color);

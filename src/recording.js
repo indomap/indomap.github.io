@@ -1,3 +1,4 @@
+import { placeTag } from './places.js';
 import { choice, videoPreview } from './tour.js';
 import { icon } from './icons.js';
 import { canRecord, videoType } from './video-support.js';
@@ -60,12 +61,12 @@ export function labels(ctx,options){
     ctx.shadowBlur=vehicle?8:4;
     ctx.shadowOffsetY=vehicle?2:1;
     if(!vehicle){
-      const text=el.textContent,w=Math.min(202,width(text)+30);
+      const text=el.textContent,{suffix,maxWidth}=placeTag(text),w=Math.min(maxWidth,Math.ceil(width(text))+30);
       box(-w/2,-23,w,23,12,'#102322de');
       ctx.shadowColor='transparent';
       dot(12-w/2,-11.5,3,el.style.getPropertyValue('--dot'));
       ctx.fillStyle=white;
-      ctx.fillText(fit(text,w-30),21-w/2,-11.5);
+      ctx.fillText(fit(text.slice(0,text.length-suffix.length),w-30-width(suffix))+suffix,21-w/2,-11.5);
     }else{
       const [top,info,button]=el.children;
       const route=el.style.getPropertyValue('--route'),pin=parseFloat(el.style.getPropertyValue('--pin'))+1;
