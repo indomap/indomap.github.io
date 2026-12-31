@@ -158,3 +158,7 @@ export function createLocalWeather(report, request=fetch, loadAreas=loadVillages
     return reading;
   };
 }
+// Seconds of real playback, independent of the selected clock speed.
+export function drying(water,rain,dt,sun){
+  return rain?1:Math.max(0,water-dt*(.009+.014*Math.max(0,sun)));
+}

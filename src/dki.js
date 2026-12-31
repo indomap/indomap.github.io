@@ -9,6 +9,7 @@ import { loadTile, loadVenues, streamDistricts } from './metro.js';
 import { addFlyovers, joinDecks, regionalDeck } from './flyovers.js';
 import { addIcons } from './models/regional-icons.js';
 import { fitSites } from './models/sites.js';
+import { walkingBlocks } from './footprints.js';
 import { urbanDataFor, urbanTile, mountUrbanLayer } from './city.js';
 import { villageDataFor, villageTile, mountVillageLayer } from './village.js';
 import { chance, codeAt, lookOf, looks, plotFinder, typicalHouses } from './houses.js';
@@ -425,6 +426,8 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
         mesh.customDepthMaterial=fallbackDepth;
         mesh.receiveShadow=true;
         mesh.userData.mode=mode;
+        const solid=walkingBlocks(blocks,x,-y);
+        mesh.userData.solid=(u,v)=>u>=box.min.x-1&&u<=box.max.x+1&&v>=box.min.z-1&&v<=box.max.z+1&&solid(u,v);
         return mesh;
       },{
         scaled:true, level,

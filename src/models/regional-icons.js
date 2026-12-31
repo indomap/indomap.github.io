@@ -31,9 +31,9 @@ function oval(m,n,profile){
 
 const arenas={
   jis:{width:136,length:147,top:66,roof:0xf3f1ec,seats:[0xee7435,0xc9582d,0xea8946]},
-  pakansari:{width:97,length:133,top:29,roof:0x329886,seats:[0x428672,0xf1b83f,0xc44435]},
+  pakansari:{width:97,length:133,top:29,roof:0x78a9a1,seats:[0xb64835,0xe09540,0xb53732]},
   patriot:{width:98,length:136,top:30,roof:0xe5e7ea,seats:[0x398450,0xeab241,0xc84734]},
-  wibawa:{width:99,length:126,top:27,roof:0xb33b36,seats:[0xc44838,0xf19a38,0xa7282f]},
+  wibawa:{width:99,length:126,top:27,roof:0x85283a,seats:[0xb83a4b,0xd9626d,0x992738]},
   benteng:{width:76,length:95,top:14,roof:0x597e91,seats:[0x339683,0xffad32,0x4084ab]}
 };
 
@@ -107,7 +107,9 @@ function stadium(m,id,detail){
     const t=i*tau/64;
     if(!sides(t))continue;
     const [x,,z]=outline(t,w-1,0);
-    m.frame(x,z,t)(white,0,(top-1)/2,0,1.25,top-1,1.9);
+    const rib=m.frame(x,z,t);
+    rib(white,0,(top-1)/2,0,1.25,top-1,1.9);
+    if(id==='pakansari')rib(i%4===0?0xe16e36:0xb83434,0,top*.53,.85,2.4,top*.78,.55);
     if(canopy(t)){
       const v=t+.005;
       for(const [a,b,h,k] of [[w-inset,w-11,top+2.14,top+3.14],[w-11,w,top+3.14,top-.86]])

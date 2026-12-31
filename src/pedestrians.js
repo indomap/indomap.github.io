@@ -24,6 +24,9 @@ export function activity(kind, hour, day) {
   // Full on its own day of the old week, quiet on the others.
   if (kind.startsWith('pasardesa:')) return marketDay(kind.slice(10)) ? .06 + .94*peak(7.3,3.4) : .1*peak(7.3,2.4);
   switch (kind) {
+    case 'park': return open ? .08+(off ? .9 : .65)*Math.max(peak(7,2.8),peak(17,3),off ? .6*peak(11,4) : 0) : .01;
+    case 'monas': return open ? .12+(off ? .88 : .78)*Math.max(peak(7,3),peak(16.5,3.5),(off ? .9 : .53)*peak(10,4)) : .02;
+    case 'culture': case 'tourism': return open ? .06+(off ? .94 : .64)*Math.max(peak(10,3.5),peak(15,4)) : .01;
     case 'gbk': return open ? .2+.8*Math.max(peak(7,3.5),peak(17.5,3.2),day==='cfd' ? peak(8,4) : 0) : .015;
     case 'office': return off ? .09 : .04 + .96*Math.max(peak(8,3),peak(12.5,2)*.82,peak(17,3));
     case 'station': return (open ? .38 : .09) + .62*Math.max(peak(7.5,3),peak(17.5,3));

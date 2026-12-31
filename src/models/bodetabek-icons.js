@@ -284,41 +284,34 @@ function monuments(site){
     }
   },{zoom:76,bearing:75,pitch:19});
 
-  // Rebuilt in 2022 after the minaret of the Great Mosque of Banten.
+  // Tugu Pamulang: six open bays framed by silver patterned screens.
   site(bsd,'iknPamulang','Tugu Pamulang','culture',-10950,18019,0,6.2,6.2,28,k=>{
-    const {detail}=k,wall=0xf3efe4,brown=0x8a5a35;
-    steps(k,octagon,[[0xa39b8c,11.6,0,.8],[lawn,10.4,.8,1],[0xd6cdbb,8.2,.8,2]]);
-    k.shape(octagon,wall,0,8,0,5.4,12,5.4);
-    k.shape(prism(8,.86,pi/8),wall,0,17.2,0,3.4,4.4,3.4);
-    // Lean outer posts, joined by batik bands.
-    for(let i=0;i<8;i++){
-      const a=pi*(i+.5)/4,c=Math.cos(a),s=Math.sin(a);
-      k.beam(0xc99a4a,[3.7*c,1.9,3.7*s],[2.4*c,14.2,2.4*s],.2);
-    }
-    for(const [y,w] of [[4.2,5.7],[8.4,5.2],[12.4,4.8]])k.shape(octagon,brown,0,y,0,w,.7,w);
-    for(const [y,w] of [[14.4,6.6],[19.6,4.7]]){
-      k.shape(octagon,0xe6ddc9,0,y,0,w,.6,w);
-      for(let i=0;i<8;i++){
-        const a=pi*i/4,r=w*.44,yaw=a,f=k.frame(r*Math.sin(a),r*Math.cos(a),yaw);
-        f(brown,0,y+.75,0,w*.34,.12,.12);
-        // Gigi balang: the toothed fringe of Betawi eaves.
-        if(detail)for(let j=0;j<4;j++){
-          const u=(j-1.5)*w*.09;
-          k.shape(triangle,0xd9a441,(r+.02)*Math.sin(a)+u*Math.cos(a),y-1,(r+.02)*Math.cos(a)-u*Math.sin(a),w*.085,.75,.1,yaw);
-        }
+    const hex=prism(6,1,pi/6),silver=0xc2c2b9,ink=0x292d32;
+    steps(k,drum,[[0x86817c,12,0,.55],[0xa65e3b,11.6,.55,.72]]);
+    steps(k,hex,[[ink,8.3,.72,1.1],[0x494a4e,7.9,1.1,2.55],[silver,8.2,2.55,2.85]]);
+    k.shape(hex,ink,0,12.1,0,5.1,18.5,5.1);
+    for(let i=0;i<6;i++){
+      const a=i*pi/3,f=k.frame(0,0,a);
+      f(silver,0,12.15,2.64,1.83,18.6,.24);
+      for(const side of [-1,1]){
+        f(ink,side*.98,12.2,2.68,.13,18.7,.28);
+        f(white,side*1.57,12,2.76,.25,18.4,.33);
       }
+      const top=(r,h)=>[r*Math.sin(a),h,r*Math.cos(a)];
+      k.beam(white,top(2.72,21.3),top(.51,25.4),.33);
+      if(!k.detail)continue;
+      for(let j=0;j<11;j++){
+        const y=3.65+j*1.57;
+        f(0x767775,0,y,2.78,1.72,.085,.08);
+        f(0x96958f,0,y+.72,2.78,.77,.77,.08);
+        f(silver,0,y+.72,2.85,.39,.4,.08);
+      }
+      f(white,0,21.38,2.7,2.34,.19,.53);
+      k.shape(bush,0x527644,4.8*Math.sin(a),1.1,4.8*Math.cos(a),1.25,1.1,1.25);
     }
-    for(let i=0;i<8;i++){
-      const a=pi*i/4,r=2.36,f=k.frame(r*Math.sin(a),r*Math.cos(a),a);
-      if(i%2===0)f(0x4a4037,0,6.4,-.05,.7,1.6,.3);
-      if(detail)k.shape(triangle,0xc4793a,(r-.12)*Math.sin(a),9.2,(r-.12)*Math.cos(a),1.2,2,.12,a);
-    }
-    k.shape(dome,0xc4552f,0,19.9,0,3.8,2.8,3.8);
-    // Seven segments crown the mast.
-    for(let i=0;i<7;i++)k.shape(globe,brass,0,22.9+i*.56,0,1-i*.11,.62,1-i*.11);
-    k.beam(brass,[0,26.4,0],[0,27.6,0],.08);
-    k.bed=1.2;flowers(k,4.7,14,0xe2b33c);
-  },{zoom:52,bearing:35,pitch:17});
+    k.shape(drum,steel,0,26.4,0,.1,3,.1);
+    k.shape(globe,silver,0,25.4,0,1.1,.65,1.1);
+  },{zoom:44,bearing:26,pitch:16});
 
   // The replica gong with its hole hangs in a glass lantern.
   site(dep,'iknGong','Tugu Gong Sibolong · Tanah Baru Depok','culture',-3001,20716,-.18,2.9,2.9,12.4,k=>{
@@ -418,7 +411,7 @@ function monuments(site){
     if(!detail)return;
     k.beam(0xe3e5e4,[6.2,.2,-3.4],[6.2,7,-3.4],.06);
     k.box(0xd23431,6.8,6.7,-3.4,1.2,.4,.05);k.box(white,6.8,6.3,-3.4,1.2,.4,.05);
-  },{zoom:38,bearing:-24,pitch:22});
+  },{zoom:22,bearing:-30,pitch:31});
 }
 
 // Twin turboprop on three pylons. Nose towards local north.

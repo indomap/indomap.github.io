@@ -7,6 +7,7 @@
 <link rel="icon" href="../assets/icons/favicon.svg">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="./playground.css">
+<link rel="stylesheet" href="./controls.css">
 </head>
 <body class="loading">
 <header>
@@ -21,7 +22,7 @@
 <main>
   <aside>
     <section>
-      <div class="row"><h2 data-en="Location">Lokasi</h2><button id="reset" data-en="Reset all">Atur ulang</button></div>
+      <div class="row"><h2 data-en="Location">Lokasi</h2><button id="share" data-en="Share">Bagikan</button><button id="reset" data-en="Reset all">Atur ulang</button></div>
       <div class="search">
         <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input type="search" id="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false" aria-label="Cari lokasi" data-en-label="Find a location">
@@ -80,6 +81,7 @@
       <svg viewBox="0 0 40 40"><path fill="#d4403e" d="M20 2 13 20H27Z"/><path fill="#163843" d="M20 38 13 20H27Z"/></svg>
     </button>
     <div id="status" role="status"><span data-en="Loading map…">Memuat peta…</span>
+      <progress value="1" max="4" aria-label="Memuat" data-en-label="Loading"></progress>
       <span hidden data-en="Couldn't load the map. Check your connection and WebGL 2 support.">Peta gagal dimuat. Periksa koneksi dan dukungan WebGL 2.</span>
     </div>
   </div>

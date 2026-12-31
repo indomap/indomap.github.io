@@ -14,8 +14,8 @@ export function rows({ group, pi, white, steel, glass, terra, stone, black, gree
   function mosque(k){
     const {box}=k,cream=0xe5c580;
     box(cream,0,5.3,0,44,10.6,44);
-    hipped(k,0,0,47,47,10.5,6.5,terra,{cut:.54});
-    k.shape(dome,0xc4d4d0,0,17,0,21,17,21);
+    hipped(k,0,0,47,47,10.5,6.5,0x65372e,{cut:.54});
+    k.shape(dome,0x92a2ab,0,17,0,21,17,21);
     for(let i=0;i<(k.detail?20:10);i++){
       const a=i*2*pi/(k.detail?20:10);
       for(let j=0;j<6;j++){
@@ -73,10 +73,10 @@ export function rows({ group, pi, white, steel, glass, terra, stone, black, gree
   }
 
   return [[
-    {group,id:'agungGarut',name:'Masjid Agung Garut',kind:'culture',h:37,draw:mosque,view:{zoom:90,bearing:75,pitch:22}},
+    {group,id:'agungGarut',name:'Masjid Agung Garut',kind:'culture',h:37,draw:mosque,view:{zoom:81,bearing:75,pitch:17}},
     {group,id:'garutKA',name:'Stasiun Garut',kind:'transit',h:14,pad:19,draw:station,view:{zoom:85,bearing:12,pitch:21}},
     {group,id:'cibatuKA',name:'Stasiun Cibatu',kind:'transit',h:9,pad:28,draw:station,view:{zoom:64,bearing:34,pitch:20}}
   ], [
-    {group,id:'cangkuang',name:'Candi Cangkuang',kind:'culture',h:8,pad:9,draw:temple,view:{zoom:22,bearing:116,pitch:19}}
+    {group,id:'cangkuang',name:'Candi Cangkuang',kind:'culture',h:8,pad:9,draw:temple,view:{zoom:19.5,bearing:285,pitch:32}}
   ]];
 }

@@ -45,6 +45,7 @@ export function rows({ pi, white, brick, clay, shingle, pane, dark, teak, spire,
 
   // Station of 1912 with two towers. The platforms and their roofs lie behind it.
   function stasiun(k,p){
+    const clay=0x765348;
     mass(k,rect(0,1.5,118,13),0,6.4,{style:'plain',wall:white,roof:clay,parapet:0});
     for(const s of [-1,1]){hipped(k,s*37,1.5,44,13,6.4,4.6,clay,{over:1.1});row(k,wall(s*37,8,0,42),9,.6,2.2,4.2,{geo:round,color:pane,trim:white,step:4.4});}
     // Middle hall with a large arched window between the towers.
@@ -148,6 +149,7 @@ export function rows({ pi, white, brick, clay, shingle, pane, dark, teak, spire,
 
   // Cigarette factory of 1924 with a white art deco front.
   function bat(k){
+    const clay=0x674d43;
     const shed=(x,z,l,w,h,rise,roof=clay)=>{mass(k,rect(x,z,l,w),0,h,{style:'plain',wall:white,roof,parapet:0});hipped(k,x,z,l,w,h,rise,roof,{over:.8});for(const s of [-1,1])row(k,wall(x,z+s*w/2,s>0?0:pi,l),Math.round(l/5),1.2,3,h*.3,{color:pane,trim:white});for(const s of [-1,1])row(k,wall(x,z+s*w/2,s>0?0:pi,l),Math.round(l/5),h*.56,3,h*.28,{color:pane,trim:white});};
     shed(-8,44,82,40,11,7);k.box(0xf0ede6,-8,17.4,42,68,1.2,9);
     shed(-6,2,88,21,11,6);
@@ -185,11 +187,11 @@ export function rows({ pi, white, brick, clay, shingle, pane, dark, teak, spire,
 
   return [
     {id:'balaiCrb',group:crb,name:'Balai Kota Cirebon',kind:'culture',h:20,pad:10,draw:drawCityHall,view:{zoom:110,bearing:78,pitch:28}},
-    {id:'stasiunCrb',group:crb,name:'Stasiun Cirebon · Kejaksan',kind:'transit',h:25,pad:22,parts:['stasiunCrbPeron'],keep:(u,v)=>v<0&&v>-34&&Math.abs(u)<74||u<-60&&v<-4&&v>-42,draw:stasiun,view:{zoom:130,bearing:92,pitch:26}},
+    {id:'stasiunCrb',group:crb,name:'Stasiun Cirebon · Kejaksan',kind:'transit',h:25,pad:22,parts:['stasiunCrbPeron'],keep:(u,v)=>v<0&&v>-34&&Math.abs(u)<74||u<-60&&v<-4&&v>-42,draw:stasiun,view:{zoom:86,bearing:92,pitch:16}},
     {id:'kasepuhan',plan:'sitiInggil',group:crb,name:'Keraton Kasepuhan',kind:'culture',h:15,pad:14,parts:['keratonHall'],keep:(u,v)=>Math.abs(u)<9&&v>0&&v<190||Math.abs(u)<30&&Math.abs(v)<28,draw:keraton,view:{zoom:120,bearing:160,pitch:36}},
     {id:'taqwa',group:crb,name:'Masjid Raya At-Taqwa Cirebon',kind:'culture',h:65,pad:12,parts:['taqwaHall','taqwaMinaret'],draw:taqwa,view:{zoom:190,bearing:120,pitch:26}},
     {id:'sunyaragi',group:crb,name:'Gua Sunyaragi',kind:'culture',h:12.5,pad:6,draw:sunyaragi,view:{zoom:110,bearing:14,pitch:30}},
-    {id:'batCrb',plan:'bat',group:crb,name:'Gedung BAT Cirebon',kind:'culture',h:20,pad:8,draw:bat,view:{zoom:175,bearing:48,pitch:32}},
-    {id:'ciptaRasa',group:crb,name:'Masjid Agung Sang Cipta Rasa',kind:'culture',h:18,pad:12,keep:(u,v)=>Math.abs(u)<37&&Math.abs(v)<31,draw:ciptaRasa,view:{zoom:105,bearing:62,pitch:34}}
+    {id:'batCrb',plan:'bat',group:crb,name:'Gedung BAT Cirebon',kind:'culture',h:20,pad:8,draw:bat,view:{zoom:145,bearing:48,pitch:21}},
+    {id:'ciptaRasa',group:crb,name:'Masjid Agung Sang Cipta Rasa',kind:'culture',h:18,pad:12,keep:(u,v)=>Math.abs(u)<37&&Math.abs(v)<31,draw:ciptaRasa,view:{zoom:86,bearing:62,pitch:23}}
   ];
 }

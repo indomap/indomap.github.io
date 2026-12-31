@@ -67,6 +67,6 @@ export function rows({ group, pi, sides, ivory, trim, stone, shadow, wood, brass
 
   return [
     {group,id:'tuguMalang',name:'Alun-Alun Tugu Malang',alias:['Alun-Alun Bundar Malang'],kind:'park',h:25,draw:tugu,view:{zoom:112,bearing:28,pitch:35,scaled:false}},
-    {group,id:'kayutangan',name:'Gereja Kayutangan',alias:['Gereja Katolik Hati Kudus Yesus Kayutangan'],kind:'culture',h:34,draw:church,view:{zoom:86,bearing:232,pitch:21,scaled:false}}
+    {group,id:'kayutangan',name:'Gereja Kayutangan',alias:['Gereja Katolik Hati Kudus Yesus Kayutangan'],kind:'culture',h:34,draw:church,view:{zoom:51,bearing:249,pitch:14,scaled:false}}
   ];
 }

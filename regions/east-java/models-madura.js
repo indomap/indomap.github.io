@@ -181,13 +181,14 @@ function mosque(k,p,{id}){
     box(paint,i*4.2,4.5,14,.7,9,.7);
   }
   for(const s of sides)for(let i=-3;i<=3;i++)box(wood,s*15.6,4.5,i*3.5,1,7,.65);
-  hipped(k,0,-1,34,31,9,5,clay,{cut:.54});
-  hipped(k,0,-1,21,19,14,4,clay,{cut:.5});
-  hipped(k,0,-1,11,11,18,5,clay);
+  const roof=sum?0x843f31:0x674037;
+  hipped(k,0,-1,34,31,9,5,roof,{cut:.54});
+  hipped(k,0,-1,21,19,14,4,roof,{cut:.5});
+  hipped(k,0,-1,11,11,18,5,roof);
   box(gold,0,23.8,-1,.36,2.1,.36);
   for(const s of sides){
     if(sum){
-      k.building(s*25,-4,16,29,6,white,clay);
+      k.building(s*25,-4,16,29,6,white,roof);
       box(paint,s*25,3,12,16,6,1);
       for(let i=-1;i<=1;i++)shape(round,wood,s*25+i*4.6,.5,12.6,3,4.6,.22);
     }else{

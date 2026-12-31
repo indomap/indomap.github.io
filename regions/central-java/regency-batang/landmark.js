@@ -55,6 +55,6 @@ export function rows({ group, pi, glass, steel, spike, turned, site, tube }){
   }
 
   return [
-    {group,id:'pltuBatang',name:'PLTU Batang',alias:['PLTU Ujungnegoro','Pembangkit Batang'],kind:'landmark',h:203,pad:6,draw:site(pltu),view:{zoom:300,bearing:-22,pitch:17}}
+    {group,id:'pltuBatang',name:'PLTU Batang',alias:['PLTU Ujungnegoro','Pembangkit Batang'],kind:'landmark',h:203,pad:6,draw:site(pltu),view:{zoom:404,bearing:-27,pitch:20}}
   ];
 }

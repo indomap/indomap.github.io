@@ -13,6 +13,11 @@ export function rows({ group, pi, sides, ivory, trim, wood, brass, steel, glass,
   function gumul(k){
     const {box,shape,frame,detail}=k;
     shape(drum,grass,0,.35,0,92,.6,92);
+    if(detail)for(let i=0;i<32;i++){
+      const border=frame(0,0,i*pi/16);
+      border(0x98968b,0,.72,40,7.95,.14,3.8);
+      if(i%8)border(0x3e7136,0,1.07,37,6.9,.8,1.35);
+    }
     shape(drum,0xc0784f,0,.79,0,52,.46,52);
     for(let i=0;i<4;i++){
       const wall=frame(0,0,i*pi/2);
@@ -24,7 +29,7 @@ export function rows({ group, pi, sides, ivory, trim, wood, brass, steel, glass,
         if(detail)wall(brass,x,h+.45,14.12,1.03,.88,.44);
       }
       for(const s of sides){
-        wall(0xf1d496,10*s,9,10,8,16,8);
+        wall(0xd3b48b,10*s,9,10,8,16,8);
         wall(0xa48860,10*s,1.95,10,8.6,2,8.6);
         wall(0xc49054,10*s,8.6,14.1,5,9.9,.44);
         if(detail){
@@ -77,7 +82,7 @@ export function rows({ group, pi, sides, ivory, trim, wood, brass, steel, glass,
     for(let i=0;i<spans;i++){
       for(let j=0;j<5;j++){
         const a=roof(i,j/5),b=roof(i+1,j/5),c=roof(i+1,(j+1)/5),d=roof(i,(j+1)/5);
-        facet(k,(i+j)%2?0xdfdcd1:0xede9df,[a,b,c,d]);
+        facet(k,(i+j)%2?0x63969d:0x70a2aa,[a,b,c,d]);
         facet(k,0xb79a72,[a,b,c,d].map(([x,y,z])=>[x,y-.35,z]),[0,-1,0]);
       }
       beam(brass,roof(i,0),roof(i+1,0),.48);
@@ -99,7 +104,7 @@ export function rows({ group, pi, sides, ivory, trim, wood, brass, steel, glass,
   }
 
   return [
-    {group,id:'gumul',name:'Simpang Lima Gumul',alias:['Monumen SLG'],kind:'landmark',h:26,draw:gumul,view:{zoom:89,bearing:19,pitch:24,scaled:false}},
+    {group,id:'gumul',name:'Simpang Lima Gumul',alias:['Monumen SLG'],kind:'landmark',h:26,draw:gumul,view:{zoom:105,bearing:35,pitch:34,scaled:false}},
     {group,id:'dhoho',name:'Bandara Dhoho',alias:['Bandar Udara Internasional Dhoho Kediri'],kind:'transit',h:28,parts:['apronDhoho','runwayDhoho'],draw:airport,view:{zoom:284,bearing:333,pitch:22,scaled:false}}
   ];
 }

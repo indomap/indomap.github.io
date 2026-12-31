@@ -45,7 +45,7 @@ import { setupEvents } from './events.js';
 import { boardingTarget } from './boarding.js';
 import { calendarDays } from './timetable.js';
 import { navigation, setupPanel, reportWeather, updateDay } from './hud.js';
-import { createLocalWeather, sceneWeather } from './weather.js';
+import { createLocalWeather, drying, sceneWeather } from './weather.js';
 import { cloudLayer } from './clouds.js';
 import { midnightOf, moonAt, skyHour, sunAt, sunTimes } from './sky.js';
 import nationalDays from './holidays.json' with { type: 'json' };
@@ -83,7 +83,7 @@ import { setupLanguage } from './language.js';
 import { leafletCamera } from './leaflet-camera.js';
 import { decodeOptions, kept, news } from './embed.js';
 import { runoff } from './runoff.js';
-import { CELL, WIDE, buried, clearance, drape, drawRelief, isFine, patched, landGeometry, lookFrom, projectOn, squaresOf, streamRelief } from './relief.js';
+import { CELL, WIDE, buried, clearance, drape, drawRelief, isFine, patched, landGeometry, lookFrom, projectOn, relief, squaresOf, streamRelief } from './relief.js';
 import { streamCover } from './cover.js';
 import { G, limestoneShader, buildingMaterial, waterMaterial, roadMaterial, skyDome, landOf, texGroundMaterial, SURF } from './shaders.js';
 import { dataUrl } from './data-base.js';
@@ -954,7 +954,8 @@ function ui() {
     move(vista(p.x,p.z,89,119,23,p.y));
     Object.assign(fly,{ferry:name,follow:target,elapsed:0});
   });
-  explore=explorer(camera,controls,canvas,transit,traffic,vista,move,()=>{fly=null;},()=>tall.scale.y,updatePedestrians.walkStart);
+  explore=explorer(camera,controls,canvas,transit,traffic,vista,move,()=>{fly=null;},()=>tall.scale.y,
+    updatePedestrians.walkStart,(x,z)=>interact.solid(x,z));
   // Orbit and zoom around the vehicle until the user releases the camera.
   transit.onTrack = run => {
     if (!run) fly = null;
@@ -1414,6 +1415,11 @@ function prepareView(now,lens,reading,storm,cover=0,haze=0,flash=0) {
   sky.position.copy((state.ortho&&!lens?camera:active).position); sky.scale.setScalar((lens??camera).far * .9);
   if(lens){scene.fog.near=reading?.fog?45:lens.far*.36;scene.fog.far=reading?.fog?280:lens.far*.98;
     if(haze){scene.fog.near=lerp(scene.fog.near,30,haze);scene.fog.far=lerp(scene.fog.far,Math.max(620,lens.position.y*5),haze);}}
+  if(!reading?.fog&&(lens||dist<60000)){
+    const mist=THREE.MathUtils.smoothstep(relief.base,350,2200)*cover;
+    scene.fog.near*=1-.48*mist;
+    scene.fog.far*=1-.61*mist;
+  }
   const height = leaflet?.height || (lens ? Math.max(35,lens.position.y*1.8) : dist * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
   if (leaflet?.height) leaflet.project(ortho);
   else if (!lens && (leaflet || state.ortho)) {
@@ -1564,6 +1570,7 @@ function loop(now, first=false) {
   const storm = weather === 'storm';
   G.uFlood.value=runoff(G.uFlood.value,storm||reading?.drops>1,dt);
   raining = rain.visible = wet;
+  G.uSurfaceWater.value=drying(G.uSurfaceWater.value,wet,dt,G.uSunAmt.value);
   rainSlow = storm ? .32 : raining ? .55 : 1;
   const wind = Number.isFinite(reading?.wind) ? clamp(reading.wind/12,0,3) : storm ? 3 : 1;
   G.uWind.value = state.wind ? wind : 0;

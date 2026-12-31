@@ -225,7 +225,7 @@ function rangga(k){
   hipped(k,x,e+4,8,6,5.6,3.4,0x6d3d33,{over:0,cut:.5});sign(k,wall(x,e+8.3,0,14),'MUSEUM RANGGAWARSITA',4.65,.62,'#8a2a22',.06);
 }
 
-// Stadion Jatidiri: three tiers around the track under one ring of pale roof,
+// Stadion Jatidiri: three tiers around the track under a turquoise roof,
 // with a higher, straight roof over the west stand.
 function stadium(k){
   const n=k.detail?72:36,belt=(color,a,b,y,c,d,h,up)=>{
@@ -244,13 +244,13 @@ function stadium(k){
   // Outside wall: open galleries between slender piers.
   belt(0xe6e4dc,84,35,0,84,35,5.4);belt(0x55646c,82.5,35,5.4,82.5,35,24);for(const y of [5.4,12,18.6])belt(0xf1f0ea,86,35,y,86,35,y+1.3);
   loop(86,35,k.detail?52:26).forEach(([x,z])=>k.beam(0xf4f3ee,[x,0,z],[x*1.01,27,z*1.01],.55));
-  const roof=0xc3c3e2,under=0x3e5c9a;
-  belt(roof,89,35,27,70,36.5,31.5,[0,1,0]);belt(0xcfcfeb,70,36.5,31.5,52,38.5,32.5,[0,1,0]);belt(under,89,35,26.7,52,38.5,31.6,[0,-1,0]);belt(0xf1f0ea,89.1,35,26.5,89.1,35,27.4);inside(52,38.5,31.6,32.9);
+  const roof=0x2496a8,under=0x26526b;
+  belt(roof,89,35,27,70,36.5,31.5,[0,1,0]);belt(0x42b2bf,70,36.5,31.5,52,38.5,32.5,[0,1,0]);belt(under,89,35,26.7,52,38.5,31.6,[0,-1,0]);belt(0xf1f0ea,89.1,35,26.5,89.1,35,27.4);inside(52,38.5,31.6,32.9);
   if(k.detail){const a=loop(52.6,38.4,36),b=loop(84,35,36);a.forEach(([x,z],i)=>{k.beam(0xe7e9ee,[x,31.2,z],[b[i][0],25.8,b[i][1]],.22);if(i%2)k.box(0xfff6d8,x,31.1,z,1.6,.4,1.6);});}
   // West stand.
   k.box(0xf1f0ea,-83,14,0,8,28,140);k.box(glass,-87.1,15,0,.3,10,132);
   const w=[[-89,73],[-89,-73],[-51,-73],[-51,73]],y=[32.6,32.6,35.4,35.4];
-  facet(k,0xb7b8dc,w.map(([x,z],i)=>[x,y[i],z]));facet(k,under,w.map(([x,z],i)=>[x,y[i]-.8,z]),[0,-1,0]);
+  facet(k,0x238eaa,w.map(([x,z],i)=>[x,y[i],z]));facet(k,under,w.map(([x,z],i)=>[x,y[i]-.8,z]),[0,-1,0]);
   k.box(0xf1f0ea,-89,32,0,.4,1.4,146);k.box(0xf1f0ea,-51,34.9,0,.4,1.2,146);for(const s of [-1,1])facet(k,0xf1f0ea,[[-89,31.8,s*73],[-51,34.6,s*73],[-51,35.4,s*73],[-89,32.6,s*73]],[0,0,s]);
   for(let i=0;i<9;i++)k.box(0xe7e9ee,-86,30,(i-4)*17,.7,5.4,.7);
   // Main entrance on the east side.

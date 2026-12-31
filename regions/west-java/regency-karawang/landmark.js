@@ -9,6 +9,6 @@ export function rows({ platforms, canopies, hall, link, whoosh }){
   function karawang(k,p){platforms(k,366,0,10);canopies(k,360,12.5);hall(k,p,'karawangHall',18,{name:'STASIUN KARAWANG',front:-1,rise:4});link(k,p,'karawangHall');}
 
   return [
-    {id:'whooshKarawang',group:whoosh,name:'Stasiun Whoosh Karawang',kind:'transit',h:26,parts:['karawangHall'],draw:karawang,view:{zoom:270,bearing:150,pitch:32}}
+    {id:'whooshKarawang',group:whoosh,name:'Stasiun Whoosh Karawang',kind:'transit',h:26,parts:['karawangHall'],draw:karawang,view:{zoom:215,bearing:150,pitch:23}}
   ];
 }

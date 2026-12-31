@@ -162,8 +162,8 @@ export class Viewport {
 
   // New objects past `due` wait for the next frame, at least one is always
   // made. An object that changes its detail stays until its successor exists.
-  update(view=this,due=Infinity) {
-    let changed=false,made=false;
+  update(view=this,due=Infinity,made=false) {
+    let changed=false;
     this.waiting=false;
     for(const layer of this.layers) {
       const frustum=layer.scaled ? view.tall : view.world;

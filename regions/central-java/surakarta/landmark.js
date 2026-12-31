@@ -72,7 +72,7 @@ function stadium(k){
   const n=k.detail?80:32,p=(a,w,d,y)=>[w*Math.cos(a),y,d*Math.sin(a)];
   for(let i=0;i<n;i++){
     const a=i*2*pi/n,b=(i+1)*2*pi/n;
-    for(const [w,d,h,u,v,y,c] of [[85,55,1,100,72,12,blue],[100,72,12,114,91,23,i%5?gold:clay],[121,96,28,89,64,32,white]]){
+    for(const [w,d,h,u,v,y,c] of [[85,55,1,100,72,12,i%8?0xb93a36:white],[100,72,12,114,91,23,i%8?0x933432:white],[121,96,28,89,64,32,0xc7c4b8]]){
       facet(k,c,[p(a,w,d,h),p(b,w,d,h),p(b,u,v,y),p(a,u,v,y)]);
     }
     facet(k,i%2?0xd5a56c:slate,[p(a,116,92,0),p(b,116,92,0),p(b,116,92,24),p(a,116,92,24)],[Math.cos(a),0,Math.sin(a)]);

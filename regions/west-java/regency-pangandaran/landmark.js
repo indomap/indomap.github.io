@@ -97,6 +97,6 @@ export function rows({ group, pi, white, steel, blue, glass, terra, stone, black
 
   return [
     {group,id:'pantaiPgd',name:'Pantai Barat Pangandaran',alias:['Pantai Pangandaran'],kind:'park',h:13,pad:22,draw:beach,view:{scaled:false,minY:-6,zoom:213,bearing:-47,pitch:28}},
-    {group,id:'nusawiru',name:'Bandara Nusawiru',kind:'transit',h:20,parts:['apronNusa'],keep:(x,z)=>z>171&&z<239&&x>-245&&x<14,pad:64,draw:airport,view:{zoom:666,bearing:179,pitch:37}}
+    {group,id:'nusawiru',name:'Bandara Nusawiru',kind:'transit',h:20,parts:['apronNusa'],keep:(x,z)=>z>171&&z<239&&x>-245&&x<14,pad:64,draw:airport,view:{zoom:500,bearing:175,pitch:34}}
   ];
 }

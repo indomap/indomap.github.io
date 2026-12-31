@@ -14,15 +14,15 @@ export function plans(){
   };
 }
 
-export function rows({ group, cream, stone, tile, clay, bronze, post, ball, puff, drape, onion, tier, hall, person, gate, rim, crown }){
+export function rows({ group, cream, stone, clay, bronze, post, ball, puff, drape, onion, tier, hall, person, gate, rim, crown }){
   function jepara(k,p){
     const {box}=k,blue=0x3c4668,sand=0xd9bd92,brown=0x7a3f24;
-    hall(k,p,'jeparaA',5,4.6,{color:tile,walls:cream});
-    for(const [key,h,r] of [['jeparaC',4.4,4.2],['jeparaD',4.6,4],['jeparaE',4.4,4],['jeparaF',4.2,3.8]])hall(k,p,key,h,r,{color:0xc9693f,walls:cream,over:.8});
+    hall(k,p,'jeparaA',5,4.6,{color:0x754436,walls:cream});
+    for(const [key,h,r] of [['jeparaC',4.4,4.2],['jeparaD',4.6,4],['jeparaE',4.4,4],['jeparaF',4.2,3.8]])hall(k,p,key,h,r,{color:0x754436,walls:cream,over:.8});
     // Open pendopo between the two wings.
     box(stone,0,.25,0,15.6,.5,14.6);
     for(const u of [-7,-2.6,2.6,7])for(const v of [-6.4,-2.6,2.6,6.4])if(Math.abs(u)>6||Math.abs(v)>6||k.detail){box(brown,u,2.2,v,.34,3.5,.34);box(0xc9803f,u,.85,v,.66,.8,.66);}
-    tier(k,0,0,16.8,15.8,4,7,6.4,5.7,0xc9693f);tier(k,0,0,7,6.4,5.75,2.6,.3,8.4,0xc9693f);
+    tier(k,0,0,16.8,15.8,4,7,6.4,5.7,0x754436);tier(k,0,0,7,6.4,5.75,2.6,.3,8.4,0x754436);
     box(brown,0,2.1,-6.7,14,3.2,.2);
     // Gate, seen from the street.
     const g=spot(p,424111.8,45059),x=g.x,z=g.z,put=(geo,c,y,d,o)=>k.shape(geo,c,x,y,z+o,1,1,d);
@@ -59,7 +59,7 @@ export function rows({ group, cream, stone, tile, clay, bronze, post, ball, puff
   }
 
   return [
-    {group,id:'kartiniJepara',name:'Museum R.A. Kartini Jepara',alias:['Museum RA.Kartini'],kind:'culture',h:10.5,parts:['jeparaA','jeparaC','jeparaD','jeparaE','jeparaF','jeparaGapura'],pad:3,draw:jepara,view:{zoom:64,bearing:-22,pitch:25}},
-    {group,id:'tuguKartini',name:'Tugu Kartini Jepara',alias:['Tugu Kartini'],kind:'landmark',h:10,pad:1,draw:tugu,view:{zoom:20,bearing:20,pitch:14}}
+    {group,id:'kartiniJepara',name:'Museum R.A. Kartini Jepara',alias:['Museum RA.Kartini'],kind:'culture',h:10.5,parts:['jeparaA','jeparaC','jeparaD','jeparaE','jeparaF','jeparaGapura'],pad:3,draw:jepara,view:{zoom:44,bearing:-42,pitch:22}},
+    {group,id:'tuguKartini',name:'Tugu Kartini Jepara',alias:['Tugu Kartini'],kind:'landmark',h:10,pad:1,draw:tugu,view:{zoom:15.2,bearing:15,pitch:34}}
   ];
 }

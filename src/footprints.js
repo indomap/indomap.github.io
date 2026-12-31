@@ -29,7 +29,7 @@ export function footprintIndex(buildings,size=80){
   const grid=new Map();
   for(const b of buildings){
     const ring=Array.from(b.rings[0],(v,i)=>i%2?-v:v),e=extent(ring),r=e.span/2;
-    const row={ring,h:b.h};
+    const row={ring,h:b.h,holes:b.rings.length>1?b.rings.slice(1):null};
     for(let i=Math.floor((e.x-r)/size);i<=Math.floor((e.x+r)/size);i++)
       for(let j=Math.floor((e.z-r)/size);j<=Math.floor((e.z+r)/size);j++){
         const key=i+','+j;
@@ -41,7 +41,7 @@ export function footprintIndex(buildings,size=80){
   return (x,z)=>{
     let best=null;
     for(const row of grid.get(Math.floor(x/size)+','+Math.floor(z/size))??[])
-      if((!best||row.h>best.h)&&inRing(row.ring,x,z))best=row;
+      if((!best||row.h>best.h)&&inRing(row.ring,x,z)&&!row.holes?.some(hole=>inRing(hole,x,-z)))best=row;
     return best;
   };
 }
@@ -52,6 +52,25 @@ export function instanceBox(mesh,i){
   const e=matrix.elements;
   return {ring:boxRing(e[12]+mesh.position.x,e[14]+mesh.position.z,Math.atan2(-e[2],e[0]),
     Math.hypot(e[0],e[2])/2,Math.hypot(e[8],e[10])/2),h:e[5]};
+}
+
+// Keep a small neighbourhood of oriented blocks while walking. The source
+// array stays with the tile and is released with its mesh on eviction.
+export function walkingBlocks(blocks,ox,oz){
+  let cx=Infinity,cz=Infinity;
+  const nearby=[];
+  return (x,z)=>{
+    if(Math.abs(cx-x)>8||Math.abs(cz-z)>8){
+      cx=x;cz=z;nearby.length=0;
+      for(let i=0;i<blocks.length;i+=6){
+        const a=ox+blocks[i]/2,b=oz-blocks[i+1]/2,w=blocks[i+2]/8,d=blocks[i+3]/8;
+        if(Math.abs(x-a)>w+d+9||Math.abs(z-b)>w+d+9||blocks[i+5]<18)continue;
+        const angle=blocks[i+4]/1000;
+        nearby.push({a,b,w,d,c:Math.cos(angle),s:Math.sin(angle)});
+      }
+    }
+    return nearby.some(({a,b,w,d,c,s})=>Math.abs((x-a)*c-(z-b)*s)<w+.32&&Math.abs((x-a)*s+(z-b)*c)<d+.32);
+  };
 }
 
 // Regional blocks are stored as instances of one unit box.

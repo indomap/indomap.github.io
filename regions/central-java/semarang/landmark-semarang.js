@@ -178,7 +178,7 @@ export function rows({ group, pi, white, glass, dark, steel, tile, rust, red, bl
 
   // Semarang Tawang: a tall hipped hall with a white lantern between low wings.
   function tawang(k){
-    const {box}=k,cream=0xf0e3c4,brick=0x7b4a3b,grey=0x565c60,roof=0xa04d33,old=0x743829;
+    const {box}=k,cream=0xf0e3c4,brick=0x7b4a3b,grey=0x565c60,roof=0x67372e,old=0x543328;
     for(const [a,b] of [[-89,3.5],[24.5,89]]){
       const x=(a+b)/2,w=b-a,n=Math.round(w/(k.detail?4.8:14));
       box(white,x,2.4,0,w,4.8,16.6);box(grey,x,.6,0,w+.12,1.2,16.8);
@@ -273,6 +273,11 @@ export function rows({ group, pi, white, glass, dark, steel, tile, rust, red, bl
       k.shape(post,red,(i/m-.5)*(w-2),base+tall/2,s*(d/2-1),.6,tall,.6);
       if(i&&i<m)k.shape(post,red,s*(w/2-1),base+tall/2,(i/m-.5)*(d-2),.6,tall,.6);
       if(k.detail&&i<m)for(const h of [.35,.95])box(0xffffff,((i+.5)/m-.5)*(w-.6),base+h,s*(d/2-.2),(w-.6)/m-.3,.16,.16);
+    }
+    if(k.detail)for(let i=0;i<m;i++){
+      const u=((i+.5)/m-.5)*(w-2);
+      k.shape(leaf,0xb61e16,u,base+tall-.95,d/2,1.08,1.42,1.08);
+      box(0xd9a63e,u,base+tall-1.78,d/2,.14,.42,.14);
     }
     let y=base+tall;
     for(const [a,b,c,e,rise,neck,lift] of tiers){
@@ -393,11 +398,11 @@ export function rows({ group, pi, white, glass, dark, steel, tile, rust, red, bl
   // Passenger terminal of Tanjung Emas, a converted warehouse. Only its roof is
   // documented here (satellite), the fronts are plain estimates.
   function tanjung(k,p){
-    const {box}=k,olive=0x8e8d78,wallC=0xe6e3d8,wood=0x4a3930;
+    const {box}=k,greenRoof=0x346f5e,wallC=0xe6e3d8,wood=0x4a3930;
     const f=(u0,u1,v0,v1,y0,y1,c)=>facet(k,c,[[u0,y0,v0],[u1,y0,v0],[u1,y1,v1],[u0,y1,v1]]);
-    plain(k,vec([[-51.5,-20],[51.5,-20],[51,8],[-51,8]]),0,6.5,wallC,olive);
+    plain(k,vec([[-51.5,-20],[51.5,-20],[51,8],[-51,8]]),0,6.5,wallC,greenRoof);
     // Two slopes with the open step that runs along the whole roof.
-    f(-52,52,8.6,-8,6.8,10.4,olive);f(-52,52,-21,-7.4,6.8,9.6,olive);
+    f(-52,52,8.6,-8,6.8,10.4,greenRoof);f(-52,52,-21,-7.4,6.8,9.6,greenRoof);
     for(const s of [-1,1])facet(k,wallC,[[s*51.5,6.4,8],[s*51.5,10.2,-8],[s*51.5,9.4,-8],[s*51.5,6.4,-20.3]],[s,0,0]);
     facet(k,dark,[[-52,9.6,-7.4],[52,9.6,-7.4],[52,10.4,-8],[-52,10.4,-8]],[0,0,-1]);
     f(26,52,-2,-8,9.16,10.46,0xbfc6c4);f(-4,26,1,-8,8.5,10.46,0xc7cfcd);f(2,28,-20.6,-7.8,6.96,9.62,0xc7cfcd);f(27,52.2,-21.3,-17.6,6.85,7.6,0x7a3433);
@@ -468,12 +473,12 @@ export function rows({ group, pi, white, glass, dark, steel, tile, rust, red, bl
     keep:(u,v)=>Math.abs(u+2)<14&&Math.abs(v+13)<13,draw:site(lawang),view:{zoom:135,bearing:-72,pitch:27}},
     {group,id:'tuguMuda',name:'Tugu Muda',alias:['Monumen Tugu Muda'],kind:'landmark',h:15.5,pad:14,
     // The trees stand around the pond, not between it and the monument.
-    keep:(u,v)=>Math.hypot(u-6,v+6)<34,draw:tugu,view:{zoom:46,bearing:-140,pitch:22}},
-    {group,id:'blenduk',name:'Gereja Blenduk',alias:['GPIB Immanuel Semarang'],kind:'culture',h:27.5,pad:6,draw:site(blenduk),view:{zoom:62,bearing:20,pitch:21}},
-    {group,id:'tawang',name:'Stasiun Semarang Tawang',kind:'transit',h:24,parts:['tawangPeron'],pad:8,draw:site(tawang),view:{zoom:112,bearing:60,pitch:24}},
+    keep:(u,v)=>Math.hypot(u-6,v+6)<34,draw:tugu,view:{zoom:36,bearing:-140,pitch:22}},
+    {group,id:'blenduk',name:'Gereja Blenduk',alias:['GPIB Immanuel Semarang'],kind:'culture',h:27.5,pad:6,draw:site(blenduk),view:{zoom:52,bearing:20,pitch:17}},
+    {group,id:'tawang',name:'Stasiun Semarang Tawang',kind:'transit',h:24,parts:['tawangPeron'],pad:8,draw:site(tawang),view:{zoom:86,bearing:47,pitch:17}},
     {group,id:'samPooKong',name:'Sam Poo Kong',alias:['Klenteng Gedung Batu','Kelenteng Sam Poo Kong'],kind:'culture',h:27,parts:['spkSide','spkMid','spkGate','spkHall','spkSouth'],pad:6,draw:site(samPoo),view:{zoom:118,bearing:78,pitch:25}},
     {group,id:'majt',name:'Masjid Agung Jawa Tengah',alias:['MAJT','Menara Al Husna'],kind:'culture',h:100,parts:['majtS','majtN','majtTower'],pad:8,draw:site(majt),view:{zoom:185,bearing:92,pitch:27}},
-    {group,id:'tanjungEmas',name:'Pelabuhan Tanjung Emas',alias:['Terminal Penumpang Tanjung Emas'],kind:'transit',h:12,pad:6,draw:site(tanjung),view:{zoom:96,bearing:152,pitch:27}},
+    {group,id:'tanjungEmas',name:'Pelabuhan Tanjung Emas',alias:['Terminal Penumpang Tanjung Emas'],kind:'transit',h:12,pad:6,draw:site(tanjung),view:{zoom:82,bearing:145,pitch:19}},
     {group,id:'srgTerminal',name:'Bandara Ahmad Yani',alias:['Bandara Jenderal Ahmad Yani Semarang','Bandara Semarang'],kind:'transit',h:22,parts:['srgBridges','srgMoat'],pad:8,draw:site(airport),view:{zoom:235,bearing:-20,pitch:30}}
   ];
 }

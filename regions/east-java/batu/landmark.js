@@ -254,8 +254,8 @@ export function camp(k){
 }
 
 export const rows=[
-  {id:'bns',name:'Batu Night Spectacular',alias:['BNS','Batu Night Spectaculer','Lampion Garden'],kind:'park',h:37,draw:nightPark,view:{zoom:356,bearing:284,pitch:43,portrait:[483,193,52]}},
+  {id:'bns',name:'Batu Night Spectacular',alias:['BNS','Batu Night Spectaculer','Lampion Garden'],kind:'park',h:37,draw:nightPark,view:{zoom:270,bearing:255,pitch:49,portrait:[483,193,52]}},
   {id:'cobanRondo',name:'Air Terjun Coban Rondo',alias:['Cuban Rondo','Coban Rondo Pujon'],kind:'landmark',h:106,draw:falls,view:{zoom:152,bearing:173,pitch:23,portrait:[220,180,22]}},
   {id:'labirinRondo',name:'Taman Labirin Coban Rondo',alias:['Labirin Pujon'],kind:'park',h:9,draw:maze,view:{zoom:64,bearing:7,pitch:58,portrait:[109,5,60]}},
-  {id:'kemahRondo',name:'Bumi Perkemahan Coban Rondo',alias:['Camping Ground Coban Rondo'],kind:'park',h:28,draw:camp,view:{zoom:324,bearing:15,pitch:43,portrait:[670,80,50]}}
+  {id:'kemahRondo',name:'Bumi Perkemahan Coban Rondo',alias:['Camping Ground Coban Rondo'],kind:'park',h:28,draw:camp,view:{zoom:246,bearing:175,pitch:34,portrait:[670,80,50]}}
 ].map(row=>({...row,group:'Malang dan Kediri',view:{...row.view,scaled:false}}));

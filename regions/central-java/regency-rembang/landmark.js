@@ -15,7 +15,7 @@ export function rows({ group, pi, white, cream, dark, glass, clay, wood, gold, p
   // Museum R.A. Kartini in Rembang, once the regent's house: white walls, round
   // columns and green shutters under broad tiled roofs.
   function rembang(k){
-    const {box}=k,green=0x1f5550,roof=0xa9583c,col=(u,v,h=4.4)=>{k.shape(post,white,u,h/2,v,.8,h,.8);if(k.detail){box(white,u,.25,v,1.15,.5,1.15);box(white,u,h-.12,v,1.1,.24,1.1);}};
+    const {box}=k,green=0x1f5550,roof=0x654336,col=(u,v,h=4.4)=>{k.shape(post,white,u,h/2,v,.8,h,.8);if(k.detail){box(white,u,.25,v,1.15,.5,1.15);box(white,u,h-.12,v,1.1,.24,1.1);}};
     const doors=(f,n)=>{row(k,f,n,.7,1.7,2.9,{color:green,trim:0xe8e6dc});if(k.detail)row(k,f,n*2,1,.2,2.2,{color:gold,out:.22,step:f.len/n/2});};
     box(0xb0705a,-.4,.3,18,27.4,.6,24);box(0xb0705a,0,.3,-14,36,.6,31);
     // Front: open pendopo with a small porch towards the square.
@@ -161,7 +161,7 @@ export function rows({ group, pi, white, cream, dark, glass, clay, wood, gold, p
 
   return [
     {group,id:'kartiniRembang',name:'Museum R.A. Kartini Rembang',alias:['Museum R.A. Kartini'],kind:'culture',h:13,pad:3,draw:rembang,view:{zoom:78,bearing:208,pitch:22}},
-    {group,id:'rembangGerbang',name:'Gerbang Museum R.A. Kartini Rembang',kind:'culture',h:11.5,pad:2,draw:drawMuseumGate,view:{zoom:26,bearing:202,pitch:14}},
+    {group,id:'rembangGerbang',name:'Gerbang Museum R.A. Kartini Rembang',kind:'culture',h:11.5,pad:2,draw:drawMuseumGate,view:{zoom:23,bearing:175,pitch:30}},
     {group,id:'lasemJami',name:"Masjid Jami' Lasem",alias:["Masjid Jami' Baiturrahman Lasem"],kind:'culture',h:32,parts:['lasemLama'],pad:3,draw:lasem,view:{zoom:80,bearing:58,pitch:17}},
     {group,id:'lawangOmbo',name:'Lawang Ombo Lasem',alias:['Rumah Candu Lasem'],kind:'culture',h:12,pad:2,draw:ombo,view:{zoom:46,bearing:-60,pitch:24}}
   ];

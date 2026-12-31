@@ -27,7 +27,7 @@ export function rows({ plans, white, stone, tile, teak, ink, gold, steel, pi, oc
     row(k,wall(11.5,0,pi/2,27),5,.9,2.8,3.5,{geo:round,color:teak,trim:stone});
     for(const [w,d,y,h,cut] of [[42,36,4.3,4.9,.31],[30,26,9.45,5.7,.71],[9,9,15.5,2.2,.63],[4.8,4.8,18.1,1.5,.63],[2.8,2.8,19.9,1.5,1]]){
       k.box(teak,0,y-.26,0,w,.55,d);
-      hipped(k,0,0,w,d,y,h,tile,{over:.84,cut,eave:teak});
+      hipped(k,0,0,w,d,y,h,0x90472f,{over:.84,cut,eave:teak});
       if(k.detail)for(const s of [-1,1])for(const t of [-1,1]){
         const a=w/2+.84,b=d/2+.84,r=Math.min(a,b)*cut;
         k.beam(0x893c28,[s*a,y+.08,t*b],[s*(a-r),y+h+.08,t*(b-r)],.14);
@@ -35,6 +35,19 @@ export function rows({ plans, white, stone, tile, teak, ink, gold, steel, pi, oc
     }
     k.shape(tip,gold,0,22,0,1.1,2,1.1);
     steps(k,wall(21,0,pi/2,9),8,4,.8,0);
+    // Pale paving and low colonnades frame the forecourt around the tower.
+    k.box(0xe8e2d5,41,.17,1,40,.24,46);
+    for(const side of [-1,1]){
+      const z=side*23;
+      k.box(stone,19,.48,z,73,.42,6);
+      k.box(teak,19,4.7,z,73,.31,6);
+      hipped(k,19,z,73,6,4.85,2.15,0x873c2c,{over:.55,eave:teak});
+      for(let j=0;j<=18;j++){
+        const u=19+(j-9)*4;
+        k.box(white,u,2.55,z-side*2.6,.48,4.1,.48);
+        if(k.detail)k.box(white,u,2.55,z+side*2.6,.45,4.1,.45);
+      }
+    }
     // Free-standing octagonal lighthouse-like minaret, with corbelled gallery.
     const {x,z}=spot(p,plans.menaraBanten[0],plans.menaraBanten[1]);
     const tier=(geo,c,y,h,w)=>k.shape(geo,c,x,y+h/2,z,w,h,w);
@@ -55,7 +68,7 @@ export function rows({ plans, white, stone, tile, teak, ink, gold, steel, pi, oc
     }
     k.box(teak,x,1.74,z+4.85,1.6,2.7,.35);
     steps(k,wall(x,z+5,0,3),2.5,3,.65,0);
-    for(let j=-2;j<=2;j++)palm(k,28+j*8,-22,10+Math.cos(j));
+    for(let j=-2;j<=2;j++)palm(k,28+j*8,-18,10+Math.cos(j));
   }
 
   function ramparts(k,p,fort){
@@ -124,7 +137,7 @@ export function rows({ plans, white, stone, tile, teak, ink, gold, steel, pi, oc
   }
 
   return [
-    {group,id:'masjidBanten',name:'Masjid Agung Banten',alias:['Menara Masjid Agung Banten'],kind:'culture',parts:['menaraBanten'],h:25,pad:8,draw:masjid,view:{zoom:113,bearing:64,pitch:24}},
+    {group,id:'masjidBanten',name:'Masjid Agung Banten',alias:['Menara Masjid Agung Banten'],kind:'culture',parts:['menaraBanten'],h:25,pad:22,keep:(u,v)=>u>-20&&u<60&&Math.abs(v)<28,draw:masjid,view:{zoom:98,bearing:108,pitch:26}},
     {group,id:'surosowan',name:'Keraton Surosowan',alias:['Benteng Diamant'],kind:'culture',h:11,pad:5,draw:keraton,view:{zoom:388,bearing:172,pitch:52}},
     {group,id:'speelwijk',name:'Benteng Speelwijk',kind:'culture',h:13,pad:8,draw:drawFort,view:{zoom:215,bearing:42,pitch:42}}
   ];

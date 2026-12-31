@@ -183,7 +183,7 @@ export function streetActivity(world,data,network,jumps){
     }
     cast??=streetActors(world);
     cast.begin(view,fleet,time,wet<1,peds);
-    parking(cast,view,time,level,target);
+    parking(cast,view,time,level,target,fleet,seconds/3600);
     for(const draw of extras)draw(cast,view,time,level,target,fleet,seconds/3600);
     // Performers, stalls and the small weekend shows leave when an event takes their place.
     city.update(view,cast,time,seconds/3600,day,level,preview,

@@ -69,6 +69,6 @@ export function rows({ group, pi, glass, dark, wood, cone, rock, jar, flat, arc 
   }
 
   return [
-    {group,id:'guciForest',name:'Pemandian Air Panas Guci',alias:['Guci Forest','Pemandian Guci Tegal'],kind:'landmark',h:20,pad:4,draw:guci,view:{zoom:66,bearing:-52,pitch:30}}
+    {group,id:'guciForest',name:'Pemandian Air Panas Guci',alias:['Guci Forest','Pemandian Guci Tegal'],kind:'landmark',h:20,pad:4,draw:guci,view:{zoom:54,bearing:-28,pitch:48}}
   ];
 }

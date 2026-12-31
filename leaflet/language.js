@@ -27,6 +27,7 @@ export function setupLanguage(onChange){
     document.documentElement.lang=picker.value=lang;
     for(const translate of translations)translate(lang);
     for(const span of document.querySelectorAll('span[lang]'))span.hidden=span.lang!==lang;
+    picker.dispatchEvent(new Event('sync'));
     onChange(lang);
     sync();
   }

@@ -13,6 +13,8 @@ export function rendererControls(map,onLayer=()=>{}){
   const initial=Object.fromEntries(Object.keys(inputs).map(key=>[key,defaults[key]]));
   initial.tilt=40;
   let settings,layer;
+  const progress=status.querySelector?.('progress');
+  const query=new URLSearchParams(location.search);
 
   function options(){
     const renderer=picker.value;
@@ -25,6 +27,7 @@ export function rendererControls(map,onLayer=()=>{}){
     const input=inputs[key];
     if(input.type==='checkbox')input.checked=value;
     else input.value=value;
+    if(input.options)input.dispatchEvent(new Event('sync'));
     if(input.type==='range')input.nextElementSibling.value=value+'°';
     if(key==='bearing'&&north)north.querySelector('svg').style.transform='rotate('+-value+'deg)';
   }
@@ -40,12 +43,31 @@ export function rendererControls(map,onLayer=()=>{}){
     status.hidden=false;
     status.firstElementChild.hidden=false;
     status.lastElementChild.hidden=true;
+    if(progress){progress.hidden=false;progress.value=1;}
+    picker.dispatchEvent?.(new Event('sync'));
     document.body.classList.add('loading');
-    layer=L.indomap(config).on('load',()=>{
+    const current=L.indomap(config);
+    layer=current;
+    current.on('progress',e=>{
+      if(progress&&current===layer)progress.value=e.stage;
+    }).on('load',()=>{
+      if(current!==layer)return;
+      if(progress)progress.value=progress.max;
       document.body.classList.remove('loading');
       status.hidden=true;
     }).on('error',()=>{
+      if(current!==layer)return;
+      if(!iframe){
+        // Let the failing renderer finish its callback before disposal.
+        queueMicrotask(()=>{
+          if(current!==layer)return;
+          picker.value='iframe';
+          mount();
+        });
+        return;
+      }
       document.body.classList.remove('loading');
+      if(progress)progress.hidden=true;
       status.firstElementChild.hidden=true;
       status.lastElementChild.hidden=false;
     }).addTo(map);
@@ -67,11 +89,19 @@ export function rendererControls(map,onLayer=()=>{}){
   }
   if(north)north.onclick=()=>change('bearing',0);
   picker.onchange=mount;
-  function reset(renderer='native'){
+  function reset(renderer='native',params=null){
     picker.value=renderer;
     settings={...initial};
+    if(params)for(const [key,input] of Object.entries(inputs)){
+      const raw=params.get(key);
+      if(!raw)continue;
+      if(input.type==='checkbox'&&['true','false'].includes(raw))settings[key]=raw==='true';
+      else if(input.type==='range'&&/^\d+$/.test(raw)&&+raw>=+input.min&&+raw<=(key==='tilt'?60:+input.max))settings[key]=+raw;
+      else if(input.type==='time'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(raw))settings[key]=raw;
+      else if(input.options&&Array.from(input.options).some(o=>o.value===raw))settings[key]=raw;
+    }
     mount();
   }
-  reset(new URLSearchParams(location.search).get('renderer')==='iframe'?'iframe':'native');
-  return {options,reset};
+  reset(query.get('renderer')==='iframe'?'iframe':'native',query);
+  return {options,reset,settings:()=>({renderer:picker.value,...settings})};
 }

@@ -282,6 +282,22 @@ test('every tile decompresses with matching geometry counts and finite pedestria
 const view={height:950,eco:false,tall:{intersectsBox:()=>true},world:{intersectsBox:()=>true}};
 const origin=new THREE.Vector3();
 
+test('street view prioritizes the current tile and the direction of travel',()=>{
+  const entries=[-1,1,0].map(id=>({id,bounds:[id*100-50,-50,id*100+50,50]}));
+  const ahead={...view,eye:origin,depth:new THREE.Vector3(1,0,0)};
+  assert.deepEqual(selectTiles(entries,origin,ahead).map(t=>t.entry.id),[0,1,-1]);
+  ahead.depth.x=-1;
+  assert.deepEqual(selectTiles(entries,origin,ahead).map(t=>t.entry.id),[0,-1,1]);
+});
+
+test('detail survives small zoom reversals without enabling it on eco desktops',()=>{
+  const entry={id:1,bounds:[-10,-10,10,10]},active=new Map([[1,{tier:1}]]);
+  const tier=(height,eco=false)=>selectTiles([entry],origin,{...view,height,eco},new Map(),active)[0].tier;
+  assert.equal(tier(4290),1);
+  assert.equal(tier(4500),2);
+  assert.equal(tier(800,true),2);
+});
+
 test('district selection uses distance tiers and limits normal and eco views',()=>{
   const entries=Array.from({length:80},(_,i)=>({box:new THREE.Box3(
     new THREE.Vector3(i*200,0,0),new THREE.Vector3(i*200+5,20,5))})).reverse();

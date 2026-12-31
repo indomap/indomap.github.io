@@ -443,7 +443,7 @@ export function rows({ pi, white, cream, shingle, pane, stone, drum, taper, dome
   }
 
   function bip(k,p){
-    mall(k,p,26,{wall:0xeceae3,band:0x2a63a8});
+    mall(k,p,26,{wall:0xe2b65b,band:0x24558d});
     vault(k,p,85850,80424,118,21,26,8,0x3f7fc4,pi/2);
     const c=spot(p,85912,80386,0),t=at(c,0,0);
     k.frame(t[0],t[1],c.yaw)(0x3f7a56,0,26.5,0,35,.6,36);for(const u of [-8,8])k.frame(...at(c,u,0),c.yaw)(0x3a62a0,0,26.9,0,11,.3,24);
@@ -546,28 +546,28 @@ export function rows({ pi, white, cream, shingle, pane, stone, drum, taper, dome
     {id:'transHotel',group:bdg,name:'The Trans Luxury Hotel',kind:'hotel',h:84,draw:transHotel,view:{zoom:230,bearing:-40,pitch:28}},
     {id:'jabbar',group:bdg,name:'Masjid Raya Al Jabbar',kind:'culture',h:101,pad:95,draw:jabbar,view:{zoom:330,bearing:-112,pitch:26}},
     {id:'gbla',group:bdg,name:'Stadion Gelora Bandung Lautan Api · GBLA',kind:'culture',h:40,draw:gbla,view:{zoom:400,bearing:35,pitch:38}},
-    {id:'aulaBarat',group:bdg,name:'Aula Barat ITB',kind:'campus',h:22,draw:drawAssemblyHall,view:{zoom:130,bearing:28,pitch:30}},
-    {id:'aulaTimur',group:bdg,name:'Aula Timur ITB',kind:'campus',h:22,draw:drawAssemblyHall,view:{zoom:130,bearing:-28,pitch:30}},
+    {id:'aulaBarat',group:bdg,name:'Aula Barat ITB',kind:'campus',h:22,draw:drawAssemblyHall,view:{zoom:97,bearing:28,pitch:22}},
+    {id:'aulaTimur',group:bdg,name:'Aula Timur ITB',kind:'campus',h:22,draw:drawAssemblyHall,view:{zoom:97,bearing:-28,pitch:22}},
     {id:'monju',group:bdg,name:'Monumen Perjuangan Rakyat Jawa Barat',kind:'culture',h:36,draw:monju,view:{zoom:130,bearing:14,pitch:28}},
-    {id:'museumGeologi',plan:'geologi',group:bdg,name:'Museum Geologi',kind:'culture',h:22,draw:geologi,view:{zoom:175,bearing:18,pitch:32}},
-    {id:'isola',group:bdg,name:'Villa Isola · Bumi Siliwangi UPI',kind:'culture',h:19,pad:28,keep:(u,v)=>v>0&&v<46&&Math.abs(u)<17,draw:isola,view:{zoom:92,bearing:22,pitch:30}}
+    {id:'museumGeologi',plan:'geologi',group:bdg,name:'Museum Geologi',kind:'culture',h:22,draw:geologi,view:{zoom:135,bearing:18,pitch:20}},
+    {id:'isola',group:bdg,name:'Villa Isola · Bumi Siliwangi UPI',kind:'culture',h:19,pad:28,keep:(u,v)=>v>0&&v<46&&Math.abs(u)<17,draw:isola,view:{zoom:72,bearing:16,pitch:19}}
   ], [
     {id:'pusdai',group:bdg,name:'Pusdai Jawa Barat',kind:'culture',h:42,draw:pusdai,view:{zoom:190,bearing:-150,pitch:36}},
-    {id:'pasupati',group:bdg,name:'Jembatan Pasupati',kind:'culture',h:50,pad:80,draw:pasupati,view:{zoom:190,bearing:-10,pitch:24}},
+    {id:'pasupati',group:bdg,name:'Jembatan Pasupati',kind:'culture',h:50,pad:80,draw:pasupati,view:{zoom:139,bearing:-10,pitch:20}},
     {id:'sabuga',group:bdg,name:'Sabuga ITB · Sasana Budaya Ganesha',kind:'culture',h:22,draw:sabuga,view:{zoom:240,bearing:-62,pitch:34}},
-    {id:'pvj',group:bdg,name:'Paris Van Java Mall',kind:'mall',h:32,draw:pvj,view:{zoom:440,bearing:62,pitch:40}},
-    {id:'ciwalk',group:bdg,name:'Cihampelas Walk · Ciwalk',kind:'mall',h:25,draw:ciwalk,view:{zoom:320,bearing:-28,pitch:40}},
-    {id:'bip',group:bdg,name:'Bandung Indah Plaza · BIP',kind:'mall',h:38,draw:bip,view:{zoom:240,bearing:-62,pitch:36}},
+    {id:'pvj',group:bdg,name:'Paris Van Java Mall',kind:'mall',h:32,draw:pvj,view:{zoom:336,bearing:95,pitch:34}},
+    {id:'ciwalk',group:bdg,name:'Cihampelas Walk · Ciwalk',kind:'mall',h:25,draw:ciwalk,view:{zoom:258,bearing:15,pitch:34}},
+    {id:'bip',group:bdg,name:'Bandung Indah Plaza · BIP',kind:'mall',h:38,draw:bip,view:{zoom:207,bearing:-67,pitch:23}},
     {id:'paskal23',plan:'paskal',group:bdg,name:'23 Paskal Shopping Center',kind:'mall',h:38,draw:paskal,view:{zoom:300,bearing:-32,pitch:36}},
-    {id:'katedralBdg',plan:'katedral',group:bdg,name:'Katedral Santo Petrus Bandung',kind:'culture',h:51,draw:katedral,view:{zoom:120,bearing:-52,pitch:24}},
+    {id:'katedralBdg',plan:'katedral',group:bdg,name:'Katedral Santo Petrus Bandung',kind:'culture',h:51,draw:katedral,view:{zoom:104,bearing:-52,pitch:20}},
     {id:'biBandung',group:bdg,name:'Bank Indonesia Bandung',kind:'office',h:40,draw:bankIndonesia,view:{zoom:170,bearing:200,pitch:30}},
-    {id:'pasarBaruBdg',plan:'pasarBaru',group:bdg,name:'Pasar Baru Trade Center Bandung',kind:'mall',h:61,draw:pasarBaru,view:{zoom:240,bearing:62,pitch:34}},
+    {id:'pasarBaruBdg',plan:'pasarBaru',group:bdg,name:'Pasar Baru Trade Center Bandung',kind:'mall',h:61,draw:pasarBaru,view:{zoom:187,bearing:62,pitch:19}},
     {id:'siliwangi',group:bdg,name:'Stadion Siliwangi',kind:'culture',h:22,pad:16,draw:siliwangi,view:{zoom:290,bearing:30,pitch:38}},
     {id:'unpad',plan:'unpadHukum',group:bdg,name:'Universitas Padjadjaran · Dipati Ukur',kind:'campus',h:22,draw:unpad,view:{zoom:150,bearing:-20,pitch:34}}
   ], [
     {id:'royaleBdg',plan:'royale',group:bdg,name:'El Royale Apartment',kind:'apartments',h:77,draw:royale,view:{zoom:210,bearing:35,pitch:26}},
     {id:'gasibu',group:bdg,name:'Lapangan Gasibu',kind:'culture',h:15,draw:gasibu,view:{zoom:230,bearing:5,pitch:36}},
-    {id:'bragaPermai',group:bdg,name:'Braga Permai · Jalan Braga',kind:'culture',h:14,pad:8,draw:braga,view:{zoom:75,bearing:80,pitch:32}}
+    {id:'bragaPermai',group:bdg,name:'Braga Permai · Jalan Braga',kind:'culture',h:14,pad:8,draw:braga,view:{zoom:56,bearing:80,pitch:21}}
   ], [
     {id:'citylink',group:bdg,name:'Festival Citylink',kind:'mall',h:27,draw:mallAt('FESTIVAL CITYLINK',83160,82788,-.26,'#a3283a',{wall:0xe8e4da,band:0xa3283a}),view:{zoom:280,bearing:10,pitch:36}},
     {id:'istanaPlaza',group:bdg,name:'Istana Plaza',kind:'mall',h:27,draw:mallAt('ISTANA PLAZA',84306,80054,pi,'#2b4a86',{wall:0xe6dfcf,band:0x2b4a86}),view:{zoom:220,bearing:190,pitch:36}}

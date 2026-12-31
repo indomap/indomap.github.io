@@ -55,8 +55,11 @@ export function minibusColor(x,z){
 export { slowLane } from './lanes.js';
 
 export function trafficLevel(density, hour, day) {
-  const rush = Math.max(0,1-Math.abs(hour-8)/3,1-Math.abs(hour-17.5)/3);
-  const time = hour<5 || hour>=23 ? .42 : .78+.22*rush;
+  const weekend=day==='weekend'||day==='cfd';
+  const rush = weekend ? Math.max(0,1-Math.abs(hour-12)/4,1-Math.abs(hour-19)/3)
+    : Math.max(0,1-Math.abs(hour-8)/3,1-Math.abs(hour-17.5)/3);
+  const daytime=THREE.MathUtils.smoothstep(hour,4,6)*(1-THREE.MathUtils.smoothstep(hour,21,23));
+  const time = .42+daytime*(.36+.22*rush);
   const factor = day==='cfd' ? .58 : day==='weekend' ? .75 : day==='friday' ? .91 : 1;
   // At the maximum setting users can force gridlock even outside rush hour.
   return density*(1-(1-time*factor)*(1-density*density));

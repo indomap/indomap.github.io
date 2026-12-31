@@ -270,8 +270,16 @@ function zoo(k,id){
       tree(x*1.21,z*1.15,10+i%6);
       if(i%4===0)shape(rock,0x766958,x*.76,3.5,z*.69,12,7,10);
     }
-    building(-6,-55,32,13,7,0xc69d68,0x65442b);
-    text('SCHMUTZER',-6,6,-48.2,23,0,'#396041');
+    // Rough stone entrance arch and the shaded passage underneath it.
+    const ribs=k.detail?24:12;
+    const arch=(i,z,r)=>[-6+r*Math.cos(i*Math.PI/ribs),1.25+r*Math.sin(i*Math.PI/ribs),z];
+    for(let i=0;i<ribs;i++){
+      for(const z of [-59,-48])beam(i%3?0x85684d:0x705541,arch(i,z,12),arch(i+1,z,12),1.9);
+      beam(0x624d3a,arch(i,-59,12),arch(i,-48,12),1.82);
+      if(k.detail)shape(rock,i%2?0xa88a69:0x866447,...arch(i,-46,12),2.2,2.4,1.6);
+    }
+    box(0x543a2b,-6,11.8,-44.9,19,2.1,.6);
+    text('PUSAT PRIMATA SCHMUTZER',-6,11.8,-44.5,17.8,0,'#f6f1d8');
     for(let j=0;j<12;j++)tree(-22+4*j,-31+j%3*5,9+j%4);
     for(let j=0;j<6;j++){
       const x=-25+9*j;

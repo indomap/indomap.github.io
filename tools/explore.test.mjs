@@ -1,9 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cabPosition,favoriteList} from '../src/explore.js';
+import {walkingBlocks,footprintIndex} from '../src/footprints.js';
+import {drying} from '../src/weather.js';
+import {cabPosition,favoriteList,walkStep} from '../src/explore.js';
 import {calendar,scheduled,cityPresets,cityLife} from '../src/city-life.js';
 import {basins,depthAt,runoff,floodShader} from '../src/runoff.js';
 import {Group} from 'three';
+
+test('walking slides along rotated blocks, leaves streamed walls and permits courtyards',()=>{
+  const solid=walkingBlocks([0,0,32,8,1571,40,40,0,24,24,0,8],100,-500);
+  assert.equal(solid(100,-503),true);
+  assert.equal(solid(103,-500),false);
+  const eye={x:101.4,z:-500};
+  assert.equal(walkStep(eye,-.2,1,solid),1);
+  assert.deepEqual(eye,{x:101.4,z:-499});
+  assert.equal(walkStep({x:100,z:-500},2,0,solid),2);
+  assert.equal(solid(120,-500),false);
+  assert.equal(solid(100,-503),true);
+  const at=footprintIndex([{h:5,rings:[[0,0,8,0,8,8,0,8],[3,3,5,3,5,5,3,5]]}]);
+  assert.equal(at(4,-4),null);
+  assert.equal(at(1,-4).h,5);
+});
+
+test('puddles last after rain, dry faster in sunlight and never go negative',()=>{
+  assert.equal(drying(0,true,1,1),1);
+  assert.ok(drying(1,false,10,1)>0);
+  assert.ok(drying(1,false,10,1)<drying(1,false,10,0));
+  assert.equal(drying(.05,false,10,0),0);
+});
 
 test('water accumulates during a storm, drains gradually and stays inside catchments',()=>{
   const high=runoff(0,true,18);

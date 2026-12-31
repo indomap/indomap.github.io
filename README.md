@@ -87,11 +87,15 @@ Setelah `npm run build` dan `npm start`, buka [panduan Leaflet](http://127.0.0.1
 Demo dan playground dibuka dengan **Native WebGL** untuk
 mengatur arah kamera, kualitas, dan lapisan. Mengganti renderer mempertahankan pusat
 peta, zoom, dan penanda. Tambahkan `?renderer=iframe` pada URL untuk membuka
-diorama lengkap. Pada iframe, perubahan jam atau cuaca memuat ulang diorama.
+diorama lengkap. Jika Native WebGL gagal dimuat, demo dan playground mencoba iframe
+secara otomatis. Pada iframe, perubahan jam atau cuaca memuat ulang diorama.
+Gunakan pencarian di setiap daftar pilihan, atau tekan tombol layar penuh pada peta.
 
 Di [playground](http://127.0.0.1:8080/leaflet/playground.html), cari lokasi atau masukkan
 koordinat seperti `-6.17539, 106.82715`. Atur kamera, lapisan, kualitas, jam, dan cuaca.
-Klik peta atau geser penanda untuk memilih titik. Pilih **Kode HTML** untuk menyalin atau
+Klik peta atau geser penanda untuk memilih titik. **Bagikan** menyalin tautan yang menyimpan
+pusat peta, penanda, kamera, renderer, lapisan, kualitas, jam, dan cuaca di URL.
+Pilih **Kode HTML** untuk menyalin atau
 mengunduh halaman dengan tampilan tersebut. Halaman memuat skrip dan data dari server
 tempat playground dibuka. Gunakan playground di situs publik untuk membagikan hasilnya.
 Demo memakai Leaflet 1.9.4 yang disalin saat build. Contoh berikut berlaku dari direktori publik yang sama.

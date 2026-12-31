@@ -71,13 +71,14 @@ export function rows({ group, pi, white, cream, clay, slate, steel, blue, glass,
     const {box}=k;
     for(const [x,z,w,d,h] of [[0,-29,141,21,7],[64,5,17,73,7],[-62,1,16,65,7],[0,-9,61,33,11]]){
       box(white,x,h/2,z,w,h,d);
-      hipped(k,x,z,w,d,h,h*.45,clay);
-      for(const y of h>8?[.6,6.4]:[1])row(k,wall(x,z+d/2,0,w-1),Math.floor(w/5),y,2.5,3.9,{color:slate,trim:cream});
+      hipped(k,x,z,w,d,h,h*.45,0x874434);
+      for(const y of h>8?[.6,6.4]:[1])row(k,wall(x,z+d/2,0,w-1),h>8?7:Math.floor(w/5),y,2.5,3.9,{color:0x543333,trim:cream});
     }
     box(white,0,6,13,43,1.1,13);
     for(const x of [-20,-16,-9,-5,5,9,16,20]){
       k.shape(cyl,white,x,3,18,1.3,6,1.3);
-      box(cream,x,5.3,18,1.7,.5,1.7);
+      box(gold,x,5.3,18,1.7,.5,1.7);
+      box(white,x,.55,18,1.9,1.1,1.9);
     }
     for(let i=0;i<5;i++)box(0xcebfad,0,.1+i*.15,23-i,32,.24,1.1);
     garden(k,-49,28,3,7);garden(k,35,28,3,7);
@@ -168,7 +169,7 @@ export function rows({ group, pi, white, cream, clay, slate, steel, blue, glass,
       for(let i=0;i<(d>35?3:1);i++){
         const y=7+i*4,s=1-i*.26;
         k.box(0x584430,x,y-.5,z,w*s,1,d*s);
-        hipped(k,x,z,w*s,d*s,y,i===2?7:5,0x53624f,{over:2});
+        hipped(k,x,z,w*s,d*s,y,i===2?7:5,0x704235,{over:2});
       }
     }
     for(const [y,w,h,c] of [[14,7,28,white],[28,10,2,green],[31,7,4,teal]])
@@ -216,7 +217,7 @@ export function rows({ group, pi, white, cream, clay, slate, steel, blue, glass,
     }
     box(white,0,8,20,126,1,11);
     for(let i=-6;i<=6;i++)box(steel,i*10,4,24,1,8,1);
-    box(blue,0,22,-4,92,4,19);
+    box(white,0,22,-4,92,4,19);
     sign(k,wall(0,15.8,0,118),'GAPURA SURYA NUSANTARA',18,2.5,'#123867',.1);
     box(0xb5b4ab,0,.45,-45,238,.9,41);
     for(let i=-8;i<=8;i++)box(gold,i*13,1.25,-63,1.7,1.3,1.7);
@@ -224,7 +225,7 @@ export function rows({ group, pi, white, cream, clay, slate, steel, blue, glass,
 
   function stadium(k){
     const {box,beam}=k;
-    k.shape(cyl,0xa0543f,0,.65,0,171,.5,117);
+    k.shape(cyl,0x96383c,0,.65,0,171,.5,117);
     for(let i=-5;i<=5;i++)box(i%2?0x52944d:0x609d4d,i*9.6,1,0,9.62,.2,68);
     for(const z of [-34,34])box(white,0,1.15,z,105,.12,.3);
     for(const x of [-52.5,0,52.5])box(white,x,1.15,0,.3,.12,68);
@@ -233,26 +234,30 @@ export function rows({ group, pi, white, cream, clay, slate, steel, blue, glass,
     for(let i=0;i<n;i++){
       const a=i*2*pi/n,b=(i+1)*2*pi/n;
       for(const [w,d,h,u,v,y,c] of [[86,59,2,102,76,14,0x498c68],[102,76,14,106,80,14,white],
-          [106,80,15,125,98,28,0x407a63],[134,108,35,94,71,38,0xc7cfce]]){
+          [106,80,15,125,98,28,0x407a63]]){
         facet(k,c,[p(a,w,d,h),p(b,w,d,h),p(b,u,v,y),p(a,u,v,y)]);
       }
-      facet(k,i%4?white:glass,[p(a,126,100,0),p(b,126,100,0),p(b,126,100,29),p(a,126,100,29)],[Math.cos(a),0,Math.sin(a)]);
-      beam(steel,p(a,126,100,0),p(a,132,106,35),1.4);
-      beam(white,p(a,134,108,35),p(a,94,71,38),1.1);
-      beam(blue,p(a,134,108,35),p(b,134,108,35),2);
+      facet(k,i%4?0x17615b:white,[p(a,126,100,0),p(b,126,100,0),p(b,126,100,29),p(a,126,100,29)],[Math.cos(a),0,Math.sin(a)]);
+      beam(steel,p(a,126,100,0),p(a,126,100,29),1.4);
+      // The two covered stands leave the curves behind the goals open.
+      if(Math.abs(Math.sin((a+b)/2))<.45)continue;
+      beam(steel,p(a,126,100,29),p(a,132,106,35),1.4);
+      facet(k,0x923634,[p(a,134,108,35),p(b,134,108,35),p(b,94,71,38),p(a,94,71,38)]);
+      beam(0x72312d,p(a,134,108,35),p(a,94,71,38),1.1);
+      beam(0x84352f,p(a,134,108,35),p(b,134,108,35),2);
     }
   }
 
   return [
     {group,id:'tuguPahlawan',name:'Tugu Pahlawan',alias:['Museum Sepuluh Nopember'],kind:'landmark',h:42,parts:['museum10'],draw:tugu,view:{zoom:112,bearing:14,pitch:27}},
     {group,id:'hotelMajapahit',name:'Hotel Majapahit',alias:['Hotel Yamato'],kind:'culture',h:14,draw:hotel,view:{zoom:137,bearing:9,pitch:31}},
-    {group,id:'grahadi',name:'Gedung Negara Grahadi',kind:'culture',h:20,draw:grahadi,view:{zoom:109,bearing:-9,pitch:22}},
+    {group,id:'grahadi',name:'Gedung Negara Grahadi',kind:'culture',h:20,draw:grahadi,view:{zoom:82,bearing:-9,pitch:14}},
     {group,id:'gubeng',name:'Stasiun Surabaya Gubeng',alias:['Stasiun Gubeng'],kind:'transit',h:18,parts:['gubengLama'],draw:gubeng,view:{zoom:113,bearing:75,pitch:26}},
     {group,id:'pasarTuri',name:'Stasiun Surabaya Pasar Turi',alias:['Stasiun Pasar Turi','Surabaya Pasarturi'],kind:'transit',h:16,pad:42,draw:turi,view:{zoom:108,bearing:57,pitch:23}},
     {group,id:'akbarSby',name:'Masjid Nasional Al-Akbar',alias:['Masjid Al Akbar Surabaya'],kind:'culture',h:100,draw:akbar,view:{zoom:202,bearing:61,pitch:23}},
     {group,id:'ampel',name:'Masjid Agung Sunan Ampel',kind:'culture',h:38,draw:ampel,view:{zoom:132,bearing:99,pitch:26}},
     {group,id:'suroboyo',name:'Jembatan Suroboyo',alias:['Jembatan Kenjeran'],kind:'landmark',h:31,draw:bridge,view:{zoom:393,bearing:112,pitch:29,scaled:false}},
-    {group,id:'perak',name:'Pelabuhan Tanjung Perak',alias:['Gapura Surya Nusantara','Surabaya North Quay'],kind:'transit',h:24,pad:39,draw:perak,view:{zoom:162,bearing:27,pitch:24}},
+    {group,id:'perak',name:'Pelabuhan Tanjung Perak',alias:['Gapura Surya Nusantara','Surabaya North Quay'],kind:'transit',h:24,pad:39,draw:perak,view:{zoom:134,bearing:36,pitch:15}},
     {group,id:'bungTomo',name:'Stadion Gelora Bung Tomo',alias:['Stadion GBT'],kind:'landmark',h:40,draw:stadium,view:{zoom:295,bearing:55,pitch:39}}
   ];
 }

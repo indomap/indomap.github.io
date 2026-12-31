@@ -121,8 +121,9 @@
         const current=()=>this._frame===canvas;
         this._loadRenderer().then(({createRenderer})=>{
           if(!current())return;
+          this.fire('progress',{stage:2});
           this._native=createRenderer(canvas,this._url,this.options,(type,error)=>{
-            if(current())this.fire(type,{error});
+            if(current())this.fire(type,type==='progress'?{stage:error}:{error});
           });
           this._sync();
         }).catch(error=>{if(current())this.fire('error',{error});});
@@ -140,7 +141,7 @@
       this._listen=e=>{
         if(e.source!==frame.contentWindow||e.origin!==this._url.origin)return;
         const state=e.data?.indomap;
-        if(state==='leaflet-camera'){this._connected=true;this._sync();}
+        if(state==='leaflet-camera'){this._connected=true;this.fire('progress',{stage:3});this._sync();}
         if(state==='ready'||state==='error'){
           clearTimeout(this._timeout);
           this.fire(state==='ready'&&this._connected?'load':'error');

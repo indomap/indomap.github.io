@@ -97,8 +97,9 @@ function leisure(k,id){
     shape(drum,0xded6c1,0,1.4,0,33,2.8,33);
     for(let i=0;i<8;i++){
       const w=17-i*1.12,y=3+i*4.6;
-      shape(drum,0xb23121,0,y+2,0,w,4.2,w);
-      shape(spire,0x324e50,0,y+5,0,w+6,4.5,w+6);
+      shape(drum,0xc33922,0,y+2,0,w,4.2,w);
+      shape(drum,0xe24b28,0,y+2.8,0,w+6,.39,w+6);
+      shape(spire,0x563b32,0,y+5,0,w+6,4.5,w+6);
       for(let j=0;j<8;j++){
         const a=tau*j/8;
         miter(a,w,y);
@@ -157,11 +158,28 @@ function leisure(k,id){
 function campus(k,id){
   const {box,shape,building,text}=k;
   if(id==='rector'){
-    building(0,0,39,39,29,0xb16c4f,null);
-    for(let i=0;i<3;i++)shape(hip,0x643e36,0,33+6*i,0,48-i*13,11,48-i*13);
-    for(const s of [-1,1])for(let i=-2;i<=2;i++)
-      box(0xbf7754,i*8,15,s*20,1.9,30,1.5);
-    text('UNIVERSITAS INDONESIA',0,24,21,21);
+    // The two window bays have a projecting tiled shade on every floor.
+    const roof=0x803f35,paint=0xe5d6bf;
+    box(0x353940,0,16,0,32,31,31);
+    for(const side of [-1,1]){
+      const f=k.m.frame(0,0,side===1?0:Math.PI);
+      for(const x of [-10,10]){
+        f(0x37424a,x,16,16,15,30,4);
+        for(let i=0;i<8;i++){
+          const y=4.3+i*3.56;
+          f(roof,x,y,17.7,16.2,.87,4.9);
+          if(k.detail)for(let j=-3;j<=3;j++)f(paint,x+2*j,y-1.72,18.11,.21,2.64,.25);
+        }
+        shape(hip,roof,x,32,side*14,17,6,13);
+      }
+      for(let i=0;i<8;i++)box(roof,side*16.9,4.3+i*3.56,0,3.1,.86,36);
+      for(const x of [-14,-4,4,14])f(paint,x,2.2,18,.72,4.4,.72);
+    }
+    box(paint,0,34,0,24,7.5,24);
+    box(0x35424b,0,36,0,24.2,1.45,24.2);
+    shape(hip,roof,0,44.7,0,29,15.8,29);
+    shape(drum,0x343539,0,53,0,.24,3,.24);
+    text('UNIVERSITAS INDONESIA',0,3.1,20.35,15);
   }else{
     for(const s of [-1,1]){
       building(s*35,0,19,103,19,0xd8ab85,null);

@@ -64,7 +64,7 @@ export function rows({ group, pi, sides, white, slate, wood, tile, stone, gold, 
   }
 
   return [
-    {group,id:'poten',name:'Pura Luhur Poten',alias:['Sanggar Agung Poten'],kind:'culture',h:18,draw:temple,view:{zoom:178,bearing:156,pitch:28,scaled:false}},
+    {group,id:'poten',name:'Pura Luhur Poten',alias:['Sanggar Agung Poten'],kind:'culture',h:18,draw:temple,view:{zoom:125,bearing:156,pitch:23,scaled:false}},
     {group,id:'pltuPaiton',name:'PLTU Paiton',kind:'landmark',h:213,draw:plant,view:{zoom:535,bearing:325,pitch:22,scaled:false}}
   ];
 }

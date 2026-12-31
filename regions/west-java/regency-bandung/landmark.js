@@ -17,22 +17,60 @@ export function rows({ pi, white, drum, platforms, canopies, hall, link, bdg, wh
   function tult(k,p){
     const ring=r=>vec(Array.from({length:36},(_,i)=>[r*Math.cos(i*pi/18),r*Math.sin(i*pi/18)]));
     mass(k,ring(31),0,9,{style:'band',wall:white,glass:0x33505c,roof:0xd9dad4});
-    mass(k,ring(27),9,82,{style:'band',wall:0xe9eceb,glass:0x27424e,trim:0xf7f8f6,floor:3.8,bay:4,roof:0xbfc3c0,parapet:1.6});
-    // Two red ribbons climb around it.
-    if(k.detail)for(const c of [0,pi])for(let i=0;i<26;i++){const a=c+i*.12,y=9+i*2.8,q=(t,h)=>[27.7*Math.cos(t),h,27.7*Math.sin(t)];facet(k,0xb6252a,[q(a,y),q(a+.12,y+2.8),q(a+.12,y+7),q(a,y+4.2)],[Math.cos(a),0,Math.sin(a)]);}
+    // Curved blue-green glazing wraps the tower between two white service bays.
+    const n=k.detail?48:24,point=(t,y)=>[27*Math.cos(t),y,27*Math.sin(t)];
+    const band=(a,b,y,h,c)=>facet(k,c,[point(a,y),point(b,y),point(b,y+h),point(a,y+h)],
+      [Math.cos((a+b)/2),0,Math.sin((a+b)/2)]);
+    for(let i=0;i<n;i++){
+      const a=2*pi*i/n,b=2*pi*(i+1)/n;
+      for(let level=0;level<18;level++){
+        const y=9+level*4;
+        band(a,b,y,1.3,0x205768);
+        band(a,b,y+1.3,2.7,i%3?0x34838a:0x428f94);
+      }
+    }
+    mass(k,ring(27),81,82,{style:'plain',wall:white,roof:0xced3d1,parapet:0});
+    for(const s of [-1,1]){
+      k.box(white,s*24,45,-4,7,74,17);
+      for(let i=0;i<18;i++){
+        k.box(0x442e31,s*27.55,11+i*4,-4,.18,.95,10);
+        k.box(0x993d36,s*27.61,10.5+i*4,-4,.2,.24,10.4);
+      }
+    }
     k.shape(drum,0xf4f5f2,0,86,0,38,8,38);k.shape(drum,0x33505c,0,86,0,38.4,3,38.4);k.shape(drum,0xf4f5f2,0,92,0,16,5,16);
   }
 
   function telkomHall(k,p){
     mass(k,p.path,0,8,{style:'curtain',glass:0x4a6d7a,wall:white,trim:0xe6e6df,floor:4,bay:5,roof:0xe9e5d8,parapet:0});
-    // Ribs run from one tip and spread like a leaf.
-    const r=p.path.map(v=>[v.x,v.y]),top=17,m=r.length;
-    for(let i=0;i<m;i++){const [a,b]=[r[i],r[(i+1)%m]];facet(k,i%2?0xf1ecdd:0xe2dac6,[[a[0],8,a[1]],[b[0],8,b[1]],[b[0]*.5,top-2,b[1]*.5],[a[0]*.5,top-2,a[1]*.5]]);facet(k,i%2?0xe9e3d2:0xf4f0e4,[[a[0]*.5,top-2,a[1]*.5],[b[0]*.5,top-2,b[1]*.5],[0,top,0]]);k.beam(0xffffff,[a[0],8.2,a[1]],[a[0]*.5,top-1.8,a[1]*.5],.7);}
+    // The shell flares towards the glazed entrance. Curved trusses span
+    // the narrowing hall and carry the pale fabric between them.
+    const spans=[[-44,8,12],[-35,16,15],[-20,23,17],[0,28,18],[20,30,19],[40,32,20]];
+    const count=k.detail?16:8;
+    const point=(i,j,lift=0)=>{
+      const [x,r,h]=spans[i],a=j*pi/count;
+      return [x,8+(h-8)*Math.sin(a)+lift,r*Math.cos(a)];
+    };
+    for(let i=1;i<spans.length;i++)for(let j=0;j<count;j++){
+      const a=point(i,j),b=point(i,j+1);
+      facet(k,i%2?0xece6d7:0xd9d4c8,[point(i-1,j),a,b,point(i-1,j+1)]);
+      const end=i===spans.length-1;
+      k.beam(end?0x9e362e:0x857f73,a,b,end?.29:.16);
+      if(!end)continue;
+      facet(k,0x426778,[a,b,[40,7.9,b[2]],[40,7.9,a[2]]],[1,0,0]);
+      k.beam(white,a,[40,7.9,a[2]],.13);
+      if(k.detail){
+        k.beam(0xa3382d,point(i,j,1.35),point(i,j+1,1.35),.18);
+        k.beam(0xa3382d,a,point(i,j+1,1.35),.12);
+        k.beam(0xa3382d,b,point(i,j+1,1.35),.12);
+      }
+    }
+    k.box(white,45,5,0,6,.38,30);
+    for(let i=-2;i<=2;i++)k.box(0x983c34,47,2.5,7*i,.38,5,.38);
   }
 
   return [[
-    {id:'tult',group:bdg,name:'Telkom University Landmark Tower',kind:'campus',h:97,draw:tult,view:{zoom:230,bearing:30,pitch:24}},
-    {id:'telkomHall',group:bdg,name:'Telkom University Convention Hall',kind:'campus',h:19,draw:telkomHall,view:{zoom:160,bearing:30,pitch:34}}
+    {id:'tult',group:bdg,name:'Telkom University Landmark Tower',kind:'campus',h:97,draw:tult,view:{zoom:170,bearing:22,pitch:20}},
+    {id:'telkomHall',group:bdg,name:'Telkom University Convention Hall',kind:'campus',h:22,draw:telkomHall,view:{zoom:126,bearing:116,pitch:21}}
   ], [
     {id:'whooshTegalluar',group:whoosh,name:'Stasiun Whoosh Tegalluar Summarecon',kind:'transit',h:28,parts:['tegalluarHall'],draw:tegalluar,view:{zoom:310,bearing:55,pitch:32}}
   ]];

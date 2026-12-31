@@ -9,12 +9,23 @@ import { siteCatalog } from '../src/models/sites.js';
 import { icons } from '../src/models/regional-icons.js';
 import { badges, createCollection, levelOf } from '../src/collection.js';
 import { decodeChallenge, encodeChallenge, seeded } from '../src/challenge.js';
+import { decodeView, encodeView } from '../src/share.js';
 import { venueViews } from '../src/models/venues.js';
 import regional from '../src/models/regions.json' with { type: 'json' };
 import register from '../src/places.json' with { type: 'json' };
 
 const catalog=siteCatalog({stops:{},routes:[]});
 const all=ordered(resolveLandmarks(registered(),catalog,icons,venueViews));
+
+test('the Java landmark cameras survive sharing and reopening their links',()=>{
+  const cities=new Set(['jabodetabek','barat','tengah','timur'].flatMap(key=>areas[key].cities));
+  const java=all.filter(r=>cities.has(r.city));
+  assert.ok(java.some(r=>r.id==='papanMalioboro'));
+  for(const {id,view:[x,z,height,bearing,elevation,y=0]} of java){
+    const hash=encodeView({x,z,height,bearing,elevation,y,minutes:600,weather:'sun'});
+    assert.ok(decodeView(hash),id+' '+hash);
+  }
+});
 
 test('every game location still has a model and a camera view',()=>{
   const missing=[...hunt,...extras,...others].filter(([id])=>!all.some(p=>p.id===id)).map(([id])=>id);

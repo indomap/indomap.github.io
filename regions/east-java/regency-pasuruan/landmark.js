@@ -155,7 +155,7 @@ function resort(k){
       f(wood,0,2+i*3.8,11.55,36,.4,.22);
     }
     for(let i=-4;i<=4;i++)f(wood,i*4.4,8,10,.48,16,3);
-    hipped(k,x,z,36,19,16,6,roof,{yaw,over:2});
+    hipped(k,x,z,36,19,16,6,0x51433b,{yaw,over:2});
   }
   k.lake(-10,-9,39,19);
   shelter(k,-39,-8,14);

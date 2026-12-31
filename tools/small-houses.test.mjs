@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { smallBlocks, smallFile } from '../src/small-houses.js';
+import { smallBlocks, smallFile, smallOf } from '../src/small-houses.js';
 import { codeAt, lookOf } from '../src/houses.js';
 import { urbanRegion } from '../src/city.js';
 import { prefixes, regionOf } from './regions.mjs';
@@ -17,6 +17,14 @@ const location=f=>new URL('../'+mapPath('assets/small-houses/'+f),import.meta.ur
 for(const r of regions.filter(r=>r.mapFolder))files.push(...readdirSync(new URL('../'+r.mapFolder+'small-houses/',import.meta.url)).filter(f=>!/^([a-z]+)/.test(f)).map(f=>r.id+'-'+f));
 const read=name=>new Uint8Array(gunzipSync(readFileSync(location(name+'.bin.gz'))));
 const entries=overviews().filter(e=>lookOf(e)&&urbanRegion(e));
+
+test('older tiles around Bogor never fetch small houses with a null prefix',async t=>{
+  t.mock.method(globalThis,'fetch',()=>{throw Error('Unexpected network request');});
+  const entry={id:'042',bounds:[-8192,-49152,-4096,-45056]};
+  assert.equal(smallFile(entry),null);
+  assert.equal(await smallOf(entry),null);
+  assert.equal(fetch.mock.callCount(),0);
+});
 
 test('every tile of the countryside finds its file, and every file its region',()=>{
   const names=new Set(files.map(f=>f.replace('.bin.gz',''))),table=prefixes(),used=new Set();

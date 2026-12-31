@@ -115,6 +115,14 @@ function safari(k){
   arc(k,0,0,68,47,0,tau,0x8b7964,6,.42,48);
   k.building(-36,-33,29,10,5,wood,0x684631);
   k.text('SAFARI',-36,4,-27.6,14);
+  // Paired ivory tusks at the gate across the visitor road.
+  for(const side of [-1,1]){
+    const tusk=t=>[side*(8-8.7*t*t),.5+15*t,47+side*.55];
+    for(let i=0;i<10;i++)beam(0xead6ac,tusk(i/10),tusk((i+1)/10),1.8-.15*i);
+    shape(drum,wood,side*8,1,47,3.1,2,3.1);
+  }
+  box(0x255641,0,12,47,6,3,1.4);
+  k.text('SAFARI',0,12,47.8,5.6);
   for(const [x,z,s] of [[-2,1,1],[3,7,.61],[27,-10,1.12],[36,-3,.85]]){
     const grey=0x777572;
     const ell=(a,h,b,w,v,d)=>shape(ball,grey,x+a*s,.35+h*s,z+b*s,w*s,v*s,d*s);
