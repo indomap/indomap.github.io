@@ -118,6 +118,9 @@
   #play svg{width:18px;stroke-width:1.2}
   .time-display{width:84px;flex:none}
   #clock{font-size:calc(23px * var(--type,1));line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap}
+  #worldVisit{width:100%;border-radius:10px;background:var(--text);color:var(--lime);font-weight:650;min-height:40px;padding:8px;white-space:normal;margin-bottom:12px}
+  #worldSummary{font-size:calc(12px * var(--type,1));line-height:1.45;color:var(--muted);margin:0 0 9px}
+  #clockZone{font-weight:700;font-size:10px;color:var(--accent)}
   #clockSeconds{font-size:.55em;font-weight:500;letter-spacing:0;margin-left:2px;color:var(--muted)}
   #phase{color:var(--muted);font-size:calc(12px * var(--type,1));margin-top:2px}
   .timeline{width:clamp(112px,calc(12*var(--vw)),190px)}
@@ -1195,10 +1198,10 @@
         <div id="phase">Pagi</div>
       </div>
       <div class="timeline">
-        <input id="time" type="range" min="0" max="1439" step="1" value="461" aria-label="Waktu Jakarta">
-        <div aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <input id="time" type="range" min="0" max="1439" step="1" value="461" aria-label="Waktu setempat">
+        <div aria-hidden="true"><span>00</span><span>06</span><span id="clockZone">WIB</span><span>18</span><span>24</span></div>
       </div>
-      <button id="live" title="Ikuti waktu Jakarta saat ini">Live</button>
+      <button id="live" title="Ikuti jam dan hari setempat">Live</button>
     </div>
     <div id="body">
       <button id="climate" data-icon="auto" aria-controls="climateSheet" aria-expanded="false">Cuaca</button>
@@ -1219,7 +1222,7 @@
       <button data-icon="rain" data-mode="rain">Hujan</button>
       <button data-icon="storm" data-mode="storm">Badai</button>
       <button data-icon="smog" data-mode="smog">Polusi</button>
-      <button id="realtime" data-icon="realtime" data-mode="realtime"><span>Realtime<small id="weatherSummary" role="status">Ikuti lokasi kamera dan waktu WIB</small></span></button>
+      <button id="realtime" data-icon="realtime" data-mode="realtime"><span>Realtime<small id="weatherSummary" role="status">Ikuti lokasi kamera dan jam diorama</small></span></button>
     </div>
     <p id="airQuality" hidden></p>
     <div id="weatherDetails" hidden>
@@ -1237,8 +1240,10 @@
   </section>
   <section class="sheet" id="daySheet" aria-labelledby="dayTitle" hidden>
     <h2 id="dayTitle">Hari dan lalu lintas</h2>
+    <p id="worldSummary">Live mengikuti jam dan hari setempat. Cuaca aktual bisa diaktifkan di menu Cuaca.</p>
+    <button id="worldVisit" hidden></button>
     <div class="choices" id="days" role="group" aria-label="Pilih hari">
-      <button id="today" data-icon="calendar" data-mode="today" title="Ikuti tanggal Jakarta dan jam simulasi">
+      <button id="today" data-icon="calendar" data-mode="today" title="Ikuti tanggal setempat dan jam simulasi">
         <span>Hari ini<small id="todayDate"></small></span><span id="todayMode"></span>
       </button>
       <button data-icon="work" class="on" data-mode="work">Hari kerja</button><button data-icon="mosque" data-mode="friday">Jumat</button><button data-icon="bike" data-mode="cfd" title="Hari bebas kendaraan">CFD</button>

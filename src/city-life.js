@@ -16,6 +16,8 @@ export function scheduled(id,h,day,date,preview){
   const saturday=date.saturday&&day==='weekend';
   const weekend=day==='weekend'||day==='cfd';
   switch(id){
+    case 'morningMarket':return h>=5&&h<10;
+    case 'nightMarket':return h>=18&&h<23;
     case 'school':return !weekend && (h>=6 && h<7.5 || h>=13 && h<15);
     case 'lunch':return !weekend && h>=11.5 && h<13.5;
     case 'jumat':return (day==='friday'||preview===id)&&h>=11.5&&h<13;
@@ -32,6 +34,8 @@ export function scheduled(id,h,day,date,preview){
 // Each road frame faces the carriageway. The two processions use separate
 // surveyed straight sections so the usual traffic can keep the opposite lane.
 const sites=[
+  ['morningMarket','Pasar pagi · Gondangdia',-302,571,0,6.5,27],
+  ['nightMarket','Pasar malam · Gondangdia',-302,571,0,19.5,27],
   ['school','Anak sekolah · Masuk dan pulang',1877.4,-1208,1.534,6.8,19],
   ['lunch','Istirahat kantor · Warung makan',31.5,105,.369,12.3,21],
   ['jumat','Salat Jumat · Kawasan Istiqlal',-475,-1183,-2.01,12,20],
@@ -51,12 +55,20 @@ const sites=[
   return {id,name,x:x+v*sin(a),z:z+v*cos(a),a,h,height,curb};
 });
 
+// Camera shortcuts follow the Java scenes without resetting the live clock.
+export function worldActivity(hour,active){
+  for(const site of active){
+    if(site.started&&site.view&&['newyear','competitions','homecoming','takbiran','christmas','lunarNewYear','capgomeh'].includes(site.id))return 'event-'+site.id;
+  }
+  for(const id of ['morningMarket','nightMarket'])if(scheduled(id,hour,'work',{}))return id;
+}
+
 export function cityPresets(jumps){
   for(const [i,s] of sites.entries()){
     const {id,name,x,z,a,h,height}=s;
-    const pitch=id==='match'?65:id==='concert'?51:id==='ads'?22:id==='jumat'?69:id==='parking'?49:33;
+    const pitch=id.endsWith('Market')?44:id==='match'?65:id==='concert'?51:id==='ads'?22:id==='jumat'?69:id==='parking'?49:33;
     const y=id==='project'?9:id==='ads'?10:2;
-    jumps.set(id,{name,group:i<7?'Kehidupan kota · Simulasi':'Khas Jabodetabek',
+    jumps.set(id,{name,group:i<9?'Kehidupan kota · Simulasi':'Khas Jabodetabek',
       scene:id,h,view:[x,z,height,a*180/pi+(id==='concert'||id==='ads'?6:16),pitch,y]});
   }
   jumps.set('home-school',{...jumps.get('school'),name:'Anak sekolah \u00b7 Pulang',h:13.45});
@@ -72,7 +84,7 @@ export function cityPresets(jumps){
 
 const red=0xd53538,white=0xfff8e6,gold=0xffbc23,ink=0x243442,green=0x138662;
 function market(a,t,id){
-  const lunch=id==='lunch',night=id==='saturday';
+  const lunch=id==='lunch',night=id==='saturday'||id==='nightMarket';
   for(let j=-1;j<=1;j++){
     const x=j*5,paint=[green,red,0x2377ac][j+1];
     a.box(x,.55,0,0,3.8,1,1,paint);
@@ -83,6 +95,12 @@ function market(a,t,id){
       a.box(u,2.39,1.15,0,.48,.36,.09,k%2?white:paint);
       a.round(u,1.12,0,0,.4,.23,.52,[gold,green,0xf29855][k%3]);
       if(k%2)a.light(u,2.18,.83,0,.15,.19,.15,0xffd368);
+    }
+    if(id==='morningMarket'){
+      for(let i=-1;i<=1;i++)a.box(x+i,1.11,.21,0,.91,.25,.68,0x855430);
+      for(let i=-4;i<=4;i++)a.round(x+i*.34,1.34,.21,0,.32,.31,.36,i<0?green:gold);
+    }else if(id==='nightMarket'){
+      for(const side of [-1,1])a.light(x+side*1.65,2,1,0,.34,.6,.34,side>0?0xff6945:0xffd368);
     }
     a.person(320+j,x,0,-1,-pi/2,null,UPPER_CHAT,PROFILE_PKL);
     for(let k=0;k<4;k++){
@@ -282,7 +300,7 @@ export function cityLife(world){
       const base=id==='match'||id==='concert'||id==='jumat'?1.76*view.scale:s.curb||id==='wedding'||id==='hearse'?1.23:1.45*view.scale;
       const local=frame(actors,x,base,z,a);
       if(id==='ads'){board??=billboard(world,s);board(local,t);}
-      else if(['lunch','takjil','saturday'].includes(id))market(local,t,id);
+      else if(['lunch','takjil','saturday','morningMarket','nightMarket'].includes(id))market(local,t,id);
       else if(['match','concert'].includes(id))show(local,t,id);
       else street(local,id===preview?t-started:t,id,h,level);
       if(['hearse','wedding','parking','project'].includes(id))reserved.push(s);

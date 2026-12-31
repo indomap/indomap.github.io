@@ -5,6 +5,7 @@ import { setupRegionPicker, setupPanelPickers } from './region-picker.js';
 import { setupCityAudio } from './city-audio.js';
 import { mapOf, regions } from './regions.js';
 import { jakartaDate, todayMode } from './timetable.js';
+import {zoneName} from './dynamic-world.js';
 import { icon } from './icons.js';
 
 const $ = id => document.getElementById(id);
@@ -12,15 +13,17 @@ const dateLabel=locale=>new Intl.DateTimeFormat(locale,{
   timeZone:'Asia/Jakarta',weekday:'short',day:'numeric',month:'short',year:'numeric'
 });
 const dayNames={work:'Hari kerja',friday:'Jumat',weekend:'Akhir pekan',cfd:'CFD'};
-let lastDate, today, lastMode, lastLanguage;
-export function updateDay(selected,minutes,holidays,now) {
+let lastDate, lastOffset, today, lastMode, lastLanguage;
+export function updateDay(selected,minutes,holidays,now,offset=0) {
+  now+=offset*60000;
   const key=Math.floor((now+7*3600000)/86400000);
   const language=document.documentElement.lang;
-  if(key!==lastDate||lastLanguage!==language){
+  if(key!==lastDate||lastLanguage!==language||offset!==lastOffset){
+    lastOffset=offset;
     lastLanguage=language;
     lastDate=key;
     today=jakartaDate(now,holidays);
-    $('todayDate').textContent=dateLabel(language==='en'?'en-GB':'id-ID').format(now)+' WIB';
+    $('todayDate').textContent=dateLabel(language==='en'?'en-GB':'id-ID').format(now)+' '+zoneName(offset);
     lastMode=null;
   }
   const mode=todayMode(today,minutes);
@@ -131,8 +134,13 @@ export function setupPanel(state, stopFollowing, places) {
       select(btn.dataset);
     };
   }
+  $('worldVisit').onclick=()=>{
+    sheet(null);
+    places.visit($('worldVisit').dataset.place);
+  };
   function clock(mode) {
     state.clock = mode;
+    if(mode==='live')$('today').click();
     $('weatherNow').hidden = mode==='live';
     $('live').classList.toggle('on', mode === 'live');
     $('play').title = mode === 'paused' ? 'Jalankan waktu' : 'Jeda waktu';
@@ -146,7 +154,7 @@ export function setupPanel(state, stopFollowing, places) {
   group('weather', ({mode}) => {
     state.weather=mode;
     $('weatherDetails').hidden=mode!=='realtime';
-    if (mode!=='realtime') $('weatherSummary').textContent='Ikuti lokasi kamera dan waktu WIB';
+    if (mode!=='realtime') $('weatherSummary').textContent='Ikuti lokasi kamera dan jam diorama';
     icon($('climate'),mode);
   });
   group('weatherSource', ({source}) => { state.weatherSource=source; });
