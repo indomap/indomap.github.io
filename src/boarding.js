@@ -53,6 +53,11 @@ export function passengers(actors,run,stop,x,y,z,a,i){
   if(!phase)return;
   const bus=(mode==='tj'||mode==='bus'),lrt=mode==='lrt';
   const side=bus?platformSide(stop,Math.cos(a),Math.sin(a)):-1;
+  // Report only the platform actually served, after route and game filters.
+  if(phase.enter&&stop.anchor){
+    const along=Math.cos(a)*stop.anchor.dx+Math.sin(a)*stop.anchor.dn;
+    actors.boarding?.(stop,along<0?-side:side,phase.enter);
+  }
   const car=frame(actors,x,y,z,a);
   const width=bus?1.31:lrt?1.35:1.55;
   const platform=stop.customStation ? .94:bus ? .54:.48;

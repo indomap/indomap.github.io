@@ -174,8 +174,7 @@ function publicBuilding(k,id,w,d){
   if(school){
     box(0x598374,0,1.16,9,21,.1,10);
     for(const s of [-1,1])box(white,0,1.24,9+s*4.65,20,.08,.14);
-    for(let i=0;i<9;i++)person(k,(i%3-1)*1.54,6+Math.floor(i/3)*2,white,color,id==='sd'?.72:.9,true);
-    person(k,6,7,0xc49b70);
+    // The timetable in city-routines.js supplies students and teachers.
   }else if(id==='bank'||id==='atm'){
     for(let i=-1;i<=1;i++){
       box(blue,i*1.76,2.31,front+.6,1.32,2.43,1.05);

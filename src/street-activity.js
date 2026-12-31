@@ -7,6 +7,7 @@ import { footprint } from './traffic-space.js';
 import { respond } from './incidents.js';
 import { restCrowd, fullLot } from './eid.js';
 import { restLots } from './infra-regions.js';
+import { neighborhood, visitorsAtDoor, waitingCount } from './city-routines.js';
 import { boardingPresets, doors, exchange, platformSide } from './boarding.js';
 import { entrances } from './models/districts.js';
 import { CLIP_SIT, CLIP_JOG, PROFILE_JOGGER, CLIP_STAIR_UP, CLIP_STAIR_DN, UPPER_CHAT, UPPER_PHONE, UPPER_TAP_CARD } from './models/human-rig-bat.js';
@@ -31,7 +32,7 @@ export function bridgePose(width,seconds){
     a:x?(dir===1?0:pi):-dir*pi/2,clip:stair?(s*dir<0?CLIP_STAIR_UP:CLIP_STAIR_DN):undefined};
 }
 
-function pedestrians(a,kind,width,t){
+function pedestrians(a,kind,width,t,waiting){
   if(kind==='jpo'){
     for(let i=0;i<9;i++){
       const p=bridgePose(width,t+i*9.77);
@@ -51,7 +52,7 @@ function pedestrians(a,kind,width,t){
     if(width==='kimia'||width==='k24')return;
     for(let j=0;j<3;j++)a.person(41+j,-5.34,1.16,3.62+j*.88,pi/2,null,j?UPPER_PHONE:UPPER_TAP_CARD);
   }else if(kind==='bus_stop'){
-    for(let i=-2;i<3;i++)a.person(35+i,i*1.08,1.15,1.56,-pi/2,null,i%2?UPPER_CHAT:UPPER_PHONE);
+    for(let i=0;i<waiting;i++)a.person(35+i,(i-(waiting-1)/2)*1.08,1.15,1.56,-pi/2,null,i%2?UPPER_CHAT:UPPER_PHONE);
   }else{
     for(let i=-1;i<2;i++)a.person(50+i,i*1.76,1.15,kind==='atm'?2.69:2.99,pi/2,null,UPPER_TAP_CARD,undefined,undefined,false);
     if(kind==='bank'){
@@ -120,9 +121,10 @@ function localService(site,actors,t){
   return body(site,type,u,v,stop?0:6);
 }
 
-function visitors(cast,view,time,hour,level,peds){
-  for(const {kind,x,z,angle,w} of entrances){
-    if(!view.visible(x,2,z,w/2+17,false))continue;
+function visitors(cast,view,time,hour,level,peds,day,wet,blocked){
+  for(const site of entrances){
+    const {kind,x,z,angle,w}=site;
+    if(!view.visible(x,2,z,w/2+17,false)||blocked(x,z))continue;
     const park=kind==='park',hospital=kind==='health',hotel=kind==='hotel';
     if((hour<5||hour>22)&&!hospital&&!hotel)continue;
     const a=frame(cast,x,park?.49:.41,z,angle);
@@ -131,6 +133,10 @@ function visitors(cast,view,time,hour,level,peds){
       a.vehicle(type,0,0,10,0,hospital?0xffffff:hotel?0x58addb:kind==='campus'?0x17a650:0x8d969f,true);
     }
     if(!peds||view.height>260)continue;
+    if(kind==='office'||kind==='campus'||kind==='mall'){
+      visitorsAtDoor(a,site,time,hour,day,peds,wet,view.eco);
+      continue;
+    }
     const span=w*.84;
     for(let i=0;i<(park?6:4);i++){
       const run=park&&i%2===0,travel=time*(run?2.6:1.13);
@@ -144,6 +150,22 @@ function visitors(cast,view,time,hour,level,peds){
 export function streetActivity(world,data,network,jumps){
   const parking=parkingActivity(data.lots,jumps,data.fuel);
   const city=cityLife(world);
+  const nearby=neighborhood(data.dining,data.life,jumps);
+  const queues=new Map();
+  let lastClock;
+  let platformView;
+  function board(stop,side,progress){
+    let queue=queues.get(stop);
+    if(!queue)queues.set(stop,queue={});
+    queue[side]={progress,time};
+  }
+  for(const [building,id,name,h] of [
+    ['menaraMth','officeIn','Masuk kantor',8],['menaraMth','officeOut','Pulang kantor',17.5],
+    ['stanBintaro','campusOut','Pulang kuliah',15.5],['detos','mallVisit','Pengunjung mal',13]]){
+    const site=entrances.find(s=>s.id===building);
+    if(site)jumps.set(id,{name,group:'Kehidupan kota · Simulasi',scene:id,h,
+      view:[site.x+4*Math.sin(site.angle),site.z+4*Math.cos(site.angle),17,site.angle*180/Math.PI+13,23,2]});
+  }
   cityPresets(jumps);
   const intersections=junctions(data.signals);
   const localRoutes=feeders.map(f=>({...f}));
@@ -181,16 +203,26 @@ export function streetActivity(world,data,network,jumps){
       const u=time%24;
       sound.siren=Math.max(sound.siren,.9*near*Math.min(ease(u,2,4),1-ease(u,13,15)));
     }
-    cast??=streetActors(world);
+    platformView=null;
+    if(Math.abs(seconds-lastClock)>60)queues.clear();
+    lastClock=seconds;
+    if(!cast){
+      cast=streetActors(world);
+      cast.boarding=board;
+    }
     cast.begin(view,fleet,time,wet<1,peds);
+    // Only regional rest areas participate in the Eid overflow scene.
+    const full=level&&view.height<(view.eco?240:360)&&[...events?.active??[]].some(s=>['homecoming','one-way','arusbalik'].includes(s.id));
     parking(cast,view,time,level,target,fleet,seconds/3600);
-    for(const draw of extras)draw(cast,view,time,level,target,fleet,seconds/3600);
+    for(const draw of extras)draw(cast,view,time,level,target,fleet,seconds/3600,full);
     // Performers, stalls and the small weekend shows leave when an event takes their place.
     city.update(view,cast,time,seconds/3600,day,level,preview,
       (x,z)=>(events?[...events.active]:[]).some(s=>['demo','matchDay','concert'].includes(s.kind)&&Math.abs((x-s.x)*s.c-(z-s.z)*s.s)<s.w&&Math.abs((x-s.x)*s.s+(z-s.z)*s.c)<s.d));
     intersections.begin(view,cast,time,seconds,level,peds,day,vehicles,following);
     if(view.height>600)return;
-    visitors(cast,view,time,seconds/3600,level,peds);
+    const blocked=(x,z)=>events?.occupied?.(x,z)||areas.some(s=>s.kind==='incident'&&Math.hypot(x-s.x,z-s.z)<85);
+    const hour=seconds/3600;
+    visitors(cast,view,time,hour,level,peds,day,wet,blocked);
     for(const s of areas)if(s.kind==='incident'&&view.visible(s.x,2,s.z,100,false)){
       roads.push(s);
       respond(s,cast,sound,target,level);
@@ -206,7 +238,7 @@ export function streetActivity(world,data,network,jumps){
     // Vehicles that belong to a scene, and the rest areas along the way.
     for(const s of events?.active??[])if(s.model?.queue&&level&&view.height<(view.eco?300:480)&&view.visible(s.x,2,s.z,s.w,false))
       s.model.queue(frame(cast,s.x,s.point.y,s.z,s.angle),time);
-    if(level&&view.height<(view.eco?240:360)&&[...events?.active??[]].some(s=>['homecoming','one-way','arusbalik'].includes(s.id)))for(const [x,n,a] of restLots)
+    if(full)for(const [x,n,a] of restLots)
       if(Math.abs(x-target.x)+Math.abs(n+target.z)<view.height*5+160&&view.visible(x,2,-n,44,false))fullLot(frame(cast,x,1.14,-n,a),time,Math.abs(Math.round(x+n)));
     for(const f of localRoutes){
       if(following||!level||!view.visible(f.x,2,f.z,94,false)||areas.some(s=>s.kind==='incident'&&Math.hypot(f.x-s.x,f.z-s.z)<85))continue;
@@ -214,21 +246,33 @@ export function streetActivity(world,data,network,jumps){
     }
     if(!peds||view.height>260)return;
     if(view.visible(-944,2,-640,15,false))leisure(frame(cast,-944,1.44*view.scale,-640,0),time);
+    const waiting=waitingCount(true,hour,day,peds,view.eco);
     for(const [x,z,a,kind,w] of points){
       if(Math.abs(x-target.x)+Math.abs(z-target.z)>view.height*6+100)continue;
-      if(view.visible(x,3,z,kind==='jpo'?38:10,false))pedestrians(frame(cast,x,0,z,a),kind,w,time);
+      if(view.visible(x,3,z,kind==='jpo'?38:10,false)&&!blocked(x,z))pedestrians(frame(cast,x,0,z,a),kind,w,time,waiting);
+    }
+    platformView={view,hour,day,peds,wet,blocked};
+  }
+  // The transit renderer has now reported which doors opened in this frame.
+  function platforms({view,hour,day,peds,wet,blocked}){
+    for(const [stop,queue] of queues){
+      if(time-Math.max(queue[1]?.time??0,queue[-1]?.time??0)>12)queues.delete(stop);
     }
     for(const stop of stops){
       const {x,n,y,dx,dn}=stop.anchor,bus=(stop.routes[0].mode==='tj'||stop.routes[0].mode==='bus');
-      if(!view.visible(x,y,-n,35,false))continue;
+      if(!view.visible(x,y,-n,35,false)||blocked(x,-n))continue;
       const a=frame(cast,x,y+(stop.customStation ? .97:bus ? .54:.49),-n,Math.atan2(dn,dx));
       for(const side of bus?[platformSide(stop,dx,dn)]:[-1,1]){
-        for(let j=0;j<(bus?5:18);j++){
-          const u=bus?-7+j*2.65:(j-9)*2.83;
+        const phase=queues.get(stop)?.[side];
+        const taken=phase?phase.progress*Math.max(0,1-(time-phase.time)/12):0;
+        const count=waitingCount(bus,hour,day,peds,view.eco,taken);
+        for(let j=0;j<count;j++){
+          const u=(j%2?1:-1)*Math.ceil(j/2)*(bus?2.65:2.83);
           a.person(150+j,u,0,side*(bus?3.2:4.78),side*pi/2,null,j%3?UPPER_PHONE:UPPER_CHAT,undefined,undefined,false);
         }
       }
     }
+    nearby(cast,view,time,hour,day,peds,wet,blocked);
   }
   // Streets taken by an event, for cars and for buses on the surface.
   function shut(x,z){
@@ -255,5 +299,5 @@ export function streetActivity(world,data,network,jumps){
     }
     return factor;
   }
-  return {extras,bodies,addJunctions:intersections.add,begin,covers,shut,slowdown,get actors(){return cast;},end(){cast.end();}};
+  return {extras,bodies,addJunctions:intersections.add,begin,covers,shut,slowdown,get actors(){return cast;},end(){if(platformView)platforms(platformView);cast.end();}};
 }

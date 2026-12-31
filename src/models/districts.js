@@ -170,7 +170,7 @@ function building(region,id,name,kind,title,paint,accent,height,bearing=0,extras
   if(entry){
     const c=Math.cos(angle),s=Math.sin(angle);
     const offset=extras.compact?3:0;
-    entrances.push({kind:extras.compact?'park':kind,x:x+c*entry.x+s*entry.z+offset*Math.sin(angle+entry.yaw),
+    entrances.push({id,kind:extras.compact?'park':kind,x:x+c*entry.x+s*entry.z+offset*Math.sin(angle+entry.yaw),
       z:z-s*entry.x+c*entry.z+offset*Math.cos(angle+entry.yaw),
       angle:angle+entry.yaw,w:entry.width});
   }
