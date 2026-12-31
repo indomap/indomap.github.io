@@ -1,4 +1,4 @@
-import { gradient } from './relief.js';
+import { gradient, heightAt } from './relief.js';
 import { view } from './view-size.js';
 import { label } from './icons.js';
 import * as THREE from 'three';
@@ -26,10 +26,23 @@ export function cabPosition(run,scale){
   return {x,y:elevation(run.route,x,n,scale)+2.65,z:-n,dx:d*p.dx,dz:-d*p.dn};
 }
 
-export function explorer(camera,controls,canvas,transit,traffic,vista,move,cancel,scale,walkStart){
+// Slide along walls. A streamed block can arrive around an existing walker,
+// so allow them to leave instead of locking input until the next flight.
+export function walkStep(eye,dx,dz,solid){
+  const {x,z}=eye;
+  if(!dx&&!dz)return 0;
+  const inside=solid(x,z);
+  if(dx&&(inside||!solid(x+dx,z)))eye.x+=dx;
+  if(dz&&(inside||!solid(eye.x,z+dz)))eye.z+=dz;
+  return Math.hypot(eye.x-x,eye.z-z);
+}
+
+export function explorer(camera,controls,canvas,transit,traffic,vista,move,cancel,scale,walkStart,solid){
   const lens=new THREE.PerspectiveCamera(70,1,.26,740);
-  const panel=$('explorePanel'),form=$('saveView'),keys=new Set();
+  const panel=$('explorePanel'),form=$('saveView'),keys=new Set(),touches=new Map();
   const eye=new THREE.Vector3(),forward=new THREE.Vector3(),delta=new THREE.Vector3();
+  const heading=new THREE.Vector3();
+  let sway=0,slope=0;
   let reel=null;
   let mode='',yaw=0,pitch=0,drag,step=0,run,elapsed=0,index=0,items=[];
   try{items=favoriteList(localStorage.getItem(key));}catch{}
@@ -70,7 +83,8 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
     if(!mode)return;
     mode='';delete document.body.dataset.ride;
     $('ride').hidden=$('pilot').hidden=$('windscreen').hidden=true;
-    controls.enabled=true;keys.clear();drag=null;traffic.follow=null;
+    $('windscreen').classList.remove('tunnel');
+    controls.enabled=true;keys.clear();touches.clear();drag=null;traffic.follow=null;
     cancel();
     if(note)open(true,note);
     const ended=reel?.end;
@@ -107,7 +121,7 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
   function start(button){
     const type=button.dataset.view;
     if(type==='cab'){
-      const train=s=>s.cars&&transit.active(s.route)&&cabPosition(s,scale()).y>3;
+      const train=s=>s.cars&&transit.active(s.route);
       const tracked=transit.state.tracked;
       run=tracked&&train(tracked)?tracked:null;
       if(!run){
@@ -118,10 +132,11 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
           if(score<best){best=score;run=s;}
         }
       }
-      if(!run)return open(true,'Tidak ada kereta di atas tanah. Pilih jam operasional atau ubah filter Transport.');
+      if(!run)return open(true,'Tidak ada kereta yang beroperasi. Pilih jam operasional atau ubah filter Transport.');
     }
     transit.track(null);cancel();open(false);
     mode=type;elapsed=step=index=0;
+    heading.set(0,0,0);sway=slope=0;
     document.body.dataset.ride=mode;
     controls.enabled=false;
     $('ride').hidden=false;
@@ -160,10 +175,16 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
     keys.add(e.code);e.preventDefault();
   });
   addEventListener('keyup',e=>keys.delete(e.code));
-  addEventListener('blur',()=>keys.clear());
+  addEventListener('blur',()=>{keys.clear();touches.clear();});
   for(const b of $('pilot').children){
-    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);};
-    b.onlostpointercapture=()=>keys.delete(b.dataset.key);
+    const press=e=>{
+      const key=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pilot button')?.dataset.key;
+      if(key)touches.set(e.pointerId,key);
+      else touches.delete(e.pointerId);
+    };
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(e);};
+    b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId))press(e);};
+    b.onlostpointercapture=e=>touches.delete(e.pointerId);
   }
   canvas.addEventListener('pointerdown',e=>{
     if(mode!=='walk'&&mode!=='drone')return;
@@ -198,7 +219,8 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
     }else if(mode==='cab'){
       if(!transit.running.includes(run))return exit('Perjalanan kereta selesai.');
       const p=cabPosition(run,scale());
-      if(p.y<3)return exit('Kereta memasuki jalur bawah tanah.');
+      $('windscreen').classList.toggle('tunnel',p.y<3);
+      if(p.y<3)$('windscreen').style.setProperty('--travel',(run.distance%12)/12+'');
       eye.set(p.x,p.y,p.z);
       forward.set(p.dx,gradient(p.x,p.z,p.dx,p.dz,run.route.mode==='kai')-.053,p.dz);
       const speed=Math.round(run.speed??0);
@@ -212,20 +234,38 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
       }
       if(v.missed>30)return exit('Kendaraan sudah keluar dari ruas jalan.');
       const gap=mode==='moto'?5.7:8.2;
-      eye.set(v.x-gap*v.dx,v.y+gap*.57,v.z-gap*v.dz);
-      forward.set(v.dx,gradient(v.x,v.z,v.dx,v.dz)-.32,v.dz);
+      delta.set(v.dx,0,v.dz);
+      if(heading.dot(delta)<=0)heading.copy(delta);
+      else heading.lerp(delta,1-Math.exp(-dt*9)).normalize();
+      const x=v.x-gap*heading.x,z=v.z-gap*heading.z;
+      eye.set(x,Math.max(2.9,v.y+gap*.57+heightAt(v.x,v.z)-heightAt(x,z)),z);
+      forward.set(heading.x,gradient(v.x,v.z,v.dx,v.dz)-.32,heading.z);
     }else{
-      const axis=(a,b)=>Number(keys.has('Key'+a))-Number(keys.has('Key'+b));
+      const down=code=>{
+        if(keys.has(code))return 1;
+        for(const key of touches.values())if(key===code)return 1;
+        return 0;
+      };
+      const axis=(a,b)=>down('Key'+a)-down('Key'+b);
       const speed=mode==='walk'?2.3:42, d=dt*speed;
       const f=axis('W','S'),r=axis('D','A');
-      eye.x+=d*(f*Math.sin(yaw)+r*Math.cos(yaw));
-      eye.z+=d*(-f*Math.cos(yaw)+r*Math.sin(yaw));
-      if(mode==='drone')eye.y=clamp(eye.y+d*axis('E','Q'),2.9,950);
-      else{
-        step+=Math.hypot(f,r)*d;
-        eye.y=2.87+.045*Math.sin(step*5);
+      const stride=d/Math.max(1,Math.hypot(f,r));
+      const dx=stride*(f*Math.sin(yaw)+r*Math.cos(yaw)),dz=stride*(-f*Math.cos(yaw)+r*Math.sin(yaw));
+      if(mode==='drone'){
+        eye.x+=dx;eye.z+=dz;
+        eye.y=clamp(eye.y+d*axis('E','Q'),2.9,950);
       }
-      forward.set(Math.sin(yaw),Math.tan(pitch),-Math.cos(yaw));
+      else{
+        const moved=walkStep(eye,dx,dz,solid);
+        step+=moved;
+        const ease=1-Math.exp(-dt*8);
+        sway+=((moved&&!motion.matches?1:0)-sway)*ease;
+        // lookFrom already puts the local ground at zero. Follow the grade
+        // with the gaze without adding the elevation twice.
+        slope+=(clamp(gradient(eye.x,eye.z,Math.sin(yaw),-Math.cos(yaw)),-.38,.38)-slope)*ease;
+        eye.y=2.87+sway*(.035*Math.sin(step*7.2)+.012*Math.sin(step*3.6));
+      }
+      forward.set(Math.sin(yaw),Math.tan(pitch)+slope,-Math.cos(yaw));
     }
     lens.position.copy(eye);
     lens.lookAt(delta.copy(eye).add(forward));

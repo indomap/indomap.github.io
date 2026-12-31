@@ -385,6 +385,6 @@ export const rows=[
   {group,id:'alunKidul',name:'Alun-Alun Kidul',alias:['Alun-Alun Selatan','Beringin Kembar','Masangin','Sasana Hinggil Dwi Abad'],kind:'park',h:19.5,parts:['sasanaHinggil'],pad:1,draw:kidul,view:{zoom:96,bearing:-12,pitch:20}},
   {group,id:'monjali',name:'Monumen Jogja Kembali',alias:['Monjali','Monumen Yogya Kembali'],kind:'culture',h:34,parts:['monjaliS','monjaliU','monjaliT','monjaliB'],pad:1,draw:monjali,view:{zoom:86,bearing:18,pitch:22}},
   {group,id:'balairungUgm',name:'Balairung UGM',alias:['Balairung','Gedung Pusat UGM','Universitas Gadjah Mada'],kind:'campus',h:24,parts:['balairungTmn'],pad:2,draw:balairung,view:{zoom:120,bearing:142,pitch:24}},
-  {group,id:'papanMalioboro',name:'Papan Nama Jalan Malioboro',alias:['Plang Jalan Malioboro','Jalan Malioboro'],kind:'landmark',h:5.7,pad:.5,extra:4,draw:papan,view:{zoom:6,bearing:159,pitch:10}},
+  {group,id:'papanMalioboro',name:'Papan Nama Jalan Malioboro',alias:['Plang Jalan Malioboro','Jalan Malioboro'],kind:'landmark',h:5.7,pad:.5,extra:4,draw:papan,view:{zoom:8.5,bearing:159,pitch:10}},
   {group,id:'menaraYia',name:'Menara Pengawas YIA',alias:['Menara ATC YIA','AirNav Yogyakarta'],kind:'transit',h:49.5,pad:2,draw:menara,view:{zoom:92,bearing:96,pitch:16}}
 ];

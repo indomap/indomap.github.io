@@ -323,7 +323,7 @@ export function rows({ group, pi, sides, white, grey, dark, slate, glass, blue, 
   return [[
     {group,id:'pelabuhanKetapang',name:'Pelabuhan Ketapang',alias:['ASDP Ketapang','Pelabuhan Ferry Ketapang Gilimanuk'],kind:'transit',h:14,pad:250,extra:12,minY:-9,
     keep:(u,v)=>v>46,draw:port,view:{zoom:300,bearing:140,pitch:27,scaled:false}},
-    {group,id:'gandrung',name:'Patung Gandrung',alias:['Watu Dodol','Patung Penari Gandrung'],kind:'landmark',h:13,draw:dancer,view:{zoom:24,bearing:235,pitch:12,scaled:false}},
+    {group,id:'gandrung',name:'Patung Gandrung',alias:['Watu Dodol','Patung Penari Gandrung'],kind:'landmark',h:13,draw:dancer,view:{zoom:23,bearing:204,pitch:23,scaled:false}},
     {group,id:'blimbingsari',name:'Bandara Banyuwangi',alias:['Bandara Blimbingsari','BWX'],kind:'transit',h:18.4,pad:46,
     keep:(u,v)=>Math.abs(u+82)<19&&Math.abs(v-3)<22||Math.hypot(u,v)<2,draw:airport,view:{zoom:150,bearing:-22,pitch:21,scaled:false}},
     {group,id:'pantaiBoom',name:'Pantai Boom · Marina Boom',alias:['Pantai Boom Banyuwangi','Banyuwangi International Yacht Club'],kind:'park',h:22,pad:320,keep:(u,v)=>Math.abs(u+5)<11&&Math.abs(v+15.7)<4,

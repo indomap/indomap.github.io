@@ -322,7 +322,7 @@ function arena(site,outline){
 // Pasar Baru weir, known as Pintu Air Sepuluh for its ten sluices.
 function weir(site){
   site(tng,'pintuAir','Bendung Pasar Baru · Pintu Air Sepuluh','culture',-22332,-1605,35*rad,48,19,24,k=>{
-    const {box,detail}=k,span=6.6,cream=0xeadfc6;
+    const {box,detail}=k,span=6.6,cream=0xe5e2da;
     for(let i=0;i<=10;i++){
       const x=(i-5)*span;
       box(cream,x,6,0,1.6,12,11);
@@ -341,7 +341,8 @@ function weir(site){
     }
     box(0xbdb5a4,0,11.6,-1,span*10+20,.8,7);
     for(const z of [-4.4,2.4])box(cream,0,12.7,z,span*10+20,.3,.3);
-    box(cream,0,18.6,1.5,span*10+3,.6,3);
+    box(0x315886,0,18.6,1.5,span*10+3,.6,3);
+    for(let i=0;i<=10;i++)box(0xb33629,(i-5)*span,13.6,2.2,.52,9.5,.24);
     k.shape(gable,tile,0,21,1.5,span*10+4,2.2,5);
     for(let i=0;i<=10;i+=2)box(cream,(i-5)*span,19.9,1.5,.5,2.4,.5);
     for(const s of [-1,1]){

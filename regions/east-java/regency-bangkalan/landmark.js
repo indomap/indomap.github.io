@@ -21,7 +21,7 @@ export function rows({ group, white, stone, steel, clay, glass, sides, ferryTerm
     }
     for(let i=0;i<8;i++)box(stone,0,8+4*i,-2,37,.45,33);
     box(white,0,36,-2,46,2,37);
-    hipped(k,0,-2,30,26,37,6,clay);
+    for(const x of [-14,0,14])hipped(k,x,-2,14,26,37,6,0x713c34);
     box(white,0,36,16,18,5,2);
     k.text('UNIVERSITAS TRUNOJOYO MADURA',0,36,17.2,16);
     for(let i=-3;i<=3;i++)box(white,i*3.7,3.4,24,.85,6.8,.85);

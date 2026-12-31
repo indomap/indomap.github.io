@@ -104,7 +104,7 @@ export function rows({ group, pi, white, cream, stone, dark, glass, tile, maroon
   // Museum Kretek: a red joglo roof with a porch on each side, and the bronze
   // group of cigarette makers on the lawn.
   function kretek(k,p){
-    const {box}=k,roof=0xb23a3c;
+    const {box}=k,roof=0x853e34;
     box(stone,0,.2,0,30,.4,30);box(white,0,1.9,0,24,3.4,24);
     for(let i=0;i<4;i++){
       const f=k.frame(0,0,i*pi/2);
@@ -139,6 +139,6 @@ export function rows({ group, pi, white, cream, stone, dark, glass, tile, maroon
 
   return [
     {group,id:'menaraKudus',name:'Menara Kudus',alias:['Masjid Al-Aqsha Kudus','Masjid Menara Kudus','Masjid Al-Aqsa'],kind:'culture',h:24.5,parts:['menaraUtara','menaraSelatan'],pad:3,draw:kudus,view:{zoom:66,bearing:52,pitch:19}},
-    {group,id:'kretekKudus',name:'Museum Kretek Kudus',alias:['Museum Kretek'],kind:'culture',h:15.5,parts:['kretekPatung'],pad:3,draw:kretek,view:{zoom:62,bearing:52,pitch:20}}
+    {group,id:'kretekKudus',name:'Museum Kretek Kudus',alias:['Museum Kretek'],kind:'culture',h:15.5,parts:['kretekPatung'],pad:3,draw:kretek,view:{zoom:54,bearing:15,pitch:34}}
   ];
 }

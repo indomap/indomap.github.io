@@ -43,6 +43,6 @@ export function rows({ pi, white, drum, crb }){
   }
 
   return [
-    {id:'linggarjati',group:crb,name:'Gedung Perundingan Linggarjati',alias:['Museum Linggarjati'],kind:'culture',h:11,pad:3,parts:['linggarB','linggarC','linggarD'],draw:linggar,view:{zoom:52,bearing:62,pitch:24}}
+    {id:'linggarjati',group:crb,name:'Gedung Perundingan Linggarjati',alias:['Museum Linggarjati'],kind:'culture',h:11,pad:3,parts:['linggarB','linggarC','linggarD'],draw:linggar,view:{zoom:45,bearing:92,pitch:32}}
   ];
 }

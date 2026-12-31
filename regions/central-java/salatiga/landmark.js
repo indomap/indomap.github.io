@@ -51,6 +51,6 @@ export function rows({ group, pi, steel, disc, turned, plain, site, cyls, tube, 
   }
 
   return [
-    {group,id:'lapPancasila',name:'Lapangan Pancasila Salatiga',alias:['Alun-Alun Pancasila Salatiga','Monumen Pancasila Salatiga'],kind:'landmark',h:15.2,parts:['salaField'],pad:3,draw:site(pancasila),view:{zoom:44,bearing:128,pitch:17}}
+    {group,id:'lapPancasila',name:'Lapangan Pancasila Salatiga',alias:['Alun-Alun Pancasila Salatiga','Monumen Pancasila Salatiga'],kind:'landmark',h:15.2,parts:['salaField'],pad:3,draw:site(pancasila),view:{zoom:40,bearing:98,pitch:31}}
   ];
 }

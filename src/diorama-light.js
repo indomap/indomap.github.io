@@ -8,10 +8,10 @@ const SKY = [
 const ca = new THREE.Color(), cb = new THREE.Color();
 function skyAt(h) {
   let k = 0; while (k < SKY.length - 2 && SKY[k + 1][0] <= h) k++;
-  const [h0, a0, b0] = SKY[k], [h1, a1, b1] = SKY[k + 1], t = (h - h0) / (h1 - h0);
+  const [h0, a0, b0] = SKY[k], [h1, a1, b1] = SKY[k + 1], t = THREE.MathUtils.smoothstep(h,h0,h1);
   return [ca.set(a0).lerp(cb.set(a1), t).getHexString(), new THREE.Color(b0).lerp(new THREE.Color(b1), t)];
 }
-export const nightAt = h => h < 5 ? 1 : h < 6.4 ? 1 - (h - 5) / 1.4 : h < 17.6 ? 0 : h < 19 ? (h - 17.6) / 1.4 : 1;
+export const nightAt = h => 1-THREE.MathUtils.smoothstep(h,5,6.4)+THREE.MathUtils.smoothstep(h,17.6,19);
 
 export function skyColors(G,painted,day,night,cloud,haze){
   const [top, bot] = skyAt(painted);
@@ -35,7 +35,8 @@ export function sunlight(G,sun,hemi,target,distance,sunny,moon,day,cloud,haze){
   sun.target.position.copy(target);
   const warm = clamp(1 - el * 1.45, 0, 1);
   sun.color.setRGB(1, .965 - warm * .22, .89 - warm * .40);
-  sun.intensity = sunUp ? 0.8 + 4.1 * clamp(el * 2.4, 0, 1) : moonlit ? .22+.1*moon.lit : .22;
+  const dawn=THREE.MathUtils.smoothstep(el,-.05,.08);
+  sun.intensity = sunUp ? .22+.58*dawn + 4.1 * clamp(el * 2.4, 0, 1) : moonlit ? .22+.1*moon.lit : .22;
   G.uMoonDir.value.copy(moon); G.uMoonSun.value.copy(sunny);
   if (!sunUp) sun.color.setRGB(.6, .7, 1);
   // Studio light by day: warm key, soft neutral fill. Nights stay blue.

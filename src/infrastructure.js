@@ -269,7 +269,7 @@ export function infrastructure(data,world,view,network,jumps){
         if(p.kind==='signal' && dir>0)continue;
         const distance=p.kind==='cross'?-along*Math.sign(dir)-p.offset:along-.55;
         if(distance>=3 && distance<5.2)return p;
-        if(lookAhead&&distance>=5.2&&distance<25)return distance;
+        if(lookAhead&&distance>=5.2&&distance<36)return distance;
         if(p.kind==='cross' && distance<3 && distance>-2*p.offset-3)return false;
       }
     }

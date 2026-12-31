@@ -47,6 +47,7 @@
     main{max-height:calc(100dvh - 124px)}
   }
 </style>
+<link rel="stylesheet" href="./controls.css">
 <body class="loading">
 <div id="map"></div>
 <main>
@@ -112,6 +113,7 @@
 </select>
 <div id="status" role="status">
   <span data-en="Loading 3D map…">Memuat peta 3D&hellip;</span>
+  <progress value="1" max="4" aria-label="Memuat" data-en-label="Loading"></progress>
   <span hidden data-en="Map failed to load. Check your connection and WebGL support.">Peta gagal dimuat. Periksa koneksi internet dan dukungan WebGL.</span>
 </div>
 <script src="../assets/leaflet/leaflet.js"></script>
@@ -134,7 +136,9 @@
 <script type="module">
   import {setupLanguage} from './language.js';
   import {rendererControls} from './renderer.js';
+  import {mapControls} from './controls.js';
   rendererControls(map,current=>layer=current);
+  mapControls(map);
   setupLanguage(lang=>{
     const en=lang==='en';
     marker.setPopupContent(place.selectedOptions[0].text);

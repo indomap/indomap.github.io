@@ -25,9 +25,9 @@ function update(j,actors,time,seconds,level,peds,occupied){
   const clock=signalPhase(seconds,j.x,j.n,0).clock;
   // A slow turn in rain may finish late. Begin at the kerb, never midway
   // across the road, and skip this crossing if the safe window is too short.
-  if(clock<41||clock>=55)j.walkStart=null;
+  if(clock<41||clock>=55||clock<j.walkStart)j.walkStart=null;
   else if(j.walkStart==null&&!occupied(j)){
-    j.walkStart=clock<42?41:clock<46?clock:null;
+    j.walkStart=clock<46?clock:null;
   }
   const walk=j.walkStart!=null;
   for(const [i,r] of arms.entries()){
@@ -37,7 +37,7 @@ function update(j,actors,time,seconds,level,peds,occupied){
       const z=side*(r.w/2+.48);
       local.box(-2,.98,z,0,.11,1.96,.11,0x353f46);
       local.light(-2,1.93,z,0,.3,.28,.27,walk?0x19ff69:0xff3520);
-      if(peds)for(let k=0;k<2;k++){
+      if(peds)for(let k=0;k<(peds<.5?1:2);k++){
         const t=walk?THREE.MathUtils.clamp((clock-j.walkStart-k*.63)/(53.4-j.walkStart),0,1):0;
         const dist=(r.w+1.65)*t;
         local.person(200+i*7+k+(side+1)*2,-1.62+side*.56+k*.42,0,side*(r.w/2+.82-dist),
@@ -73,7 +73,7 @@ export function junctions(signals){
       active.length=0;
       // Pedestrians wait for a slow turn to finish.
       const occupied=j=>vehicles.some(v=>v.speed>.4&&Math.abs(v.x-j.x)<13&&Math.abs(v.n-j.n)<13&&v.y<3);
-      if(following || view.height>(view.eco?175:330))return;
+      if(view.height>(view.eco?175:330))return;
       for(const j of sites){
         if(!view.visible(j.x,2,-j.n,47,false))continue;
         if(active.some(o=>Math.hypot(o.x-j.x,o.n-j.n)<85))continue;

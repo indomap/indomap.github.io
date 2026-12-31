@@ -211,7 +211,7 @@ export function decodeTile(meta,raw,offset,count){
 
 // Views of more metres than this show the overview without tiles.
 export const TILES=15000;
-export function selectTiles(entries,target,view,boxes=new Map()) {
+export function selectTiles(entries,target,view,boxes=new Map(),active) {
   if(view.height>TILES)return [];
   const candidates=[];
   // The phone's default power profile still needs the local streetscape.
@@ -235,10 +235,28 @@ export function selectTiles(entries,target,view,boxes=new Map()) {
     const distance=box.distanceToPoint(target);
     if(distance>TILES)continue;
     if(!view.tall.intersectsBox(box) && !view.world.intersectsBox(box))continue;
-    const tier=distance>5000*range || view.height>distant ? 3 : local && distance<=near ? 1 : 2;
+    // Give the current mesh a small overlap band while zooming or orbiting.
+    const previous=active?.get(entry.id)?.tier;
+    const detailed=previous===1&&(!view.eco||view.phone);
+    const retain=previous<3?1.06:1;
+    const close=local||detailed&&view.height<(view.eco?3700:4450);
+    const tier=distance>5000*range*retain || view.height>distant*retain ? 3 :
+      close && distance<=near*(detailed?1.08:1) ? 1 : 2;
     candidates.push({entry,distance,tier});
   }
-  return candidates.sort((a,b)=>a.distance-b.distance).slice(0,view.eco?20:48);
+  // In street view several padded tiles can include the camera. Load the
+  // one underfoot first, then the ones along the sightline.
+  if(view.eye&&view.depth){
+    const {x,z}=view.eye,d=view.depth;
+    for(const item of candidates){
+      if(!item.entry.bounds)continue;
+      const [w,s,e,n]=item.entry.bounds;
+      const dx=(w+e)/2-x,dz=-(s+n)/2-z;
+      item.priority=x>=w&&x<=e&&-z>=s&&-z<=n?-1:
+        item.distance+180*(1-(dx*d.x+dz*d.z)/Math.max(1,Math.hypot(dx,dz)));
+    }
+  }
+  return candidates.sort((a,b)=>(a.priority??a.distance)-(b.priority??b.distance)).slice(0,view.eco?20:48);
 }
 
 // The manifest stays resident. Geometry, traffic indexes and compressed
@@ -279,7 +297,7 @@ export function streamDistricts(tiles,mount,load=loadTile) {
       grown=false;
       if(view.height>TILES)boxes.clear();
       else for(const [entry,box] of boxes)if(box.distanceToPoint(target)>TILES*1.5)boxes.delete(entry);
-      wanted=selectTiles(entries,target,view,boxes);
+      wanted=selectTiles(entries,target,view,boxes,active);
       const keep=new Set(wanted.map(w=>w.entry.id));
       for(const id of active.keys())if(!keep.has(id)) {
         evict(id);
@@ -289,10 +307,12 @@ export function streamDistricts(tiles,mount,load=loadTile) {
         let slot=active.get(entry.id);
         if(!slot)active.set(entry.id,slot={entry:{...entry}});
         slot.tier=tier;
-        if(slot.layers && slot.layers.update(view,due))dirty=true;
+        if(slot.layers && slot.layers.update(view,due,dirty))dirty=true;
       }
-    } else for(const {layers} of active.values())
-      if(layers?.waiting && layers.update(view,due))dirty=true;
+    } else for(const {entry} of wanted){
+      const {layers}=active.get(entry.id);
+      if(layers?.waiting && layers.update(view,due,dirty))dirty=true;
+    }
     if(traveling)return dirty;
     let mounted=0;
     const now=performance.now();
@@ -300,7 +320,7 @@ export function streamDistricts(tiles,mount,load=loadTile) {
       const slot=active.get(entry.id);
       if(slot.layers || slot.request || slot.retry>now)continue;
       if(slot.data) {
-        if(mounted>=1 || dirty && now>=due)continue;
+        if(mounted>=1 || dirty && performance.now()>=due)continue;
         slot.layers=new Viewport();
         slot.dispose=mount(slot.data,slot.layers,slot);
         slot.data=null;

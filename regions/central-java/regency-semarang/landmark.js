@@ -146,7 +146,7 @@ export function rows({ group, pi, white, dark, red, deep, black, cone, spike, le
   }
 
   return [
-    {group,id:'gedongSongo',base:1370.2,name:'Candi Gedong Songo',alias:['Gedong Songo','Candi Gedongsongo'],kind:'culture',h:13.6,parts:['songo2','songo4','songo5','songo1'],pad:2,draw:songo,view:{zoom:90,bearing:-118,pitch:28}},
+    {group,id:'gedongSongo',base:1370.2,name:'Candi Gedong Songo',alias:['Gedong Songo','Candi Gedongsongo'],kind:'culture',h:13.6,parts:['songo2','songo4','songo5','songo1'],pad:2,draw:songo,view:{zoom:53,bearing:-124,pitch:30}},
     {group,id:'museumAmbarawa',name:'Museum Kereta Api Ambarawa',alias:['Stasiun Ambarawa','Museum Kereta Ambarawa'],kind:'culture',h:14.5,parts:['ambDepot','ambTable','ambLawn','ambShed'],pad:3,draw:site(ambarawa),view:{zoom:84,bearing:112,pitch:17}}
   ];
 }

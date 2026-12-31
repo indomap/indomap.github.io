@@ -1,4 +1,4 @@
-import { at } from '../../../src/models/bsd-landmarks.js';
+import { at, sign } from '../../../src/models/bsd-landmarks.js';
 import { facet, hipped, raised, row, wall } from '../../../src/models/area/bogor.js';
 
 export function plans(){
@@ -58,6 +58,10 @@ export function rows({ group, gold, pyramid, cone, rock, disc, range, both, onGr
     const {box,beam}=k,sand=0xa79a86,shore=[[-250,2],[-233,18],[-215,33],[-180,55],[-140,72],[-105,82],[0,69],[75,40],[135,34],[165,35],[195,27],[225,14],[255,1]],sea=u=>{const i=Math.max(1,shore.findIndex(q=>q[0]>=u)),[a,b]=[shore[i-1],shore[i]];return a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0]);};
     const us=[-250,-233,-215,-180,-140,-105,-85,-70,-50,-28,-15,0,25,50,75,105,135,170,200,220,235,248,255],inner=u=>u<-240||u>250?-1:u>-80&&u<-20?-2:u<-80?-34:-30;
     strand(k,us.map(u=>[u,inner(u),Math.max(sea(u),inner(u)+3)]),sand,0x776d62);
+    // The red beach name stands on low piers above the sand.
+    for(let i=-2;i<=2;i++)box(0x655953,i*5,1.15,-16,.38,1.8,.38);
+    box(0x877468,0,2,-16,23,.32,.55);
+    sign(k,wall(0,-16,0,23),'PARANGTRITIS',3.43,3.15,'#d83c24',.31);
     // Umbrellas with mats, as they stand in rows on the photograph from above.
     const hues=[0xf2e8cf,0xe8c84a,0xd8573f,0x3f8fc0,0xf0ead8],cap=k.detail?cone:pyramid;
     for(const [a,b,c,d,n] of [[-104,66,-58,66,17],[-56,66,-1,55,19],[2,44,27,34,9],[35,25,59,22,9],[69,22,135,12,20]])range(k.detail?n:n/3|0,i=>{const t=i/(k.detail?n-1:(n/3|0)-1),u=a+(c-a)*t,v=b+(d-b)*t+Math.sin(i*2.4)*.5;
@@ -76,6 +80,6 @@ export function rows({ group, gold, pyramid, cone, rock, disc, range, both, onGr
 
   return [
     {group,id:'makamImogiri',base:130,name:'Makam Raja-Raja Imogiri',alias:['Makam Imogiri','Pajimatan Imogiri','Makam Sultan Agung'],kind:'culture',h:14.2,parts:['tanggaImogiri','masjidPajimatan'],pad:2,draw:imogiri,view:{zoom:190,bearing:-10,pitch:33}},
-    {group,id:'pantaiParangtritis',name:'Pantai Parangtritis',alias:['Parangtritis'],kind:'park',h:12,pad:4,draw:parangtritis,view:{minY:-6,zoom:150,bearing:32,pitch:24}}
+    {group,id:'pantaiParangtritis',name:'Pantai Parangtritis',alias:['Parangtritis'],kind:'park',h:12,pad:4,draw:parangtritis,view:{minY:-6,zoom:119,bearing:17,pitch:20}}
   ];
 }

@@ -1,5 +1,5 @@
 import { local, sign } from '../../../src/models/bsd-landmarks.js';
-import { hipped, round, row, wall } from '../../../src/models/area/bogor.js';
+import { facet, hipped, round, row, wall } from '../../../src/models/area/bogor.js';
 import { airstrip, asphalt, ball, band, boat, concrete, cone, dark, drum, glass, grey, jetty, joglo, kerb, pi, plane, quay, ship, sides, tile, white, yellow } from '../../island-models.js';
 
 export function plans(){
@@ -64,11 +64,24 @@ export function rows({ group, cream, green, gold, bud, roundTower, round9 }){
     kerb(k,[[646484,-50481],[646584,-50481],[646584,-50401],[646484,-50401]].map(at),0x7b8486,.7);
     plane(k,...at([646530,-50440]),2.6,0x2b66b0);
     band(k,0x8b8f8c,[[646534,-50401],[646534,-50375]].map(at),5,.6);
-    // Low terminal with a brown roof and a car park.
-    box(cream,0,2.4,0,25,3.8,14);
-    for(const s of sides){box(glass,0,2.3,s*7.1,19,2.2,.2);for(let i=0;i<6;i++)box(white,(i-2.5)*5,2.2,s*8.6,.4,3.8,.4);}
-    hipped(k,0,0,27,16,4.4,4.2,0x6d4436,{over:1});
-    sign(k,wall(0,9.6,0,24),'BANDARA HARUN THOHIR',5,1,'#ffffff',.6);
+    // A shallow blue barrel roof runs the length of the glazed terminal.
+    box(0xbac6cb,0,3.1,0,25,5.1,14);
+    for(const s of sides){
+      box(glass,0,3.1,s*7.1,24,4.7,.2);
+      box(white,0,3.5,s*8,26,.32,2);
+      for(let i=-2;i<=2;i++){
+        box(0x283e81,i*6,2,s*8.6,.63,3.2,.68);
+        box(white,i*6,4.8,s*8.6,.46,2.5,.54);
+      }
+    }
+    const n=detail?12:6;
+    const arch=(i,x)=>[x,7.9-2.1*(2*i/n-1)**2,19*(i/n-.5)];
+    for(let i=0;i<n;i++){
+      facet(k,0x439fd3,[arch(i,-14),arch(i,14),arch(i+1,14),arch(i+1,-14)]);
+      for(const s of sides)k.beam(white,arch(i,s*14),arch(i+1,s*14),.33);
+    }
+    box(white,0,5.72,0,28,.34,19);
+    sign(k,wall(0,9,0,24),'BANDARA HARUN THOHIR BAWEAN',4.18,1.02,'#d84928',.15);
     kerb(k,[[646492,-50350],[646572,-50350],[646572,-50326],[646492,-50326]].map(at),asphalt,.6);
     const [sx,sz]=at([646592,-50369]);box(cream,sx,2,sz,15,3.2,11);hipped(k,sx,sz,16,12,3.8,3,0x6d4436);
     // Gate on the access road: a blue and red beam over a small guard tower.
@@ -83,7 +96,7 @@ export function rows({ group, cream, green, gold, bud, roundTower, round9 }){
 
   return [
     {group,id:'pelabuhanBawean',name:'Pelabuhan Bawean · Sangkapura',alias:['Pelabuhan Sangkapura','Dermaga Bawean'],kind:'transit',h:11,pad:460,minY:-9,draw:port,view:{zoom:215,bearing:-30,pitch:27,scaled:false}},
-    {group,id:'masjidSangkapura',name:"Masjid Jami' Sangkapura",alias:["Masjid Sa'adatuddarain Bawean"],kind:'landmark',h:28,pad:3,draw:mosque,view:{zoom:62,bearing:92,pitch:20,scaled:false}},
-    {group,id:'harunThohir',name:'Bandara Harun Thohir',alias:['BXW','Bandara Bawean'],kind:'transit',h:10,pad:710,keep:round9([[57,-4,13],[-6,53,8]]),draw:airport,view:{zoom:135,bearing:28,pitch:24,scaled:false}}
+    {group,id:'masjidSangkapura',name:"Masjid Jami' Sangkapura",alias:["Masjid Sa'adatuddarain Bawean"],kind:'landmark',h:28,pad:3,draw:mosque,view:{zoom:54,bearing:75,pitch:34,scaled:false}},
+    {group,id:'harunThohir',name:'Bandara Harun Thohir',alias:['BXW','Bandara Bawean'],kind:'transit',h:10,pad:710,keep:round9([[57,-4,13],[-6,53,8]]),draw:airport,view:{zoom:76,bearing:26,pitch:21,scaled:false}}
   ];
 }

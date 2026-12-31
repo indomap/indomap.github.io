@@ -66,10 +66,10 @@ test('Leaflet camera accepts parent only and keeps ground points aligned across 
   }
 });
 
-test('demo and playground start in native mode and restore native controls on switching back',t=>{
+test('demo and playground start in native mode and restore native controls on switching back',async t=>{
   const inputs={
     '#renderer':{},'#status':{firstElementChild:{},lastElementChild:{}},
-    '#tilt':{type:'range',nextElementSibling:{}},'#bearing':{type:'range',nextElementSibling:{}},
+    '#tilt':{type:'range',min:0,nextElementSibling:{}},'#bearing':{type:'range',min:0,max:360,nextElementSibling:{}},
     '#time,#clock':{},'#weather':{},'#quality':{}
   };
   const roads={id:'roads',type:'checkbox'};
@@ -79,7 +79,7 @@ test('demo and playground start in native mode and restore native controls on sw
   globalThis.location={search:''};
   globalThis.L={
     Indomap:{prototype:{options:{tilt:30,bearing:0,quality:'auto',roads:true,weather:'sun',time:'10:00'}}},
-    indomap:options=>({options,on(){return this;},addTo(){active.add(this);return this;},
+    indomap:options=>({options,on(name,fn){this[name]=fn;return this;},addTo(){active.add(this);return this;},
       remove(){active.delete(this);},setTilt(){},setBearing(){},setRoads(){}})
   };
   t.after(()=>{delete globalThis.document;delete globalThis.location;delete globalThis.L;});
@@ -118,6 +118,17 @@ test('demo and playground start in native mode and restore native controls on sw
   assert.ok(roads.disabled);
   linked.reset();
   assert.deepEqual(linked.options(),initial);
+  const old=[...active][0];
+  old.error();
+  await Promise.resolve();
+  assert.deepEqual(linked.options(),iframe);
+  assert.equal(active.size,1);
+  linked.reset();
+  old.error();
+  await Promise.resolve();
+  assert.deepEqual(linked.options(),initial);
+  linked.reset('native',new URLSearchParams('roads=false&tilt=51&bearing=9999'));
+  assert.deepEqual(linked.options(),{...initial,roads:false,tilt:51});
 });
 
 test('the playground index has usable locations across Indonesia',async()=>{
@@ -133,7 +144,7 @@ test('the playground index has usable locations across Indonesia',async()=>{
 test('Pages and local server include the Leaflet landing page, demo, playground and plugin',()=>{
   for(const path of ['.github/workflows/check.yml','.github/workflows/pages.yml','tools/serve.mjs','tools/regions.mjs']){
     const text=readFileSync(path,'utf8');
-    for(const file of ['leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet-indomap.js']){
+    for(const file of ['leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet/controls.js','leaflet/controls.css','leaflet-indomap.js']){
       assert.ok(text.includes(file),`${path} missing ${file}`);
     }
     assert.ok(!text.includes('leaflet.html'),`${path} still lists the removed leaflet.html`);
@@ -247,7 +258,7 @@ test('Leaflet layer sends the latest view to its own renderer and detaches clean
     assert.equal(sent.length,0);
     listener(hello);
     listener({...hello,data:{indomap:'ready'}});
-    assert.deepEqual(events,['load']);
+    assert.deepEqual(events,['progress','progress','load']);
     assert.deepEqual({...sent[0].data},msg);
     assert.equal(sent[0].target,origin);
     layer.setTilt(45);

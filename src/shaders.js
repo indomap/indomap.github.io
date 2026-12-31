@@ -49,6 +49,7 @@ export const G = {
   uSunCol: { value: new THREE.Color(1, 1, 1) },
   uSunAmt: { value: 1 },
   uFlash: { value: 0 },
+  uSurfaceWater:{value:0},
   // Where the moon stands, and the sun that lights it, also below the horizon.
   uMoonDir: { value: new THREE.Vector3(0,-1,0) }, uMoonSun: { value: new THREE.Vector3(0,1,0) },
   uHaze: { value: 0 },
@@ -57,7 +58,7 @@ export const G = {
 };
 
 const UNI = `flat varying vec4 vHome; uniform vec2 uShift; uniform float uFlood; uniform float uHour; uniform float uWet; uniform float uWind; uniform float uTime; uniform float uNight; uniform float uHScale; uniform vec3 uHorizon; uniform vec3 uZenith;
-uniform vec3 uSunDir; uniform vec3 uSunCol; uniform float uSunAmt; uniform float uFine;\n${POWER}`;
+uniform vec3 uSunDir; uniform vec3 uSunCol; uniform float uSunAmt; uniform float uFine,uSurfaceWater;\n${POWER}`;
 // pantulan langit + kilau matahari untuk permukaan mengilap (kaca, air)
 const REFLECT = /* glsl */`
 vec3 eye(){return cameraPosition+vec3(vHome.z,0.,vHome.w);}
@@ -331,7 +332,7 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     vec2 p = vWPos.xz; float t = uTime;
     float detail = 1.0 - smoothstep(1., 8., max(fwidth(p.x),fwidth(p.y)));
     vec2 g = vec2(sin(p.x * .35 + t * 1.3) + sin(p.x * .13 + p.y * .21 + t * .7), cos(p.y * .31 - t * 1.1) + sin(p.y * .17 - p.x * .09 + t * .9)) * .05;
-    g += (vec2(vnoise(p * .45 + t * .4), vnoise(p * .45 - t * .37 + 9.0)) - .5) * .3;
+    if(uFine>.5&&detail>.01)g += (vec2(vnoise(p * .45 + t * .4), vnoise(p * .45 - t * .37 + 9.0)) - .5) * .3;
     vec2 rings = fract(p*.48)-.5;
     float rain = uWet * sin(length(rings)*38. - t*13.) * (1.-smoothstep(.08,.48,length(rings)));
     g = g * (.38 + .48*uWind) + vec2(.055,.038)*rain;
@@ -463,10 +464,10 @@ export function roadMaterial(color, kind, layer) {
   }[kind==='dualRail' ? 'rail' : kind];
   const major=kind==='major', street=major||kind==='minor';
   const water=street?`
-    if(uWet+vDepth>0.){
+    if(uWet+uSurfaceWater+vDepth>0.){
       vec2 p=vWPos.xz;
       float puddle=smoothstep(.5,.67,vnoise(p*.36)+vnoise(p*1.7)*.12);
-      float wet=max(smoothstep(.012,.12,vDepth),uWet*(.13+.77*puddle));
+      float wet=max(smoothstep(.012,.12,vDepth),max(uWet,uSurfaceWater)*(.13+.77*puddle));
       vec3 normal=normalize(vec3(.045*sin(p.x*4.+uTime*6.),1.,.07*sin(p.y*5.-uTime*4.)));
       float fres;
       vec3 reflection=skyReflect(normal,fres);
@@ -499,7 +500,7 @@ export function roadMaterial(color, kind, layer) {
       float pool = mix(pools.x + pools.y, .34, smoothstep(5., 20., fwidth(vRd.x)));
       float supply = power(vWPos.xz+vHome.xy);
       totalEmissiveRadiance += uNight * supply * diffuseColor.rgb * vec3(.88,.63,.4) * pool;
-      totalEmissiveRadiance+=uNight*supply*uWet*vec3(.69,.4,.14)*dot(exp2(-.065*along*along-.24*side*side),vec2(1.));
+      totalEmissiveRadiance+=uNight*supply*max(uWet,uSurfaceWater)*vec3(.69,.4,.14)*dot(exp2(-.065*along*along-.24*side*side),vec2(1.));
       ${water}
     ` : '',
   });
@@ -652,7 +653,18 @@ void main(){
   if(uCover>0. && d.y>0.){
     vec2 uv=(cameraPosition.xz+uShift)/2400.+d.xz*.28/(d.y+.08);
     vec4 cloud=cloudAt(uv,0.);
+    // A second sample along the ray gives the low cloud deck thickness.
+    if(uFine>.5&&cloud.a<.99){
+      vec4 back=cloudAt(uv+d.xz*.026/(d.y+.14),.55);
+      col=mix(col,back.rgb*.89,back.a*smoothstep(.0,.15,d.y));
+    }
     col=mix(col,cloud.rgb,cloud.a*smoothstep(.0,.14,d.y));
+  }
+  // Primary bow at 40–42 degrees around the antisolar point.
+  if(uSurfaceWater>0.&&uWet<.5&&uSunAmt>0.&&d.y>0.){
+    float arc=dot(d,-normalize(uMoonSun));
+    vec3 bands=1.-smoothstep(vec3(.002),vec3(.015),abs(vec3(arc)-vec3(.742,.754,.766)));
+    col+=bands*vec3(.28,.19,.25)*uSurfaceWater*uSunAmt*smoothstep(0.,.06,d.y);
   }
   // Haze hides the clouds near the horizon, the stars and most of the sun.
   col = mix(col, uHorizon, uHaze * (1.0 - .55 * smoothstep(.05, .7, d.y)));

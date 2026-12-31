@@ -212,7 +212,8 @@ export function drive(v,p,space,cruise,dt,level,interval){
     }
   }
   if(v.clearance>v.mileage && !v.change && !v.stop)offset=v.shift;
-  if(v.signal?.stopped)goal=0;
+  // The buffer at the line is shorter than a fast car's braking distance.
+  if(v.signal?.stopped){goal=0;v.speed=0;}
   // The road is taken further on, by a crash or a gathering.
   if(v.closed!=null && !v.change && !v.join)goal=Math.min(goal,Math.sqrt(5*Math.max(0,v.closed-v.l-2)));
   if(v.stopDistance!=null)goal=Math.min(goal,Math.sqrt(6*Math.max(0,v.stopDistance-v.l-2)));

@@ -1,5 +1,6 @@
 import {setupLanguage} from './language.js';
 import {rendererControls} from './renderer.js';
+import {mapControls} from './controls.js';
 import places from '../assets/modules/leaflet-places.js';
 
 const $=selector=>document.querySelector(selector);
@@ -23,7 +24,16 @@ for(const [key,[id,en]] of Object.entries(switches)){
 
 const bounds=[[-11.2,94.5],[6.3,141.1]];
 const mapOptions={minZoom:6,maxZoom:20,maxBounds:bounds};
-const map=L.map('map',{...mapOptions,zoomControl:false}).setView(places[0].slice(1,3),places[0][3]);
+const query=new URLSearchParams(location.search);
+function locationFrom(key){
+  const value=query.get(key);
+  if(!/^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(value))return;
+  const pair=value.split(',').map(Number);
+  if(L.latLngBounds(bounds).contains(pair))return pair;
+}
+const start=locationFrom('center'),zoom=Number(query.get('zoom'));
+const map=L.map('map',{...mapOptions,zoomControl:false}).setView(start??places[0].slice(1,3),
+  Number.isInteger(zoom)&&zoom>=6&&zoom<=20?zoom:places[0][3]);
 L.control.zoom({position:'topright'}).addTo(map);
 new ResizeObserver(()=>map.invalidateSize({pan:true,animate:false})).observe($('#map'));
 const renderer=rendererControls(map);
@@ -127,7 +137,24 @@ $('#reset').onclick=()=>{
   resetLocation();
   renderer.reset();
 };
-resetLocation();
+if(start){
+  pin.checked=query.get('pin')!=='false';
+  movePin(locationFrom('marker')??start);
+  showPin();updateView();
+}else resetLocation();
+mapControls(map);
+let clearShare;
+$('#share').onclick=async()=>{
+  const url=new URL(location.href);
+  url.search=new URLSearchParams({...renderer.settings(),center:coordinates(map.getCenter()),
+    zoom:map.getZoom(),marker:coordinates(marker.getLatLng()),pin:pin.checked});
+  try{
+    await navigator.clipboard.writeText(url.href);
+    $('#share').textContent=translate('Disalin','Copied');
+    clearTimeout(clearShare);
+    clearShare=setTimeout(()=>$('#share').textContent=translate('Bagikan','Share'),1800);
+  }catch{window.prompt(translate('Salin tautan','Copy link'),url.href);}
+};
 
 const dialog=$('dialog'),code=$('code');
 function generate(){

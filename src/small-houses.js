@@ -8,7 +8,10 @@ import { urbanRegion } from './city.js';
 const AREA=10000,CELL=128;
 export const smallFile=entry=>{
   const [x0,n0,x1,n1]=entry.bounds;
-  return urbanRegion(entry)+'-'+Math.floor((x0+x1)/2/AREA)+'_'+Math.floor((n0+n1)/2/AREA);
+  const region=urbanRegion(entry);
+  // Original Jakarta tiles already include their houses.
+  if(!region)return null;
+  return region+'-'+Math.floor((x0+x1)/2/AREA)+'_'+Math.floor((n0+n1)/2/AREA);
 };
 
 const loads=new Map();
@@ -19,6 +22,7 @@ async function load(name) {
 }
 export function smallOf(entry) {
   const name=smallFile(entry);
+  if(!name)return Promise.resolve(null);
   let request=loads.get(name);
   if(!request)request=load(name).catch(error=>{console.warn(error);loads.delete(name);return null;});
   loads.delete(name);loads.set(name,request);

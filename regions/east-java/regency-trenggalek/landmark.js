@@ -38,6 +38,6 @@ export function rows({ group, range, cream, white, grey, gold, blue, disc }){
   }
 
   return [
-    {group,id:'tuguDam',base:204,name:'Bendungan Tugu',kind:'landmark',h:64,pad:110,draw:dam,view:{zoom:327,bearing:111,pitch:27,scaled:false}}
+    {group,id:'tuguDam',base:204,name:'Bendungan Tugu',kind:'landmark',h:64,pad:110,draw:dam,view:{zoom:386,bearing:95,pitch:34,scaled:false}}
   ];
 }

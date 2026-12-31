@@ -89,7 +89,7 @@ function church(k){
     row(k,wall(9*s,0,s*pi/2,36),7,2,2.5,7,{geo:round,color:glass,trim:white});
     box(white,7.5*s,10,18,5,20,6);
     box(slate,7.5*s,16,21.1,2.5,5,.2);
-    shape(new THREE.ConeGeometry(.5,1,4),clay,7.5*s,23.5,18,8,8,8);
+    shape(new THREE.ConeGeometry(.5,1,4),0x504849,7.5*s,23.5,18,8,8,8);
     box(white,7.5*s,28,18,.16,2,.16);box(white,7.5*s,28.3,18,1.2,.15,.16);
     for(let i=-2;i<=2;i++)tree(k,13*s,i*9,9);
   }
@@ -162,8 +162,8 @@ function batu(k){
 export const rows=[
   {group,id:'malangKA',name:'Stasiun Malang',alias:['Malang Kota Baru'],kind:'transit',h:14,parts:['malangTimur'],draw:station,view:{zoom:155,bearing:-74,pitch:24}},
   {group,id:'merdekaMl',name:'Alun-Alun Merdeka Malang',alias:['Alun-Alun Malang'],kind:'park',h:14,draw:square,view:{zoom:149,bearing:48,pitch:32}},
-  {group,id:'ijenMl',name:'Jalan Ijen · Katedral Malang',alias:['Katedral Santa Perawan Maria Gunung Karmel','Ijen Boulevard'],kind:'culture',h:29.1,draw:church,view:{zoom:78,bearing:-123,pitch:20}},
-  {group,id:'jodipan',name:'Kampung Warna-Warni Jodipan',alias:['Jembatan Kaca Ngalam'],kind:'culture',h:13.4,parts:['kacaNgalam'],draw:village,view:{zoom:124,bearing:145,pitch:33}},
+  {group,id:'ijenMl',name:'Jalan Ijen · Katedral Malang',alias:['Katedral Santa Perawan Maria Gunung Karmel','Ijen Boulevard'],kind:'culture',h:29.1,draw:church,view:{zoom:61,bearing:-117,pitch:15}},
+  {group,id:'jodipan',name:'Kampung Warna-Warni Jodipan',alias:['Jembatan Kaca Ngalam'],kind:'culture',h:13.4,parts:['kacaNgalam'],draw:village,view:{zoom:95,bearing:154,pitch:41}},
   {group,id:'rektoratUb',name:'Rektorat Universitas Brawijaya',alias:['Rektorat UB'],kind:'campus',h:34,draw:campus,view:{zoom:71,bearing:61,pitch:21}},
   {group,id:'jatimPark',name:'Jawa Timur Park 1',alias:['Jatim Park 1'],kind:'park',h:36,pad:5,draw:park,view:{zoom:305,bearing:194,pitch:43,scaled:false,portrait:[385,188,52]}},
   {group,id:'jatimPark2',name:'Jawa Timur Park 2',alias:['Jatim Park 2','Jatim Park II','Batu Secret Zoo','Museum Satwa','Hotel Pohon Inn'],kind:'park',h:45,pad:6,draw:secretZoo,view:{zoom:375,bearing:123,pitch:34,scaled:false,portrait:[615,95,40]}},

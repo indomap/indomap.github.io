@@ -28,6 +28,6 @@ export function rows({ group, sides, trim, shadow, wood, brass }){
   }
 
   return [
-    {group,id:'makamSoekarno',name:'Makam Soekarno',alias:['Makam Bung Karno'],kind:'culture',h:14,draw:mausoleum,view:{zoom:52,bearing:310,pitch:28,scaled:false}}
+    {group,id:'makamSoekarno',name:'Makam Soekarno',alias:['Makam Bung Karno'],kind:'culture',h:14,draw:mausoleum,view:{zoom:51,bearing:212,pitch:35,scaled:false}}
   ];
 }

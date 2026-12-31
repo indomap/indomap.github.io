@@ -26,7 +26,13 @@ export function rows({ group, pi, tau, white, tile, slate, gold, dark, glass, gr
   // Tugu Pal Putih, 15 m, rebuilt in 1889: white with gilded panels.
   function tugu(k){
     const {box}=k;
-    k.shape(drum,0x6f9a50,0,.12,0,10,.24,10);
+    k.shape(drum,0x685349,0,.68,0,11.2,.18,11.2);
+    k.shape(drum,0xc1985e,0,.8,0,10.5,.09,10.5);
+    k.shape(drum,0x754e38,0,.87,0,10.1,.08,10.1);
+    if(k.detail)range(24,i=>{
+      const f=k.frame(0,0,i*pi/12);
+      f(0x393838,0,1.22,5.2,.14,.9,.14);f(gold,0,1.71,5.2,.17,.12,.17);
+    });
     for(const [y,w,h] of [[.2,6.4,.5],[.7,5.4,.5],[1.2,4.6,.4]])box(white,0,y+h/2,0,w,h,w);
     const taper=(y0,y1,a,b,c=white)=>range(4,i=>{
       const f=i*pi/2,p=(u,r,y)=>[Math.cos(f)*u+Math.sin(f)*r,y,-Math.sin(f)*u+Math.cos(f)*r];

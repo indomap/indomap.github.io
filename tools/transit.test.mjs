@@ -319,6 +319,8 @@ test('schedule index honors service days, late trips, inactive hours and GTFS in
 });
 
 test('congestion stops and releases traffic, preserving crossing traffic at bus lanes',()=>{
+  assert(trafficLevel(.6,8,'work')>trafficLevel(.6,12,'work'));
+  assert(trafficLevel(.6,12,'weekend')>trafficLevel(.6,8,'weekend'));
   assert.equal(trafficLevel(0,8,'work'),0);
   assert.equal(trafficLevel(1,8,'work'),1);
   assert(trafficLevel(.6,8,'work')>trafficLevel(.6,1,'work'));

@@ -59,6 +59,6 @@ export function rows({ pi, ball, tanks, units, crown8, kerb, sphere, tube, lying
   }
 
   return [
-    {id:'kilangBalongan',group:crb,name:'Kilang Balongan',alias:['Pertamina RU VI Balongan'],kind:'landmark',h:92,pad:5,draw:kilang,view:{zoom:680,bearing:28,pitch:30,scaled:false}}
+    {id:'kilangBalongan',group:crb,name:'Kilang Balongan',alias:['Pertamina RU VI Balongan'],kind:'landmark',h:92,pad:5,draw:kilang,view:{zoom:260,bearing:12,pitch:11,scaled:false}}
   ];
 }

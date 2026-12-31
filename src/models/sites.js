@@ -195,7 +195,7 @@ export function siteCatalog(network){
     Math.abs(z+6806)<21 && (Math.abs(x-1268)<19 || Math.abs(x-1520)<19);
   sites.push({id:'gondolaAncol',name:'',x:0,z:0,angle:0,draw:gondola,contains:()=>false,
     bounds:new THREE.Box3(new THREE.Vector3(-315,0,-6650),new THREE.Vector3(690,36,-6125))});
-  jump('rector',landmarks.find(r=>r[0]==='rector')[1],'campus',-681,20514,230,-50,37,11);
+  jump('rector',landmarks.find(r=>r[0]==='rector')[1],'campus',-707,20518,162,15,28,19);
   jump('cgk','Bandara Soekarno-Hatta · Semua terminal','transit',...cgkPoint(0,930),3740,22,62);
   for(const [name,[[x,z],h,rings,center]] of Object.entries(plans)){
     const id='mall'+name.replaceAll(' ','');

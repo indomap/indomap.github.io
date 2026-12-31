@@ -172,7 +172,7 @@ export function createRenderer(canvas,base,initial,report){
     }
     if(active()&&(motion||land.animate.length||land.raining))frame=requestAnimationFrame(render);
   }
-  data.ready.then(()=>{ready=true;schedule();}).catch(error=>{if(!disposed)report('error',error);});
+  data.ready.then(()=>{if(!disposed){ready=true;report('progress',3);schedule();}}).catch(error=>{if(!disposed)report('error',error);});
   return {
     update(input){
       const next=groundView(input,true);

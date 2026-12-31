@@ -292,6 +292,11 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
 
   return {
     close,
+    solid(x,z){
+      coreAt??=footprintIndex(buildings());
+      if(coreAt(x,z)?.h>1.8)return true;
+      return tall.children.some(o=>o.userData.solid?.(x,z));
+    },
     show(r){
       if(games.spot(r)&&games.mode==='daily')return;
       const found=footprint(r.x,r.z);

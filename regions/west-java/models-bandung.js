@@ -68,7 +68,18 @@ function hall(k,p,id,h,{name='',front=0,rise=5,roof=0xe9eceb}={}){
   k.shape(barrel,roof,s.x,h,s.z,w+7,rise*2,d+7,s.yaw);
   mass(k,grow(path,3),h-.9,h+.3,{style:'plain',wall:white,roof,parapet:0});
   const f={x:at(s,0,front*d/2)[0],z:at(s,0,front*d/2)[1],yaw:s.yaw+(front<0?pi:0),len:w};
-  if(k.detail)for(let i=0;i<=Math.round(w/10);i++)k.frame(f.x,f.z,f.yaw)(0xf3f5f4,(i/Math.round(w/10)-.5)*w,h/2,2,.7,h,3);
+  if(id==='karawangHall'){
+    // The canopy stands on splayed white supports in front of the glazing.
+    const n=Math.round(w/21);
+    for(let j=0;j<n;j++){
+      const u=((j+.5)/n-.5)*w;
+      const point=(offset,y,out)=>{
+        const [a,b]=at(f,u+offset,out);
+        return [a,y,b];
+      };
+      for(const side of [-1,1])k.beam(white,point(0,.3,2),point(side*w/(2*n),h,3),.59);
+    }
+  }else if(k.detail)for(let i=0;i<=Math.round(w/10);i++)k.frame(f.x,f.z,f.yaw)(0xf3f5f4,(i/Math.round(w/10)-.5)*w,h/2,2,.7,h,3);
   k.frame(f.x,f.z,f.yaw)(0xc8202c,0,h+.2,3.2,w*.5,.7,.5);
   if(name)sign(k,f,name,h-2.6,2.6,'#ffffff',3.8);
   k.frame(f.x,f.z,f.yaw)(0xd3d1c7,0,.12,14,w,.24,26);

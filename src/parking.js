@@ -62,7 +62,7 @@ export function parkingActivity(lots,jumps,fuel=[]){
   if(!jumps)sites.pop();
   else jumps.set('garagePGN',{name:'Keluar masuk parkir PGN',group:'Aktivitas jalan',
     view:[x-52,-n+21,52,18,40,3],onVisit:()=>{origin=undefined;}});
-  return (actors,view,seconds,level,target)=>{
+  return (actors,view,seconds,level,target,fleet,hour=12)=>{
     if(origin===undefined)origin=seconds-9;
     if(!level||view.height>380)return;
     for(const [u,v,a,kind,brand,size] of sites){
@@ -77,6 +77,11 @@ export function parkingActivity(lots,jumps,fuel=[]){
         attend(frame(actors,u,1.14,-v,a),brand,size,Math.abs(Math.round(u+v)),seconds);
       }
       const group=frame(actors,u,garage?1.26*view.scale:1.14,-v,a);
+      // The two empty bays beside the shops are clear of the reversing path.
+      if(kind==='rest'&&hour>=6&&hour<22){
+        group.vehicle('mpv',1.3,0,8,Math.PI/2,0x455467);
+        if(hour>=10&&hour<20)group.vehicle('car',21.7,0,8,-Math.PI/2,0xa63b31);
+      }
       const gas=brand==='gas';
       group.vehicle(garage?'mpv':gas?'bajaj':'car',p.x,0,p.z,p.angle,garage?0x2474a2:gas?0x1d5fb8:0xad3239,p.brake,p.turn);
       if(p.backing){

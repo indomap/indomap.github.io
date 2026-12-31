@@ -1,4 +1,4 @@
-import { vec } from '../../../src/models/state-companies/kit.js';
+import { vec, wordmark } from '../../../src/models/state-companies/kit.js';
 import { hipped, round, row, spot, wall } from '../../../src/models/area/bogor.js';
 
 export function plans(){
@@ -15,6 +15,9 @@ export function rows({ group, pi, white, glass, dark, leaf, disc, bulb, turned, 
     plain(k,p.path,-.4,.2,0xa9a08f);
     plain(k,vec([[-36,-21],[-26,-29],[28,-29],[40,-19],[41,24],[31,33],[-28,33],[-38,24]]),-.4,.34,0x9fae58);
     for(const [x,z,r] of [[-38,-10,-1],[38,-10,1]])for(let i=0;i<3;i++)box(i%2?0xcfc8b8:0xe0dacb,x+r*i*1.1,.3+i*.35,z+4,1.1,.6+i*.7,17-i*1.5);
+    // Red lettering along the field's edge, in front of the trees.
+    box(0x807973,0,.67,32,29,.72,1);
+    wordmark(k,'ALUN-ALUN TEMANGGUNG',0,2.03,32.38,2.36,0,'#ce3423');
     // Small stage with the town emblem.
     box(0xe9e5da,1,.8,-16,7,1.4,5);for(const s of [-1,1])for(const t of [-1,1])box(white,1+s*2.9,3.4,-16+t*2,.3,4,.3);
     box(0xf3f1ea,1,5.5,-16,7,.35,5);k.shape(disc,0x3d4a44,1,3.6,-18.2,2.4,2.4,.2);
