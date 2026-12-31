@@ -25,7 +25,10 @@ export function limestoneShader(shader){
       float bed=h+3.*vnoise(p*.052)+.75*crack;
       float strata=vnoise(vec2(face.x*.068,bed*.7));
       float grain=fbm(face*.52+vec2(p.y*.4,crack));
-      diffuseColor.rgb*=vec3(.93,.81,.71)*(.2+.45*strata+.52*grain+.34*crack)
+      float fissure=1.-smoothstep(.01,.065+fwidth(crack),abs(crack-.43));
+      float ledge=smoothstep(.48,.82,strata)*(1.-smoothstep(.4,2.,fwidth(h)));
+      diffuseColor.rgb*=vec3(.96,.87,.76)*(.27+.35*strata+.46*grain+.34*crack+.18*ledge)
+        *(1.-.27*fissure*(1.-smoothstep(.08,.32,fwidth(crack))))
         *mix(.21,1.,smoothstep(-2.,9.,bed));
     }
   `);
@@ -163,13 +166,17 @@ vec3 facade(float id, float H, float kind, vec2 wall, vec3 N, float roof, float 
 vec3 illumination(vec3 N) {
   float fres;
   vec3 reflection = skyReflect(N, fres);
-  float lit = step(hash12(windowCell + seed), mix(.18,.52,glassLevel));
+  // Adjacent rooms share a tenant, while floors can close independently.
+  float floorUse=hash12(vec2(seed,windowCell.y));
+  float room=hash12(vec2(floor(windowCell.x/3.),windowCell.y)+seed*1.73);
+  float lit=step(hash12(windowCell+seed),mix(.18,.52,glassLevel)*(.36+.76*floorUse+.52*room));
   float supply = power(vWPos.xz+vHome.xy);
   // Some towers have a generator for a part of their lights.
   if (supply < .5 && storeys > 40. && hash11(seed*3.7) > .45 && uOutage.w > ${GENERATORS.toFixed(1)} + 5.*hash11(seed*1.9)) {
     supply = .8; lit *= step(hash12(windowCell*1.7 + seed),.34);
   }
-  vec3 nightColor = mix(vec3(1.,.68,.34),vec3(.79,.89,1.),step(.7,hash11(seed)));
+  float cool=smoothstep(.25,.85,.51*hash11(seed)+.27*room+.22*glassLevel);
+  vec3 nightColor=mix(vec3(1.,.54,.22),vec3(.69,.84,1.),cool)*(.52+.42*room+.22*floorUse);
   return winMask * (reflection * (.026 + .24*fres) * (1.-.9*uNight) * (1.-.55*uFine)
     + nightColor * lit * uNight * supply * .94) + reflection * zinc * .045 * (1.-uNight);
 }
@@ -336,9 +343,9 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     // Swells travelling north from the Indian Ocean. Fade subpixel crests.
     vec2 sea=p+vHome.xy;
     float south=smoothstep(0.,16000.,sea.y-clamp(85000.+sea.x*.22,82000.,210000.));
-    float swell=sin(sea.y*.155+t*1.31+2.*sin(sea.x*.023)+.7*sin(sea.x*.081+t*.4));
+    float swell=sin(sea.y*.155+t*1.31+6.*vnoise(sea*.016)+.7*sin(sea.x*.081+t*.4));
     float foam=smoothstep(.85,1.,swell)*south*(1.-smoothstep(2.,15.,fwidth(p.y)));
-    foam*=smoothstep(.25,.85,vnoise(sea*vec2(.011,.038)+t*.12));
+    foam*=.68*smoothstep(.49,.88,vnoise(sea*vec2(.023,.058)+t*.12));
     // Shallow shelves around Belitung, Derawan and the western Bira cove.
     float reefDistance=min(min(length(sea-vec2(86963.,-402797.))/510.,
       length(sea-vec2(97260.,-401280.))/660.),min(length(sea-vec2(1262586.,-935718.))/960.,
@@ -780,6 +787,12 @@ export function texGroundMaterial(tex, color, mode, layer = 0) {
     vec3 base=mix(vec3(.081,.15,.065),vec3(.28,.265,.238),urban);
     base*=.78+.4*vnoise(P*.0013);
     vec4 grown=coverAt(P,fwP);
+    // Break up bare upland slopes without tinting roads, rivers or mapped crops.
+    float upland=smoothstep(160.,950.,vRise.x)*(1.-urban)*(1.-max(road,rail));
+    float rock=smoothstep(.35,.84,vRise.y+.22*(zone-.5));
+    vec3 ridge=mix(vec3(.042,.095,.028),vec3(.17,.139,.103),rock)*(.66+.43*zone+.25*nBroad);
+    c=mix(c,ridge,upland*.55);
+    base=mix(base,ridge,upland*.74);
     c=mix(c,grown.rgb,grown.a);
     base=mix(base,grown.rgb,grown.a*(1.-.55*urban));
     base=mix(base,vec3(.035,.093,.099),river);

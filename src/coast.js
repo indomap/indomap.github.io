@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { KIND, covers, kindAt } from './cover.js';
+import { NOISE } from './materials/architecture.js';
 
 // How far up the sand the water stands, in the heights of the slope below. At
 // the lowest water of the day, and without data, the sea is where it was built.
@@ -101,6 +102,7 @@ const padarBeaches=[
 // lies at -5 (see RELIEF_SKIRT in relief.js).
 export function beachGeometry({all,squares},key,kind=()=>0) {
   const [cx,cn]=key.split(',').map(Number),ox=(cx+.5)*SQUARE,on=(cn+.5)*SQUARE,pos=[],colors=[],index=[],color=new THREE.Color();
+  const surf=[];
   const near=all.filter(({box:b})=>b[0]<ox+SQUARE&&b[2]>ox-SQUARE&&b[1]<on+SQUARE&&b[3]>on-SQUARE);
   const wet=[...rivers.values()].flat().filter(({box:b})=>b[0]<ox+SQUARE&&b[2]>ox-SQUARE&&b[1]<on+SQUARE&&b[3]>on-SQUARE);
   const mouth=(x,n)=>wet.some(({ring,box:b})=>x>b[0]&&x<b[2]&&n>b[1]&&n<b[3]&&within(ring,x,n));
@@ -131,12 +133,16 @@ export function beachGeometry({all,squares},key,kind=()=>0) {
     const tone=beach??(open?river:muddy?mud:shelf>.5?[0x695e53,0x514940,0x423e3a]:v<-.3&&n<-95000?south:sand);
     const wide=((muddy?6:11)+wave(x,n)*(muddy?7:16))*(1-.78*shelf);
     const start=pos.length/3;
-    for(const [off,y,c] of [[-3-wave(n*2.3,x*2.3)*(muddy?4:14),.72,tone[0]],[0,.8,tone[0]],[wide*.55,-2.6,tone[1]],[wide,-4.72,tone[2]],[wide+5,-4.9,shallow],[wide+21,-5.3,deep]]){
+    // Round the wet edge without shifting the mapped land or cutting into coves.
+    const bend=Math.max(-wide*.22,Math.min(wide*.22,((a[0]+b[0]-2*x)*u+(a[1]+b[1]-2*n)*v)*.22));
+    const rim=wide+bend,exposed=!open&&!muddy;
+    for(const [off,y,c] of [[-3-wave(n*2.3,x*2.3)*(muddy?4:14),.72,tone[0]],[0,.8,tone[0]],[rim*.55,-2.6,tone[1]],[rim,LOW,tone[2]],[rim+5,-4.9,shallow],[rim+(exposed?36:21),-5.3,deep]]){
       // Sand at the foot of the cliff stays at sea level.
       const level=beach?Math.min(y,-2.8):kelingking||diamond?Math.min(y,-4.18):y;
       pos.push(x+u*off-ox,level,-(n+v*off)+on);
       color.setHex(c);
       colors.push(color.r,color.g,color.b);
+      surf.push(exposed?1:0);
     }
     return start;
   };
@@ -161,25 +167,41 @@ export function beachGeometry({all,squares},key,kind=()=>0) {
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geo.setAttribute('surf',new THREE.Uint8BufferAttribute(surf,1));
   geo.setIndex(index);
   geo.computeVertexNormals();
   return {geo,at:[ox,0,-on]};
 }
 
 // `changed` asks for a new picture, also while the camera stands still.
-export function addBeaches(rings,viewport,world,changed) {
+export function addBeaches(rings,viewport,world,changed,clock) {
   look=changed;
   const coast=coastSquares(rings),material=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   material.defines={RELIEF_SKIRT:''};
   material.onBeforeCompile=s=>{
     Object.assign(s.uniforms,water);
-    s.vertexShader='varying float vSlope;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSlope=position.y;');
-    s.fragmentShader='uniform float uLevel;varying float vSlope;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      if(uLevel>-4.7){
+    s.uniforms.uSurfTime=clock;
+    const vary='varying float vSlope; varying vec3 vBeach;\n';
+    s.vertexShader=vary+'attribute float surf;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvSlope=position.y;vBeach=vec3(position.xz,surf);');
+    s.fragmentShader=vary+NOISE+'uniform float uLevel,uSurfTime;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+      {
         float deep=uLevel-vSlope,px=fwidth(vSlope)+.02;
-        diffuseColor.rgb*=1.-.28*(1.-smoothstep(0.,.7,-deep));
-        diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.05,.21,.23),vec3(.003,.063,.114),smoothstep(0.,2.6,deep)),smoothstep(-px,px,deep)*step(vSlope,-.9));
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.8,.8),(1.-smoothstep(.05,.09+px,abs(deep)))*.6);
+        vec2 p=vBeach.xy;
+        float detail=1.-smoothstep(1.,6.,max(fwidth(p.x),fwidth(p.y)));
+        float swell=vnoise(p*.057+uSurfTime*.14);
+        float wash=deep+.09*sin(uSurfTime*1.42+5.*swell)*vBeach.z;
+        float wet=smoothstep(-px,px,wash);
+        diffuseColor.rgb*=.73+.27*smoothstep(0.,.86,-wash);
+        // The ocean plane clips the slope at -5. Match its linear albedo
+        // before that intersection, even where the tide covers the sand.
+        float depth=clamp((-4.72-vSlope)/.28,0.,1.);
+        float fade=smoothstep(.06,.96,depth+.18*(swell-.5)*(1.-depth));
+        vec3 shelf=mix(vec3(.07,.32,.29),vec3(.0044,.0212,.0296),fade);
+        shelf=mix(shelf,vec3(.004,.065,.105),smoothstep(.3,2.7,deep)*(1.-fade));
+        diffuseColor.rgb=mix(diffuseColor.rgb,shelf,wet*vBeach.z);
+        float lace=smoothstep(.24,.78,vnoise(p*.48-uSurfTime*.31)+.32*swell);
+        float foam=1.-smoothstep(.018,.09+min(px,.15),abs(wash));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.87,.84),detail*vBeach.z*foam*lace*.83);
       }`);
   };
   material.customProgramCacheKey=()=>'pantai';

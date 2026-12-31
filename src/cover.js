@@ -126,15 +126,17 @@ export function streamCover(changed,load=download) {
 // P is the place in metres from vHome, fwP how much land one pixel shows.
 const LOOK=/* glsl */`
 uniform highp usampler2D uKinds; uniform vec4 uKindsAt;
-uint kindOf(vec2 P){
+vec2 coverCell(vec2 P){
   vec2 at=(vec2(P.x,-P.y)+(vec2(vHome.x,-vHome.y)-uKindsAt.xy))/${CELL}.;
-  at+=vec2(vnoise(P*.047),vnoise(P*.047+9.))*1.3-.65;
+  return at+vec2(vnoise(P*.047),vnoise(P*.047+9.))*1.3-.65;
+}
+uint cellKind(vec2 at){
   return at.x>=0.&&at.y>=0.&&at.x<uKindsAt.z&&at.y<uKindsAt.z ? texelFetch(uKinds,ivec2(at),0).r : 0u;
 }
 `;
 // A mapped fish or salt pond is not one sheet of water, so the ground shows there.
 export const DRAINED=LOOK+/* glsl */`
-bool drained(vec2 P){uint k=kindOf(P);return k==${KIND.pond}u||k==${KIND.salt}u;}
+bool drained(vec2 P){uint k=cellKind(coverCell(P));return k==${KIND.pond}u||k==${KIND.salt}u;}
 `;
 export const COVER=LOOK+/* glsl */`
 uniform sampler2D uShares; uniform vec4 uSharesXf; uniform float uMonth;
@@ -181,7 +183,8 @@ vec4 coverFar(vec2 P){
   return vec4(c/sum*(.88+.24*vnoise(P*.0009)),min(1.,sum));
 }
 vec4 coverNear(vec2 P,float fwP){
-  uint kind=kindOf(P);
+  vec2 cell=coverCell(P);
+  uint kind=cellKind(cell);
   if(kind==0u)return vec4(0.);
   float fine=1.-smoothstep(5.,15.,fwP),grain=.86+.28*vnoise(P*.55);
   vec3 c;
@@ -229,7 +232,15 @@ vec4 coverNear(vec2 P,float fwP){
     c=canopy(P,vec3(.046,.108,.028),9.,fwP);
   }else if(kind==${KIND.mangrove}u){
     c=canopy(P,vec3(.034,.080,.030),6.,fwP);
-  }else c=canopy(P,vec3(.022,.066,.020),11.,fwP);
+  }else{
+    // Feather only the forest side of clearings. Keep mapped fields intact.
+    vec2 edgeDist=fract(cell)-.5;
+    vec2 weight=smoothstep(vec2(.12),vec2(.5),abs(edgeDist));
+    float fringe=.62*max(cellKind(cell+vec2(sign(edgeDist.x),0.))==0u?weight.x:0.,
+                         cellKind(cell+vec2(0.,sign(edgeDist.y)))==0u?weight.y:0.);
+    c=canopy(P,mix(vec3(.022,.066,.020),vec3(.066,.117,.033),fringe),11.,fwP);
+    return vec4(c,1.-.65*fringe);
+  }
   return vec4(c,1.);
 }
 // Cells are clear up close, and shares of the land from far.

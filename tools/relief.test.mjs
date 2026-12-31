@@ -187,6 +187,24 @@ test('limestone shading only marks cliff faces near the Bali cuts',()=>{
   }
 });
 
+test('gentle limestone bends share a normal, square corners remain crisp',()=>{
+  const x=912962,n=-292730;
+  const ring=[x-40,n-40,x,n-44,x+40,n-40,x+40,n+40,x-40,n+40];
+  const bend=new Set(),corner=new Set();
+  squaresOf([ring],16384,(part,x0,n0)=>{
+    const {shore}=landGeometry([part],x0,n0,16384,CELL,{x,z:-n},260,[[1,2,3],[4,5,6]]);
+    if(!shore)return;
+    const {position:p,normal:v}=shore.attributes;
+    for(let i=0;i<p.count;i++){
+      const key=v.getX(i)+','+v.getZ(i);
+      if(p.getX(i)===0&&p.getZ(i)===44)bend.add(key);
+      if(p.getX(i)===40&&p.getZ(i)===40)corner.add(key);
+    }
+  });
+  assert.equal(bend.size,1);
+  assert.equal(corner.size,2);
+});
+
 test('the ground covers its outline and follows the grid',async()=>{
   const p=at(107.617,-6.812);
   await go(p);

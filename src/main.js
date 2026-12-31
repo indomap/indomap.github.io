@@ -479,7 +479,7 @@ async function extendMap() {
       return ()=>{districts.drop(tiles);back();};
     }});
   }
-  addBeaches(region.land,viewport,world,()=>{viewport.scale=null;});
+  addBeaches(region.land,viewport,world,()=>{viewport.scale=null;},G.uTime);
   createMountains(world,viewport,({x,n})=>{
     const ground=grounds.find(([land])=>land.some(ring=>inPoly(ring,x,n)));
     if(!ground)return slopes;

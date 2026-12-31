@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { addMouths, beachGeometry, coastSquares } from '../src/coast.js';
+import { KIND } from '../src/cover.js';
 
 const island=[1000,1000,5000,1000,5000,5000,1000,5000].map(v=>v+300000);
 const heights=made=>Array.from({length:made.geo.attributes.position.count},(_,i)=>made.geo.attributes.position.getY(i));
@@ -23,6 +24,16 @@ test('sand slopes from the land to below the sea, outside of the land',()=>{
     assert.ok(Math.min(...heights(made))<-5&&made.geo.attributes.normal.array.every(Number.isFinite));
   }
   assert.ok(triangles>7000&&triangles<12000,triangles);
+});
+
+test('surf follows exposed beach sections but skips mangroves and fish ponds',()=>{
+  const coast=coastSquares([island]);
+  for(const kind of [0,KIND.mangrove,KIND.pond]){
+    const key=[...coast.squares.keys()][0];
+    const {position,surf}=beachGeometry(coast,key,()=>kind).geo.attributes;
+    assert.equal(surf.count,position.count);
+    assert.ok(surf.array.every(v=>v===(kind?0:1)));
+  }
 });
 
 test('no sand on a border between two regions and water at the mouth of a river',()=>{
