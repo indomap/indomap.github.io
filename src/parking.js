@@ -17,6 +17,12 @@ const routes={
     curve([[11.5,8],[11.5,3],[14,-1],[20,-2]]),
     curve([[20,-2],[0,-2],[-3,3],[-3,12],[2,16],[25,16],[30,13],[30,10]])
   ],
+  // Bay 6 is closer to the entrance, but occupied at lunch and dinner.
+  restNear:[
+    curve([[30,10],[30,4],[26,-1],[23,-1],[21.7,2],[21.7,8]]),
+    curve([[21.7,8],[21.7,3],[24,-2],[27,-2]]),
+    curve([[27,-2],[18,-2],[0,-2],[-3,3],[-3,12],[2,16],[25,16],[30,13],[30,10]])
+  ],
   fuel:[
     curve([[3.5,4],[3,7],[0,8],[-3,7],[-3.5,4],[-3.5,1]]),
     null,
@@ -62,7 +68,7 @@ export function parkingActivity(lots,jumps,fuel=[]){
   if(!jumps)sites.pop();
   else jumps.set('garagePGN',{name:'Keluar masuk parkir PGN',group:'Aktivitas jalan',
     view:[x-52,-n+21,52,18,40,3],onVisit:()=>{origin=undefined;}});
-  return (actors,view,seconds,level,target,fleet,hour=12)=>{
+  return (actors,view,seconds,level,target,fleet,hour=12,full=false)=>{
     if(origin===undefined)origin=seconds-9;
     if(!level||view.height>380)return;
     for(const [u,v,a,kind,brand,size] of sites){
@@ -70,7 +76,10 @@ export function parkingActivity(lots,jumps,fuel=[]){
       if(Math.hypot(target.x-u,target.z+v)>view.height*5+120 || !view.visible(u,2,-v,garage?96:42,false))continue;
       // The way to the car park is longer, so the cycle runs slower.
       const t=garage?(seconds-origin)*.6:seconds+Math.abs(Math.round(u+v))%36;
-      const p=parkingPose(kind,t);
+      // The holiday scene fills all three free bays, including our destination.
+      if(kind==='rest'&&full)continue;
+      const occupied=hour>=10&&hour<20;
+      const p=parkingPose(kind==='rest'&&!occupied?'restNear':kind,t);
       if(kind==='fuel'){
         const [stretch,shift]=[[1,2.6],[.86,1.8],[.52,1.6],[.85,-2]][size];
         p.z=p.z*stretch+shift;
@@ -80,7 +89,7 @@ export function parkingActivity(lots,jumps,fuel=[]){
       // The two empty bays beside the shops are clear of the reversing path.
       if(kind==='rest'&&hour>=6&&hour<22){
         group.vehicle('mpv',1.3,0,8,Math.PI/2,0x455467);
-        if(hour>=10&&hour<20)group.vehicle('car',21.7,0,8,-Math.PI/2,0xa63b31);
+        if(occupied)group.vehicle('car',21.7,0,8,-Math.PI/2,0xa63b31);
       }
       const gas=brand==='gas';
       group.vehicle(garage?'mpv':gas?'bajaj':'car',p.x,0,p.z,p.angle,garage?0x2474a2:gas?0x1d5fb8:0xad3239,p.brake,p.turn);

@@ -129,7 +129,12 @@ function mountLife(data,world,view,jumps){
     const score=([x,n])=>Math.hypot(x-east,n-north);
     const [x,n,a,w]=rows.reduce((a,b)=>score(a)<score(b)?a:b);
     const view=[x,-n,Math.max(17,w*2.46),a*180/Math.PI+16,w>10?35:25,key==='hospital'?9:w>10?5:3];
-    jumps.set('life-'+key,{name:key==='mini'?'Minimarket lokal':name,group,view});
+    const shortcut={name:key==='mini'?'Minimarket lokal':name,group,view};
+    // Frame the schoolyard on narrow screens, where fitting the entire lot
+    // otherwise puts small children outside the pedestrian detail range.
+    if(['sd','smp','sma'].includes(key))
+      shortcut.portrait=[x+6*Math.sin(a),-n+6*Math.cos(a),24,view[3],35,3];
+    jumps.set('life-'+key,shortcut);
   }
   let elapsed=0;
   return (dt,hour)=>{

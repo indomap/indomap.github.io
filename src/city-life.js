@@ -56,11 +56,17 @@ const sites=[
 });
 
 // Camera shortcuts follow the Java scenes without resetting the live clock.
-export function worldActivity(hour,active){
+export function worldActivity(hour,active,day){
   for(const site of active){
     if(site.started&&site.view&&['newyear','competitions','homecoming','takbiran','christmas','lunarNewYear','capgomeh'].includes(site.id))return 'event-'+site.id;
   }
   for(const id of ['morningMarket','nightMarket'])if(scheduled(id,hour,'work',{}))return id;
+  if(scheduled('lunch',hour,day,{}))return 'foodQueue';
+  if(day!=='weekend'&&day!=='cfd'){
+    if(hour>=13.5&&hour<15)return 'home-school';
+    if(hour>=15&&hour<16.5)return 'campusOut';
+    if(hour>=16.5&&hour<18)return 'officeOut';
+  }else if(hour>=11&&hour<18)return 'mallVisit';
 }
 
 export function cityPresets(jumps){

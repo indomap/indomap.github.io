@@ -1,4 +1,10 @@
 {
+  "life_office_in": "Arriving at work",
+  "life_office_out": "Leaving work",
+  "life_campus_out": "Leaving campus",
+  "life_mall_visit": "Mall visitors",
+  "life_food_queue": "Lunch queue",
+  "life_cafe": "Dinner at the café",
   "video_editor_0": "Video editor",
   "video_editor_1": "Create a tour or record map activity",
   "video_editor_2": "Record activity",

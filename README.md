@@ -545,6 +545,10 @@ Selama belajar, label dan kartu tempat disembunyikan. Tutup Ruang Belajar untuk 
 
 ## Aktivitas jalan dan penumpang
 
+- Di pencarian kawasan, pilih **Masuk kantor**, **Pulang kantor**, **Pulang kuliah**, **Pengunjung mal**, **Antrean makan siang**, atau **Makan malam di kafe**. Pintasan memilih lokasi dan jam contoh. Untuk mempertahankan jam saat ini, gunakan **Hari → Lihat** saat ada kegiatan. Pasar Gondangdia dan acara musiman tetap mendapat prioritas.
+- Di Jabodetabek, arus orang di pintu kantor, kampus, dan mal berubah menurut jam dan hari. Halaman sekolah menampilkan siswa saat masuk, istirahat, dan pulang pada hari kerja. Sebagian warung dan kafe menampilkan antrean atau pengunjung di meja. Hujan mengurangi keramaian di luar. Atur **Kepadatan pejalan kaki** untuk mengubah jumlah orang. Jadwal dan jumlah orang adalah simulasi.
+- Antrean di peron menyusut saat penumpang naik, lalu terisi kembali. Mobil di rest area memilih petak kosong dan memberi tempat kepada adegan mudik saat area penuh.
+
 - Di pencarian kawasan kiri atas, pilih **Zebra cross** untuk melihat kendaraan antre di lampu merah, pejalan kaki, pedagang, dan polisi yang memberi isyarat. Kendaraan di simpang adalah kendaraan yang sama dengan di jalan sekitarnya. Pejalan kaki menunggu fase khusus saat kedua arah kendaraan mendapat lampu merah dan simpang sudah kosong.
 - Cari **Jembatan penyeberangan**, **ATM Center**, **Alfamart**, **Halte Angkot**, atau **Bangku taman dan olahraga**. Pilih cuaca **Hujan** untuk melihat payung. Kepadatan nol menyembunyikan pejalan kaki dinamis.
 - Cari **Naik turun** lalu pilih KRL, MRT, LRT atau TransJakarta. Pintasan memilih kedatangan sesuai kalender, menutup filter transit dan menjalankan jam simulasi pada 1×. Animasi pintu dan penumpang mengikuti waktu berhenti di peron permukaan dan layang. Saat kamera dekat, bagian atas halte dan stasiun generik disembunyikan agar peron terlihat.

@@ -1306,7 +1306,7 @@ function ui() {
     if(state.preview){
       minutes=preset.h*60;
       if(state.preview==='jumat')document.querySelector('#days [data-mode="friday"]').click();
-      if(['school','lunch'].includes(state.preview))document.querySelector('#days [data-mode="work"]').click();
+      if(['school','lunch','officeIn','officeOut','campusOut'].includes(state.preview))document.querySelector('#days [data-mode="work"]').click();
       document.querySelector('#speeds [data-speed="1"]').click();
     }
     if(preset?.flood){
@@ -1746,7 +1746,7 @@ function loop(now, first=false) {
   helicopterLabel(active,height,lens);
   if(!$('daySheet').hidden){
     const visit=$('worldVisit');
-    const id=worldActivity(minutes/60,state.events.active);
+    const id=worldActivity(minutes/60,state.events.active,day);
     const place=id&&destinations.jumps.get(id);
     visit.hidden=!place;
     if(place&&visit.dataset.place!==id){
