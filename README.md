@@ -453,6 +453,9 @@ Buka **Jelajah → Ruang Belajar**. Pilih ibu kota provinsi, geografi, bentang a
 - **Kuis** memilih 8 dari 38 ibu kota atau 4 soal untuk topik lain. Setiap jawaban membuka pembahasan. Nilai terbaik tersimpan di peramban. Mengulang soal yang keliru tidak mengubah rekor.
 - **Tur kelas** memberi guru kendali atas perpindahan kamera. Diskusikan pertanyaan, pilih **Bahas**, lalu lanjut ke lokasi berikutnya. Tur ibu kota mencakup semua provinsi. Tur kelas tidak mencatat skor.
 - **Latihan kebencanaan** memakai skenario pilihan tindakan berdasarkan [panduan BMKG](https://content.bmkg.go.id/wp-content/uploads/Petunjuk-keselamatan-gembabumi-tsunami_171024.pdf). Diorama tidak menyediakan rute evakuasi nyata.
+- **Simulasi bencana** menampilkan denah fiktif untuk banjir, gempa, tsunami, erupsi, dan kebakaran gedung. Pilih jalur A, B, atau C, lalu amati apakah bahaya memotong jalur sebelum mencapai titik kumpul. Tekan **Jeda** untuk maju per langkah. Jika pengurangan gerak aktif, latihan dimulai secara manual.
+
+Denah memakai aturan ilustratif tanpa skala jarak atau waktu nyata. Latihan tidak mengubah skor kuis, cuaca, laporan BMKG, lalu lintas, maupun kejadian di peta. Materi merujuk ke panduan BMKG di atas, [BPBD Sleman](https://simantab.slemankab.go.id/edukasi), dan [prosedur kebakaran RSUD Koja](https://rsudkoja.jakarta.go.id/ppid-koja/include/doc/79-CODE-RED.pdf).
 
 Selama belajar, label dan kartu tempat disembunyikan. Tutup Ruang Belajar untuk membuka Cerita lagi. Pertanyaan dan pembahasan di `src/lessons.js` terpisah dari narasi Cerita dan Tur bertema.
 
