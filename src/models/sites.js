@@ -423,7 +423,16 @@ export function fitSites(tile,sites,inside,inLot){
       // A mapped podium can contain the centres of separate high rises.
       if(s.upgrade && tile.blocks[i+5]>10*(s.h+5) && Math.hypot(x-s.x,z-s.z)>.5)return false;
       if(s.id.endsWith('Strip') || s.draw===station && tile.blocks[i+5]>300)return false;
-      return s.contains(x,z);
+      if(s.contains(x,z))return true;
+      // Sample inside the rotated footprint. A roof overhang alone should
+      // not erase a neighbour, nor should a landmark without a loaded mask.
+      if(!s.upgrade||!s.draw||!s.mask||tile.blocks[i+5]>120)return false;
+      const w=tile.blocks[i+2]/8,d=tile.blocks[i+3]/8;
+      const {min,max}=s.bounds,r=w+d;
+      if(x<min.x-r||x>max.x+r||z<min.z-r||z>max.z+r)return false;
+      const angle=tile.blocks[i+4]/1000,c=Math.cos(angle),q=Math.sin(angle);
+      const hit=(u,v)=>s.contains(x+u*c+v*q,z-u*q+v*c);
+      return hit(.75*w,0)||hit(-.75*w,0)||hit(0,.75*d)||hit(0,-.75*d);
     }) || (tile.blocks[i+5]<=120 && inLot?.(x,-z,tile.blocks[i+2]/8,tile.blocks[i+3]/8,tile.blocks[i+4]/1000,split)))removed.add(i/6);
   }
   if(removed.size){

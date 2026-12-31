@@ -650,6 +650,24 @@ export function landGeometry(rings,x0,n0,size,cell,home,depth,[top,bottom]) {
       shore.setAttribute('limestone',new THREE.Uint8BufferAttribute(mask,1));
     }
     shore.computeVertexNormals();
+    // The two triangles in each cliff panel duplicate both endpoints.
+    // Blend their lighting across shallow bends, preserving sharp headlands.
+    if(limestoneFaces.length){
+      const joins=new Map(),normal=shore.attributes.normal,p=shore.attributes.position;
+      for(const i of limestoneFaces){
+        for(const offsets of [[0,3,5],[1,2,4]]){
+          const j=i+offsets[0],key=p.getX(j)+','+p.getZ(j);
+          const face=new THREE.Vector3().fromBufferAttribute(normal,j);
+          const other=joins.get(key);
+          if(other&&face.dot(other.face)>.55){
+            face.add(other.face).normalize();
+            for(const k of other.vertices)normal.setXYZ(k,face.x,face.y,face.z);
+            for(const k of offsets)normal.setXYZ(i+k,face.x,face.y,face.z);
+            joins.delete(key);
+          }else joins.set(key,{face,vertices:offsets.map(k=>i+k)});
+        }
+      }
+    }
     shore.userData.home=home;
   }
   return {ground:g,shore};

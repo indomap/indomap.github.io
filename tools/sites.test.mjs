@@ -10,6 +10,17 @@ import { siteCatalog,fitSites, samePlace, uncovered } from '../src/models/sites.
 import { districts, entrances } from '../src/models/districts.js';
 import { footprints } from '../src/models/district-plans.js';
 import { parkViews, parkSites } from '../src/models/parks.js';
+
+test('rotated low blocks penetrating a landmark are cleared while neighbours stay',()=>{
+  const contains=(x,z)=>Math.abs(x)<10&&Math.abs(z)<10;
+  const site={id:'test',upgrade:true,draw:true,mask:contains,contains,h:20,x:0,z:0,
+    bounds:new THREE.Box3(new THREE.Vector3(-10,0,-10),new THREE.Vector3(10,20,10))};
+  const tile={x:0,y:0,bounds:[-40,-40,40,40],blocks:new Int16Array([
+    0,30,80,16,1571,60, 0,30,80,16,0,60, 0,30,80,16,1571,320
+  ])};
+  fitSites(tile,[site],()=>false);
+  assert.deepEqual([...tile.blocks],[0,30,80,16,0,60, 0,30,80,16,1571,320]);
+});
 import { station } from '../src/models/terminals.js';
 import { flightPath } from '../src/models/flights.js';
 import { housing } from '../src/models/neighborhoods.js';
