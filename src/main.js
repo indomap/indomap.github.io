@@ -1187,7 +1187,20 @@ function ui() {
       explore.exit();
       if(transit.state.mode||transit.state.route)$('exitTransit').click();
     }});
-  interact=createInteraction({canvas,world,tall,viewport,mats,transit,traffic,photo,games,props,places:spots,
+  async function suggest(place){
+    const {x,z}=place??controls.target;
+    const view=viewLink({pos:camera.position,tgt:controls.target});
+    explore.close();
+    try{
+      const {openContribution}=await import('./community.js');
+      openContribution({x,z,view,name:place?.name??''});
+    }catch(error){
+      console.warn(error);
+      toast(document.documentElement.lang==='en'?'Could not load form.':'Formulir belum bisa dimuat.');
+    }
+  }
+  $('communityOpen').onclick=()=>suggest();
+  interact=createInteraction({suggest,canvas,world,tall,viewport,mats,transit,traffic,photo,games,props,places:spots,
     pedestrians:updatePedestrians,labels:updateLabels,buildings:()=>D.buildings,
     sound:cityAudio.effect,view:()=>lastView,blocked:()=>!!explore.mode||games.mode==='quiz'||games.mode==='education'||games.mode==='disaster',
     zoom:{

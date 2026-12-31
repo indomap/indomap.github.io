@@ -352,7 +352,7 @@ export function createGames({icons,places,peaks,move,vista,target,props,sound,on
   }
   $('explore').addEventListener('click',()=>{badges();arcade.ready().then(badges,()=>{});});
   addEventListener('keydown',e=>{
-    if(e.key!=='Escape'||!mode||e.defaultPrevented||$('recordDialog')?.open||document.body.dataset.ride||'photo' in document.body.dataset)return;
+    if(e.key!=='Escape'||!mode||e.defaultPrevented||$('recordDialog')?.open||$('community')?.open||document.body.dataset.ride||'photo' in document.body.dataset)return;
     // The same key press would close the question again.
     e.preventDefault();
     leave();
