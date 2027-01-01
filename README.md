@@ -506,6 +506,10 @@ Perintah pemeriksaan hanya menulis laporan dan diagram di `raw/osm-review/`. Ops
 
 ### Sinkronisasi harian OSM
 
+Sebelum memasang dependensi, workflow membaca dan memvalidasi `state.txt` dari Geofabrik. Langkah ini dilewati untuk rollback. Jalankan `python tools/osm_feed.py` untuk memeriksa koneksi secara lokal tanpa mengubah peta.
+
+Jika terjadi gangguan sementara, setiap unduhan dicoba hingga empat kali dengan jeda 5, 15, lalu 45 detik. Percobaan kedua dan keempat memakai IPv4 melalui `curl` bila tersedia. Verifikasi sertifikat tetap aktif. Jika semua percobaan gagal, job melaporkan kegagalan di ringkasan Actions dan berhenti sebelum memperbarui peta, riwayat, atau nomor urutan. Jalankan ulang job setelah koneksi pulih. Cache perubahan yang rusak akan diunduh ulang.
+
 **Actions → Daily OSM Indonesia** memeriksa [perubahan Geofabrik Indonesia](https://download.geofabrik.de/asia/indonesia-updates/) setiap hari sekitar 02.17 WIB. Jadwal mengikuti waktu runner GitHub. Untuk menjalankan secara manual, pilih **Run workflow** pada cabang `main`.
 
 | Operasi | Hasil |

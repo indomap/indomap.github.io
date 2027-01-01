@@ -167,6 +167,39 @@ class Daily(unittest.TestCase):
         with self.assertRaises(ValueError):
             daily.parse(gzip.compress(b"<osm/>"))
 
+    def test_preflight_and_corrupt_cache(self):
+        state = self.f.root / "state.txt"
+        state.write_bytes(b"sequenceNumber=7\ntimestamp=2027-01-01T00:00:00Z")
+        path = self.f.root / "7.osc.gz"
+        path.write_bytes(b"truncated")
+        data = gzip.compress(ET.tostring(doc()))
+        with (
+            patch.object(daily, "CACHE", self.f.root),
+            patch.object(daily, "fetch", side_effect=[state.read_bytes(), data]) as get,
+        ):
+            self.assertEqual(daily.next_diff(6, state)[2], data)
+            self.assertEqual(get.call_count, 2)
+            self.assertEqual(path.read_bytes(), data)
+
+    def test_unavailable_feed_does_not_publish(self):
+        from osm_feed import Unavailable
+
+        with (
+            chdir(self.f.root),
+            patch.dict(daily.os.environ, GITHUB_OUTPUT="step.txt"),
+            patch.object(daily, "fetch", side_effect=Unavailable("offline")),
+        ):
+            daily.HISTORY.parent.mkdir()
+            daily.HISTORY.write_bytes(b'[{"sequence":7}]')
+            daily.STATE.parent.mkdir()
+            snapshot = daily.encode_state(7, {}, [])
+            daily.STATE.write_bytes(snapshot)
+            with self.assertRaises(Unavailable):
+                daily.run(apply=True)
+            self.assertEqual(daily.STATE.read_bytes(), snapshot)
+            self.assertEqual(daily.HISTORY.read_bytes(), b'[{"sequence":7}]')
+            self.assertFalse(Path("step.txt").exists())
+
     def test_preview_apply_repeat(self):
         feed = (7, "2026-12-31T21:24:20Z", gzip.compress(ET.tostring(doc())))
         with (
@@ -195,7 +228,7 @@ class Daily(unittest.TestCase):
             self.assertEqual(history[0]["buildings"], 1)
             saved = daily.STATE.read_bytes()
             daily.run(apply=True)
-            next_diff.assert_called_with(7)
+            next_diff.assert_called_with(7, None)
             self.assertEqual(saved, daily.STATE.read_bytes())
             self.assertFalse((daily.OUT / "index.html").exists())
             self.assertEqual(json.loads(daily.HISTORY.read_bytes()), history)

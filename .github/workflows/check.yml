@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - name: Check raw data manifest and offline restore
         run: python3 tools/test_raw_data.py
+      - name: Test OSM network recovery offline
+        run: python3 tools/test_osm_feed.py
       - run: npm run build
       # The build may only write files that Git ignores. src/places.json, for
       # one, keeps the day a new landmark joins the daily place: commit it.

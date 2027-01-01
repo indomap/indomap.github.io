@@ -32,6 +32,9 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Check Geofabrik connectivity and replication state
+        if: env.MODE != 'rollback'
+        run: python3 tools/osm_feed.py "$RUNNER_TEMP/osm-state.txt"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
@@ -64,6 +67,8 @@ jobs:
             export OSM_REV
             git fetch --depth=2 origin "$OSM_REV"
             args+=(--rollback)
+          else
+            args+=(--preflight "$RUNNER_TEMP/osm-state.txt")
           fi
           python tools/osm_daily.py "${args[@]}"
           cat raw/osm-daily/summary.md >> "$GITHUB_STEP_SUMMARY"
