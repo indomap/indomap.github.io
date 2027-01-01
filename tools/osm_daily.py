@@ -8,13 +8,14 @@ import re
 import struct
 import subprocess
 import xml.etree.ElementTree as ET
+import zlib
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
-import requests
 import shapely as sh
+from osm_feed import fetch, state
 from osm_increment import (
     KX,
     KY,
@@ -33,7 +34,6 @@ from osm_increment import (
     tile,
 )
 
-FEED = "https://download.geofabrik.de/asia/indonesia-updates/"
 STATE = Path("osm/daily.json.gz")
 HISTORY = Path("src/osm-history.json")
 CACHE = Path("raw/osm-feed")
@@ -59,31 +59,8 @@ class Review(Exception):
     """The source cannot be safely reconciled with this tile."""
 
 
-def fetch(name):
-    response = requests.get(
-        FEED + name,
-        timeout=(15, 90),
-        headers={
-            "User-Agent": "INDOMAP/1.0 (+https://github.com/indomap/indomap.github.io)"
-        },
-    )
-    response.raise_for_status()
-    return response.content
-
-
-def state(raw):
-    fields = dict(
-        line.split("=", 1)
-        for line in raw.decode().splitlines()
-        if "=" in line and not line.startswith("#")
-    )
-    stamp = fields["timestamp"].replace("\\:", ":")
-    datetime.fromisoformat(stamp)
-    return int(fields["sequenceNumber"]), stamp
-
-
-def next_diff(last):
-    latest, _ = state(fetch("state.txt"))
+def next_diff(last, preflight=None):
+    latest, _ = state(preflight.read_bytes() if preflight else fetch("state.txt"))
     if last > latest:
         raise ValueError("Feed is behind local cursor")
     if latest == last:
@@ -96,10 +73,17 @@ def next_diff(last):
         raise ValueError("Unexpected sequence")
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{number}.osc.gz"
+    if path.exists():
+        try:
+            parse(path.read_bytes())
+        except (gzip.BadGzipFile, EOFError, zlib.error, ET.ParseError, ValueError):
+            path.unlink()
     if not path.exists():
         data = fetch(name + ".osc.gz")
         parse(data)
-        path.write_bytes(data)
+        pending = path.with_suffix(".part")
+        pending.write_bytes(data)
+        pending.replace(path)
     for previous in CACHE.glob("*.osc.gz"):
         if previous.name != path.name:
             previous.unlink()
@@ -621,7 +605,7 @@ def automatic(undo, stats, accepted):
     )
 
 
-def run(apply=False, undo=False):
+def run(apply=False, undo=False, preflight=None):
     OUT.mkdir(parents=True, exist_ok=True)
     history = json.loads(HISTORY.read_bytes())
     saved = (
@@ -639,7 +623,7 @@ def run(apply=False, undo=False):
         cities = history[0]["cities"]
         issues, accepted = {}, []
     else:
-        feed = next_diff(saved["sequence"])
+        feed = next_diff(saved["sequence"], preflight)
         if not feed:
             for name in ("review.json", "index.html"):
                 (OUT / name).unlink(missing_ok=True)
@@ -709,5 +693,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--apply", action="store_true")
     cli.add_argument("--rollback", action="store_true")
+    cli.add_argument("--preflight", type=Path, help="Validated state.txt from this job")
     args = cli.parse_args()
-    run(args.apply, args.rollback)
+    run(args.apply, args.rollback, args.preflight)
