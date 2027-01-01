@@ -58,13 +58,51 @@ function movePin(point){
 pin.onchange=()=>movePin(marker.getLatLng());
 function showPin(){search.value=coordinates(marker.getLatLng()).join(', ');}
 marker.on('dragend',showPin);
+const inspect=$('#inspect');
+function syncInspector(){
+  inspect.disabled=$('#renderer').value!=='native'||!$('#buildings').checked;
+  if(inspect.disabled)inspect.checked=false;
+  map.closePopup();
+}
+for(const key of ['renderer','buildings','inspect'])$('#'+key).addEventListener('change',syncInspector);
+syncInspector();
 map.on('click',e=>{
+  if(inspect.checked){
+    const info=renderer.inspect(e.containerPoint,english);
+    const card=document.createElement('div'),title=document.createElement('strong');
+    title.textContent=info?(info.name??translate('Bangunan','Building')):translate('Tidak ada tapak yang bisa diperiksa di sini.','No inspectable footprint here.');
+    card.className='buildingInfo';
+    card.append(title);
+    for(const line of info?.lines??[]){
+      const row=document.createElement('div');
+      row.textContent=line;
+      card.append(row);
+    }
+    if(info?.url){
+      const meter=document.createElement('progress');
+      meter.max=100;meter.value=info.overlap;
+      meter.setAttribute('aria-label',translate('Tumpang tindih tapak','Footprint overlap'));
+      card.insertBefore(meter,card.children[4]);
+      const link=document.createElement('a');
+      link.target='_blank';link.rel='noopener noreferrer';link.href=info.url;
+      link.textContent='OpenStreetMap ↗';card.append(link);
+    }
+    L.popup({autoPan:false,maxWidth:280}).setLatLng(e.latlng).setContent(card).openOn(map);
+    return;
+  }
   if(!pin.checked)return;
   movePin(e.latlng);
   showPin();
 });
 
 let matches=[],active=-1;
+const examples=[
+  ['Rumah Gadang Panai Tanjung',-1.481768,101.059998,20],
+  ['Kebun teh · Tea plantation',-.987498,100.622158,19],
+  ['Kebun kelapa · Coconut grove',-.168121,104.478389,19],
+  ['Tambatan perahu · Mooring',-8.745821,116.065326,20],
+  ['Tambak · Aquaculture',-5.517289,104.542073,19]
+];
 function closeResults(){
   results.hidden=true;
   search.setAttribute('aria-expanded','false');
@@ -94,7 +132,7 @@ function suggest(){
   }else{
     const words=q.split(/\s+/);
     const score=name=>name===q?0:name.startsWith(q)?1:2;
-    matches=places.filter(([name])=>words.every(word=>name.toLowerCase().includes(word)))
+    matches=places.concat(examples).filter(([name])=>words.every(word=>name.toLowerCase().includes(word)))
       .sort(([a],[b])=>score(a.toLowerCase())-score(b.toLowerCase())).slice(0,10);
   }
   results.replaceChildren();
@@ -136,6 +174,8 @@ function resetLocation(){
 $('#reset').onclick=()=>{
   resetLocation();
   renderer.reset();
+  inspect.checked=false;
+  syncInspector();
 };
 if(start){
   pin.checked=query.get('pin')!=='false';

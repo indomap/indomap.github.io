@@ -95,14 +95,25 @@ function roundHouse(wall,profile){
     k.box(dark,0,0,.42,.14,.62,.02);
   }};
 }
+// Carved fascia on the outer gallery. Keep it inside the mapped eaves.
+function fascia(k,floor,panels,tint){
+  raised(k,floor);
+  for(const s of [-1,1]){
+    k.box(post,s*.267,floor+.22,.451,.36,.025,.025);
+    for(let i=0;i<panels;i++){
+      const u=s*(.092+(i+.5)*.35/panels),w=.135/panels,v=floor+.13;
+      k.face(tint,[u-w,v,.466],[u,v+.08,.466],[u+w,v,.466],[u,v-.08,.466]);
+    }
+  }
+}
 const shapes={
-  krong:{wall:3.4,body:k=>raised(k,.42),roof(k){
+  krong:{wall:3.4,body:k=>fascia(k,.42,9,[1,.76,.23]),roof(k){
     k.sheets([[.57,-.1],[0,.49],[-.57,-.1]],.55,.65);
     for(const s of [-1,1])k.face([.98,.64,.18],[s*.52,.06,-.34],[s*.52,.06,.34],[s*.52,.42,0]);
   }},
   bolon:{wall:3.2,body:k=>raised(k,.36),roof:k=>saddle(k,[[-.55,.04,.85],[-.32,0,.63],[.32,0,.63],[.55,.04,.85]])},
   omo:{wall:3.4,body(k){
-    raised(k,.42);
+    fascia(k,.42,5,[.85,.56,.18]);
     for(const s of [-1,1])for(const x of [-.23,.23])
       k.face(post,[x-.18*s,0,.45],[x-.13*s,0,.45],[x+.18*s,.4,.45],[x+.13*s,.4,.45]);
   },roof:k=>k.tiers([[-.08,.54,.56],[.23,.44,.32],[.72,.31,0]])},
@@ -111,11 +122,11 @@ const shapes={
     k.box(post,0,.36,0,.74,.025,.032);
   }},
   alor:{wall:2.7,body:k=>raised(k,.24),roof:k=>k.tiers([[-.12,.54,.55],[.65,.1,.09],[.78,.04,0]])},
-  gadang:{wall:3.3,body:k=>raised(k,.28),roof(k){
+  gadang:{wall:3.3,body:k=>fascia(k,.28,12,[1,.77,.16]),roof(k){
     saddle(k,[[-.57,.08,.91],[-.45,.01,.56],[-.33,0,.44],[-.2,0,.71],[0,0,.42],[.2,0,.71],[.33,0,.44],[.45,.01,.56],[.57,.08,.91]]);
   }},
   tongkonan:{wall:3.3,body(k){
-    raised(k,.4);
+    fascia(k,.4,7,[1,.55,.14]);
     for(const s of [-1,1]){
       k.box(post,s*.55,0,0,.026,1.52,.055);
       for(let i=-2;i<=2;i++)k.box(i%2?dark:[1,.55,.14],s*.478,.5,i*.11-.08,.012,.43,.06);
@@ -134,7 +145,11 @@ const shapes={
   }},
   limas:{wall:3.1,body:raised,roof:k=>k.tiers([[0,.55,.57],[.12,.4,.39],[.56,.22,0]])},
   betang:{wall:3.4,body(k){
-    raised(k,.41);
+    fascia(k,.41,16,[.97,.71,.4]);
+    for(let i=-4;i<=4;i++){
+      k.box(post,i*.103,0,-.37,.017,.41,.04);
+      if(i)k.face(glass,[i*.103-.03,.6,-.434],[i*.103+.03,.6,-.434],[i*.103+.03,.87,-.434],[i*.103-.03,.87,-.434]);
+    }
     for(const x of [-.38,-.19,.19,.38])k.box(post,x,0,.37,.026,.4,.05);
   },roof:k=>k.sheets([[.56,-.05],[0,.45],[-.56,-.05]],.53)},
   banjar:{wall:3.1,body:raised,roof:k=>k.sheets([[.56,-.06],[.22,.1],[0,.81],[-.22,.1],[-.56,-.06]],.53)},
@@ -245,6 +260,7 @@ export function houseLayer(x,y,rows,ground=null) {
       group.add(mesh);
       return mesh;
     });
+    if(list[0][8])parts[0].userData.houseInfo=parts[1].userData.houseInfo=[];
     parts[0].userData.with={form,list,roof:parts[1]};
   }
   group.position.set(x,0,-y);
@@ -255,9 +271,10 @@ export function houseLayer(x,y,rows,ground=null) {
       const {wall}=houseParts(form);
       mesh.castShadow=roof.castShadow=view.height<1300;
       let count=0;
-      for(const [,e,n,a,w,d,top,side] of list){
+      for(const [,e,n,a,w,d,top,side,info] of list){
         if(!view.visible(e,3,-n,Math.max(w,d)*.8+4))continue;
         const base=ground?ground(e,-n):0;
+        if(info)mesh.userData.houseInfo[count]=info;
         matrix.makeRotationY(a).scale(size.set(w,wall,d)).setPosition(e-x,base,y-n);
         mesh.setMatrixAt(count,matrix);mesh.setColorAt(count,color.setHex(side));
         matrix.makeRotationY(a).scale(size.set(w,d,d)).setPosition(e-x,base+wall,y-n);
@@ -279,7 +296,7 @@ const mappedFinish={
 // The rows for houseLayer. The front is the long side that faces the street.
 export function houseRows(tile,picked,name,front=()=>true) {
   const {blocks}=tile;
-  return picked.map(([j,form])=>{
+  return picked.map(([j,form,way])=>{
     const x=tile.x+blocks[j]/2,n=tile.y+blocks[j+1]/2;
     let w=blocks[j+2]/4,d=blocks[j+3]/4,a=blocks[j+4]/1000;
     if(d>w){[w,d]=[d,w];a+=Math.PI/2;}
@@ -288,7 +305,10 @@ export function houseRows(tile,picked,name,front=()=>true) {
     if(name==='madura'?Math.cos(a)<0:!front(x,n,a))a+=Math.PI;
     if(!name){
       const [roof,wall,width,depth]=mappedFinish[form];
-      return [form,x,n,a,w/width,d/depth,new THREE.Color(roof).toArray(),wall];
+      const parts=houseParts(form);
+      if(!parts.roof.boundingBox)parts.roof.computeBoundingBox();
+      const h=parts.wall+parts.roof.boundingBox.max.y*d/depth;
+      return [form,x,n,a,w/width,d/depth,new THREE.Color(roof).toArray(),wall,{way,x,n,a,w,d,h,form}];
     }
     const {roofs,walls}=looks[name],code=codeAt(blocks[j+4]);
     return [form,x,n,a,w,d,roofs[code<0?5:code],walls[Math.floor(chance(x,n,3)*walls.length)]];

@@ -251,6 +251,7 @@
       }
     ])),
     _loadRenderer(){return import(new URL('assets/modules/leaflet.js',home).href);},
+    inspectBuilding(point,en=false){return this._native?.inspect(point,en)??null;},
     onAdd(map){
       if(map.options.crs!==L.CRS.EPSG3857)throw new Error('INDOMAP requires EPSG:3857');
       if(this.options.renderer==='native'){

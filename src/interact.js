@@ -3,7 +3,8 @@ import { view as size } from './view-size.js';
 import * as THREE from 'three';
 import { inSceneMetres, place } from './origin.js';
 import { categories } from './places.js';
-import { boxRing, inRing, extent, footprintIndex, instanceBox, blockAt, describe, outlineGeometry } from './footprints.js';
+import { boxRing, inRing, extent, footprintIndex, blockAt, describe, outlineGeometry } from './footprints.js';
+import {pickedBuilding,buildingInfo,infoLines} from './building-info.js';
 import { createBirds } from './models/birds.js';
 
 const $=id=>document.getElementById(id);
@@ -103,6 +104,7 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
     const named=found?.name??place?.name;
     const near=named?null:labels.at(()=>false,e.x,e.z,260,true);
     return {ring,h,x:e.x,z:e.z,span:e.span,name:named??text.title,kind:found?.kind??place?.kind,
+      info:found?.ring&&found.h>0?buildingInfo(found):null,
       detail:named?(found&&h>=20&&storeys.has(found.kind??place?.kind)?text.size:''):[text.size,near&&'dekat '+near.name].filter(Boolean).join(' · ')};
   }
   function close(){
@@ -131,11 +133,20 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
     place(glow,glow.geometry.userData.home);
     glow.visible=true;
     const [label,color]=categories[t.kind]??[t.detail?'Bangunan':'Lokasi','#d6ef57'];
-    $('placeKind').textContent=label;
+    $('placeKind').textContent=t.info?.type??label;
     card.style.setProperty('--dot',color);
     $('placeName').textContent=t.name;
     $('placeDetail').textContent=t.detail;
     $('placeDetail').hidden=!t.detail;
+    const audit=$('placeAudit');
+    audit.hidden=!t.info;
+    audit.open=false;
+    if(t.info){
+      $('auditText').textContent=infoLines(t.info).join('\n');
+      $('auditLink').hidden=!t.info.url;
+      if(t.info.url)$('auditLink').href=t.info.url;
+      else $('auditLink').removeAttribute('href');
+    }
     $('placeSave').lastChild.textContent='Simpan';
     $('placeSave').disabled=false;
     card.hidden=false;
@@ -264,7 +275,7 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
     const x=wall.point.x+ray.ray.direction.x*.4,z=wall.point.z+ray.ray.direction.z*.4;
     const pick=owner?.userData.pick;
     const found=pick?{ring:outline(pick),h:pick.h,name:pick.name,kind:pick.kind}:
-      wall.object.userData.mode?instanceBox(wall.object,wall.instanceId):footprint(x,z);
+      pickedBuilding(wall.object,wall.instanceId)??footprint(x,z);
     open(target(found,x,z,top));
     return true;
   }

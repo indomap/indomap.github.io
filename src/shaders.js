@@ -161,6 +161,12 @@ vec3 facade(float id, float H, float kind, vec2 wall, vec3 N, float roof, float 
       base *= 1. - .42 * r.x;
       pane *= 1. - .55 * r.y;
       winMask *= 1. - r.x;
+      // Sash and transom fade before the window gets smaller than a pixel.
+      vec2 frame=abs(fract(q-vec2(0.,.08))-.5);
+      vec2 bars=1.-smoothstep(vec2(.012),vec2(.026)+fwidth(q),frame);
+      float trim=max(bars.x,bars.y*.78)*close*(1.-win.w);
+      pane=mix(pane,base*.64,trim);
+      winMask*=1.-trim;
     }
   }
   return mix(base,pane,winMask) * mix(.48,1.,smoothstep(0.,5.,y));

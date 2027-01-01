@@ -14,6 +14,7 @@ import { urbanDataFor, urbanTile, mountUrbanLayer } from './city.js';
 import { villageDataFor, villageTile, mountVillageLayer } from './village.js';
 import { chance, codeAt, lookOf, mappedHouses, looks, plotFinder, typicalHouses } from './houses.js';
 import { houseLayer, houseRows } from './models/houses.js';
+import { localRecords, detailLayer, waterHighlights } from './local-details.js';
 import { annexes, gardenPlan, saltWorks } from './models/village.js';
 import { smallBlocks, smallOf } from './small-houses.js';
 import { addMouths } from './coast.js';
@@ -316,6 +317,12 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     const detach=()=>{removeRoads();removePlaces?.();removeUrbanLayer();removeWalks?.();removeVillageLayer();removeMouths();gone=true;};
     const [x0,y0,x1,y1]=tile.bounds;
     const forestBox=new THREE.Box3(new THREE.Vector3(x0,0,-y1),new THREE.Vector3(x1,32,-y0)).expandByScalar(40);
+    const details=a?[]:localRecords(tile.bounds);
+    if(!a&&(details.length||tile.water.length))viewport.add(world,forestBox.clone().expandByScalar(90),
+      ()=>detailLayer(tile,details.concat(waterHighlights(tile.water)),widths,{
+        sea:(e,n)=>!land(e,n),blocked:(e,z)=>inSite(e,z)||inIcon(e,z)||onDeck(e,-z)
+      }),
+      {level:view=>slot.tier===1&&view.height<(view.eco?450:1050)?1:0});
     const treeKinds=mats.variants[Math.abs(Math.floor(x/1000)+Math.floor(y/1000))%4];
     viewport.add(world,forestBox,()=>{
       const trees=a?.trees ?? districtTrees(region,tile,inside,land);

@@ -514,6 +514,10 @@
   #placeKind{display:inline-flex;align-items:center;gap:7px;color:var(--muted);margin-top:4px}
   #placeKind:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);flex:none}
   #placeDetail{color:var(--muted)}
+  #placeAudit{font-size:12px;margin-top:8px;line-height:1.55}
+  #placeCard:has(#placeAudit[open]){max-height:calc(100dvh - 125px);overflow:auto}
+  #placeAudit summary,#auditLink{cursor:pointer;color:#006656;font-weight:650}
+  #auditText{white-space:pre-line;font-variant-numeric:tabular-nums;margin:5px 0}
   #placeDetail:before{content:"· "}
   #placeStory{margin-top:10px}
   #storyText{margin:0;font-size:calc(14px * var(--type,1));line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -1174,6 +1178,9 @@
 <section id="placeCard" hidden aria-label="Tempat yang dipilih">
   <div role="status"><strong id="placeName"></strong><span id="placeKind"></span> <span id="placeDetail"></span></div>
   <button id="placeClose" data-icon="close" title="Tutup"></button>
+  <details id="placeAudit" hidden><summary>Periksa tapak bangunan</summary>
+    <p id="auditText"></p><a id="auditLink" target="_blank" rel="noopener noreferrer">Lihat bangunan di OpenStreetMap ↗</a>
+  </details>
   <div id="placeStory" hidden>
     <p id="storyText" translate="no"></p>
     <small id="storySource" hidden>Sumber: <span id="storyLinks" translate="no"></span></small>

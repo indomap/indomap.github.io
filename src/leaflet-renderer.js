@@ -12,6 +12,7 @@ import {weather} from './leaflet-weather.js';
 import {groundView,positionCamera} from './leaflet-camera.js';
 import {mapData} from './leaflet-data.js';
 import {landscape,release} from './leaflet-scene.js';
+import {pickedBuilding,buildingInfo,infoLines} from './building-info.js';
 
 export function createRenderer(canvas,base,initial,report){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
@@ -213,6 +214,20 @@ export function createRenderer(canvas,base,initial,report){
   }
   data.ready.then(()=>{if(!disposed){ready=true;report('progress',3);schedule();}}).catch(error=>{if(!disposed)report('error',error);});
   return {
+    inspect(point,en){
+      if(!land||disposed||!options.buildings)return null;
+      const ray=new T.Raycaster(),targets=[];
+      ray.setFromCamera({x:2*point.x/view.pixels.x-1,y:1-2*point.y/view.pixels.y},camera);
+      land.group.traverseVisible(o=>{
+        if(o.userData.houseInfo||o.isInstancedMesh&&o.name==='buildings'||o.name==='parcels')targets.push(o);
+      });
+      const hit=ray.intersectObjects(targets,false)[0];
+      if(!hit)return null;
+      const found=pickedBuilding(hit.object,hit.instanceId);
+      if(!found)return null;
+      const info=buildingInfo(found);
+      return {...info,lines:infoLines(info,en)};
+    },
     update(input){
       const next=groundView(input,true);
       if(!next)return;
