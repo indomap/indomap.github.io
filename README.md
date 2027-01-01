@@ -163,8 +163,8 @@ layer.setQuality('auto').setTilt(30).setBearing(0).setTime('10:00').setWeather('
 ```
 
 Opsi boolean saat membuat layer memakai nama yang sama tanpa awalan `set`, misalnya
-`{traffic: false, pedestrians: true}`. Contoh di atas menunjukkan nilai bawaan. Kemiringan
-0 sampai 60 derajat dari vertikal pada mode native dan 0 sampai 45 pada iframe. Jam memakai WIB. Cuaca mendukung `sun`, `cloud`, `rain`,
+`{traffic: false, pedestrians: true}`. Contoh di atas menunjukkan nilai bawaan.
+Jam memakai WIB. Cuaca mendukung `sun`, `cloud`, `rain`,
 `storm`, dan `smog`. Saat pengguna mengaktifkan pengurangan gerakan, hujan diam dan
 kilat dinonaktifkan. Lampu jalan dan jendela menyala sesuai waktu pada tampilan dekat.
 
@@ -205,10 +205,33 @@ Alat ini mencatat waktu gambar pertama, FPS saat menggeser peta, heap JavaScript
 sesudah pengumpulan sampah dan jumlah frame saat peta disembunyikan. Ukuran layar
 HP disimulasikan di desktop. Hasil tiap mesin dapat berbeda.
 
+### Kamera Leaflet
+
+Demo dan Playground membuka perspektif 3D dengan kemiringan 55°. API tetap memakai
+`camera: 'isometric'` secara bawaan. Gunakan `'2d'` untuk melihat dari atas,
+`'isometric'` untuk proyeksi paralel dengan kemiringan 0–60°, atau `'perspective'`
+untuk perspektif dengan kemiringan 0–85°. Iframe mendukung kemiringan 0–45°.
+
+```js
+const layer = L.indomap({camera:'perspective', tilt:65, bearing:45, fov:50}).addTo(map);
+layer.setCamera('2d');
+layer.setCamera('perspective').setTilt(70).setFov(55);
+```
+
+`fov` mengatur sudut pandang vertikal 25–80° (bawaan 50°). Pada perspektif,
+seret dengan tombol kanan untuk memutar dan memiringkan kamera. Di layar sentuh,
+putar dua jari untuk mengubah arah, geser keduanya ke atas atau bawah untuk
+memiringkan, dan cubit untuk zoom. Gunakan `gestures: false` bila aplikasi menangani
+gestur sendiri. Saat kamera perspektif bergerak, renderer memakai ulang area yang
+sudah dimuat untuk pergeseran pendek. Rasio piksel diturunkan hingga 0,5–1 sesuai
+ukuran layar, sementara pembaruan kendaraan dan pejalan kaki dibatasi hingga 20 kali
+per detik. Kamera tetap dapat bergerak hingga 60 FPS. Setelah 180 milidetik tanpa
+gerakan, resolusi kembali mengikuti kualitas yang dipilih dan detail tertunda dimuat.
+
 Pada mode native, `bearing` dihitung searah jarum jam dari utara.
 `layer.setBearing(90).setTilt(60)` menempatkan timur di atas. Sudut berulang setiap 360°.
 Gunakan satu layer INDOMAP per peta. Rotasi mengubah proyeksi piksel pada instans peta
-agar marker, popup, dan klik tetap selaras. Kembalikan arah ke 0° sebelum memakai petak
+agar marker, popup, dan klik tetap selaras. Pilih 2D dan arah 0° sebelum memakai petak
 raster Leaflet. Melepas layer mengembalikan proyeksi semula. Mode iframe selalu menghadap utara.
 
 Skala Mercator dihitung di pusat tampilan. Posisi marker mengacu pada

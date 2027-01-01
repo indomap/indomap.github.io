@@ -35,10 +35,15 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
   const detail=view.height<2200&&quality.name!=='low';
   const {x,z,width,height}=view,group=new T.Group();
   // A single diagonal-sized patch covers every heading while the dial moves.
-  const diagonal=view.bearing?Math.hypot(view.pixels.x,view.pixels.y):0;
+  const diagonal=view.bearing||view.fov?Math.hypot(view.pixels.x,view.pixels.y):0;
   const textureWidth=diagonal||view.pixels.x,textureHeight=diagonal||view.pixels.y;
-  const w=width*1.35*textureWidth/view.pixels.x,h=height*1.35*textureHeight/view.pixels.y;
+  const span=view.fov?2.65:1.35;
+  const w=width*span*textureWidth/view.pixels.x,h=height*span*textureHeight/view.pixels.y;
   const inside=(a,b,pad=0)=>Math.abs(a-x)<w/2+pad&&Math.abs(b-z)<h/2+pad;
+  // Keep the larger ground patch for panning. Tiny street props disappear
+  // into the perspective fog well before its edge.
+  const nearRadius=Math.hypot(width,height)*.7;
+  const near=view.fov?(a,b,pad=0)=>(a-x)**2+(b-z)**2<(nearRadius+pad)**2:inside;
   const canvas=document.createElement('canvas');
   canvas.width=Math.min(3072,Math.ceil(textureWidth*quality.texture));
   canvas.height=Math.min(3072,Math.ceil(textureHeight*quality.texture));
@@ -177,7 +182,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
       bucket(a,b)?.parcels.push(parcel);
     }
   }
-  if(data.furniture)furnish(group,data.furniture,inside,data.height,height,detail);
+  if(data.furniture)furnish(group,data.furniture,near,data.height,height,detail);
   if(options.roads){
     railway(group,data,view,quality,w,h);
     for(const [p,size] of rows)stroke(p,masked?'#000':'#e2d6c0',size+(detail?3.6:1.8));
@@ -210,7 +215,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
       const a=p[i-2],b=-p[i-1],dx=p[i]-a,dz=-p[i+1]-b,length=Math.hypot(dx,dz);
       if(length>22&&inside(a+dx/2,b+dz/2)){
         routes.push({a,b,dx,dz,length,size});
-        if(detail&&options.roads&&options.streetFurniture!==false&&cls<5)for(let m=12;m<length;m+=36){
+        if(detail&&options.roads&&options.streetFurniture!==false&&cls<5&&near(a+dx/2,b+dz/2,length/2))for(let m=12;m<length;m+=36){
           lamps.push(a-x+(dx*m+dz*size*.49)/length,b-z+(dz*m-dx*size*.49)/length);
         }
       }

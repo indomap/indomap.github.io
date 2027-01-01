@@ -20,3 +20,8 @@ body.mapMax main,body.mapMax>#languageChoice{visibility:hidden}
 #status progress{display:block;height:6px;max-width:100%;width:100%;margin-top:6px;accent-color:#147760}
 #status progress[hidden]{display:none}
 @media(max-width:600px){.preview .mapFull{right:9px;top:138px}#languageChoice{font-size:13px;padding-left:6px}.mapChoices input[type=search]{font-size:16px}}
+.cameraModes{display:flex;gap:2px;padding:3px;background:#e9f1ee;border-radius:10px;margin:12px 0}
+.cameraModes button{flex:auto;background:transparent;border:0;padding:7px 4px;font:600 12px system-ui;color:#215047;border-radius:7px;cursor:pointer}
+.cameraModes button[aria-pressed=true]{background:#096d58;color:white}
+body:not([data-camera=perspective]) .lens{display:none!important}
+.lens{font-size:13px}
