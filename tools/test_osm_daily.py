@@ -115,6 +115,25 @@ class Daily(unittest.TestCase):
         self.assertEqual(meta["places"][0][0], "Jalan Uji")
         self.assertEqual(len(meta["roads"]), 1)
 
+    def test_national_road_count_and_deletion(self):
+        national = self.f.root / "java.bin.gz"
+        national.write_bytes(
+            fixture.pack(
+                {"regions": [{"id": "maluku", "count": 1, "roads": 4}]}, b"grid"
+            )
+        )
+        road = doc(POLY[:2], '<tag k="highway" v="residential"/>')
+        delete = ET.fromstring(
+            '<osmChange><delete><way id="1" version="2"/></delete></osmChange>'
+        )
+        for xml, expected in [(road, 5), (delete, 4)]:
+            outputs, *_ = daily.process(
+                xml, self.ledger, self.protected, self.f.root, national=national
+            )
+            for path, data in outputs.items():
+                path.write_bytes(data)
+            self.assertEqual(fixture.read(national)[0]["regions"][0]["roads"], expected)
+
     def test_missing_neighbour_is_atomic(self):
         right = fixture.bounds(*self.f.key)[2]
         result = self.apply(
@@ -212,9 +231,26 @@ class Daily(unittest.TestCase):
         ):
             Path("regions").mkdir()
             Path("maluku").rename("regions/maluku")
+            daily.NATIONAL.parent.mkdir()
+            daily.NATIONAL.write_bytes(
+                fixture.pack(
+                    {
+                        "regions": [
+                            {
+                                "id": "maluku",
+                                "count": 14,
+                                "roads": 9,
+                                "landPacked": ["abc"],
+                            }
+                        ]
+                    },
+                    b"grid",
+                )
+            )
             daily.HISTORY.parent.mkdir()
             daily.HISTORY.write_bytes(b"[]")
             daily.run()
+            self.assertEqual(fixture.read(daily.NATIONAL)[0]["regions"][0]["count"], 14)
             self.assertFalse(daily.STATE.exists())
             self.assertFalse(Path("step.txt").exists())
             self.assertEqual(daily.HISTORY.read_bytes(), b"[]")
@@ -222,6 +258,26 @@ class Daily(unittest.TestCase):
             self.assertIn("Sebelum", preview)
             self.assertIn("Sesudah", preview)
             daily.run(apply=True)
+            self.assertEqual(
+                fixture.read(daily.NATIONAL),
+                (
+                    {
+                        "regions": [
+                            {
+                                "id": "maluku",
+                                "count": 15,
+                                "roads": 9,
+                                "landPacked": ["abc"],
+                            }
+                        ]
+                    },
+                    b"grid",
+                ),
+            )
+            self.assertIn(
+                "data/java.bin.gz",
+                json.loads(gzip.decompress(daily.STATE.read_bytes()))["paths"],
+            )
             self.assertEqual(Path("step.txt").read_text(), "sequence=7\nauto=true\n")
             history = json.loads(daily.HISTORY.read_bytes())
             self.assertEqual(history[0]["run"], "42")
@@ -268,16 +324,22 @@ class Daily(unittest.TestCase):
             path = Path("regions/tile.bin.gz")
             path.parent.mkdir()
             path.write_bytes(b"before")
+            daily.NATIONAL.parent.mkdir()
+            daily.NATIONAL.write_bytes(b"old index")
             git("add", ".")
             git("commit", "-qm", "initial")
             path.write_bytes(b"after")
+            daily.NATIONAL.write_bytes(b"new index")
             daily.STATE.parent.mkdir()
-            daily.STATE.write_bytes(daily.encode_state(7, {"w1": {}}, [path]))
+            daily.STATE.write_bytes(
+                daily.encode_state(7, {"w1": {}}, [path, daily.NATIONAL])
+            )
             saved = json.loads(gzip.decompress(daily.STATE.read_bytes()))
             git("add", ".")
             git("commit", "-qm", "daily")
             restored = daily.rollback(saved)
             self.assertEqual(restored[path], b"before")
+            self.assertEqual(restored[daily.NATIONAL], b"old index")
             self.assertEqual(
                 json.loads(gzip.decompress(restored[daily.STATE])),
                 {"sequence": 7, "objects": {}, "paths": []},

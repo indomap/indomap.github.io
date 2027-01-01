@@ -33,8 +33,10 @@ from osm_increment import (
     rectangle,
     tile,
 )
+from squeeze import pack as pack_overview
 
 STATE = Path("osm/daily.json.gz")
+NATIONAL = Path("data/java.bin.gz")
 HISTORY = Path("src/osm-history.json")
 CACHE = Path("raw/osm-feed")
 OUT = Path("raw/osm-daily")
@@ -405,7 +407,35 @@ def reconcile(old, record, rows, tiles, protected):
         ]
 
 
-def process(xml, ledger, protected, root=Path("regions")):
+def update_totals(dirty, outputs, national):
+    # Only the counters change. Keep the packed coastline and density grid.
+    changes = {}
+    for detail in dirty:
+        if detail.layer.name == "metro.bin.gz":
+            continue  # The initial metro is not in the national region list.
+        if detail.layer.name == "overview.bin.gz":
+            region = json.loads((detail.layer.parents[1] / "area.json").read_bytes())[
+                "id"
+            ]
+        else:
+            region = detail.layer.name.removeprefix("metro-").removesuffix(".bin.gz")
+        delta = changes.setdefault(region, Counter())
+        delta["count"] += len(detail.rows["blocks"]) - detail.entry["count"]
+        delta["roads"] += (
+            sum(k < 7 for k, _ in detail.rows["roads"]) - detail.entry["roads"]
+        )
+    if not any(any(delta.values()) for delta in changes.values()):
+        return
+    meta, grid = read(national)
+    regions = {part["id"]: part for part in meta["regions"]}
+    for region, delta in changes.items():
+        for key, change in delta.items():
+            regions[region][key] += change
+    header = json.dumps(meta, separators=(",", ":")).encode()
+    outputs[national] = pack_overview(struct.pack("<I", len(header)) + header + grid)
+
+
+def process(xml, ledger, protected, root=Path("regions"), *, national=None):
     issues = {}
     proposed = {}
     keys = set()
@@ -452,8 +482,11 @@ def process(xml, ledger, protected, root=Path("regions")):
     for key in issues.keys() & ledger.keys():
         ledger[key]["held"] = True
     dirty = [t for t in tiles.values() if t.dirty]
+    outputs = {}
+    if national is not None:
+        update_totals(dirty, outputs, national)
     with ThreadPoolExecutor(WORKERS) as pool:
-        outputs = dict(pool.map(Detail.serialize, dirty))
+        outputs.update(pool.map(Detail.serialize, dirty))
     for layer in {t.layer for t in dirty}:
         outputs[layer] = pack(*indexes[layer])
     stats["tiles"] = len(dirty)
@@ -512,7 +545,7 @@ def rollback(saved):
         if (
             path.is_absolute()
             or ".." in path.parts
-            or path.parts[0] != "regions"
+            or (path.parts[0] != "regions" and path != NATIONAL)
             or not file.endswith(".bin.gz")
         ):
             raise ValueError("Unexpected rollback path")
@@ -634,7 +667,7 @@ def run(apply=False, undo=False, preflight=None):
         sequence, stamp, data = feed
         ledger = saved["objects"]
         outputs, stats, cities, issues, accepted = process(
-            parse(data), ledger, protected_areas()
+            parse(data), ledger, protected_areas(), national=NATIONAL
         )
         outputs[STATE] = encode_state(sequence, ledger, outputs)
     run_id = os.environ.get("GITHUB_RUN_ID", "")

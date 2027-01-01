@@ -79,7 +79,7 @@ jobs:
       - name: Test proposed map and Pages bundle
         if: steps.daily.outputs.sequence != ''
         run: |
-          git add -- regions osm/daily.json.gz src/osm-history.json
+          git add -- regions data/java.bin.gz osm/daily.json.gz src/osm-history.json
           git diff --cached --check
           npm test
           git diff --exit-code
