@@ -41,10 +41,10 @@ test('the manifest can be installed and its pictures have the sizes it names',()
 
 test('search engines find the page and its description',()=>{
   const pages=[...read('sitemap.xml').matchAll(/<loc>([^<]+)</g)].map(m=>m[1]);
-  assert.deepEqual(pages,[site]);
+  assert.deepEqual(pages,[site,site+'leaflet/',site+'leaflet/demo.html',site+'leaflet/playground.html']);
   assert.match(read('robots.txt'),new RegExp('Sitemap: '+site+'sitemap.xml'));
   for(const page of pages){
-    const html=read(page.slice(site.length)||'index.html');
+    const html=read(page.slice(site.length)+(page.endsWith('/')?'index.html':''));
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)[1],page);
     const description=html.match(/<meta name="description" content="([^"]+)"/)[1];
     assert.ok(description.length>70&&description.length<=160,page+' '+description.length);
