@@ -573,6 +573,20 @@ export const hunt=[
 
 // The quiz also uses places with a recognisable shape or setting.
 export const extras=[
+  ['purnaBhakti','jakarta','Museum Purna Bhakti Pertiwi'],
+  ['cibinongGarden','bogor','Kebun Raya Cibinong'],
+  ['tamanPrasasti','jakarta','Museum Taman Prasasti'],
+  ['bidakara','jakarta','Kompleks Bidakara'],
+  ['djuanda','jakarta','Gedung Djuanda I dan II'],
+  ['cardig','jakarta','Menara Cardig'],
+  ['missTjitjih','jakarta','Gedung Kesenian Miss Tjitjih'],
+  ['stadionTugu','jakarta','Stadion Tugu'],
+  ['cipinangIndah','jakarta','Mal Cipinang Indah'],
+  ['grahaCijantung','jakarta','Mal Graha Cijantung'],
+  ['satriaMandala','jakarta','Museum Satria Mandala'],
+  ['museumTekstil','jakarta','Museum Tekstil'],
+  ['museumLayang','jakarta','Museum Layang-Layang Indonesia'],
+  ['sumpahPemuda','jakarta','Museum Sumpah Pemuda'],
   ['kotaSaumlaki','maluku','Saumlaki',null,[2708825,197614,3500,20,55,0]],
   ['danauLorulun','maluku','Danau Lorulun',null,[2711933,183947,2000,20,55,0]],
   ['airportWPAS','maluku','Bandara Mathilda Batlayeri · SXK/WAPS'],

@@ -4,6 +4,7 @@ import { landmarkMaterial, parcelMaterial } from './shaders.js';
 import { nearLandmark, wantsTile, RESTING, frameQueue, frameShare, ridingShare } from './performance.js';
 import { clearGrounds } from './models/pertamina.js';
 import { replaced } from './models/state-companies/index.js';
+import { civicOutlines } from './models/civic-sites.js';
 import { clearBasin, roundabout } from './models/bundaran-hi.js';
 import { dataUrl } from './data-base.js';
 
@@ -116,8 +117,9 @@ export function clearLots(geometry,center,scale,buildings=false,{lots,old}=clear
 // old facade hang a few metres outside.
 export function clearOffices(...tile){for(const step of officeSteps(...tile))step();}
 // The same as one short step per office, so that a frame can end in between.
+const replacements=[...replaced,...civicOutlines];
 export function officeSteps(geometry,center,scale,buildings=false){
-  const near=replaced.filter(o=>Math.abs(o.x-center.x)<SIZE/2+o.reach+30&&Math.abs(o.z-center.z)<SIZE/2+o.reach+30);
+  const near=replacements.filter(o=>Math.abs(o.x-center.x)<SIZE/2+o.reach+30&&Math.abs(o.z-center.z)<SIZE/2+o.reach+30);
   if(!near.length)return [];
   const index=geometry.index.array,pos=geometry.attributes.position.array,drop=new Uint8Array(index.length/3);
   let dropped=0;

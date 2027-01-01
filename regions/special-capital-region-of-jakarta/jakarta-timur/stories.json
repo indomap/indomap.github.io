@@ -34,6 +34,38 @@
       "sources": [
         "https://id.wikipedia.org/wiki/Stasiun_Halim"
       ]
+    },
+    "purnaBhakti": {
+      "id": "Di tepi Taman Mini Indonesia Indah, atap Museum Purna Bhakti Pertiwi menyerupai tumpeng yang ditata mengelilingi satu kerucut besar. Coba lihat dari atas dan hitung delapan kerucut kecil di sekelilingnya. Turunkan kamera ke pintu masuk untuk melihat garis hijau yang mengikuti lengkung setiap atap.",
+      "en": "Eight smaller cones surround a central peak at this museum in Taman Mini. From the entrance, follow the green bands around the roofs.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.300625/106.887282",
+        "https://mindtrip.ai/attraction/jakarta-java/purna-bhakti-pertiwi-museum/at-NooIH2Jl"
+      ]
+    },
+    "cardig": {
+      "id": "Sisi depan Menara Cardig di Jakarta Timur melengkung ke arah jalan. Pita mendatar mengikuti lengkung kaca pada tiap lantai, sedangkan garis hijau membingkai sisi kiri dan kanan. Putar kamera mengelilingi gedung untuk membandingkan bidang lengkung di depan dengan dinding lurus di belakangnya.",
+      "en": "Horizontal bands follow the curved glass front of Menara Cardig in East Jakarta. Green vertical accents frame the transition to the flat rear walls.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.251602/106.880406",
+        "https://www.99.co/id/komplek-komersial/2007485-menara-cardig/units"
+      ]
+    },
+    "cipinangIndah": {
+      "id": "Warna jingga dan putih membingkai bagian depan Mal Cipinang Indah di Jakarta Timur. Perhatikan bagian melingkar yang menonjol dari deretan kaca di pintu masuk. Dari sudut yang lebih tinggi terlihat rangka di atasnya, dengan garis yang berbeda dari atap datar di kedua sisi.",
+      "en": "An orange and white facade frames the rounded entrance of Cipinang Indah Mall. Raise the camera to see the open crown above the glass.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.238647/106.894285",
+        "https://www.rumah123.com/explore/kota-jakarta-timur/mall-di-jakarta-timur/"
+      ]
+    },
+    "grahaCijantung": {
+      "id": "Bagian tengah Mal Graha Cijantung di Jakarta Timur menonjol ke arah halaman depan. Bidang merah pada pintu masuk dipadukan dengan garis putih dan kaca gelap. Dari seberang jalan, ikuti tepi kanopi yang menaungi tempat pengunjung turun sebelum memasuki pusat perbelanjaan ini.",
+      "en": "The red entrance projects from the long frontage of Graha Cijantung in East Jakarta. A canopy shelters the drop-off area below the dark glazing.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.312666/106.861865",
+        "https://www.pinhome.id/info-area/mall-di-jakarta-timur/"
+      ]
     }
   }
 }

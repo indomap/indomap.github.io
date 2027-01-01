@@ -4,4 +4,5 @@ import { sites as regencysambas } from './regency-sambas/landmark.js';
 import { province } from '../kalimantan.js';
 import { sites as pontianak } from './pontianak/landmark.js';
 
-export const {plans,rows}=province('Kalimantan Barat',[...pontianak,...regencysambas,...regencylandak,...regencysanggau]);
+import { sites as sintang } from './regency-sintang/landmark.js';
+export const {plans,rows}=province('Kalimantan Barat',[...pontianak,...regencysambas,...regencylandak,...regencysanggau,...sintang]);

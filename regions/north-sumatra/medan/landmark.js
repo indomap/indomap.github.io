@@ -1,6 +1,30 @@
-import { site, circle, cupola, minaret, roof, globe, cone, white, gold, slate, red, green, ink, cream, sides, hall, stairs } from '../../sumatra-architecture.js';
+import { site, circle, cupola, minaret, roof, globe, cone, white, gold, slate, red, green, ink, cream, sides, hall, stairs, skin } from '../../sumatra-architecture.js';
 
 export const sites=[
+  site('museumSumut','Museum Negeri Sumatera Utara',98.696248,3.568048,3.08,70,44,23,105,k=>{
+    for(const s of sides){
+      hall(k,s*21,-4,23,26,0,7,cream,0x733632);
+      k.box(0x884531,s*21,3.8,9.4,19,5,.7);
+      if(k.detail)for(let i=-4;i<=4;i++)k.box(gold,s*21+i*2,4,9.85,1,2+Math.cos(i),.3);
+    }
+    hall(k,0,0,20,30,1.5,7,white,null,5);
+    for(const s of sides){
+      skin(k,0x623130,(u,v)=>[s*(v+1)*6.5,15-7*v+Math.abs(u)**4,u*17],8,1);
+      skin(k,ink,(u,v)=>[u*6.5*(1-v),15+7*v,s*15.6],1,1);
+      for(let i=0;i<5;i++){
+        const w=10-i*2;
+        k.box(red,0,10+2*i,s*15.8,w*2,.42,.24);
+        if(k.detail)for(let j=1-w;j<w;j+=2){
+          k.beam(gold,[j-1,10+2*i,s*16],[j,11+2*i,s*16],.12);
+          k.beam(gold,[j,11+2*i,s*16],[j+1,10+2*i,s*16],.12);
+        }
+      }
+      k.beam(white,[s*13,8,16],[0,22,16],.33);
+      k.beam(red,[s*10,9,16],[0,20,16],.32);
+    }
+    stairs(k,0,15,13,1.5,8);
+    k.text('MUSEUM SUMATERA UTARA',0,8,16.4,15);
+  }),
   site("maimun","Istana Maimun",98.683831,3.575237,1.771,79,37,26,109,k=>{
     for(const s of sides)hall(k,s*25,0,24,17,0,10,0xffce43,slate,6);
     hall(k,0,0,29,25,0,12,0xffce43,slate,7);

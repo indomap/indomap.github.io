@@ -46,7 +46,7 @@ test('camera presets cover each site and match regional venue data',()=>{
       if(designs[name])names.add(name);
     }
   }
-  assert.equal([...jumps.values()].filter(j=>j.group!=='Bandara Indonesia').length,1818);
+  assert.equal([...jumps.values()].filter(j=>j.group!=='Bandara Indonesia').length,1839);
   for(const id of ['ntGerbangMandalika','ntSonggong','ntPullman','ntKutaParadise'])
     assert.equal(jumps.get(id)?.group,jumps.get('ntSirkuitMandalika').group,id);
   assert.equal(names.size,16);
@@ -277,7 +277,8 @@ test('the region menu keeps Jakarta models in tidy, adjacent groups',()=>{
   assert.deepEqual(jakarta,[0,1,2,3,4,5,6]);
   const size=g=>rows.filter(r=>r[1]===g).length;
   assert.equal(size('Jakarta · Anjungan TMII'),25);
-  assert.equal(size('Jakarta · Museum dan wahana TMII'),20);
+  assert.equal(size('Jakarta · Museum dan wahana TMII'),21);
+  assert.equal(jumps.get('purnaBhakti').group,'Jakarta · Museum dan wahana TMII');
   assert.equal(size('Jakarta · Ragunan'),7);
   for(const [id,group] of [['astra','Jakarta · Perkantoran'],['moi','Jakarta · Pusat belanja'],['glodok','Jakarta · Pusat belanja'],
     ['mallGandariaCity','Jakarta · Pusat belanja'],['sms','Pusat belanja'],['macan','Jakarta · Seni dan sejarah'],['mandarin','Hotel dan resor']])
