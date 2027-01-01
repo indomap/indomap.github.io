@@ -60,7 +60,110 @@ function room(k,{from=0,w=.94,d=.92,at=0,door=dark,frame=.72}={}) {
 const posts=(k,z,list,color=post,from=0,thick=.022)=>{for(const x of list)k.box(color,x,from,z,thick,1.02-from,thick);};
 const stilts=(k,floor,d=.42)=>{for(const x of [-.44,0,.44])for(const z of [-d,0,d])k.box(stone,x,0,z,.05,floor,.05);};
 
+// Raised timber floor, shaded front gallery and stepped access.
+function raised(k,floor=.32){
+  stilts(k,floor,.38);
+  room(k,{from:floor,d:.68,at:-.09});
+  k.box(post,0,floor-.05,0,.98,.06,.94);
+  posts(k,.43,[-.44,-.19,.19,.44],post,floor);
+  for(const s of [-1,1])k.box(.65,s*.295,floor+.12,.44,.31,.055,.025);
+  for(let i=0;i<3;i++)k.box(post,0,0,.55-i*.05,.17,floor*(i+1)/3,.055);
+}
+// Sections along the ridge. Each station carries its own eave and ridge height.
+function saddle(k,sections){
+  for(const s of [-1,1]){
+    for(let i=1;i<sections.length;i++){
+      const [a,b,c]=sections[i-1],[x,y,h]=sections[i];
+      k.face(1,[a,b,s*.54],[x,y,s*.54],[x,h,0],[a,c,0]);
+      k.face(.48,[a,b,s*.54],[x,y,s*.54],[x,y-.04,s*.54],[a,b-.04,s*.54]);
+    }
+    const [x,y,h]=sections.at(-1);
+    k.face(.64,[s*x,y,-.54],[s*x,y,.54],[s*x,h,0]);
+    k.face([.8,.43,.13],[s*(x+.002),y+.08,-.27],[s*(x+.002),y+.08,.27],[s*(x+.002),h-.12,0]);
+  }
+}
+function roundHouse(wall,profile){
+  const at=(i,y,r)=>[Math.sin(i*Math.PI/6)*r,y,Math.cos(i*Math.PI/6)*r];
+  return {wall,roof(k){
+    for(let j=1;j<profile.length;j++)for(let i=0;i<12;i++){
+      const a=profile[j-1],b=profile[j];
+      k.face(i%2?.94:1,at(i,...a),at(i+1,...a),at(i+1,...b),at(i,...b));
+    }
+    k.box(post,0,profile.at(-1)[0],0,.04,.05,.04);
+  },body(k){
+    for(let i=0;i<12;i++)k.face(i%2?.85:1,at(i,0,.42),at(i+1,0,.42),at(i+1,1,.42),at(i,1,.42));
+    k.box(dark,0,0,.42,.14,.62,.02);
+  }};
+}
 const shapes={
+  krong:{wall:3.4,body:k=>raised(k,.42),roof(k){
+    k.sheets([[.57,-.1],[0,.49],[-.57,-.1]],.55,.65);
+    for(const s of [-1,1])k.face([.98,.64,.18],[s*.52,.06,-.34],[s*.52,.06,.34],[s*.52,.42,0]);
+  }},
+  bolon:{wall:3.2,body:k=>raised(k,.36),roof:k=>saddle(k,[[-.55,.04,.85],[-.32,0,.63],[.32,0,.63],[.55,.04,.85]])},
+  omo:{wall:3.4,body(k){
+    raised(k,.42);
+    for(const s of [-1,1])for(const x of [-.23,.23])
+      k.face(post,[x-.18*s,0,.45],[x-.13*s,0,.45],[x+.18*s,.4,.45],[x+.13*s,.4,.45]);
+  },roof:k=>k.tiers([[-.08,.54,.56],[.23,.44,.32],[.72,.31,0]])},
+  lamban:{wall:3.2,body:k=>raised(k,.35),roof(k){
+    k.tiers([[-.04,.55,.56],[.36,.33,0]]);
+    k.box(post,0,.36,0,.74,.025,.032);
+  }},
+  alor:{wall:2.7,body:k=>raised(k,.24),roof:k=>k.tiers([[-.12,.54,.55],[.65,.1,.09],[.78,.04,0]])},
+  gadang:{wall:3.3,body:k=>raised(k,.28),roof(k){
+    saddle(k,[[-.57,.08,.91],[-.45,.01,.56],[-.33,0,.44],[-.2,0,.71],[0,0,.42],[.2,0,.71],[.33,0,.44],[.45,.01,.56],[.57,.08,.91]]);
+  }},
+  tongkonan:{wall:3.3,body(k){
+    raised(k,.4);
+    for(const s of [-1,1]){
+      k.box(post,s*.55,0,0,.026,1.52,.055);
+      for(let i=-2;i<=2;i++)k.box(i%2?dark:[1,.55,.14],s*.478,.5,i*.11-.08,.012,.43,.06);
+    }
+  },roof(k){
+    saddle(k,[[-.58,.43,.84],[-.44,.13,.5],[-.25,.02,.32],[0,0,.29],[.25,.02,.32],[.44,.13,.5],[.58,.43,.84]]);
+    for(const s of [-1,1]){
+      k.face(.72,[s*.47,0,-.43],[s*.47,0,.43],[s*.47,.25,.43],[s*.47,.55,0],[s*.47,.25,-.43]);
+      k.box(post,s*.55,0,0,.026,.69,.055);
+      for(const side of [-1,1])k.face(.7,[s*.47,0,side*.43],[0,0,side*.43],[s*.25,.06,side*.43],[s*.47,.24,side*.43]);
+    }
+  }},
+  melayu:{wall:3.1,body:raised,roof(k){
+    k.sheets([[.57,-.06],[0,.43],[-.57,-.06]],.55);
+    for(const s of [-1,1])k.box(.75,s*.51,.4,0,.025,.12,.025);
+  }},
+  limas:{wall:3.1,body:raised,roof:k=>k.tiers([[0,.55,.57],[.12,.4,.39],[.56,.22,0]])},
+  betang:{wall:3.4,body(k){
+    raised(k,.41);
+    for(const x of [-.38,-.19,.19,.38])k.box(post,x,0,.37,.026,.4,.05);
+  },roof:k=>k.sheets([[.56,-.05],[0,.45],[-.56,-.05]],.53)},
+  banjar:{wall:3.1,body:raised,roof:k=>k.sheets([[.56,-.06],[.22,.1],[0,.81],[-.22,.1],[-.56,-.06]],.53)},
+  bugis:{wall:3.4,body:k=>raised(k,.44),roof(k){
+    k.sheets([[.56,-.06],[0,.46],[-.56,-.06]],.54);
+    for(const s of [-1,1])for(let j=1;j<=3;j++)k.box(post,s*.51,j*.1,0,.025,.02,.94-j*.2);
+  }},
+  minahasa:{wall:3.4,body:raised,roof:k=>k.tiers([[0,.56,.56],[.41,.3,0]])},
+  bale:{wall:2.6,body(k){
+    k.box([.8,.43,.28],0,0,0,1,.17,1);
+    k.box(.8,0,.17,-.34,.87,.84,.13);
+    for(const z of [-.32,.36])posts(k,z,[-.4,0,.4],post,.17,.04);
+  },roof:k=>k.tiers([[-.08,.56,.56],[.14,.34,.32],[.51,.09,0]])},
+  sasak:{wall:2.4,body(k){room(k,{d:.75});k.box(stone,0,0,0,1,.14,.94);},
+    roof:k=>k.tiers([[-.15,.55,.56],[.04,.46,.32],[.55,.28,0]])},
+  sumba:{wall:2.8,body:k=>raised(k,.26),roof(k){
+    k.tiers([[-.05,.54,.56],[.16,.26,.27],[.88,.12,.1],[.99,.08,0]]);
+    k.box(.6,0,.98,0,.23,.025,.03);
+  }},
+  honai:roundHouse(2.1,[[-.1,.5],[.08,.46],[.27,.32],[.36,.16],[.39,.02]]),
+  ume:roundHouse(2.15,[[-.15,.5],[.13,.4],[.36,.19],[.47,.02]]),
+  mbaru:roundHouse(2.15,[[-.1,.51],[.28,.34],[.66,.18],[.97,.02]]),
+  maluku:{wall:2.8,body(k){room(k,{d:.72,at:-.1});posts(k,.42,[-.43,.43]);},
+    roof:k=>k.tiers([[0,.54,.55],[.48,.21,0]])},
+  arfak:{wall:3.2,body(k){
+    raised(k,.36);
+    for(let i=-5;i<=5;i++)for(const z of [-.44,.44])k.box(post,i*.084,0,z,.018,.36,.02);
+  },roof:k=>k.sheets([[.56,-.05],[0,.46],[-.56,-.05]],.56)},
+  pesisir:{wall:3.3,body:k=>raised(k,.43),roof:k=>k.sheets([[.56,-.06],[0,.36],[-.56,-.06]],.55)},
   // Central and East Java: a steep middle on the four tall posts of the hall.
   joglo:{wall:2.7,roof(k){k.tiers([[-.05,.62,.66],[.1,.4,.42],[.19,.24,.27],[.66,.13,0]]);k.box(.8,0,.65,0,.28,.035,.04);},
     body(k){room(k,{d:.6,at:-.17});k.box(.7,0,0,.02,1.06,.09,1.02);posts(k,.44,[-.46,-.17,.17,.46]);posts(k,.44,[-.46,.46]);}},
@@ -127,7 +230,7 @@ roofing.onBeforeCompile=shader=>{
 const matrix=new THREE.Matrix4(),size=new THREE.Vector3(),color=new THREE.Color();
 // Two meshes for every form in `rows`: [form, x, north, angle, w, d, roof, wall]
 // with colours as [r, g, b]. The group stands at the middle of its tile.
-export function houseLayer(x,y,rows) {
+export function houseLayer(x,y,rows,ground=null) {
   const group=new THREE.Group(),byForm=new Map();
   for(const row of rows){
     if(!byForm.has(row[0]))byForm.set(row[0],[]);
@@ -136,6 +239,7 @@ export function houseLayer(x,y,rows) {
   for(const [form,list] of byForm){
     const {roof,body}=houseParts(form),parts=[[body,walling],[roof,roofing]].map(([geo,material])=>{
       const mesh=new THREE.InstancedMesh(geo,material,list.length);
+      mesh.userData.sharedHouse=true;
       mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(list.length*3),3);
       mesh.receiveShadow=true;
       group.add(mesh);
@@ -153,9 +257,10 @@ export function houseLayer(x,y,rows) {
       let count=0;
       for(const [,e,n,a,w,d,top,side] of list){
         if(!view.visible(e,3,-n,Math.max(w,d)*.8+4))continue;
-        matrix.makeRotationY(a).scale(size.set(w,wall,d)).setPosition(e-x,0,y-n);
+        const base=ground?ground(e,-n):0;
+        matrix.makeRotationY(a).scale(size.set(w,wall,d)).setPosition(e-x,base,y-n);
         mesh.setMatrixAt(count,matrix);mesh.setColorAt(count,color.setHex(side));
-        matrix.makeRotationY(a).scale(size.set(w,d,d)).setPosition(e-x,wall,y-n);
+        matrix.makeRotationY(a).scale(size.set(w,d,d)).setPosition(e-x,base+wall,y-n);
         roof.setMatrixAt(count,matrix);roof.instanceColor.set(top,count++*3);
       }
       mesh.count=roof.count=count;
@@ -165,9 +270,15 @@ export function houseLayer(x,y,rows) {
   return group;
 }
 
+// Packed footprints include the eaves. Fit the full roof and steps inside.
+const mappedFinish={
+  krong:[0x794933,0xad6440,1.1,1.16],omo:[0x655037,0x8f603c,1.08,1.16],
+  gadang:[0x614338,0x9f4730,1.15,1.16],betang:[0x794933,0x946342,1.06,1.16],
+  tongkonan:[0x846847,0xb26136,1.17,1.16]
+};
 // The rows for houseLayer. The front is the long side that faces the street.
 export function houseRows(tile,picked,name,front=()=>true) {
-  const {roofs,walls}=looks[name],{blocks}=tile;
+  const {blocks}=tile;
   return picked.map(([j,form])=>{
     const x=tile.x+blocks[j]/2,n=tile.y+blocks[j+1]/2;
     let w=blocks[j+2]/4,d=blocks[j+3]/4,a=blocks[j+4]/1000;
@@ -175,7 +286,11 @@ export function houseRows(tile,picked,name,front=()=>true) {
     a%=2*Math.PI;
     // The homes of a Madurese yard look south, as the yard lies there.
     if(name==='madura'?Math.cos(a)<0:!front(x,n,a))a+=Math.PI;
-    const code=codeAt(blocks[j+4]);
+    if(!name){
+      const [roof,wall,width,depth]=mappedFinish[form];
+      return [form,x,n,a,w/width,d/depth,new THREE.Color(roof).toArray(),wall];
+    }
+    const {roofs,walls}=looks[name],code=codeAt(blocks[j+4]);
     return [form,x,n,a,w,d,roofs[code<0?5:code],walls[Math.floor(chance(x,n,3)*walls.length)]];
   });
 }

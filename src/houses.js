@@ -4,6 +4,7 @@
 // the houses that src/models/houses.js draws in the form of their region. The
 // others keep the plain hipped roof, in the same colours. Colours come from
 // photographs of the villages, and which house has which form is an estimate.
+import mapped from './mapped-houses.json' with {type:'json'};
 import * as THREE from 'three';
 import mapRegions from './regions.json' with {type:'json'};
 
@@ -143,4 +144,22 @@ export function codeOf(x,n) {
   let at=chance(x,n,5);
   for(const [code,part] of SHARES)if((at-=part)<0)return code;
   return -1;
+}
+
+// Each record is [OSM way ID, form, ...six packed block fields]. If a tile
+// changes, never transfer a model to a neighbour or rely on array order.
+export function mappedHouses(id,blocks){
+  const records=mapped[id];
+  if(!records)return [];
+  const matches=[];
+  for(const [,form,...fields] of records){
+    let found=-1;
+    for(let j=0;j<blocks.length;j+=6){
+      if(blocks[j]!==fields[0]||!fields.every((v,i)=>blocks[j+i]===v))continue;
+      if(found!==-1){found=-1;break;}
+      found=j;
+    }
+    if(found!==-1)matches.push([found,form]);
+  }
+  return matches;
 }

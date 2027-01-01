@@ -12,10 +12,11 @@ import { urbanRegion, urbanTile } from '../src/city.js';
 import { activity } from '../src/pedestrians.js';
 import { annexes, villageCell, drawn, gardenPlan, saltWorks } from '../src/models/village.js';
 import { forms, houseLayer, houseParts, houseRows } from '../src/models/houses.js';
-import { chance, codeAt, lookOf, looks, plotFinder, typicalHouses } from '../src/houses.js';
+import { chance, codeAt, lookOf, mappedHouses, looks, plotFinder, typicalHouses } from '../src/houses.js';
 import { release } from '../src/viewport.js';
 
 import { mapPath } from '../src/data-base.js';
+import mapped from '../src/mapped-houses.json' with {type:'json'};
 import maps from '../src/regions.json' with {type:'json'};
 const root=new URL('../',import.meta.url),bytes=file=>gunzipSync(readFileSync(new URL(mapPath(file),root))),json=file=>JSON.parse(bytes(file));
 const meta=file=>{const b=bytes(file),end=4+b.readUInt32LE();return {...JSON.parse(b.toString('utf8',4,end)),raw:b,end};};
@@ -34,6 +35,41 @@ function tileOf(region,id){
   return {...tile,blocks,id,bounds:entryOf(region,id).bounds};
 }
 const lookAt=(region,id)=>lookOf(entryOf(region,id));
+test('additional traditional homes require a unique mapped footprint',()=>{
+  const ways=new Set();
+  for(const [id,records] of Object.entries(mapped)){
+    const tile=tileOf(/^[a-z]+/.exec(id)[0],id),picked=mappedHouses(id,tile.blocks);
+    assert.equal(lookOf(tile),null,id);
+    assert.equal(picked.length,records.length,id);
+    assert.equal(new Set(picked.map(([j])=>j)).size,picked.length);
+    for(const [way,form] of records){
+      assert.ok(!ways.has(way)&&forms.includes(form));
+      ways.add(way);
+    }
+    const rows=houseRows(tile,picked,null);
+    rows.forEach(([form,,,,w,d],i)=>{
+      const [j]=picked[i],a=tile.blocks[j+2]/4,b=tile.blocks[j+3]/4;
+      const {body,roof}=houseParts(form);
+      for(const part of [body,roof]){
+        part.computeBoundingBox();
+        const {min,max}=part.boundingBox;
+        assert.ok(2*w*Math.max(-min.x,max.x)<=Math.max(a,b)+1e-4,form);
+        assert.ok(2*d*Math.max(-min.z,max.z)<=Math.min(a,b)+1e-4,form);
+      }
+    });
+    const group=houseLayer(tile.x,tile.y,rows,(x,z)=>x===rows[0][1]&&z===-rows[0][2]?23:0);
+    group.userData.update({height:100,visible:()=>true});
+    const [body,roof]=group.children;
+    assert.equal(body.instanceMatrix.array[13],23);
+    assert.ok(Math.abs(roof.instanceMatrix.array[13]-23-houseParts(rows[0][0]).wall)<1e-5);
+    const block=records[0].slice(2);
+    assert.deepEqual(mappedHouses(id,[...block,...block]),[]);
+    assert.deepEqual(mappedHouses('southsulawesi13626-8337',block),[]);
+    block[0]++;
+    assert.deepEqual(mappedHouses(id,block),[]);
+  }
+});
+
 const overlap=(p,q,spare)=>[p[2],p[2]+Math.PI/2,q[2],q[2]+Math.PI/2].every(t=>{
   const c=Math.cos(t),s=Math.sin(t),r=b=>b[4]*Math.abs(Math.cos(b[2]-t))+b[5]*Math.abs(Math.sin(b[2]-t));
   return Math.abs((p[0]-q[0])*c+(p[1]-q[1])*s)<r(p)+r(q)-spare;
