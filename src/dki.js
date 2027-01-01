@@ -12,7 +12,7 @@ import { fitSites } from './models/sites.js';
 import { walkingBlocks } from './footprints.js';
 import { urbanDataFor, urbanTile, mountUrbanLayer } from './city.js';
 import { villageDataFor, villageTile, mountVillageLayer } from './village.js';
-import { chance, codeAt, lookOf, looks, plotFinder, typicalHouses } from './houses.js';
+import { chance, codeAt, lookOf, mappedHouses, looks, plotFinder, typicalHouses } from './houses.js';
 import { houseLayer, houseRows } from './models/houses.js';
 import { annexes, gardenPlan, saltWorks } from './models/village.js';
 import { smallBlocks, smallOf } from './small-houses.js';
@@ -373,9 +373,10 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     }
     if(!count&&!look)return detach;
     // The form of the houses in this region, see src/houses.js.
-    const typical=look?typicalHouses(tile,look):[];
+    const typical=look?typicalHouses(tile,look):a?[]:mappedHouses(slot.entry.id,blocks);
     let homes;
     const settle=()=>homes??=(()=>{
+      if(!look)return {rows:houseRows(tile,typical,null)};
       const plots=plotFinder(tile,widths,(e,z)=>!land(e,-z)||onDeck(e,-z)||inSite(e,z)),rows=houseRows(tile,typical,look,plots.side);
       const {out,yards}=annexes(rows,look,plots.open,chance);
       return {rows:[...rows,...out],yards,annex:out,plots};

@@ -14,14 +14,16 @@ import {roadWidths,riverWidths} from './jakpus.js';
 import {batches,structures,decks,streetLife} from './leaflet-street.js';
 import {regionalDeck,deckIndex} from './flyovers.js';
 import {profile} from './leaflet-performance.js';
-const paths=new WeakMap(),deckIndexes=new WeakMap();
+import {mappedHouses} from './houses.js';
+import {houseRows,houseLayer} from './models/houses.js';
+const paths=new WeakMap(),deckIndexes=new WeakMap(),housePicks=new WeakMap();
 const widths=[22,20,16,12,9,6,4.5,4.2,9];
 
 export function release(group){
   group.removeFromParent();
   group.traverse(o=>{
     if(o.isInstancedMesh)o.dispose();
-    if(o.userData.sharedTree)return;
+    if(o.userData.sharedTree||o.userData.sharedHouse)return;
     o.geometry?.dispose();
     for(const m of [o.material].flat())if(m){
       m.map?.dispose();
@@ -96,7 +98,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     const i=Math.floor(a/cell),j=Math.floor(b/cell),key=i+','+j;
     const cx=(i+.5)*cell,cz=(j+.5)*cell;
     if(!inside(cx,cz,cell/2))return;
-    if(!sectors.has(key))sectors.set(key,{cx,cz,buildings:[],trees:[],parcels:[]});
+    if(!sectors.has(key))sectors.set(key,{cx,cz,buildings:[],trees:[],parcels:[],homes:[]});
     return sectors.get(key);
   }
   const sites=(data.models??[]).filter(m=>m.site).map(m=>m.site);
@@ -131,7 +133,18 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
       else rows.push([p,widths[cls]??5,cls,data.flow?.[tile.id]?.[i]]);
     }
     const b=tile.blocks;
+    let special;
+    if(options.buildings&&height<1200){
+      if(!housePicks.has(b))housePicks.set(b,mappedHouses(tile.id,b));
+      const picked=housePicks.get(b).filter(([j])=>{
+        const a=tile.x+b[j]/2,c=-tile.y-b[j+1]/2;
+        return !occupied(a,c,b[j+5]/10)&&bucket(a,c);
+      });
+      special=new Set(picked.map(([j])=>j));
+      for(const row of houseRows(tile,picked,null))bucket(row[1],-row[2]).homes.push(row);
+    }
     if(options.buildings)for(let j=0;j<b.length;j+=6){
+      if(special?.has(j))continue;
       const a=tile.x+b[j]/2,c=-tile.y-b[j+1]/2;
       addBuilding(a,c,b[j+2]/4,b[j+5]/10,b[j+3]/4,b[j+4]/1000);
     }
@@ -250,15 +263,21 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     lights.name='lamps';lights.position.set(x,0,z);
     group.add(lights);
   }
-  const signature=[cell,detail,!!data.furniture,!!data.flyovers,...sites.map(s=>s.id),data.coverageKey,height>5000?height:0,data.terrainKey,options.buildings,options.trees,
+  const signature=[cell,detail,height<1200,!!data.furniture,!!data.flyovers,...sites.map(s=>s.id),data.coverageKey,height>5000?height:0,data.terrainKey,options.buildings,options.trees,
     options.landmarks,!!data.core,...data.tiles.map(t=>t.id).sort()].join('|');
   const retained=new Map();
-  for(const [key,{cx,cz,buildings,trees,parcels}] of sectors){
+  for(const [key,{cx,cz,buildings,trees,parcels,homes}] of sectors){
     const local=detail&&Math.hypot(cx-x,cz-z)<Math.max(700,width*.55);
     const id=key+':'+local;
     let chunk=previous?.signature===signature?previous.retained.get(id):null;
     if(!chunk){
       chunk=new T.Group();
+      if(homes.length){
+        const houses=houseLayer(cx,-cz,homes,data.height);
+        houses.userData.update({height,visible:()=>true});
+        for(const mesh of houses.children)mesh.frustumCulled=true;
+        chunk.add(houses);
+      }
       structures(batches(chunk,cx,cz,data.height),buildings,trees,local,library);
       if(parcels.length){
         const geo=buildingGeometry(parcels,local?1:height>6500?2:3);
