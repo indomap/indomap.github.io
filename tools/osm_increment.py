@@ -252,6 +252,39 @@ def find_tiles(root, buckets):
     return matches
 
 
+def index_entry(key, path, meta, body, indexes):
+    if (
+        not isinstance(meta.get("roads"), list)
+        or len(body) != meta["count"] * 12
+        or meta.get("planes")
+        or any(abs(a - b) > 1 for a, b in zip(meta["bounds"], bounds(*key)))
+    ):
+        return None
+    city = next(p.parent for p in path.parents if p.name == "map")
+    name = path.name[:-7]
+    if name[0].isdigit() and (city / "area.json").exists():
+        name = json.loads((city / "area.json").read_bytes())["id"] + name
+    layers = list((city / "layers").glob("metro*.bin.gz"))
+    overview = city / "map/overview.bin.gz"
+    if overview.exists():
+        layers.append(overview)
+    entries = []
+    for layer in layers:
+        if layer not in indexes:
+            indexes[layer] = read(layer)
+        for row in indexes[layer][0]["tiles"]:
+            entry = row[1] if isinstance(row, list) else row
+            if entry["id"] == name:
+                entries.append((layer, entry))
+    if len(entries) != 1:
+        return None
+    layer, entry = entries[0]
+    old = meta["count"], sum(k < 7 for k, _ in meta["roads"])
+    if old != (entry["count"], entry["roads"]) or entry["bounds"] != meta["bounds"]:
+        raise ValueError(f"Index mismatch: {path}")
+    return layer, entry, old
+
+
 def prepare(buckets, matches, review):
     outputs, indexes, report, rejected = {}, {}, [], set()
     for key, items in sorted(buckets.items()):
@@ -262,39 +295,12 @@ def prepare(buckets, matches, review):
             continue
         path = matches[key][0]
         meta, body = read(path)
-        if (
-            not isinstance(meta.get("roads"), list)
-            or len(body) != meta["count"] * 12
-            or meta.get("planes")
-            or any(abs(a - b) > 1 for a, b in zip(meta["bounds"], bounds(*key)))
-        ):
+        record = index_entry(key, path, meta, body, indexes)
+        if record is None:
             rejected.update(item[0] for item in items)
-            review.add(label + ": special format or clipped boundary")
+            review.add(label + ": unsupported tile or index")
             continue
-        city = next(p.parent for p in path.parents if p.name == "map")
-        name = path.name[:-7]
-        if name[0].isdigit() and (city / "area.json").exists():
-            name = json.loads((city / "area.json").read_bytes())["id"] + name
-        layers = list((city / "layers").glob("metro*.bin.gz"))
-        overview = city / "map/overview.bin.gz"
-        if overview.exists():
-            layers.append(overview)
-        entries = []
-        for layer in layers:
-            if layer not in indexes:
-                indexes[layer] = read(layer)
-            for row in indexes[layer][0]["tiles"]:
-                entry = row[1] if isinstance(row, list) else row
-                if entry["id"] == name:
-                    entries.append((layer, entry))
-        if len(entries) != 1:
-            rejected.update(item[0] for item in items)
-            review.add(label + ": no unique index entry")
-            continue
-        layer, entry = entries[0]
-        old = meta["count"], sum(k < 7 for k, _ in meta["roads"])
-        if old != (entry["count"], entry["roads"]) or entry["bounds"] != meta["bounds"]:
-            raise ValueError(f"Index mismatch: {path}")
+        layer, entry, old = record
         body, before, added = update(meta, body, items, review, rejected)
         new = meta["count"], sum(k < 7 for k, _ in meta["roads"])
         report.append(
@@ -327,7 +333,7 @@ def main():
         issue_ids(args.issue.read_text(encoding="utf8")) if args.issue else args.inputs
     )
     if not 1 <= len(inputs) <= 5:
-        parser.error("Supply 1–5 changesets")
+        parser.error("Supply 1â€“5 changesets")
     docs = [
         Path(i).read_bytes() if not args.issue and i.endswith(".osc") else download(i)
         for i in inputs
@@ -336,22 +342,22 @@ def main():
     buckets = changes(docs, review)
     outputs, report = plan(buckets, review)
     args.output.mkdir(parents=True, exist_ok=True)
-    lines = ["# INDOMAP · OpenStreetMap", "", "© OpenStreetMap contributors (ODbL)", ""]
+    lines = ["# INDOMAP Â· OpenStreetMap", "", "Â© OpenStreetMap contributors (ODbL)", ""]
     html = [
-        '<!doctype html><meta charset="utf-8"><title>INDOMAP · OSM</title><style>body{font:16px system-ui}svg{width:48%;max-width:500px;height:auto}</style>'
+        '<!doctype html><meta charset="utf-8"><title>INDOMAP Â· OSM</title><style>body{font:16px system-ui}svg{width:48%;max-width:500px;height:auto}</style>'
     ]
     for number in inputs:
         if number.isdecimal():
             lines.append(f"https://www.openstreetmap.org/changeset/{number}")
     for path, old, new, image in report:
-        line = f"{path} · bangunan {old[0]} → {new[0]} · jalan {old[1]} → {new[1]}"
+        line = f"{path} Â· bangunan {old[0]} â†’ {new[0]} Â· jalan {old[1]} â†’ {new[1]}"
         lines.append("- " + line)
         html.append(f"<p>{line}</p>" + image)
     lines.extend(
         [
             "",
             "## Petak z14 yang terdeteksi",
-            ", ".join(f"{x}-{y}" for x, y in sorted(buckets)) or "—",
+            ", ".join(f"{x}-{y}" for x, y in sorted(buckets)) or "â€”",
         ]
     )
     lines.extend(["", "## Perlu ditinjau", *["- " + msg for msg in sorted(review)]])
@@ -363,10 +369,10 @@ def main():
     (args.output / "report.md").write_text("\n".join(lines), encoding="utf8")
     (args.output / "index.html").write_text(
         "".join(html)
-        + '<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL</p>',
+        + '<p>Â© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> Â· ODbL</p>',
         encoding="utf8",
     )
-    print("\n".join(lines).replace("→", "->").replace("—", "-"))
+    print("\n".join(lines).replace("â†’", "->").replace("â€”", "-"))
     if args.apply:
         for path, data in outputs.items():
             path.write_bytes(data)

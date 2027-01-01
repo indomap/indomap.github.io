@@ -1,3 +1,26 @@
+import historyRows from './osm-history.json' with {type:'json'};
+
+export function showUpdates(box,rows,en){
+  const content=box.querySelector('div');
+  box.querySelector('summary').textContent=en?'Map updates':'Pembaruan peta';
+  content.replaceChildren();
+  const append=(parent,tag,text)=>{
+    const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+  };
+  if(!rows.length)append(content,'p',en?'No daily updates published yet.':'Belum ada pembaruan harian yang diterbitkan.');
+  for(const row of rows.slice(0,14)){
+    const card=append(content,'article','');
+    const stamp=new Date(row.time).toLocaleDateString(en?'en-GB':'id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric'});
+    append(card,'strong',stamp+' · '+(row.rollback?(en?'Rollback':'Pemulihan'):'OSM')+' #'+row.sequence);
+    const counts=en?['Buildings','Roads','Water','Places','Edited','Removed','Tiles']:['Bangunan','Jalan','Perairan','Tempat','Diubah','Dihapus','Petak'];
+    const stats=['buildings','roads','water','places','modified','deleted','tiles'].flatMap((key,i)=>row[key]?[counts[i]+' '+row[key]]:[]);
+    append(card,'div',stats.join(' · ')||(en?'No map changes':'Tanpa perubahan peta'));
+    if(row.cities.length)append(card,'small',row.cities.slice(0,6).join(', ')+(row.cities.length>6?' +'+(row.cities.length-6):''));
+    if(row.run)append(card,'a',en?'View report':'Lihat laporan').href='https://github.com/indomap/indomap.github.io/actions/runs/'+row.run;
+  }
+  append(content,'a','© OpenStreetMap contributors · Geofabrik').href='https://download.geofabrik.de/asia/indonesia.html';
+}
+
 // Each card opens a mapped destination.
 export const provinces=[
   ['DKI Jakarta',[-884,-640,340,48,25,62]],
@@ -47,6 +70,7 @@ export function createAbout({onOpen,go,guide}){
   document.getElementById('aboutClose').onclick=()=>box.close();
   document.getElementById('guideOpen').onclick=()=>{box.close();guide();};
   const numbers=()=>{
+    showUpdates(box.querySelector('#mapUpdates'),historyRows,document.documentElement.lang==='en');
     for(const node of box.querySelectorAll('[data-count]'))node.textContent=Number(node.dataset.count).toLocaleString(document.documentElement.lang);
   };
   numbers();
