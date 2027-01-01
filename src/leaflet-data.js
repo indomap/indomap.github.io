@@ -114,7 +114,8 @@ export function mapData(base,refresh,report){
   function select(view,options,quality){
     cache.resize(quality.cache*1048576);
 
-    const wanted=new Set(),range=Math.hypot(view.width,view.height)*.68+120;
+    const wanted=new Set(),diagonal=Math.hypot(view.width,view.height);
+    const range=diagonal*(view.fov?1.1:.68)+120;
     function request(key,read){
       wanted.add(key);
       if(!active.has(key)){
@@ -173,7 +174,8 @@ export function mapData(base,refresh,report){
         for(const s of [...sites,...(state.rail?.stations??[])]){
           const {min,max}=s.bounds;
           if(min.x>view.x+range||max.x<view.x-range||min.z>view.z+range||max.z<view.z-range)continue;
-          const fine=view.height<(s.upgrade?1050:2400)&&quality.name!=='low';
+          const fine=view.height<(s.upgrade?1050:2400)&&quality.name!=='low'&&
+            (!view.fov||Math.hypot(s.x-view.x,s.z-view.z)<diagonal*.68);
           state.models.push({key:'site:'+s.id+':'+fine,x:s.x,z:s.z,site:s,
             build:()=>s.plan?venueBuilding(s.plan,fine,s.name):destination(s,fine)});
         }
@@ -234,7 +236,7 @@ export function mapData(base,refresh,report){
             if(d<range+560)near.push({x,z,d,i,j,layers});
           }
           for(const {x,z,d,i,j,layers} of near.sort((a,b)=>a.d-b.d).slice(0,quality.details)){
-            const detail=view.height<1800&&d<range+250&&quality.name!=='low';
+            const detail=view.height<1800&&d<(view.fov?diagonal*.55+500:range+250)&&quality.name!=='low';
             let ready=true;
             for(const k of layers.replace('d',detail?'d':'c')){
               const parcel=k==='b';
@@ -281,7 +283,8 @@ export function mapData(base,refresh,report){
         });
         for(const p of near){
           const site=sites?.find(s=>s.id===p.id);
-          const detail=view.height<2400&&quality.name!=='low';
+          const detail=view.height<2400&&quality.name!=='low'&&
+            (!view.fov||Math.hypot(p.x-view.x,p.z-view.z)<diagonal*.68+Math.max(p.w,p.d));
           if(site?.draw)state.models.push({...site,key:site.id+':'+detail,build:()=>destination(site,detail)});
         }
       }

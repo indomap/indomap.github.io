@@ -10,8 +10,11 @@ export function rendererControls(map,onLayer=()=>{}){
     inputs[box.id||box.value.toLowerCase()]=box;
   }
   const defaults=L.Indomap.prototype.options;
+  const modes=$('.cameraModes');
+  if(modes)inputs.fov=$('#fov');
   const initial=Object.fromEntries(Object.keys(inputs).map(key=>[key,defaults[key]]));
   initial.tilt=40;
+  if(modes)Object.assign(initial,{camera:'perspective',tilt:55});
   let settings,layer;
   const progress=status.querySelector?.('progress');
   const query=new URLSearchParams(location.search);
@@ -31,15 +34,23 @@ export function rendererControls(map,onLayer=()=>{}){
     if(input.type==='range')input.nextElementSibling.value=value+'°';
     if(key==='bearing'&&north)north.querySelector('svg').style.transform='rotate('+-value+'deg)';
   }
+  function cameraControls(){
+    const iframe=picker.value==='iframe',mode=iframe?'isometric':settings.camera;
+    document.body.dataset.camera=mode;
+    inputs.tilt.max=iframe?45:mode==='perspective'?85:60;
+    inputs.tilt.disabled=mode==='2d';
+    if(modes)for(const button of modes.children)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  }
   function mount(){
     const config=options(),iframe=config.renderer==='iframe';
     layer?.remove();
     document.body.dataset.renderer=config.renderer;
-    inputs.tilt.max=iframe?45:60;
+    inputs.tilt.max=iframe?45:settings.camera==='perspective'?85:60;
     for(const [key,input] of Object.entries(inputs)){
       input.disabled=!(key in config);
       display(key,config[key]??settings[key]);
     }
+    cameraControls();
     status.hidden=false;
     status.firstElementChild.hidden=false;
     status.lastElementChild.hidden=true;
@@ -48,7 +59,10 @@ export function rendererControls(map,onLayer=()=>{}){
     document.body.classList.add('loading');
     const current=L.indomap(config);
     layer=current;
-    current.on('progress',e=>{
+    current.on('camerachange',e=>{
+      if(current!==layer)return;
+      for(const key of ['bearing','tilt'])display(key,settings[key]=e[key]);
+    }).on('progress',e=>{
       if(progress&&current===layer)progress.value=e.stage;
     }).on('load',()=>{
       if(current!==layer)return;
@@ -88,18 +102,28 @@ export function rendererControls(map,onLayer=()=>{}){
     };
   }
   if(north)north.onclick=()=>change('bearing',0);
+  if(modes)for(const button of modes.children)button.onclick=()=>{
+    const mode=button.dataset.mode;
+    if(settings.camera===mode)return;
+    settings.camera=mode;
+    layer.setCamera(mode);
+    cameraControls();
+    display('tilt',settings.tilt=layer.options.tilt);
+  };
   picker.onchange=mount;
   function reset(renderer='native',params=null){
     picker.value=renderer;
     settings={...initial};
+    if(modes&&['2d','isometric','perspective'].includes(params?.get('camera')))settings.camera=params.get('camera');
     if(params)for(const [key,input] of Object.entries(inputs)){
       const raw=params.get(key);
       if(!raw)continue;
       if(input.type==='checkbox'&&['true','false'].includes(raw))settings[key]=raw==='true';
-      else if(input.type==='range'&&/^\d+$/.test(raw)&&+raw>=+input.min&&+raw<=(key==='tilt'?60:+input.max))settings[key]=+raw;
+      else if(input.type==='range'&&/^\d+$/.test(raw)&&+raw>=+input.min&&+raw<=(key==='tilt'?(settings.camera==='perspective'?85:60):+input.max))settings[key]=+raw;
       else if(input.type==='time'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(raw))settings[key]=raw;
       else if(input.options&&Array.from(input.options).some(o=>o.value===raw))settings[key]=raw;
     }
+    if(settings.camera==='2d')settings.tilt=0;
     mount();
   }
   reset(query.get('renderer')==='iframe'?'iframe':'native',query);

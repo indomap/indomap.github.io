@@ -16,6 +16,18 @@ export function profile(quality,width,device=navigator){
   return {...levels[name],name};
 }
 
+// Keep a margin for a continuous drag, even after deferring a rebuild.
+// Zooming or jumping to a different city always needs a fresh selection.
+export function canReuseGround(drawn,view){
+  return !!(drawn?.fov&&view.fov&&drawn.width===view.width&&
+    Math.abs(drawn.height-view.height)<=view.height*.01&&
+    Math.hypot(view.x-drawn.x,view.z-drawn.z)<.38*Math.hypot(view.width,view.height));
+}
+
+export function interactionRatio(width,height,dpr){
+  return Math.min(dpr,1,Math.max(.5,Math.sqrt(480000/(width*height))));
+}
+
 // Only inactive binary payloads count towards this budget. Reuse removes an
 // entry from the queue, so a second eviction makes it the most recent one.
 export function binaryCache(){

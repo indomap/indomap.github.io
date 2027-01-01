@@ -43,6 +43,25 @@ test('native camera keeps Mercator ground pixels aligned at all headings',()=>{
   assert.equal(groundView({...msg,tilt:61},true),null);
 });
 
+test('perspective ground projection matches Leaflet offsets at every heading and lens limit',()=>{
+  const camera=new PerspectiveCamera();
+  for(const tilt of [0,55,85])for(const bearing of [0,45,90,210,359])for(const fov of [25,50,80]){
+    const view=groundView({...msg,camera:'perspective',tilt,bearing,fov,lat:-10},true);
+    view.pixels={x:msg.width,y:msg.height};
+    positionCamera(camera,view,125);
+    camera.updateMatrixWorld();
+    const c=Math.cos(view.bearing),s=Math.sin(view.bearing),f=msg.height/(2*Math.tan(fov*Math.PI/360));
+    for(const [x,y] of [[0,0],[140,-120],[-70,50]]){
+      const p=new Vector3(view.x+x*view.width/msg.width,125,view.z+y*view.height/msg.height).project(camera);
+      const v=-s*x+c*y,d=1-v*Math.sin(view.angle)/f;
+      assert.ok(Math.abs(p.x*msg.width/2-(c*x+s*y)/d)<.0001);
+      assert.ok(Math.abs(-p.y*msg.height/2-v*Math.cos(view.angle)/d)<.0001);
+    }
+  }
+  for(const bad of [{tilt:86},{fov:24},{fov:81},{fov:NaN}])
+    assert.equal(groundView({...msg,camera:'perspective',...bad},true),null);
+});
+
 test('Leaflet camera accepts parent only and keeps ground points aligned across tilts',t=>{
   let receive;
   const parent={postMessage(){}};
@@ -188,7 +207,15 @@ test('Leaflet layer sends the latest view to its own renderer and detaches clean
       contentWindow:{postMessage:(data,target)=>sent.push({data,target})}})};
   runInNewContext(readFileSync('leaflet-indomap.js','utf8'),{window,document,URL,URLSearchParams,setTimeout,clearTimeout});
   assert.throws(()=>L.indomap({tilt:91}),/Tilt/);
+  assert.throws(()=>L.indomap({camera:'invalid'}),/camera/);
+  assert.throws(()=>L.indomap({camera:'perspective',renderer:'iframe'}),/native/);
+  const lens=L.indomap({camera:'perspective',tilt:85,fov:80});
+  assert.throws(()=>lens.setFov(81),/FOV/);
+  assert.equal(lens.setCamera('isometric').options.tilt,60);
+  assert.equal(lens.setCamera('2d').setTilt(45).options.tilt,0);
+  assert.equal(lens.setCamera('perspective').setFov(25).options.fov,25);
   const native=L.indomap();
+  assert.equal(native.options.camera,'isometric');
   assert.equal(native.options.renderer,'native');
   assert.equal(native.options.quality,'auto');
   assert.throws(()=>native.setQuality('unknown'),/quality/);
@@ -309,6 +336,19 @@ test('native ground separates buildings, trees, roads and moving instances',asyn
   assert.equal(empty.animate.length,0);
   assert.equal(strokes,4);
   release(empty.group);
+});
+
+test('perspective movement reuses nearby ground only, with a bounded drawing buffer',async()=>{
+  const {canReuseGround,interactionRatio}=await import('../src/leaflet-performance.js');
+  const view={x:100,z:200,width:800,height:600,fov:50};
+  assert.equal(canReuseGround(view,{...view,x:350,bearing:2}),true);
+  for(const other of [{x:600},{width:400},{height:300},{fov:undefined}]){
+    assert.equal(canReuseGround(view,{...view,...other}),false);
+  }
+  assert.equal(canReuseGround(undefined,view),false);
+  assert.equal(interactionRatio(390,740,3),1);
+  assert.ok(interactionRatio(1200,800,2)<.75);
+  assert.equal(interactionRatio(3840,2160,2),.5);
 });
 
 test('auto quality, explicit overrides and the inactive cache budget',async()=>{

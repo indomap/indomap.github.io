@@ -26,7 +26,8 @@ export function weather(camera,sky){
       const t=reduced.matches?0:time;
       // One diffuse, short flash per storm cycle, disabled with reduced motion.
       sky.intensity=intensity+(storm?2.2*Math.exp(-Math.pow((t%9-6)*6,2)):0);
-      const w=camera.right*2,h=camera.top*2;
+      const m=camera.projectionMatrix.elements;
+      const w=camera.isPerspectiveCamera?4/m[0]:camera.right*2,h=camera.isPerspectiveCamera?4/m[5]:camera.top*2;
       for(let i=0;i<geometry.drawRange.count/2;i++){
         const [u,v,s]=seeds[i],progress=(v+t*s*.85)%1;
         const x=((u+.12*progress)%1-.5)*w,y=(.5-progress)*h;

@@ -67,8 +67,121 @@
     // Reset the pixel origin and all dependent overlays, unless map.remove() is underway.
     if(map._containerId)map.setView(center,zoom,{reset:true,animate:false});
   }
+  // Project in rotated Mercator pixels relative to the current map centre.
+  // Keep map.project linear so Leaflet's origin, drag and tile maths still work.
+  function perspective(map,layer){
+    const center=()=>map.containerPointToLayerPoint(map.getSize().divideBy(2));
+    const flat=()=>center().add(map.getPixelOrigin());
+    function sky(p){
+      const a=layer.options.tilt*Math.PI/180;
+      return Math.cos(a)+2*p.y*Math.sin(a)*Math.tan(layer.options.fov*Math.PI/360)/map.getSize().y<=0;
+    }
+    function warp(p,inverse=false){
+      const angle=layer.options.tilt*Math.PI/180;
+      const f=map.getSize().y/(2*Math.tan(layer.options.fov*Math.PI/360));
+      const c=Math.cos(angle),s=Math.sin(angle);
+      if(inverse){
+        // A ray above the horizon has no ground intersection.
+        const size=map.getSize();
+        const d=Math.max(Math.hypot(p.x*c,p.y)/(3*Math.hypot(size.x,size.y)),c+p.y*s/f);
+        return L.point(p.x*c/d,p.y/d);
+      }
+      const d=1-p.y*s/f;
+      return d<=0?L.point(0,1e7):L.point(p.x/d,p.y*c/d);
+    }
+    const methods={
+      latLngToLayerPoint(ll){return center().add(warp(map.project(ll).subtract(flat())));},
+      layerPointToLatLng(p){return map.unproject(flat().add(warp(L.point(p).subtract(center()),true)));},
+      getBounds(){
+        const {x,y}=map.getSize();
+        return L.latLngBounds([[0,0],[x,0],[x,y],[0,y]].map(p=>map.containerPointToLatLng(p)));
+      },
+      setZoomAround(point,zoom,options){
+        const half=map.getSize().divideBy(2);
+        const p=point instanceof L.Point?point:map.latLngToContainerPoint(point);
+        if(sky(p.subtract(half)))return map.setZoom(zoom,{...options,animate:false});
+        const shift=warp(p.subtract(half),true).multiplyBy(1-1/map.getZoomScale(zoom));
+        return map.setView(map.unproject(flat().add(shift)),zoom,{...options,animate:false});
+      }
+    };
+    const saved=Object.keys(methods).map(k=>[k,Object.getOwnPropertyDescriptor(map,k)]);
+    const animate=map._zoomAnimated;
+    map._zoomAnimated=false;
+    Object.assign(map,methods);
+    const refresh=()=>{
+      map.eachLayer(item=>{
+        if(item instanceof L.Marker)item.update();
+        else if(item instanceof L.DivOverlay)item._updatePosition();
+        else if(item instanceof L.Path)item.redraw();
+      });
+    };
+    const el=map.getContainer();
+    function ignoreSky(e){
+      if(e.target!==el||!sky(map.mouseEventToContainerPoint(e).subtract(map.getSize().divideBy(2))))return;
+      e.stopPropagation();
+    }
+    el.addEventListener('click',ignoreSky,true);
+    el.addEventListener('dblclick',ignoreSky,true);
+    map.on('move',refresh);
+    refresh();
+    return ()=>{
+      map.off('move',refresh);
+      el.removeEventListener('click',ignoreSky,true);
+      el.removeEventListener('dblclick',ignoreSky,true);
+      for(const [key,value] of saved)if(value)Object.defineProperty(map,key,value);else delete map[key];
+      map._zoomAnimated=animate;
+      if(map._containerId)refresh();
+    };
+  }
+
+  function gestures(map,layer){
+    const el=map.getContainer(),controller=new AbortController();
+    const listen=(name,fn)=>el.addEventListener(name,fn,{capture:true,passive:false,signal:controller.signal});
+    let drag,touch,frame;
+    const stop=e=>{e.preventDefault();e.stopPropagation();};
+    const start=()=>({bearing:layer.options.bearing,tilt:layer.options.tilt});
+    function update(base,degrees,dy){
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>{
+        const max=layer.options.camera==='perspective'?85:60;
+        const tilt=Math.min(max,Math.max(0,Math.round(base.tilt-dy*.35)));
+        if(tilt!==layer.options.tilt)layer.setTilt(tilt);
+        layer.setBearing(Math.round(base.bearing+degrees));
+        layer.fire('camerachange',{tilt:layer.options.tilt,bearing:layer.options.bearing});
+      });
+    }
+    const enabled=()=>layer.options.gestures??layer.options.camera==='perspective';
+    listen('contextmenu',e=>{if(enabled()&&!e.target.closest('.leaflet-control'))stop(e);});
+    listen('pointerdown',e=>{
+      if(!enabled()||e.button!==2||e.target.closest('.leaflet-control'))return;
+      stop(e);el.setPointerCapture(e.pointerId);
+      drag={...start(),x:e.clientX,y:e.clientY,id:e.pointerId};
+    });
+    listen('pointermove',e=>{
+      if(drag?.id!==e.pointerId)return;
+      stop(e);update(drag,(e.clientX-drag.x)*.45,e.clientY-drag.y);
+    });
+    listen('lostpointercapture',e=>{if(drag?.id===e.pointerId)drag=null;});
+    const pair=([a,b])=>({y:(a.clientY+b.clientY)/2,angle:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX),
+      span:Math.max(1,Math.hypot(b.clientX-a.clientX,b.clientY-a.clientY))});
+    listen('touchstart',e=>{
+      if(!enabled()||e.touches.length!==2||e.target.closest('.leaflet-control'))return;
+      stop(e);touch={...start(),...pair(e.touches),zoom:map.getZoom()};
+    });
+    listen('touchmove',e=>{
+      if(!touch||e.touches.length!==2)return;
+      stop(e);
+      const p=pair(e.touches);
+      update(touch,(p.angle-touch.angle)*180/Math.PI,p.y-touch.y);
+      const z=Math.round(touch.zoom+Math.log2(p.span/touch.span));
+      if(z!==map.getZoom()&&map.touchZoom?.enabled())map.setZoom(z,{animate:false});
+    });
+    for(const name of ['touchend','touchcancel'])listen(name,()=>{touch=null;});
+    return ()=>{controller.abort();cancelAnimationFrame(frame);};
+  }
   L.Indomap=L.Layer.extend({
     options:{
+      camera:'isometric',fov:50,
       ...defaults,quality:'auto',renderer:'native',pane:'tilePane',url:home.href,tilt:30,bearing:0,time:'10:00',weather:'sun',
       attribution:'<a href="https://indomap.github.io/">INDOMAP</a> &middot; &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://docs.overturemaps.org/attribution/">Overture</a> &middot; <a href="https://creativecommons.org/licenses/by/4.0/">Google Open Buildings</a>'
     },
@@ -76,16 +189,39 @@
       L.setOptions(this,options);
       if(!['native','iframe'].includes(this.options.renderer))throw new RangeError('Invalid renderer');
       for(const key of settings)validate(key,this.options[key]);
-      this.setTilt(this.options.tilt);
+      this.setFov(this.options.fov);
+      const tilt=this.options.tilt;
+      this.setCamera(this.options.camera);
+      this.setTilt(this.options.camera==='2d'?0:tilt);
       this.setBearing(this.options.bearing);
       this._url=new URL(this.options.url,document.baseURI);
       if(!['http:','https:'].includes(this._url.protocol))throw new Error('Expected HTTP(S) renderer URL');
     },
+    setCamera(camera){
+      if(!['2d','isometric','perspective'].includes(camera))throw new RangeError('Invalid camera');
+      if(camera==='perspective'&&this.options.renderer!=='native')throw new Error('Perspective requires native renderer');
+      const old=this.options.camera;
+      this.options.camera=camera;
+      if(this._frame&&old!==camera){
+        this._detachCamera?.();
+        this._detachCamera=camera==='perspective'?perspective(this._map,this):null;
+      }
+      return this.setTilt(camera==='2d'?0:old==='2d'?40:Math.min(this.options.tilt,camera==='perspective'?85:this.options.renderer==='native'?60:45));
+    },
+    setFov(fov){
+      if(!Number.isFinite(fov)||fov<25||fov>80)throw new RangeError('FOV must be 25 to 80 degrees');
+      this.options.fov=fov;
+      if(this._frame&&this.options.camera==='perspective')this._map.fire('move');
+      return this;
+    },
     setTilt(tilt){
-      const max=this.options.renderer==='native'?60:45;
+      const max=this.options.camera==='perspective'?85:this.options.renderer==='native'?60:45;
       if(!Number.isFinite(tilt)||tilt<0||tilt>max)throw new RangeError('Tilt must be 0 to '+max+' degrees');
-      this.options.tilt=tilt;
-      if(this._frame)this._sync();
+      this.options.tilt=this.options.camera==='2d'?0:tilt;
+      if(this._frame){
+        if(this._detachCamera)this._map.fire('move');
+        else this._sync();
+      }
       return this;
     },
     setBearing(value){
@@ -94,8 +230,15 @@
       if(bearing<0)bearing+=360;
       if(bearing&&this.options.renderer!=='native')throw new Error('Bearing requires native renderer');
       if(this._frame&&bearing===this.options.bearing)return this;
+      const turning=this.options.bearing&&bearing;
       this.options.bearing=bearing;
-      if(this._frame)orient(this._map,this,bearing);
+      if(this._frame){
+        // Once rotated, only the angle changes. Keep perspective hooks installed.
+        if(turning){orient(this._map,this,bearing);return this;}
+        this._detachCamera?.();
+        orient(this._map,this,bearing);
+        if(this.options.camera==='perspective')this._detachCamera=perspective(this._map,this);
+      }
       return this;
     },
     ...Object.fromEntries(settings.map(key=>[
@@ -117,6 +260,8 @@
         canvas.setAttribute('aria-hidden','true');
         this.getPane().appendChild(canvas);
         if(this.options.bearing)orient(map,this,this.options.bearing);
+        if(this.options.camera==='perspective')this._detachCamera=perspective(map,this);
+        if(map.getContainer&&this.options.gestures!==false)this._detachGestures=gestures(map,this);
         this._sync();
         const current=()=>this._frame===canvas;
         this._loadRenderer().then(({createRenderer})=>{
@@ -154,6 +299,8 @@
       this._sync();
     },
     onRemove(){
+      this._detachGestures?.();this._detachCamera?.();
+      this._detachGestures=this._detachCamera=null;
       clearTimeout(this._timeout);
       this._native?.dispose();
       this._native=null;
@@ -181,7 +328,10 @@
         indomap:'leaflet-view',lat,lng,width:size.x,height:size.y,
         world:map.options.crs.scale(map.getZoom()),tilt:this.options.tilt
       };
-      if(this._native)this._native.update({...view,bearing:this.options.bearing});
+      if(this._native){
+        const {camera,fov,bearing}=this.options;
+        this._native.update({...view,bearing,...(camera==='perspective'?{camera,fov}:{})});
+      }
       if(this._connected)frame.contentWindow.postMessage(view,this._url.origin);
     }
   });

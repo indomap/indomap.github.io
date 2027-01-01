@@ -7,7 +7,7 @@ import {nightAt,skyColors,sunlight} from './diorama-light.js';
 import {midnightOf,sunAt,moonAt,sunTimes,skyHour} from './sky.js';
 import {KX,KY,LAT0,LON0} from './jakpus.js';
 import * as T from 'three';
-import {profile} from './leaflet-performance.js';
+import {canReuseGround,interactionRatio,profile} from './leaflet-performance.js';
 import {weather} from './leaflet-weather.js';
 import {groundView,positionCamera} from './leaflet-camera.js';
 import {mapData} from './leaflet-data.js';
@@ -21,9 +21,15 @@ export function createRenderer(canvas,base,initial,report){
   const masonry=masonryTextures(renderer);
   const uniforms=T.UniformsUtils.clone(Object.fromEntries(Object.entries(G).filter(([k])=>!(k in masonry))));
   let trees,terrain,motion;
-  const scene=new T.Scene(),camera=new T.OrthographicCamera(),models=new Map();
+  const scene=new T.Scene(),models=new Map();
+  let camera=new T.OrthographicCamera();
   const sky=new T.HemisphereLight(0xfff9ef,0xbcd0de),sun=new T.DirectionalLight();
-  const night=uniforms.uNight,effects=weather(camera,sky);
+  const night=uniforms.uNight;
+  let effects=weather(camera,sky),skyKey,settle,moving=false,deferred=false,lastActors=-Infinity;
+  const strip=document.createElement('canvas');
+  strip.width=2;strip.height=128;
+  const background=new T.CanvasTexture(strip);
+  background.colorSpace=T.SRGBColorSpace;
   scene.add(camera);
   sun.shadow.bias=-.00035;
   sun.shadow.normalBias=.5;
@@ -51,8 +57,13 @@ export function createRenderer(canvas,base,initial,report){
     if(!active()||!view||!ready)return;
     if(!timer)timer=setTimeout(()=>{
       timer=null;
+      if(moving&&land&&canReuseGround(drawn,view)){
+        deferred=true;
+        return;
+      }
+      deferred=false;
       try{rebuild();}catch(error){report('error',error);}
-    },55);
+    },moving?120:55);
   }
   function rebuild(){
     const state=data.select(view,options,quality);
@@ -117,7 +128,7 @@ export function createRenderer(canvas,base,initial,report){
     if(lights){lights.visible=options.lighting&&night.value>0;lights.material.opacity=night.value;}
     effects.configure(options.weather,quality);
     atmosphere={smog:.48,rain:.12,storm:.18,cloud:.04}[options.weather]??0;
-    scene.fog=atmosphere?new T.Fog(options.weather==='smog'?0xb3a58a:0x8198ac):null;
+    scene.fog=atmosphere||view.fov?new T.Fog(options.weather==='smog'?0xb3a58a:0x8198ac):null;
     Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:1,far:reach*4});
     sun.shadow.camera.updateProjectionMatrix();
     renderer.shadowMap.enabled=sun.castShadow=options.shadows&&day>0&&height<6000;
@@ -126,7 +137,7 @@ export function createRenderer(canvas,base,initial,report){
     draw();
   }
   function outside(){
-    return !drawn||(!drawn.bearing&&view.bearing)||drawn.width!==view.width||Math.abs(drawn.height-view.height)>view.height*.01||
+    return !drawn||!!drawn.fov!==!!view.fov||(!view.fov&&!drawn.bearing&&view.bearing)||drawn.width!==view.width||Math.abs(drawn.height-view.height)>view.height*.01||
       Math.abs(view.x-drawn.x)>view.width*.14||Math.abs(view.z-drawn.z)>view.height*.14;
   }
   function resize(){
@@ -136,13 +147,36 @@ export function createRenderer(canvas,base,initial,report){
       sun.shadow.mapSize.set(next.shadow,next.shadow);
     }
     quality=next;
-    const ratio=Math.min(devicePixelRatio,quality.dpr);
-    if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);
-    renderer.setSize(view.pixels.x,view.pixels.y,false);
+    const {x,y}=view.pixels;
+    const ratio=moving?interactionRatio(x,y,devicePixelRatio):Math.min(devicePixelRatio,quality.dpr);
+    if(renderer.getPixelRatio()!==ratio||canvas.width!==Math.floor(x*ratio)||canvas.height!==Math.floor(y*ratio)){
+      renderer.setDrawingBufferSize(x,y,ratio);
+    }
   }
   function position(y){
     const {height}=view;
     const distance=positionCamera(camera,view,y);
+    if(view.fov){
+      const horizon=Math.max(.01,.5-.5/(Math.tan(view.angle)*Math.tan(view.fov*Math.PI/360)));
+      const key=[Math.round(horizon*128),night.value,options.weather].join('/');
+      if(key!==skyKey){
+        skyKey=key;
+        const ctx=strip.getContext('2d'),gradient=ctx.createLinearGradient(0,0,0,128*horizon);
+        const color=hex=>'#'+new T.Color(hex).lerp(new T.Color(0x10192d),night.value).getHexString();
+        gradient.addColorStop(0,color(options.weather==='sun'?0x508ed2:0x667887));
+        gradient.addColorStop(1,color(options.weather==='smog'?0xcebea7:0xc9dce6));
+        ctx.fillStyle=gradient;ctx.fillRect(0,0,2,128);
+        background.needsUpdate=true;
+      }
+      scene.background=background;
+      const span=Math.hypot(view.width,height);
+      scene.fog??=new T.Fog(0xc9dce6);
+      scene.fog.color.set(options.weather==='smog'?0xcebea7:0xc9dce6).lerp(new T.Color(0x10192d),night.value);
+      scene.fog.near=distance+span*.16;
+      scene.fog.far=distance+span*(1.02-(atmosphere||0));
+      return;
+    }
+    scene.background=null;
     if(scene.fog){
       const span=Math.max(500,height);
       scene.fog.near=distance-span;
@@ -156,9 +190,14 @@ export function createRenderer(canvas,base,initial,report){
   function render(now){
     frame=null;
     if(!active()||!land)return;
-    if(dirty||now-last>=1000/quality.fps-1){
-      motion?.tick(now/1000);
-      for(const tick of land.animate)tick(now/1000);
+    // Do not throttle pointer feedback to the animation frame rate.
+    const fps=moving?60:quality.fps;
+    if((dirty&&!moving)||now-last>=1000/fps-1){
+      if(!moving||now-lastActors>=50){
+        motion?.tick(now/1000);
+        for(const tick of land.animate)tick(now/1000);
+        lastActors=now;
+      }
       land.raining=effects.tick(now/1000);
       // Compiled diorama shaders retain G's uniform objects. Bind this map's
       // values on every draw, including frames shared with another Leaflet map.
@@ -170,7 +209,7 @@ export function createRenderer(canvas,base,initial,report){
       dirty=false;last=now;
       if(!loaded){loaded=true;report('load');}
     }
-    if(active()&&(motion||land.animate.length||land.raining))frame=requestAnimationFrame(render);
+    if(active()&&(dirty||motion||land.animate.length||land.raining))frame=requestAnimationFrame(render);
   }
   data.ready.then(()=>{if(!disposed){ready=true;report('progress',3);schedule();}}).catch(error=>{if(!disposed)report('error',error);});
   return {
@@ -178,7 +217,21 @@ export function createRenderer(canvas,base,initial,report){
       const next=groundView(input,true);
       if(!next)return;
       const changed=view?.pixels.x!==input.width||view?.pixels.y!==input.height;
+      if(!!next.fov!==!!camera.isPerspectiveCamera){
+        effects.dispose();scene.remove(camera);
+        camera=next.fov?new T.PerspectiveCamera():new T.OrthographicCamera();
+        effects=weather(camera,sky);scene.add(camera);
+        scene.fog=null;landKey=null;
+        schedule();
+      }
+      const interact=next.fov&&!changed&&view&&(next.angle!==view.angle||next.bearing!==view.bearing||
+        next.x!==view.x||next.z!==view.z||next.width!==view.width||next.fov!==view.fov);
       view={...next,pixels:{x:input.width,y:input.height}};
+      if(interact){
+        if(!moving){moving=true;resize();}
+        clearTimeout(settle);
+        settle=setTimeout(()=>{moving=false;resize();if(deferred||outside())schedule();draw();},180);
+      }
       if(changed)resize();
       position(elevation(view.x,view.z));
       draw();
@@ -192,6 +245,7 @@ export function createRenderer(canvas,base,initial,report){
     },
     dispose(){
       disposed=true;
+      clearTimeout(settle);background.dispose();
       clearTimeout(timer);cancelAnimationFrame(frame);
       observer?.disconnect();
       document.removeEventListener('visibilitychange',resume);

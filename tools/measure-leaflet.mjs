@@ -27,7 +27,8 @@ try{
     });
     await page.waitForSelector('body:not(.loading)');
     await page.waitForTimeout(3000);
-    await page.selectOption('#place',{index:1});
+    // The searchable control replaces the visible select, retaining its events.
+    await page.selectOption('#place',{index:1},{force:true});
     await page.waitForTimeout(3000);
     const timing=await page.evaluate(async()=>{
       const start=performance.now(),first=paints[0];
@@ -36,7 +37,9 @@ try{
         map.panBy([i<12?24:-24,0],{animate:false});
         await new Promise(done=>setTimeout(done,100));
       }
-      return {firstMs:Math.round(first),panFPS:+(paints.length*1000/(performance.now()-start)).toFixed(1)};
+      const gaps=paints.slice(1).map((t,i)=>t-paints[i]).sort((a,b)=>b-a);
+      return {firstMs:Math.round(first),panFPS:+(paints.length*1000/(performance.now()-start)).toFixed(1),
+        longestFrameMs:Math.round(gaps[0]),p95FrameMs:Math.round(gaps[Math.floor(gaps.length*.05)])};
     });
     await session.send('HeapProfiler.collectGarbage');
     const {usedSize}=await session.send('Runtime.getHeapUsage');

@@ -65,6 +65,12 @@
           <option value="iframe">iframe</option>
           <option value="native" selected>Native WebGL</option>
         </select></label>
+  <div class="cameraModes" data-native role="group" aria-label="Kamera" data-en-label="Camera">
+    <button type="button" data-mode="2d">2D</button>
+    <button type="button" data-mode="isometric" data-en="Isometric">Isometrik</button>
+    <button type="button" data-mode="perspective" data-en="3D perspective">Perspektif 3D</button>
+  </div>
+  <label data-native class="lens"><span data-en="Field of view">Sudut lihat</span><input id="fov" type="range" min="25" max="80"><output for="fov"></output></label>
   <label><span data-en="Tilt">Kemiringan</span> <input type="range" id="tilt" min="0" max="45" value="40"><output id="angle">40&deg;</output></label>
   <label data-native><span data-en="Bearing">Arah</span> <input type="range" id="bearing" min="0" max="359" value="0"><output id="heading">0&deg;</output></label>
   <label class="setting" data-native><span data-en="Quality">Kualitas</span>
