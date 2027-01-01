@@ -63,12 +63,24 @@ export function clearHeading(eye,yaw,solid){
   return best;
 }
 
+// Pull the chase camera in immediately at a wall, ease it back out afterwards.
+export function chaseDistance(v,heading,limit,previous,dt,solid,terrain=heightAt){
+  let reach=limit;
+  const base=terrain(v.x,v.z);
+  for(let i=1;i<=Math.ceil(limit);i++){
+    const d=Math.min(limit,i),x=v.x-d*heading.x,z=v.z-d*heading.z;
+    const clearance=v.y+d*.57+base-terrain(x,z);
+    if(clearance<.6||solid(x,z,clearance-.4)){reach=Math.max(.4,d-1);break;}
+  }
+  return Math.min(reach,previous+(limit-previous)*(1-Math.exp(-4*dt)));
+}
+
 export function explorer(camera,controls,canvas,transit,traffic,vista,move,cancel,scale,walkStart,solid){
   const lens=new THREE.PerspectiveCamera(70,1,.26,740);
   const panel=$('explorePanel'),form=$('saveView'),keys=new Set(),touches=new Map();
   const eye=new THREE.Vector3(),forward=new THREE.Vector3(),delta=new THREE.Vector3();
   const heading=new THREE.Vector3();
-  let sway=0,slope=0;
+  let sway=0,slope=0,arm=9;
   let reel=null;
   let mode='',yaw=0,pitch=0,drag,step=0,run,elapsed=0,index=0,items=[];
   try{items=favoriteList(localStorage.getItem(key));}catch{}
@@ -162,7 +174,7 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
     }
     transit.track(null);cancel();open(false);
     mode=type;elapsed=step=index=0;
-    heading.set(0,0,0);sway=slope=0;
+    heading.set(0,0,0);arm=9;sway=slope=0;
     document.body.dataset.ride=mode;
     controls.enabled=false;
     $('ride').hidden=false;
@@ -273,10 +285,11 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
         return;
       }
       if(v.missed>30)return exit('Kendaraan sudah keluar dari ruas jalan.');
-      const gap=mode==='moto'?5.7:8.2;
+      const limit=mode==='moto'?5.7:8.2;
       delta.set(v.dx,0,v.dz);
       if(heading.dot(delta)<=0)heading.copy(delta);
       else heading.lerp(delta,1-Math.exp(-dt*9)).normalize();
+      const gap=arm=chaseDistance(v,heading,limit,motion.matches?limit:arm,dt,solid);
       const x=v.x-gap*heading.x,z=v.z-gap*heading.z;
       eye.set(x,Math.max(2.9,v.y+gap*.57+heightAt(v.x,v.z)-heightAt(x,z)),z);
       forward.set(heading.x,gradient(v.x,v.z,v.dx,v.dz)-.32,heading.z);
@@ -295,8 +308,16 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
       const stride=d/Math.max(1,Math.hypot(f,r));
       const dx=stride*(f*Math.sin(yaw)+r*Math.cos(yaw)),dz=stride*(-f*Math.cos(yaw)+r*Math.sin(yaw));
       if(mode==='drone'){
-        eye.x+=dx;eye.z+=dz;
-        eye.y=clamp(eye.y+d*axis('E','Q'),2.9,950);
+        const target=clamp(eye.y+d*axis('E','Q'),2.9,950);
+        // Substeps prevent crossing a narrow wall during slow frames.
+        const steps=Math.max(1,Math.ceil(d));
+        for(let i=0;i<steps;i++){
+          const h=eye.y+(target-eye.y)/(steps-i);
+          if(h>eye.y||!solid(eye.x,eye.z,h-.45))eye.y=h;
+          if(!solid(eye.x+dx/steps,eye.z+dz/steps,eye.y-.45)){
+            eye.x+=dx/steps;eye.z+=dz/steps;
+          }
+        }
       }
       else{
         const moved=walkStep(eye,dx,dz,solid);

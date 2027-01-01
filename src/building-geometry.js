@@ -253,7 +253,11 @@ export function buildingGeometry(B,mode) {
   return g;
 }
 // Atap perisai dan balok berbagi satu mesh. Shader meratakan atap bangunan tinggi.
-export function blockGeometry() {
+export function roofProfile(roof){
+  return roof==='gabled'?1:roof==='pyramidal'?2:roof==='flat'?3:0;
+}
+
+export function blockGeometry(capacity=0) {
   const p = [];
   const a = [-.5,1,-.5], b = [-.5,1,.5], c = [.5,1,.5], d = [.5,1,-.5];
   const l = [-.26,1.34,0], r = [.26,1.34,0];
@@ -264,6 +268,9 @@ export function blockGeometry() {
   p.push(...a,...b,...l, ...b,...c,...r, ...b,...r,...l, ...c,...d,...r, ...d,...a,...l, ...d,...l,...r);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  geo.setAttribute('aProfile',capacity
+    ?new THREE.InstancedBufferAttribute(new Uint8Array(capacity),1)
+    :new THREE.BufferAttribute(new Uint8Array(p.length/3),1));
   geo.computeVertexNormals();
   return geo;
 }

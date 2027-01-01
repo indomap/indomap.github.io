@@ -56,20 +56,20 @@ export function instanceBox(mesh,i){
 
 // Keep a small neighbourhood of oriented blocks while walking. The source
 // array stays with the tile and is released with its mesh on eviction.
-export function walkingBlocks(blocks,ox,oz){
+export function walkingBlocks(blocks,ox,oz,tags){
   let cx=Infinity,cz=Infinity;
   const nearby=[];
-  return (x,z)=>{
+  return (x,z,altitude=1.8)=>{
     if(Math.abs(cx-x)>8||Math.abs(cz-z)>8){
       cx=x;cz=z;nearby.length=0;
       for(let i=0;i<blocks.length;i+=6){
         const a=ox+blocks[i]/2,b=oz-blocks[i+1]/2,w=blocks[i+2]/8,d=blocks[i+3]/8;
-        if(Math.abs(x-a)>w+d+9||Math.abs(z-b)>w+d+9||blocks[i+5]<18)continue;
+        if(Math.abs(x-a)>w+d+9||Math.abs(z-b)>w+d+9)continue;
         const angle=blocks[i+4]/1000;
-        nearby.push({a,b,w,d,c:Math.cos(angle),s:Math.sin(angle)});
+        nearby.push({a,b,w,d,h:tags?.get(i)?.height??blocks[i+5]/10,c:Math.cos(angle),s:Math.sin(angle)});
       }
     }
-    return nearby.some(({a,b,w,d,c,s})=>Math.abs((x-a)*c-(z-b)*s)<w+.32&&Math.abs((x-a)*s+(z-b)*c)<d+.32);
+    return nearby.some(({a,b,w,d,c,s,h})=>h>=altitude&&Math.abs((x-a)*c-(z-b)*s)<w+.32&&Math.abs((x-a)*s+(z-b)*c)<d+.32);
   };
 }
 

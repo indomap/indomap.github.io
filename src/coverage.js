@@ -21,6 +21,48 @@ export function openCoverage(go){
   add(head,'h2',t('Cakupan peta','Map coverage')).id='coverageHeading';
   add(head,'button',t('Tutup','Close')).onclick=()=>dialog.close();
   add(dialog,'p',t('Batang menunjukkan jumlah petak. Tanggal menunjukkan sinkronisasi OSM terakhir yang tercatat.','Bars compare tile counts. Dates show the last recorded OSM sync.'));
+  const scenes=__COMPARISON__;
+  if(scenes.length){
+    const panel=add(dialog,'details');
+    panel.id='mapCompare';
+    const sync=history[0];
+    add(panel,'summary',t('Bandingkan peta','Compare maps')+' \u00b7 OSM #'+sync.sequence+' \u00b7 '+sync.time.slice(0,10)+(sync.rollback?t(' (dibatalkan)',' (rollback)'):''));
+    const select=add(panel,'select');
+    select.setAttribute('aria-label',t('Petak yang berubah','Changed tile'));
+    for(const [city,id] of scenes)add(select,'option',city+' \u00b7 '+id);
+    const pair=add(panel,'div');
+    const canvases=[t('Sebelum','Before'),t('Sesudah','After')].map(label=>{
+      const box=add(pair,'div'),canvas=add(box,'canvas');
+      canvas.width=canvas.height=400;
+      canvas.setAttribute('aria-label',label);
+      add(box,'strong',label);
+      return canvas;
+    });
+    const caption=add(panel,'small');
+    function compare(){
+      const [, ,context,removed,added]=scenes[select.selectedIndex];
+      for(const [i,canvas] of canvases.entries()){
+        const ctx=canvas.getContext('2d');
+        ctx.fillStyle='#f1f5ed';ctx.fillRect(0,0,400,400);
+        function trace(rows,color){
+          ctx.fillStyle=ctx.strokeStyle=color;
+          for(const [kind,points] of rows){
+            ctx.beginPath();
+            if(kind==='places')ctx.arc(points[0],points[1],7,0,Math.PI*2);
+            else for(let j=0;j<points.length;j+=2)ctx.lineTo(points[j],points[j+1]);
+            ctx.lineWidth=kind==='roads'?5:2;
+            if(kind!=='roads'){ctx.globalAlpha=.55;ctx.fill();ctx.globalAlpha=1;}
+            ctx.stroke();
+          }
+        }
+        trace(context,'#a8b6b2');
+        trace(i?added:removed,i?'#00765f':'#b43c1c');
+      }
+      caption.textContent=t('Objek berubah \u00b7 sebelumnya ','Changed features \u00b7 before ')+removed.length+t(', sesudahnya ',', after ')+added.length+' \u00b7 \u00a9 OpenStreetMap contributors';
+    }
+    select.onchange=compare;
+    panel.ontoggle=()=>{if(panel.open)compare();};
+  }
   const search=add(dialog,'input');
   search.type='search';
   search.placeholder=t('Cari provinsi atau kabupaten/kota','Find province or district');

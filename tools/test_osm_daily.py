@@ -282,6 +282,10 @@ class Daily(unittest.TestCase):
             history = json.loads(daily.HISTORY.read_bytes())
             self.assertEqual(history[0]["run"], "42")
             self.assertEqual(history[0]["buildings"], 1)
+            scene = history[0]["comparison"][0]
+            self.assertFalse(scene[3])
+            self.assertEqual(scene[4][0][0], "blocks")
+            self.assertEqual(json.loads(daily.history_bytes(history)), history)
             saved = daily.STATE.read_bytes()
             daily.run(apply=True)
             next_diff.assert_called_with(7, None)

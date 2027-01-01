@@ -1,4 +1,4 @@
-import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
+import {blockGeometry,roofProfile,roofOf,PLAIN} from './building-geometry.js';
 import riverbanks from '../regions/riverbanks.json' with {type:'json'};
 import { regions } from './regions.js';
 import { crossing, overBridges, heightAt } from './relief.js';
@@ -319,9 +319,10 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     const [x0,y0,x1,y1]=tile.bounds;
     const forestBox=new THREE.Box3(new THREE.Vector3(x0,0,-y1),new THREE.Vector3(x1,32,-y0)).expandByScalar(40);
     const details=a?[]:localRecords(tile.bounds);
-    if(!a&&(details.length||tile.water.length))viewport.add(world,forestBox.clone().expandByScalar(90),
+    const facades=!a&&tagsFor(slot.entry.id,tile.blocks);
+    if(!a&&(details.length||tile.water.length||facades?.size))viewport.add(world,forestBox.clone().expandByScalar(90),
       ()=>detailLayer(tile,details.concat(waterHighlights(tile.water)),widths,{
-        sea:(e,n)=>!land(e,n),blocked:(e,z)=>inSite(e,z)||inIcon(e,z)||onDeck(e,-z)
+        tags:facades,look,sea:(e,n)=>!land(e,n),blocked:(e,z)=>inSite(e,z)||inIcon(e,z)||onDeck(e,-z)
       }),
       {level:view=>slot.tier===1&&view.height<(view.eco?450:1050)?1:0});
     const treeKinds=mats.variants[Math.abs(Math.floor(x/1000)+Math.floor(y/1000))%4];
@@ -399,7 +400,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
         more.boxes.push(...settle().yards);
         return more;
       };
-      viewport.add(world,forestBox,()=>yardLayer(x,y,plan??=planYards(small?{...tile,blocks:joinBlocks(blocks,small.blocks)}:tile,widths,inside,taken,look&&garden,look==='baduy')),{
+      viewport.add(world,forestBox,()=>yardLayer(x,y,plan??=planYards(small?{...tile,blocks:joinBlocks(blocks,small.blocks)}:tile,widths,inside,taken,look&&garden,look==='baduy',looks[look]?.walls)),{
         level:view=>slot.tier===1 && (!look||small) && view.height<(view.eco?430:950) ? 1 : 0,
         update:(group,view)=>group.userData.update(view)
       });
@@ -415,14 +416,15 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
       const colorOf=j=>tags?.get(j)?.color||roofs&&blocks[j+5]<110&&blocks[j+2]*blocks[j+3]<9600&&roofs[codeAt(blocks[j+4])]||roofOf(blocks[j+4]);
       const farBlock=j=>blocks[j+5]>140 || blocks[j+2]*blocks[j+3]>7680 || j%24===0;
       const large=j=>blocks[j+5]>190 || blocks[j+2]*blocks[j+3]>18000;
-      let farCount=0,largeCount=0,painted=!!tags?.size;
+      const far=[],largeOnly=[];
+      let painted=!!tags?.size;
       for(let j=0;j<blocks.length;j+=6){
         const e=x+blocks[j]/2,z=-y-blocks[j+1]/2;
         const radius=Math.hypot(blocks[j+2],blocks[j+3])/8;
         box.expandByPoint(size.set(e-radius,0,z-radius));
         box.expandByPoint(size.set(e+radius,(tags?.get(j)?.height??blocks[j+5]/10)+4,z+radius));
-        if(farBlock(j))farCount++;
-        if(large(j))largeCount++;
+        if(farBlock(j))far.push(j);
+        if(large(j))largeOnly.push(j);
         painted||=!!roofOf(blocks[j+4]);
       }
       // Before the plain blocks, which leave out these houses while they stand.
@@ -430,15 +432,18 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
         scaled:true,level:view=>slot.tier===1&&view.height<(view.eco?850:1700)?1:0,update:(group,view)=>group.userData.update(view)
       }):null;
       viewport.add(tall,box,mode=>{
-        const mesh=new THREE.InstancedMesh(geo,material,mode===3 ? largeCount : mode===2 ? farCount : count);
+        const capacity=mode===3 ? largeOnly.length : mode===2 ? far.length : count;
+        const shaped=tags?.size&&Array.from(tags.values()).some(t=>roofProfile(t.roof));
+        const mesh=new THREE.InstancedMesh(shaped?blockGeometry(capacity):geo,material,capacity);
+        if(shaped)mesh.addEventListener('dispose',()=>mesh.geometry.dispose());
         mesh.position.set(x,0,-y);
         if(painted)mesh.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count*3),3);
         mesh.customDepthMaterial=fallbackDepth;
         mesh.receiveShadow=true;
         mesh.userData.mode=mode;
         if(tags?.size)mesh.userData.tags=[];
-        const solid=walkingBlocks(blocks,x,-y);
-        mesh.userData.solid=(u,v)=>u>=box.min.x-1&&u<=box.max.x+1&&v>=box.min.z-1&&v<=box.max.z+1&&solid(u,v);
+        const solid=walkingBlocks(blocks,x,-y,tags);
+        mesh.userData.solid=(u,v,h)=>u>=box.min.x-1&&u<=box.max.x+1&&v>=box.min.z-1&&v<=box.max.z+1&&solid(u,v,h);
         return mesh;
       },{
         scaled:true, level,
@@ -449,8 +454,12 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
           mesh.userData.drawn=drawn;
           mesh.userData.full=full;
           mesh.count=0;
-          for(let j=0;j<blocks.length;j+=6){
-            if(mesh.userData.mode===3 ? !large(j) : mesh.userData.mode===2 && !farBlock(j))continue;
+          // Reuse the tile's sparse LOD lists on every camera movement.
+          const indices=mesh.userData.mode===3?largeOnly:mesh.userData.mode===2?far:null;
+          const profile=mesh.geometry.attributes.aProfile;
+          const length=indices?.length??count;
+          for(let i=0;i<length;i++){
+            const j=indices?indices[i]:6*i;
             if(drawn && special.has(j))continue;
             const e=blocks[j]/2,z=-blocks[j+1]/2,h=tags?.get(j)?.height??blocks[j+5]/10;
             let w=blocks[j+2]/4, d=blocks[j+3]/4, angle=blocks[j+4]/1000;
@@ -458,9 +467,11 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
             if(d>w){[w,d]=[d,w];angle+=Math.PI/2;}
             matrix.makeRotationY(angle).scale(size.set(w,h,d)).setPosition(e,0,z);
             if(mesh.userData.tags)mesh.userData.tags[mesh.count]=tags.get(j);
+            if(profile.isInstancedBufferAttribute)profile.setX(mesh.count,roofProfile(tags.get(j)?.roof));
             mesh.instanceColor?.set(colorOf(j) ?? PLAIN,mesh.count*3);
             mesh.setMatrixAt(mesh.count++,matrix);
           }
+          if(profile.isInstancedBufferAttribute)profile.needsUpdate=true;
           commitInstances(mesh);
         }
       });

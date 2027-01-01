@@ -236,6 +236,7 @@
   #masterSound:not(.on)~*,#soundSheet:has(#masterSound:not(.on)) .tiles{opacity:.45}
   .sheet label,.caption{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px;font-weight:600}
   .sheet output{font-size:calc(15px * var(--type,1));font-weight:700;font-variant-numeric:tabular-nums}
+  #renderStats{margin-top:12px;font:13px/1.6 system-ui;font-variant-numeric:tabular-nums}#renderStats summary{cursor:pointer}
   #stats{display:grid;grid-template-columns:repeat(3,auto);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);font-size:calc(12px * var(--type,1));color:var(--muted)}
   #stats b,#stats #vehicleCount{display:block;font-size:calc(15px * var(--type,1));font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
   #cameraTools{left:21px;display:grid;justify-items:center;padding:5px;border-radius:18px}
@@ -521,6 +522,11 @@
   #coverageHeading{font-size:20px;margin:0}
   #coverageDialog input{width:100%;box-sizing:border-box;border:1px solid var(--edge);border-radius:9px;padding:10px;background:var(--hover);color:inherit}
   #coverageDialog button{color:inherit;background:transparent;font:inherit;text-align:left;padding:9px;cursor:pointer}
+  #mapCompare{margin:10px 0;padding:10px;border-radius:12px;background:var(--hover)}
+  #mapCompare summary{cursor:pointer;font-weight:600}
+  #mapCompare select{width:100%;padding:6px;margin:8px 0;font:inherit}
+  #mapCompare>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+  #mapCompare canvas{display:block;width:100%;border-radius:8px}
   #coverageRows{max-height:calc(47*var(--vh));overflow:auto;overscroll-behavior:contain}
   #coverageRows button{display:block;width:100%;border-bottom:1px solid var(--edge)}
   #coverageRows button:hover{background:var(--hover)}
@@ -1434,6 +1440,7 @@
     <button id="eco" data-icon="leaf" class="switch">Mode hemat</button>
     <button id="speedTest" data-icon="speed">Uji kelancaran</button>
     <div id="stats"></div>
+    <details id="renderStats"><summary>Performa 3D</summary><div id="frameStats"></div></details>
   </section>
 </section>
 <dialog id="recordDialog" aria-labelledby="recordTitle"></dialog>

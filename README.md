@@ -112,6 +112,14 @@ Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview
 
 ### Kinerja dan penjelajahan
 
+**Setelan → Performa 3D** menampilkan FPS, waktu rata-rata per bingkai, skala resolusi, jumlah panggilan gambar dan segitiga seluruh tahap render, geometri, tekstur, serta petak aktif. Angka JS dalam MiB hanya tampil jika peramban menyediakan perkiraan heap JavaScript. Angka ini tidak mencakup seluruh memori GPU. Gunakan **Uji kelancaran** untuk menguji rute yang sama di perangkat lain.
+
+Saat beban meningkat, diorama memperpendek jangkauan bangunan terperinci dan mengurangi jumlah petak jauh. Daftar bangunan untuk setiap tingkat detail dibuat sekali per petak. Drone memeriksa ketinggian bangunan saat bergerak. Kamera pengikut kendaraan mendekat saat ada halangan dan kembali perlahan ketika jalur pandang terbuka.
+
+**Jelajah → Cakupan peta → Bandingkan peta** menampilkan dua diagram dengan skala sama untuk sinkronisasi OSM terakhir yang memiliki perubahan petak pada proses tersebut. Abu-abu menunjukkan sebagian objek sekitar, merah menunjukkan versi lama dan hijau menunjukkan versi baru. Jumlah objek per sisi menghitung baris peta yang berbeda, sehingga satu objek yang berpindah bisa muncul pada kedua sisi. Menu perbandingan disembunyikan jika sinkronisasi terakhir tidak menyertakan diagram.
+
+Skrip `tools/osm_daily.py` menggunakan data sebelum dan sesudah pengodean petak untuk membuat hingga 64 diagram, dengan maksimal 32 objek sekitar per diagram. Bentuk disederhanakan untuk tampilan 400 × 400 dan sampel berukuran 16.000 karakter atau lebih dilewati. Hanya diagram sinkronisasi terbaru yang disimpan di `src/osm-history.json`. Build memisahkannya dari riwayat ringkas saat halaman dimuat.
+
 Diorama menyesuaikan resolusi peta saat waktu render terus meningkat. Leaflet memakai penyesuaian ini pada kualitas `auto`. Pengendali baru mengurangi skala hingga 73% dan menaikkannya kembali setelah beberapa interval stabil. Mode hemat ponsel, kamera permainan, foto, dan perekaman tetap memakai pengaturan masing-masing. Detail lereng dan percikan hujan mengikuti tingkat detail renderer.
 
 - Buka **Jelajah → Jalan kaki**. Gunakan WASD atau tombol arah di layar. Tahan Shift atau **Cepat** untuk mempercepat langkah, dan tahan spasi atau **Fokus** untuk mempersempit sudut pandang.
@@ -121,7 +129,9 @@ Diorama menyesuaikan resolusi peta saat waktu render terus meningkat. Leaflet me
 
 `python tools/build_building_tags.py` menggunakan osmium, Shapely, dan ekstrak lokal Sumatra, Sulawesi, Kalimantan, Papua, Nusa Tenggara, dan Maluku. Setiap ekstrak menyumbang paling banyak 150 bangunan bernama. Jarak pusat maksimal 2 m dan luas irisan dibagi luas gabungan minimal 80%. Model adat yang sudah terdaftar dikecualikan. Enam angka blok harus tetap cocok dan unik saat ditampilkan.
 
-Kartu pemeriksa mencantumkan sumber tinggi. Jika tag `height` tidak dapat dipakai, tinggi diperkirakan 3,4 m per lantai dari `building:levels` atau mengikuti model lama. Warna atap yang dikenali diterapkan pada blok. Bahan dan bentuk atap dicantumkan sebagai informasi OSM. Geometri tetap memakai model sederhana.
+Kartu pemeriksa mencantumkan sumber tinggi. Jika tag `height` tidak dapat dipakai, tinggi diperkirakan 3,4 m per lantai dari `building:levels` atau mengikuti model lama. Blok mendukung warna atap serta profil pelana, limas, dan datar dari tag OSM. Bahan tetap berupa informasi. Model khusus tetap diprioritaskan.
+
+Kanopi, balkon, dan pintu gudang merupakan ilustrasi berdasarkan jenis bangunan dan arah jalan. Palet pagar mengikuti gaya wilayah bila tersedia. Rambu dan garis pendekatan mengikuti lokasi penyeberangan yang dipetakan. Pematang dan buah palma ditambahkan dalam petak tanaman yang sudah dipetakan. Ruang di balik jendela, arah arus, dan warna air dangkal merupakan efek visual. Waktu singgah pejalan kaki disimulasikan menurut jenis tempat dan jam setempat.
 
 ### Detail lokal dan pemeriksa bangunan
 
