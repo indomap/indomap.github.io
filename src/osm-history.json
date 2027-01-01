@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "sequence": 5017,
+    "time": "2026-12-31T21:24:20Z",
+    "run": "53073650397",
+    "rollback": false,
+    "cities": [
+      "Kab. Bandung",
+      "Kab. Banyuwangi",
+      "Kab. Halmahera Barat",
+      "Kab. Kepulauan Selayar",
+      "Kab. Kolaka",
+      "Kab. Luwu Timur",
+      "Kab. Pati",
+      "Kab. Sragen",
+      "Kab. Tabanan",
+      "Kab. Tojo Una-Una",
+      "Kota Cirebon",
+      "Kota Semarang",
+      "Kota Sukabumi",
+      "Kota Tasikmalaya",
+      "Kota Ternate"
+    ],
+    "places": 26,
+    "water": 11,
+    "buildings": 21,
+    "roads": 12,
+    "tiles": 38
+  }
+]
