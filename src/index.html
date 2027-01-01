@@ -515,7 +515,7 @@
   #placeKind:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot);flex:none}
   #placeDetail{color:var(--muted)}
   #placeAudit{font-size:12px;margin-top:8px;line-height:1.55}
-  #placeCard:has(#placeAudit[open]){max-height:calc(100dvh - 125px);overflow:auto}
+  #placeCard:has(#placeAudit[open]){max-height:calc(100*var(--vh) - 125px);overflow:auto}
   #placeAudit summary,#auditLink{cursor:pointer;color:#006656;font-weight:650}
   #auditText{white-space:pre-line;font-variant-numeric:tabular-nums;margin:5px 0}
   #placeDetail:before{content:"· "}
