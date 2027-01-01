@@ -14,6 +14,7 @@ import { urbanDataFor, urbanTile, mountUrbanLayer } from './city.js';
 import { villageDataFor, villageTile, mountVillageLayer } from './village.js';
 import { chance, codeAt, lookOf, mappedHouses, looks, plotFinder, typicalHouses } from './houses.js';
 import { houseLayer, houseRows } from './models/houses.js';
+import {tagsFor} from './building-tags.js';
 import { localRecords, detailLayer, waterHighlights } from './local-details.js';
 import { annexes, gardenPlan, saltWorks } from './models/village.js';
 import { smallBlocks, smallOf } from './small-houses.js';
@@ -406,19 +407,20 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     const roofs=look&&looks[look].roofs;
     // Blocks and the houses among them that have the form of their region.
     const build=(blocks,typical,rows,{level=()=>slot.tier}={})=>{
+      const tags=blocks===tile.blocks?tagsFor(slot.entry.id,blocks):null;
       const special=new Set(typical.map(([j])=>j)),count=blocks.length/6;
       // Batas mencakup sudut bangunan yang menjorok melewati petak dan puncak atap.
       const box=new THREE.Box3();
       // Halls and offices keep the plain colour of their roof.
-      const colorOf=j=>roofs&&blocks[j+5]<110&&blocks[j+2]*blocks[j+3]<9600&&roofs[codeAt(blocks[j+4])]||roofOf(blocks[j+4]);
+      const colorOf=j=>tags?.get(j)?.color||roofs&&blocks[j+5]<110&&blocks[j+2]*blocks[j+3]<9600&&roofs[codeAt(blocks[j+4])]||roofOf(blocks[j+4]);
       const farBlock=j=>blocks[j+5]>140 || blocks[j+2]*blocks[j+3]>7680 || j%24===0;
       const large=j=>blocks[j+5]>190 || blocks[j+2]*blocks[j+3]>18000;
-      let farCount=0,largeCount=0,painted=false;
+      let farCount=0,largeCount=0,painted=!!tags?.size;
       for(let j=0;j<blocks.length;j+=6){
         const e=x+blocks[j]/2,z=-y-blocks[j+1]/2;
         const radius=Math.hypot(blocks[j+2],blocks[j+3])/8;
         box.expandByPoint(size.set(e-radius,0,z-radius));
-        box.expandByPoint(size.set(e+radius,blocks[j+5]/10+4,z+radius));
+        box.expandByPoint(size.set(e+radius,(tags?.get(j)?.height??blocks[j+5]/10)+4,z+radius));
         if(farBlock(j))farCount++;
         if(large(j))largeCount++;
         painted||=!!roofOf(blocks[j+4]);
@@ -434,6 +436,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
         mesh.customDepthMaterial=fallbackDepth;
         mesh.receiveShadow=true;
         mesh.userData.mode=mode;
+        if(tags?.size)mesh.userData.tags=[];
         const solid=walkingBlocks(blocks,x,-y);
         mesh.userData.solid=(u,v)=>u>=box.min.x-1&&u<=box.max.x+1&&v>=box.min.z-1&&v<=box.max.z+1&&solid(u,v);
         return mesh;
@@ -449,11 +452,12 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
           for(let j=0;j<blocks.length;j+=6){
             if(mesh.userData.mode===3 ? !large(j) : mesh.userData.mode===2 && !farBlock(j))continue;
             if(drawn && special.has(j))continue;
-            const e=blocks[j]/2,z=-blocks[j+1]/2,h=blocks[j+5]/10;
+            const e=blocks[j]/2,z=-blocks[j+1]/2,h=tags?.get(j)?.height??blocks[j+5]/10;
             let w=blocks[j+2]/4, d=blocks[j+3]/4, angle=blocks[j+4]/1000;
             if(!full&&!view.visible(x+e,h/2,z-y,.5*Math.sqrt(w*w+d*d+h*h)+4))continue;
             if(d>w){[w,d]=[d,w];angle+=Math.PI/2;}
             matrix.makeRotationY(angle).scale(size.set(w,h,d)).setPosition(e,0,z);
+            if(mesh.userData.tags)mesh.userData.tags[mesh.count]=tags.get(j);
             mesh.instanceColor?.set(colorOf(j) ?? PLAIN,mesh.count*3);
             mesh.setMatrixAt(mesh.count++,matrix);
           }

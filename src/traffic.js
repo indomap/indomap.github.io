@@ -402,6 +402,7 @@ export function createTraffic(world,roads,glow,routes,flyovers=[],onDeck,control
         vehicle.nextShift=vehicle.shift;
         if(existing && simulate && dt>0){
           const factor=heights?1:Math.min(activity?.slowdown(vehicle.x,-vehicle.n)??1,vehicle.wet??1);
+          vehicle.rainGap=1+Math.min(.65,Math.max(0,1-rain)*1.8);
           advance=drive(vehicle,path,space,step/dt*factor,dt,load,interval);
         }else if(!existing){
           const flow=rain*laneSpeed(load,time,phase*.87);

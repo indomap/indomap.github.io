@@ -103,9 +103,10 @@ export class TrafficSpace {
         if(dot>.84 && Math.abs(b)<car.w+o.w+Math.min(1.1,Math.abs(cross)*o.l)){
           const gap=Math.max(0,a-car.l-o.l*dot-o.w*Math.abs(cross));
           if(gap<car.gap){car.gap=gap;car.leader=o;}
-          const room=Math.max(0,gap-.95);
-          limit=Math.min(limit,Math.sqrt(ahead*ahead+5*room),
-            room/car.headway+ahead*.42);
+          const margin=car.rainGap??1;
+          const room=Math.max(0,gap-.95*margin);
+          limit=Math.min(limit,Math.sqrt(ahead*ahead+5*room/margin),
+            room/(car.headway*margin)+ahead*.42);
         }else if(Math.abs(cross)>.13 && Math.abs(b)<26){
           const other=-b/cross,own=a+dot*other;
           if(other< -o.l || own<0 || own>30 || other>29)continue;

@@ -71,7 +71,8 @@ export function frameQueue(next=f=>requestAnimationFrame(f),clock=()=>performanc
 
 // Eco mode is capped at 30 fps. Use separate thresholds so the buffer
 // doesn't resize back and forth at the boundary. Ignore background pauses.
-export function adaptiveQuality(){
+export function adaptiveQuality(minimum=.46){
+  const limit=Math.min(12,Math.ceil((1-minimum)/.045-1e-9));
   let step=0,elapsed=0,frames=0,fast=0;
   return (ms,enabled)=>{
     if(!enabled){step=elapsed=frames=fast=0;return 1;}
@@ -79,12 +80,12 @@ export function adaptiveQuality(){
       elapsed+=ms;frames++;
       if(elapsed>=650&&(frames>=3||ms>200)){
         const mean=elapsed/frames;
-        if(mean>42)step=Math.min(12,step+1);
+        if(mean>42)step=Math.min(limit,step+1);
         fast=mean<35?fast+1:0;
         if(fast>=4){step=Math.max(0,step-1);fast=0;}
         elapsed=frames=0;
       }
     }
-    return 1-step*.045;
+    return Math.max(minimum,1-step*.045);
   };
 }

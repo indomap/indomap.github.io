@@ -47,10 +47,11 @@ export function structures(batch,buildings,trees,detail,library){
   const {instances,place,group,x,z,height}=batch;
   if(buildings.length){
     const mesh=instances('buildings',blockGeometry(),buildings.length,districtMaterial());
-    const painted=buildings.some(row=>roofOf(row[5]*1000));
+    if(buildings.some(row=>row[6]))mesh.userData.tags=buildings.map(row=>row[6]);
+    const painted=buildings.some(row=>row[6]?.color||roofOf(row[5]*1000));
     if(painted)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(buildings.length*3),3);
     buildings.forEach(([a,b,u,v,d,angle],i)=>{
-      if(painted)mesh.instanceColor.set(roofOf(angle*1000)??PLAIN,i*3);
+      if(painted)mesh.instanceColor.set(mesh.userData.tags?.[i]?.color??roofOf(angle*1000)??PLAIN,i*3);
       if(d>u){[u,d]=[d,u];angle+=Math.PI/2;}
       place(mesh,i,a,b,0,u,v,d,angle);
     });

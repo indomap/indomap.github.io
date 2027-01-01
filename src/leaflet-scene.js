@@ -15,6 +15,7 @@ import {batches,structures,decks,streetLife} from './leaflet-street.js';
 import {regionalDeck,deckIndex} from './flyovers.js';
 import {profile} from './leaflet-performance.js';
 import {mappedHouses} from './houses.js';
+import {tagsFor} from './building-tags.js';
 import {localRecords,detailLayer,waterHighlights} from './local-details.js';
 import {houseRows,houseLayer} from './models/houses.js';
 const paths=new WeakMap(),deckIndexes=new WeakMap(),housePicks=new WeakMap();
@@ -105,10 +106,10 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
   const sites=(data.models??[]).filter(m=>m.site).map(m=>m.site);
   const occupied=(a,b,h)=>data.covered?.(a,b)||h<=12&&data.furniture?.occupied(a,-b)||
     sites.some(s=>s.plan?a===s.x&&b===s.z:h<=s.h+5&&s.contains?.(a,b));
-  function addBuilding(a,b,u,v,d,angle){
+  function addBuilding(a,b,u,v,d,angle,tag){
     if(occupied(a,b,v))return;
     if(height>5000&&Math.max(u,d,v)<height/360)return;
-    bucket(a,b)?.buildings.push([a,b,u,v,d,angle]);
+    bucket(a,b)?.buildings.push([a,b,u,tag?.height??v,d,angle,tag]);
   }
   function addTree(a,b,k=1){
     if(options.trees&&height<3800)bucket(a,b)?.trees.push([a,b,k]);
@@ -143,7 +144,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
       if(cls===8)stroke(p,water,9);
       else rows.push([p,widths[cls]??5,cls,data.flow?.[tile.id]?.[i]]);
     }
-    const b=tile.blocks;
+    const b=tile.blocks,tags=options.buildings?tagsFor(tile.id,b):null;
     let special;
     if(options.buildings&&height<1200){
       if(!housePicks.has(b))housePicks.set(b,mappedHouses(tile.id,b));
@@ -157,7 +158,7 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     if(options.buildings)for(let j=0;j<b.length;j+=6){
       if(special?.has(j))continue;
       const a=tile.x+b[j]/2,c=-tile.y-b[j+1]/2;
-      addBuilding(a,c,b[j+2]/4,b[j+5]/10,b[j+3]/4,b[j+4]/1000);
+      addBuilding(a,c,b[j+2]/4,b[j+5]/10,b[j+3]/4,b[j+4]/1000,tags?.get(j));
     }
   }
   // Split long faces at relief grid boundaries before sampling the height.

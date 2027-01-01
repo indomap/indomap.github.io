@@ -55,6 +55,9 @@ export function baliAt(minutes,ship=0){
     depart:minutes-day%60,arrive:minutes-day%60+crossing,progress:back?1-f:f};
 }
 // Out and back keep to their own side, so that ships pass each other.
+export function wakeStrength(progress){
+  return THREE.MathUtils.smoothstep(Math.min(progress,1-progress),0,.075);
+}
 export function baliPose({progress,from}){
   const p=strait.getPointAt(progress),dir=strait.getTangentAt(progress);
   const side=(from==='Ketapang'?-55:55)*THREE.MathUtils.smoothstep(progress*(1-progress),.04,.1);
@@ -186,6 +189,7 @@ function setupStrait(viewport,world,watch){
       object.rotation.y=yaw;
       wake.visible=run.moving&&minutes>run.depart+1&&minutes<run.arrive-1;
       if(wake.visible){
+        wake.scale.set(1,1,wakeStrength(run.progress));
         wake.rotation.y=run.from==='Ketapang'?0:Math.PI;
         wake.position.z=Math.sin(minutes*90+i)*.75;
       }
@@ -257,7 +261,10 @@ function setupIslands(viewport,world,watch){
       const run=islandAt(minutes,islands[i]),{p,yaw}=islandPose(islands[i].line,run.progress),{wake}=object.userData;
       object.position.copy(p);
       object.rotation.y=yaw+(run.homeward&&run.moving?Math.PI:0);
-      wake.visible=run.moving;
+      const speed=wakeStrength(run.progress);
+      wake.visible=run.moving&&speed>.01;
+      wake.scale.set(.55+.45*speed,1,speed);
+      object.rotation.z=Math.sin(minutes*3+i)*.012*speed;
       wake.position.z=Math.sin(minutes*90+i)*.75;
     });
     if(minute===Math.floor(minutes))return;
@@ -288,6 +295,7 @@ export function setupFerry(viewport,world,water,watch){
       const {run}=current,wake=layer.object.userData.wake;
       wake.visible=!!run&&minutes>run.depart+1&&minutes<run.arrive-1;
       if(wake.visible){
+        wake.scale.set(1,1,wakeStrength(run.progress));
         wake.rotation.y=run.from==='Kamal'?0:Math.PI;
         wake.position.z=Math.sin(minutes*90)*.75;
       }

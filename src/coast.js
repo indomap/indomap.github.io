@@ -200,6 +200,11 @@ export function addBeaches(rings,viewport,world,changed,clock) {
         shelf=mix(shelf,vec3(.004,.065,.105),smoothstep(.3,2.7,deep)*(1.-fade));
         diffuseColor.rgb=mix(diffuseColor.rgb,shelf,wet*vBeach.z);
         float lace=smoothstep(.24,.78,vnoise(p*.48-uSurfTime*.31)+.32*swell);
+        // Bands break offshore, then thin as each wave runs up the beach.
+        float front=fract(deep*.51+uSurfTime*.19+swell*.34);
+        float breaker=(1.-smoothstep(.03,.15+min(px,.12),abs(front-.52)))*
+          smoothstep(.16,.8,deep)*(1.-smoothstep(1.25,2.7,deep));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.32,.59,.54),detail*vBeach.z*breaker*lace*.55);
         float foam=1.-smoothstep(.018,.09+min(px,.15),abs(wash));
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.76,.87,.84),detail*vBeach.z*foam*lace*.83);
       }`);

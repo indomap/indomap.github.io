@@ -178,6 +178,10 @@ vec3 illumination(vec3 N) {
   float floorUse=hash12(vec2(seed,windowCell.y));
   float room=hash12(vec2(floor(windowCell.x/3.),windowCell.y)+seed*1.73);
   float lit=step(hash12(windowCell+seed),mix(.18,.52,glassLevel)*(.36+.76*floorUse+.52*room));
+  // Stagger residential and office lights as the evening progresses.
+  float late=max(smoothstep(21.,24.,uHour),1.-smoothstep(4.,6.,uHour));
+  float occupied=1.-late*mix(.48,.84,glassLevel);
+  lit*=smoothstep(room-.045,room+.045,occupied);
   float supply = power(vWPos.xz+vHome.xy);
   // Some towers have a generator for a part of their lights.
   if (supply < .5 && storeys > 40. && hash11(seed*3.7) > .45 && uOutage.w > ${GENERATORS.toFixed(1)} + 5.*hash11(seed*1.9)) {
@@ -497,6 +501,13 @@ export function roadMaterial(color, kind, layer) {
       vec3 reflection=skyReflect(normal,fres);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.036,.105,.13),.92*wet);
       float ripple=sin(length(fract(p*1.55)-.5)*23.-uTime*8.);
+      if(uFine>.5&&uWet>0.){
+        vec2 cell=floor(p*1.55);
+        float age=fract(uTime*1.38+fract(sin(dot(cell,vec2(15.37,42.16)))*3128.));
+        float ring=abs(length(fract(p*1.55)-.5)-.46*age);
+        float splash=(1.-smoothstep(.01,.052,ring))*(1.-age);
+        reflection+=vec3(.19,.225,.245)*splash*puddle*uWet;
+      }
       totalEmissiveRadiance+=wet*reflection*(.12+.52*fres);
       totalEmissiveRadiance+=vDepth*vec3(.10,.24,.29)*(.75+.25*ripple);
     }`:'';
@@ -827,6 +838,13 @@ export function texGroundMaterial(tex, color, mode, layer = 0) {
     float upland=smoothstep(160.,950.,vRise.x)*(1.-urban)*(1.-max(road,rail));
     float rock=smoothstep(.35,.84,vRise.y+.22*(zone-.5));
     vec3 ridge=mix(vec3(.042,.095,.028),vec3(.17,.139,.103),rock)*(.66+.43*zone+.25*nBroad);
+    // Break up steep DEM faces with elevation bands, fading before aliasing.
+    if(uFine>.5&&upland>.02&&rock>.02){
+      float bedding=sin(vRise.x*.63+zone*9.+nBroad*3.);
+      float crag=rock*(1.-smoothstep(1.,12.,fwP));
+      ridge*=1.+crag*(.095*bedding+.22*(nBroad-.5));
+      ridge=mix(ridge,vec3(.21,.192,.17),crag*.23*(1.-uWet));
+    }
     c=mix(c,ridge,upland*.55);
     base=mix(base,ridge,upland*.74);
     c=mix(c,grown.rgb,grown.a);

@@ -1,4 +1,5 @@
 import {services} from './leaflet-motion.js';
+import {adaptiveQuality} from './performance.js';
 import {loadGround,gridTexture,gridFrame} from './diorama-ground.js';
 import {G} from './shaders.js';
 import {masonryTextures} from './materials/architecture.js';
@@ -37,6 +38,8 @@ export function createRenderer(canvas,base,initial,report){
   scene.add(sky,sun,sun.target);
   let view,options=initial,land,ready=false,loaded=false,disposed=false,dirty=true,frame,timer,last=0;
   let elevation=()=>0,drawn,quality,landKey,atmosphere;
+  const adapt=adaptiveQuality(.73);
+  let scale=1;
   let visible=true;
   const active=()=>visible&&!document.hidden&&!disposed;
   const resume=()=>{
@@ -149,7 +152,7 @@ export function createRenderer(canvas,base,initial,report){
     }
     quality=next;
     const {x,y}=view.pixels;
-    const ratio=moving?interactionRatio(x,y,devicePixelRatio):Math.min(devicePixelRatio,quality.dpr);
+    const ratio=moving?interactionRatio(x,y,devicePixelRatio):Math.min(devicePixelRatio,quality.dpr)*scale;
     if(renderer.getPixelRatio()!==ratio||canvas.width!==Math.floor(x*ratio)||canvas.height!==Math.floor(y*ratio)){
       renderer.setDrawingBufferSize(x,y,ratio);
     }
@@ -194,6 +197,11 @@ export function createRenderer(canvas,base,initial,report){
     // Do not throttle pointer feedback to the animation frame rate.
     const fps=moving?60:quality.fps;
     if((dirty&&!moving)||now-last>=1000/fps-1){
+      // Normalise the intentional 20 fps cap. Ignore idle gaps and drag frames.
+      if(!moving&&options.quality==='auto'&&last&&now-last<500){
+        const next=adapt((now-last)*Math.min(1,fps/30),true);
+        if(next!==scale){scale=next;resize();}
+      }
       if(!moving||now-lastActors>=50){
         motion?.tick(now/1000);
         for(const tick of land.animate)tick(now/1000);
@@ -255,7 +263,8 @@ export function createRenderer(canvas,base,initial,report){
     },
     configure(value){
       options=value;
-      if(view&&profile(value.quality,view.pixels.x).name!==quality.name)resize();
+      if(value.quality!=='auto')scale=adapt(0,false);
+      if(view)resize();
       schedule();
     },
     dispose(){

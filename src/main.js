@@ -222,7 +222,7 @@ let realistic = false;
 let finish = null, tiltOn = !leaflet, photo = null, interact = null, props = null, games = null;
 // A video is drawn at its own size, whatever the screen and power saving say.
 let fineScale = 0, resolution = 1;
-const automatic=adaptiveQuality();
+const automatic=adaptiveQuality(),adaptiveMap=adaptiveQuality(.73);
 const easeDesktop = createEase(), easeSaving = createEase(45);
 const sizeAll = () => {
   const full = renderRatio(phone,eco,devicePixelRatio/size.zoom,size.w,size.h);
@@ -1199,6 +1199,13 @@ function ui() {
       toast(document.documentElement.lang==='en'?'Could not load form.':'Formulir belum bisa dimuat.');
     }
   }
+  $('coverageOpen').onclick=async()=>{
+    const {openCoverage}=await import('./coverage.js');
+    openCoverage((lon,lat)=>{
+      explore.close();
+      move(vista((lon-LON0)*KX,(LAT0-lat)*KY,3200,0,67));
+    });
+  };
   $('communityOpen').onclick=()=>suggest();
   interact=createInteraction({suggest,canvas,world,tall,viewport,mats,transit,traffic,photo,games,props,places:spots,
     pedestrians:updatePedestrians,labels:updateLabels,buildings:()=>D.buildings,
@@ -1462,7 +1469,7 @@ function prepareView(now,lens,reading,storm,cover=0,haze=0,flash=0) {
     scene.fog.far=lerp(scene.fog.far,dist*2+750,haze);
   }
   applyTime(cover,haze);
-  G.uFine.value=rich()?1:0;
+  G.uFine.value=rich()&&resolution>.8?1:0;
   if(rich()){
     // The sky lights the walls from all sides now, so the flat fill can go down.
     const day=1-G.uNight.value;
@@ -1707,7 +1714,8 @@ function loop(now, first=false) {
   if((fly&&!fly.manual)||lens||clip)glide.stop();
   else if(glide.step(dt,arm.subVectors(camera.position,controls.target),YA,controls.minDistance,controls.maxDistance))
     camera.position.addVectors(controls.target,arm);
-  const quality=automatic(ms,phone&&eco&&!clip&&!fineScale&&!photo?.active&&!document.hidden);
+  const liveMap=!clip&&!fineScale&&!photo?.active&&!document.hidden;
+  const quality=automatic(ms,phone&&eco&&liveMap)*adaptiveMap(ms,liveMap&&!lens&&!(phone&&eco));
   const rangeChanged=viewport.range!==quality;
   viewport.range=quality;
   const share=quality*(eco ? easeSaving : easeDesktop)(ms,!!lens && !clip && !document.hidden);

@@ -133,7 +133,10 @@ export function pose(row,now){
   const elapsed=THREE.MathUtils.clamp((t-begin)/(end-begin),0,1);
   const rolling=phase==='Mendarat'||phase==='Lepas landas';
   // From taxi speed to rotation speed (reverse for landing).
-  const f=rolling?.16*elapsed+.84*elapsed*elapsed:elapsed;
+  // Ease into the apron and out of the stand, keeping timetable endpoints.
+  const apron=phase==='Pushback'||phase==='Masuk parkir';
+  const f=rolling ? .16*elapsed+.84*elapsed*elapsed :
+    apron ? elapsed*elapsed*(3-2*elapsed) : elapsed;
   const [east,south]=cgkPoint(u+(x-u)*f,v+(z-v)*f);
   const heading=j=>{
     const [,ax,az]=points[j-1],[,bx,bz]=points[j];
@@ -145,7 +148,7 @@ export function pose(row,now){
   let yaw=i===1?nose:heading(waiting?i-1:i);
   if(!waiting&&i<points.length-1&&points[i+1][4]!=='Antre landasan')
     yaw=turn(yaw,heading(i+1),THREE.MathUtils.smoothstep(t,Math.max(begin,end-6),end));
-  const speed=t<=0?0:Math.hypot(x-u,z-v)*3.6/(end-begin)*(rolling?.16+1.68*elapsed:1);
+  const speed=t<=0?0:Math.hypot(x-u,z-v)*3.6/(end-begin)*(rolling ? .16+1.68*elapsed : apron ? 6*elapsed*(1-elapsed) : 1);
   return {x:east,z:south,y:1.55+h+(y-h)*f,yaw,pitch:y>0?(row.arrival?-.04:.089):0,
     speed,phase:t<=0?'Parkir':phase};
 }
