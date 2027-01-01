@@ -70,6 +70,34 @@ Berkas yang dibuat `npm run build` ada di `.gitignore` dan dibuat ulang oleh wor
 
 Sumber peta di `regions/`, geometri bersama di `src/views/`, data jaringan transportasi dan relief tetap di-commit, karena dibuat dari unduhan di `raw/` yang tidak tersedia di workflow. `src/places.json` juga tetap di-commit: build menambahkan landmark baru beserta tanggal mulai tampilnya di tantangan harian. [Check pull request](.github/workflows/check.yml) gagal jika build mengubah berkas yang dilacak Git.
 
+## Memulihkan data mentah per wilayah
+
+Gunakan Python 3.11+ dari akar repositori. Build situs biasa tidak membutuhkan unduhan ini. [Manifest sumber](raw-manifest.json) mencatat URL, versi, ukuran dalam byte, SHA-256, dan cakupan setiap berkas sumber yang sudah dikenali.
+
+```sh
+python tools/raw_data.py plan east-java
+python tools/raw_data.py fetch east-java --kind osm --kind boundaries
+python tools/raw_data.py verify east-java --kind osm --kind boundaries
+python tools/raw_data.py organize all
+```
+
+Pilih nama folder provinsi di `regions/`, kelompok ekstrak (`java`, `sumatra`, `kalimantan`, `sulawesi`, `maluku`, `papua`, `nusa-tenggara`), atau `all`. Provinsi memakai ekstrak kelompoknya. Petak raster dipilih berdasarkan kotak batas ekstrak sehingga petak tepi dapat ikut beberapa kelompok. Gunakan `--kind` berulang untuk memilih `osm`, `boundaries`, `gtfs`, `dem`, atau `cover`. Tanpa filter, semua jenis yang tersedia untuk kelompok itu ikut diproses.
+
+- `plan` memperlihatkan berkas yang tersedia, bisa ditautkan kembali, atau perlu diunduh. Ukuran total mencakup berkas yang sudah ada.
+- `fetch` memeriksa data lokal lebih dulu. Unduhan masuk ke `raw/cache/downloads/` sementara dan baru dipasang setelah ukuran dan SHA-256 cocok. Berkas lokal yang berbeda tetap utuh. Gunakan `--root raw/experiments/restore-test` untuk mencoba pemulihan terpisah.
+- `verify` memeriksa semua jalur yang dibutuhkan pembuat peta tanpa jaringan. Arsip bertanggal bisa kedaluwarsa dan URL seperti GTFS TransJakarta bisa berubah. Bila verifikasi gagal, pulihkan versi yang cocok dari cadangan atau tinjau perubahan sumber sebelum memperbarui manifest.
+- `organize all` mengelompokkan berkas lokal tanpa mengunduh atau menghapus data. Jalankan lagi setelah menambah sumber, cache, atau hasil uji.
+
+| Folder | Isi |
+| --- | --- |
+| `raw/sources/` | Ekstrak Geofabrik, batas geoBoundaries, GTFS, Copernicus DEM 30/90 m dan ESA WorldCover yang terverifikasi |
+| `raw/cache/local/` | Potongan Parquet Overture hasil pemrosesan, pickle, dan unduhan perubahan OSM |
+| `raw/experiments/local/` | Log, tangkapan layar uji yang dikenali, serta laporan pratinjau OSM |
+
+Pengelompokan menggunakan **hard link** pada sistem berkas yang sama, misalnya NTFS atau ext4. Jalur lama seperti `raw/java.osm.pbf` tetap berfungsi tanpa menggandakan isi. Menulis langsung ke salah satu tautan juga mengubah isi yang dibaca dari jalur lainnya. Simpan cadangan independen untuk sumber penting. Jika skrip mengganti berkas secara atomik, periksa konflik sebelum menyelaraskan tautan. Berkas yang belum dikenali tetap di lokasi asal. Manifest tidak mencakup seluruh isi `raw/` atau hasil olahan Overture.
+
+Untuk memperbarui manifest dari koleksi lengkap, pasang paket Python `osmium`, periksa versi sumber di `tools/raw_manifest.py`, jalankan `python tools/raw_manifest.py` lalu `python tools/test_raw_data.py`. Tinjau diff sebelum commit. Generator membaca waktu ekstrak OSM dari header PBF dan memakai sidik isi untuk sumber tanpa nomor rilis. Hanya manifest dan alatnya yang masuk Git.
+
 ## Publikasi ke GitHub Pages
 
 Di **Settings → Pages → Build and deployment**, pilih **GitHub Actions** sebagai **Source**. Untuk repositori privat, pastikan paket GitHub mendukung Pages dan periksa siapa yang dapat mengakses situs sebelum menerbitkan.
