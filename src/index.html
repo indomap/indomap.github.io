@@ -901,6 +901,10 @@
   #about :focus-visible{outline:3px solid #098c88;outline-offset:2px}
   #aboutProvinces :focus-visible{outline-offset:-3px}
   @media(hover:hover){#aboutProvinces button:hover{background:var(--hover)}#aboutActions>:hover{filter:brightness(.95)}}
+  #mapUpdates{padding:12px 14px;background:var(--well);border-radius:14px;margin:14px 0}
+  #mapUpdates summary{cursor:pointer;font-weight:700;color:var(--accent)}
+  #mapUpdates article{border-bottom:1px solid var(--edge);padding:10px 0;line-height:1.6}
+  #mapUpdates small{display:block;color:var(--muted);overflow-wrap:anywhere}
   @media(max-width:520px){#aboutBody{padding:18px 16px 18px}#aboutProvinces{grid-template-columns:repeat(2,minmax(0,1fr))}#about dl{grid-template-columns:1fr}#about dt{font-size:calc(17px * var(--type,1))}}
   @media(prefers-reduced-motion:no-preference){#about[open]{animation:dialogIn .16s ease-out}}
   @media(prefers-reduced-motion:no-preference){#dialog[open]{animation:dialogIn .16s ease-out}}
@@ -1417,6 +1421,10 @@
   <div id="aboutBody">
     <h2 id="aboutTitle">Tentang diorama ini</h2>
     <p>Jelajahi 38 provinsi Indonesia dalam miniatur 3D interaktif. Bangunan, jalan, sungai, dan rel mengikuti data peta. Saksikan kereta, bus, kendaraan, dan orang bergerak sepanjang hari.</p>
+    <details id="mapUpdates" translate="no">
+      <summary>Pembaruan peta</summary>
+      <div></div>
+    </details>
     <h3>Dari mana mau mulai?</h3>
     <div id="aboutProvinces">
       <!-- about:provinces -->

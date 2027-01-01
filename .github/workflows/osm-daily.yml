@@ -1,0 +1,121 @@
+name: Daily OSM Indonesia
+
+on:
+  schedule:
+    - cron: '17 19 * * *' # 02.17 WIB
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: "Preview hanya membuat laporan. Rollback membuka draft PR."
+        options: [preview, sync, rollback]
+        default: preview
+
+concurrency:
+  group: osm-indonesia-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODE: ${{ inputs.operation || 'sync' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: raw/osm-feed
+          key: indonesia-diff-v1-${{ github.run_id }}
+          restore-keys: indonesia-diff-v1-
+      - name: Prepare map tools
+        run: |
+          npm ci
+          npm run prebuild
+          python3 -m venv "$RUNNER_TEMP/map"
+          echo "$RUNNER_TEMP/map/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/map/bin/pip" install 'shapely>=2.1,<3' numpy mercantile requests mapbox-vector-tile osmium zopfli
+      - name: Check input and update local tiles
+        id: daily
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/test_osm_increment.py
+          python tools/test_osm_daily.py
+          args=()
+          if [[ "$MODE" != preview ]]; then args+=(--apply); fi
+          if [[ "$MODE" == rollback ]]; then
+            gh auth setup-git
+            OSM_REV=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=osm/daily.json.gz&per_page=1" --jq '.[0].sha')
+            [[ "$OSM_REV" =~ ^[0-9a-f]{40}$ ]] || exit 1
+            export OSM_REV
+            git fetch --depth=2 origin "$OSM_REV"
+            args+=(--rollback)
+          fi
+          python tools/osm_daily.py "${args[@]}"
+          cat raw/osm-daily/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: osm-indonesia
+          path: raw/osm-daily
+      - name: Test proposed map and Pages bundle
+        if: steps.daily.outputs.sequence != ''
+        run: |
+          git add -- regions osm/daily.json.gz src/osm-history.json
+          git diff --cached --check
+          npm test
+          git diff --exit-code
+          mkdir _site
+          cp index.html 404.html favicon.ico visits.js embed.js leaflet-indomap.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
+          cp --parents leaflet/index.html leaflet/demo.html leaflet/playground.html leaflet/playground.js leaflet/playground.css leaflet/renderer.js leaflet/language.js leaflet/controls.js leaflet/controls.css _site/
+          cp -R assets data _site/
+          find regions -path 'regions/*/*/map/*.bin.gz' -type f -exec cp --parents -t _site/ {} +
+          cp --parents regions/special-capital-region-of-jakarta/coverage.bin.gz regions/special-capital-region-of-jakarta/landmarks.json _site/
+          node tools/compact-tiles.mjs
+          node tools/version-app.mjs _site
+          node tools/site-size.mjs _site
+      - name: Propose changes and publish eligible batches
+        if: steps.daily.outputs.sequence != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEQUENCE: ${{ steps.daily.outputs.sequence }}
+          SAFE: ${{ steps.daily.outputs.auto }}
+        run: |
+          branch="osm/$MODE-$SEQUENCE"
+          pending=$(gh pr list --state open --base main --limit 100 --json headRefName,url --jq '.[] | select(.headRefName | test("^osm/(sync|rollback)-[0-9]+$")) | .url')
+          if [[ -n "$pending" ]]; then
+            echo "Existing OSM PR needs review. $pending" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -m "OSM Indonesia $MODE $SEQUENCE"
+          gh auth setup-git
+          git push origin "$branch"
+          echo "Laporan dan pratinjau: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> raw/osm-daily/summary.md
+          flags=()
+          if [[ "$SAFE" != true ]]; then flags+=(--draft); fi
+          url=$(gh pr create --base main --head "$branch" --title "OSM Indonesia · $MODE $SEQUENCE" --body-file raw/osm-daily/summary.md "${flags[@]}")
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$SAFE" != true ]]; then exit 0; fi
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
+            echo "Main advanced during validation. Review required." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/${url##*/}/merge" -f sha="$(git rev-parse HEAD)" -f merge_method=merge --jq .merged | grep -qx true
+          # GITHUB_TOKEN pushes do not trigger a second push workflow.
+          gh workflow run pages.yml --ref main

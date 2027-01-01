@@ -476,6 +476,35 @@ Perintah pemeriksaan hanya menulis laporan dan diagram di `raw/osm-review/`. Ops
 
 **Cakupan otomatis.** Alat membaca perubahan dari [OpenStreetMap](https://www.openstreetmap.org/copyright) dan memproses bangunan serta jalan baru dengan koordinat lengkap pada petak detail z14 yang sudah memiliki satu pemilik dan indeks yang cocok. Maksimal 64 petak per proses. Petak terpotong, geometri bertumpuk, jalan bertingkat, referensi tidak lengkap, dan perubahan atau penghapusan objek lama memerlukan tinjauan. Data biner tidak menyimpan identitas OSM setiap objek. Untuk kasus tersebut, gunakan pembuat peta daerah dengan ekstrak sumber terkini, misalnya [panduan Tanimbar](regions/maluku/regency-kepulauan-tanimbar/README.md).
 
+### Sinkronisasi harian OSM
+
+**Actions → Daily OSM Indonesia** memeriksa [perubahan Geofabrik Indonesia](https://download.geofabrik.de/asia/indonesia-updates/) setiap hari sekitar 02.17 WIB. Jadwal mengikuti waktu runner GitHub. Untuk menjalankan secara manual, pilih **Run workflow** pada cabang `main`.
+
+| Operasi | Hasil |
+| --- | --- |
+| `preview` | Unduh artefak `osm-indonesia` untuk melihat diagram sebelum dan sesudah di `index.html`, ringkasan dan ID objek yang ditahan di `review.json`. Peta dan penanda urutan tetap. |
+| `sync` | Proses satu urutan, uji peta dan paket Pages, lalu buka PR. Jadwal harian memakai operasi ini. |
+| `rollback` | Buka draft PR untuk memulihkan petak, indeks dan identitas objek dari sebelum sinkronisasi terakhir. Pemulihan berhenti bila berkas terdampak telah berubah. Nomor urutan tetap maju agar perubahan yang dibatalkan tidak diterapkan lagi. |
+
+Proses pertama mulai dari urutan terbaru. Proses berikutnya mengambil satu urutan beruntun. Jalankan `sync` lagi untuk mengejar ketertinggalan. Jika urutan belum berubah, proses berhenti tanpa PR. Cache menyimpan satu unduhan dan hingga empat pekerja membaca serta mengemas petak. Batas pemeriksaan nasional 3.000 petak per proses.
+
+Sinkronisasi menangani bangunan kecil, jalan lokal beserta label, aliran dan badan air sederhana, serta sejumlah nama permukiman dan fasilitas pada petak z14 yang didukung. Berkas `osm/daily.json.gz` menyimpan nomor urutan, ID, versi, referensi simpul, koordinat dan rekaman biner yang sudah dipetakan. Hanya objek yang sudah masuk indeks ini bisa diubah atau dihapus otomatis. Perubahan lama yang tidak dapat dicocokkan, relasi, geometri tidak lengkap, benturan dengan model, area bandara dan koridor transportasi masuk laporan untuk ditinjau terpisah. Geometri yang ditahan tidak ikut PR. Objek terindeks yang ditahan diberi tanda `held` agar perubahan simpul berikutnya tidak memakai geometri usang. Setelah tinjauan, cocokkan kembali rekamannya dengan petak dan sumber sebelum melepas tanda tersebut. Gunakan alur kontribusi manual atau bangun ulang wilayah bila diperlukan. Sinkronisasi tidak menulis model khusus, cerita, rute angkutan atau ikhtisar kepadatan nasional.
+
+PR dengan penghapusan, lebih dari 200 petak berubah atau lebih dari 500 objek diterima menjadi draft. Untuk batch lain, workflow mencoba merge setelah tes lulus dan memastikan `main` masih sama. Aturan cabang tetap berlaku. Bila merge berhasil, workflow memanggil `pages.yml` secara eksplisit. Aktifkan izin GitHub Actions untuk membuat PR dan pastikan token workflow dapat menulis isi repo, PR dan menjalankan Actions. Bila PR masih terbuka, tinjau PR tersebut sebelum melanjutkan urutan berikutnya.
+
+**Tentang diorama ini → Pembaruan peta** menampilkan 14 entri terbaru dari 30 entri yang disimpan di `src/osm-history.json`, termasuk tanggal WIB, wilayah, jumlah perubahan, pemulihan dan tautan laporan.
+
+Untuk pratinjau lokal, gunakan dependensi Python di atas dan Node.js 22. Jalankan dari akar repositori.
+
+```sh
+npm ci
+npm run prebuild
+python tools/test_osm_daily.py
+python tools/osm_daily.py
+```
+
+Lihat `raw/osm-daily/`. Gunakan `python tools/osm_daily.py --apply` di cabang kerja bersih untuk menulis perubahan atau `python tools/osm_daily.py --rollback --apply` untuk pemulihan. Jalankan `npm test` dan periksa diff sebelum mengirim PR.
+
 ## Simulasi bencana 3D
 
 Buka **Jelajah → Simulasi bencana 3D**, pilih skenario, radius, dan intensitas. Geser lokasi yang diinginkan ke tengah layar lalu pilih **Tengah peta**, atau gunakan contoh bawaan. Semua efek bersifat rekaan. Besaran, waktu, kerusakan, dan gerak warga tidak dapat dipakai sebagai prediksi, peringatan, atau petunjuk evakuasi.
