@@ -15,6 +15,7 @@ import {batches,structures,decks,streetLife} from './leaflet-street.js';
 import {regionalDeck,deckIndex} from './flyovers.js';
 import {profile} from './leaflet-performance.js';
 import {mappedHouses} from './houses.js';
+import {localRecords,detailLayer,waterHighlights} from './local-details.js';
 import {houseRows,houseLayer} from './models/houses.js';
 const paths=new WeakMap(),deckIndexes=new WeakMap(),housePicks=new WeakMap();
 const widths=[22,20,16,12,9,6,4.5,4.2,9];
@@ -23,7 +24,7 @@ export function release(group){
   group.removeFromParent();
   group.traverse(o=>{
     if(o.isInstancedMesh)o.dispose();
-    if(o.userData.sharedTree||o.userData.sharedHouse)return;
+    if(o.userData.sharedTree||o.userData.sharedHouse||o.userData.sharedDetail)return;
     o.geometry?.dispose();
     for(const m of [o.material].flat())if(m){
       m.map?.dispose();
@@ -121,6 +122,16 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     return false;
   };
   for(const tile of data.tiles){
+    if(tile.bounds&&height<(detail?1050:450)){
+      const records=localRecords(tile.bounds).concat(detail?waterHighlights(tile.water):[])
+        .filter(([, ,e,n])=>near(e,-n,90));
+      if(records.length)group.add(detailLayer(tile,records,widths,{
+        sea:(e,n)=>data.land.length>0&&!data.land.some(({path,bounds:[l,b,r,t]})=>
+          e>=l&&e<=r&&n>=b&&n<=t&&ctx.isPointInPath(path,(e-x+w/2)*canvas.width/w,(-n-z+h/2)*canvas.height/h)),
+        height:data.height,blocked:occupied,roads:!!options.roads,trees:!!options.trees,
+        stops:!!options.streetFurniture,water:detail
+      }));
+    }
     for(const p of tile.green){
       fill(p,park);
       for(let i=0;i<p.length;i+=6)addTree(p[i],-p[i+1]);

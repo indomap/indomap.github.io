@@ -1,8 +1,8 @@
-import {vehicleMaterial} from './models/fleet.js';
+import {vehicleMaterial,roadModel} from './models/fleet.js';
 import {buildVehicleGeometries} from './models/traffic-models.js';
 import * as paint from './models/paint.js';
 import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
-import {roadCells} from './traffic.js';
+import {roadCells,minibusColor} from './traffic.js';
 import {steer} from './lanes.js';
 import {districtMaterial,roadMaterial} from './shaders.js';
 import {treeGroup} from './trees.js';
@@ -14,8 +14,8 @@ import {deckGeometry} from './flyovers.js';
 let vehicles;
 function vehicle(kind){
   if(!vehicles){
-    const {car,moto}=buildVehicleGeometries(paint);
-    vehicles={car,motor:moto};
+    const {car,moto,minibus,mikro}=buildVehicleGeometries(paint);
+    vehicles={car,motor:moto,minibus,mikro};
     for(const geo of Object.values(vehicles))geo.rotateY(-Math.PI/2);
   }
   return vehicles[kind];
@@ -100,7 +100,8 @@ export function streetLife(batch,options,quality,view,detail,roads,bridges){
     const mesh=instances(name,geometry,rows.length,geometry.attributes.aPaint?vehicleMaterial():undefined);
     mesh.frustumCulled=false;mesh.castShadow=false;
     const paint=new T.Color(),pose={};
-    rows.forEach((r,i)=>mesh.setColorAt(i,paint.setHex(colors[i%colors.length])));
+    rows.forEach(({path},i)=>mesh.setColorAt(i,name==='minibus'||name==='mikro'?
+      minibusColor(path.p[0],-path.p[1]):paint.setHex(colors[i%colors.length])));
     animate.push(t=>{
       for(let i=0;i<rows.length;i++){
         const {path,start,end,length}=rows[i],{d,dir,heights}=path;
@@ -121,13 +122,18 @@ export function streetLife(batch,options,quality,view,detail,roads,bridges){
     return Array.from({length},(_,i)=>routes[Math.floor(i*routes.length/length)]);
   };
   if(routes.length){
-    const cars=[],bikes=[];
+    const cars=[],bikes=[],vans={minibus:[],mikro:[]};
     sample(quality.actors).forEach(r=>{
       if(detail&&r.path.moto)bikes.push(r);
-      else cars.push(r);
+      else{
+        const p=r.path,kind=detail&&!p.slow&&roadModel((p.seed+p.lane)>>>0,p.cls,false,false);
+        if(vans[kind])vans[kind].push(r);
+        else cars.push(r);
+      }
     });
     if(cars.length)moving('traffic',cars,detail?vehicle('car'):new T.BoxGeometry(1.8,1.6,4.3).translate(0,.8,0));
     if(bikes.length)moving('motor',bikes,vehicle('motor'));
+    for(const [kind,list] of Object.entries(vans))if(list.length)moving(kind,list,vehicle(kind));
   }
   return animate;
 }

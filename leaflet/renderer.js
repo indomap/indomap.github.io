@@ -127,5 +127,5 @@ export function rendererControls(map,onLayer=()=>{}){
     mount();
   }
   reset(query.get('renderer')==='iframe'?'iframe':'native',query);
-  return {options,reset,settings:()=>({renderer:picker.value,...settings})};
+  return {options,reset,inspect:(point,en)=>layer.inspectBuilding(point,en),settings:()=>({renderer:picker.value,...settings})};
 }

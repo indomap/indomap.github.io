@@ -152,14 +152,14 @@ export function mappedHouses(id,blocks){
   const records=mapped[id];
   if(!records)return [];
   const matches=[];
-  for(const [,form,...fields] of records){
+  for(const [way,form,...fields] of records){
     let found=-1;
     for(let j=0;j<blocks.length;j+=6){
       if(blocks[j]!==fields[0]||!fields.every((v,i)=>blocks[j+i]===v))continue;
       if(found!==-1){found=-1;break;}
       found=j;
     }
-    if(found!==-1)matches.push([found,form]);
+    if(found!==-1)matches.push([found,form,way]);
   }
   return matches;
 }

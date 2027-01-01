@@ -110,6 +110,21 @@ Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview
 
 ## Leaflet dengan WebGL 3D
 
+### Detail lokal dan pemeriksa bangunan
+
+Di diorama, pilih bangunan lalu buka **Periksa tapak bangunan**. Di [Playground](http://127.0.0.1:8080/leaflet/playground.html?center=-1.481768,101.059998&zoom=20&pin=false), gunakan Native WebGL, aktifkan **Periksa bangunan**, lalu klik atap. Matikan pemeriksa untuk kembali memindahkan penanda. Plugin juga menyediakan `layer.inspectBuilding(event.containerPoint)` setelah peta dimuat. Hasilnya `null` jika tidak ada blok yang dapat diperiksa.
+
+Ukuran dan tinggi berasal dari model. Untuk 147 tapak rumah adat, `src/house-audit.json` juga menyimpan nama dari OpenStreetMap, selisih pusat dalam meter, dan persentase luas irisan dibagi luas gabungan poligon OSM dan blok peta. Angka ini hanya mengukur kecocokan tapak. Bentuk atap, warna dan ornamen tetap ilustratif.
+
+Contoh tampilan dekat di Playground meliputi [kebun teh](http://127.0.0.1:8080/leaflet/playground.html?center=-0.987498,100.622158&zoom=19&pin=false), [kelapa](http://127.0.0.1:8080/leaflet/playground.html?center=-0.168121,104.478389&zoom=19&pin=false), dan [tambak](http://127.0.0.1:8080/leaflet/playground.html?center=-5.517289,104.542073&zoom=19&pin=false). Posisi tanaman, barisan, dan perahu merupakan ilustrasi di area atau titik yang dipetakan. Angkot menggunakan jalur lalu lintas simulasi dan warna regional dari diorama.
+
+Untuk memperbarui data, gunakan Python dengan `osmium` dan `shapely`, serta ekstrak lokal `raw/<area>.osm.pbf` dari OpenStreetMap. Kedua perintah ini terpisah dari build situs.
+
+- `python tools/audit_houses.py` mencocokkan ulang way yang tercatat dengan blok peta Sumatra, Kalimantan, dan Sulawesi. Periksa nama dan bentuk secara manual jika data sumber berubah.
+- `python tools/build_local_details.py` membaca tujuh ekstrak dan menulis `src/local-details.json`. Setiap baris menyimpan ID OSM, koordinat timur dan utara dalam meter, lalu ujung dermaga atau jari-jari dan batas lahan relatif jika tersedia. Halte, penyeberangan dan tambatan memakai node. Lahan dan dermaga memakai way. Sampel dibatasi 80 per jenis per ekstrak, satu per sel 500 m. Batas lahan dipotong hingga 82 m dari pusat sampel pada masing-masing sumbu. Sampel tidak mencakup semua lokasi di Indonesia.
+
+### Menjalankan demo
+
 Setelah `npm run build` dan `npm start`, buka [panduan Leaflet](http://127.0.0.1:8080/leaflet/) atau [demo layar penuh](http://127.0.0.1:8080/leaflet/demo.html).
 
 Demo dan playground dibuka dengan **Native WebGL** untuk
