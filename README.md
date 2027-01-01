@@ -110,6 +110,19 @@ Ikon situs ada di `assets/icons/` dan gambar pratinjau tautan di `assets/preview
 
 ## Leaflet dengan WebGL 3D
 
+### Kinerja dan penjelajahan
+
+Diorama menyesuaikan resolusi peta saat waktu render terus meningkat. Leaflet memakai penyesuaian ini pada kualitas `auto`. Pengendali baru mengurangi skala hingga 73% dan menaikkannya kembali setelah beberapa interval stabil. Mode hemat ponsel, kamera permainan, foto, dan perekaman tetap memakai pengaturan masing-masing. Detail lereng dan percikan hujan mengikuti tingkat detail renderer.
+
+- Buka **Jelajah → Jalan kaki**. Gunakan WASD atau tombol arah di layar. Tahan Shift atau **Cepat** untuk mempercepat langkah, dan tahan spasi atau **Fokus** untuk mempersempit sudut pandang.
+- Buka **Jelajah → Cakupan peta** untuk mencari provinsi atau kabupaten/kota. Pilih daerah untuk melihat salah satu petaknya. Panjang batang membandingkan jumlah petak di hasil pencarian. Jumlah bangunan bertag hanya menghitung sampel yang dicocokkan di bawah. Tanggal sinkronisasi mengacu pada riwayat OSM yang tersedia, sehingga tidak menyatakan umur seluruh peta.
+
+### Atribut bangunan
+
+`python tools/build_building_tags.py` menggunakan osmium, Shapely, dan ekstrak lokal Sumatra, Sulawesi, Kalimantan, Papua, Nusa Tenggara, dan Maluku. Setiap ekstrak menyumbang paling banyak 150 bangunan bernama. Jarak pusat maksimal 2 m dan luas irisan dibagi luas gabungan minimal 80%. Model adat yang sudah terdaftar dikecualikan. Enam angka blok harus tetap cocok dan unik saat ditampilkan.
+
+Kartu pemeriksa mencantumkan sumber tinggi. Jika tag `height` tidak dapat dipakai, tinggi diperkirakan 3,4 m per lantai dari `building:levels` atau mengikuti model lama. Warna atap yang dikenali diterapkan pada blok. Bahan dan bentuk atap dicantumkan sebagai informasi OSM. Geometri tetap memakai model sederhana.
+
 ### Detail lokal dan pemeriksa bangunan
 
 Di diorama, pilih bangunan lalu buka **Periksa tapak bangunan**. Di [Playground](http://127.0.0.1:8080/leaflet/playground.html?center=-1.481768,101.059998&zoom=20&pin=false), gunakan Native WebGL, aktifkan **Periksa bangunan**, lalu klik atap. Matikan pemeriksa untuk kembali memindahkan penanda. Plugin juga menyediakan `layer.inspectBuilding(event.containerPoint)` setelah peta dimuat. Hasilnya `null` jika tidak ada blok yang dapat diperiksa.

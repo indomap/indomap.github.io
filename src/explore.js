@@ -37,6 +37,32 @@ export function walkStep(eye,dx,dz,solid){
   return Math.hypot(eye.x-x,eye.z-z);
 }
 
+// A rural tile may have buildings but no mapped footpaths. Prefer an open
+// approach with enough room for the near plane and a view back at the target.
+export function openApproach(x,z,solid){
+  if(!solid(x,z))return null;
+  for(let radius=4;radius<=48;radius+=3){
+    for(let i=0;i<16;i++){
+      const a=i*Math.PI/8,u=x+Math.sin(a)*radius,v=z+Math.cos(a)*radius;
+      if(!solid(u,v)&&!solid(u+1,v)&&!solid(u-1,v)&&!solid(u,v+1)&&!solid(u,v-1))
+        return {x:u,z:v,yaw:Math.atan2(x-u,v-z)};
+    }
+  }
+  return null;
+}
+
+export function clearHeading(eye,yaw,solid){
+  let best=yaw,score=-1;
+  for(const turn of [0,1,-1,2,-2,3,-3,4]){
+    const angle=yaw+turn*Math.PI/4;
+    let distance=1;
+    while(distance<=18&&!solid(eye.x+Math.sin(angle)*distance,eye.z-Math.cos(angle)*distance))distance+=2;
+    if(distance>=13)return angle;
+    if(distance>score){score=distance;best=angle;}
+  }
+  return best;
+}
+
 export function explorer(camera,controls,canvas,transit,traffic,vista,move,cancel,scale,walkStart,solid){
   const lens=new THREE.PerspectiveCamera(70,1,.26,740);
   const panel=$('explorePanel'),form=$('saveView'),keys=new Set(),touches=new Map();
@@ -55,7 +81,7 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
   $('explore').onclick=e=>{open(panel.hidden);if(!panel.hidden&&!e.detail)$('closeExplore').focus();};
   $('closeExplore').onclick=()=>{open(false);$('explore').focus();};
   document.addEventListener('pointerdown',e=>{
-    if(!panel.hidden && !panel.contains(e.target)&&!$('explore').contains(e.target))open(false);
+    if(!panel.hidden && !e.target.closest?.('#coverageDialog') && !panel.contains(e.target)&&!$('explore').contains(e.target))open(false);
   });
   function save(){
     try{localStorage.setItem(key,JSON.stringify(items));}
@@ -148,12 +174,20 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
     pitch=mode==='drone'?-.45:-.045;
     eye.copy(controls.target);eye.y=mode==='drone'?Math.max(55,eye.y+55):2.87;
     if(mode==='walk'){
+      lens.fov=70;
       const path=walkStart(controls.target);
       if(path){
         if(path.d>8)yaw=Math.atan2(eye.x-path.x,path.z-eye.z);
         pitch=path.pitch??pitch;
         eye.set(path.x,eye.y,path.z);
       }
+      const approach=openApproach(eye.x,eye.z,solid);
+      if(approach){
+        eye.set(approach.x,eye.y,approach.z);
+        yaw=approach.yaw;
+        pitch=.13;
+      }
+      if(!path||approach)yaw=clearHeading(eye,yaw,solid);
     }
     if(mode==='walk'||mode==='drone'){
       $('pilot').hidden=false;
@@ -171,6 +205,12 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
       exit();open(false);
       if(restore)$('explore').focus({preventScroll:true});
       return;}
+    if(mode==='walk'&&['ShiftLeft','ShiftRight','Space'].includes(e.code)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      if(e.code==='Space'&&e.target.closest?.('input,button,textarea,select'))return;
+      keys.add(e.code);
+      if(e.code==='Space')e.preventDefault();
+      return;
+    }
     if(!mode||mode==='arcade'||e.ctrlKey||e.metaKey||e.altKey||!/^Key[WASDQE]$/.test(e.code))return;
     keys.add(e.code);e.preventDefault();
   });
@@ -247,7 +287,10 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
         return 0;
       };
       const axis=(a,b)=>down('Key'+a)-down('Key'+b);
-      const speed=mode==='walk'?2.3:42, d=dt*speed;
+      const focus=mode==='walk'&&down('Space');
+      const speed=mode==='walk'?(focus ? .85 : down('ShiftLeft')||down('ShiftRight') ? 3.65 : 2.3):42;
+      if(mode==='walk')lens.fov+=((focus?43:70)-lens.fov)*(motion.matches?1:1-Math.exp(-dt*12));
+      const d=Math.min(dt,.1)*speed;
       const f=axis('W','S'),r=axis('D','A');
       const stride=d/Math.max(1,Math.hypot(f,r));
       const dx=stride*(f*Math.sin(yaw)+r*Math.cos(yaw)),dz=stride*(-f*Math.cos(yaw)+r*Math.sin(yaw));
@@ -269,7 +312,7 @@ export function explorer(camera,controls,canvas,transit,traffic,vista,move,cance
     }
     lens.position.copy(eye);
     lens.lookAt(delta.copy(eye).add(forward));
-    if(!far)lens.fov=70;
+    if(!far&&mode!=='walk')lens.fov=70;
     lens.far=far||(mode==='drone'?Math.max(1100,eye.y*3):740);
     lens.aspect=camera.aspect;lens.updateProjectionMatrix();
     delta.set(eye.x,0,eye.z).sub(controls.target);
