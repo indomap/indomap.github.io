@@ -56,6 +56,38 @@
       "sources": [
         "https://id.wikipedia.org/wiki/Taman_Ismail_Marzuki"
       ]
+    },
+    "tamanPrasasti": {
+      "id": "Dari jalan di kawasan Tanah Abang, deretan tiang putih menandai gerbang Museum Taman Prasasti. Di balik bangunan depan terdapat taman dengan batu nisan dan tugu dalam berbagai ukuran. Perhatikan bagaimana jalur tengah membagi deretan monumen, lalu cari bentuk salib dan puncak batu yang meruncing.",
+      "en": "Beyond the white columns of Museum Taman Prasasti, a central path divides rows of memorials. Look for crosses and pointed stone monuments among the trees.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.172228/106.818883",
+        "https://commons.wikimedia.org/wiki/File%3AMuseum_Taman_Prasasti.jpg"
+      ]
+    },
+    "djuanda": {
+      "id": "Gedung Djuanda I dan II berdiri berdekatan di kompleks Kementerian Keuangan di Jakarta Pusat. Kaca biru di kedua menara dibingkai garis putih yang memanjang hingga ke atap. Coba lihat dari atas untuk menemukan pergeseran posisi kedua menara di atas bangunan dasar yang menyatukannya.",
+      "en": "Blue glass and white corner columns link the two Djuanda towers visually. From above, notice how the towers are offset on their shared base.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.171559/106.837984",
+        "https://pppk.kemenkeu.go.id/in/page/hubungi-kami"
+      ]
+    },
+    "missTjitjih": {
+      "id": "Gedung Kesenian Miss Tjitjih di Jakarta Pusat menjadi tempat pertunjukan sandiwara Sunda. Warna merah muda membedakan bagian depan gedung dari atap ruang pertunjukan di belakangnya. Dari arah pintu masuk, cari hiasan di atas papan nama lalu ikuti garis atap segitiga yang menaunginya.",
+      "en": "This Jakarta theatre hosts Sundanese plays. Look for the ornament above its name on the pink entrance, then trace the roof of the auditorium behind it.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.171929/106.860681",
+        "https://www.merahputih.com/post/read/berkat-pengalaman-kamampuan-pemain-sandiwara-sunda-miss-tjitjih-boleh-diadu"
+      ]
+    },
+    "sumpahPemuda": {
+      "id": "Bangunan di Jalan Kramat Raya ini menjadi tempat Kongres Pemuda Kedua pada tahun 1928. Kini pengunjung mengenalnya sebagai Museum Sumpah Pemuda. Dari halaman, perhatikan tiang bendera di depan serambi putih dan deretan jendela yang memanjang di bawah atap genteng merah di kedua sisi pintu.",
+      "en": "The Second Youth Congress met here in 1928. The flagpole in front of the white veranda marks the entrance to today’s Sumpah Pemuda Museum.",
+      "sources": [
+        "https://www.openstreetmap.org/#map=18/-6.183835/106.843044",
+        "https://women.okezone.com/read/2020/10/23/406/2298518/museum-sumpah-pemuda-kembali-dibuka-patuhi-protokol-kesehatan-saat-berkunjung"
+      ]
     }
   }
 }

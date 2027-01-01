@@ -4,6 +4,32 @@ import { white, wood, red, slate, green, roof, poles } from '../../province-kit.
 import { wall, stone, cream } from '../../eastern-architecture.js';
 
 export const sites=[
+  {id:'kastela',name:'Benteng Kastela',lon:127.31342,lat:.76122,h:9,zoom:86,pitch:44,angle:0,
+    outline:[[-28,-19,28,-19,28,19,-28,19]],draw:k=>{
+      for(const s of [-1,1]){
+        k.box(0xc7b69c,0,s<0?.15:.16,0,s<0?49:3,.3,s<0?3:35);
+        for(let i=-6;i<=6;i++){
+          if(s>0&&Math.abs(i)<2)continue;
+          const h=2.3+Math.cos(i*2+s);
+          k.box(stone,i*4,h/2,s*16,4,h,2.6);
+          if(k.detail)for(let j=-2;j<=2;j++){
+            const x=i*4+j*.78,rough=Math.cos(x*37);
+            k.box(rough<0?0x696254:0x8c806a,x,h,s*16,.84,.62+.4*rough,2.66);
+            for(let r=0;r<h-.3;r+=.54){
+              const tone=Math.sin(x*6+r*3);
+              k.box(tone>0?0x746857:0x948c75,x+.1*tone,r+.26,s*17.29,.75,.49,.25+.12*tone);
+            }
+          }
+        }
+        k.box(stone,s*25,1.4,0,3,2.8,30);
+        k.box(stone,s*10,1,-8,2,2,13);
+        k.tree(s*18,8,7);
+        for(let i=-4;i<=4;i++)k.box(i%2?0x807466:0x675e54,s*25,2.8,i*3.3,3.1,.6+.4*Math.sin(i),3.3);
+      }
+      for(let i=0;i<4;i++)k.box(0x5c574e,0,i*.45+.25,-7,6-i,.5,6-i);
+      k.box(cream,0,3.6,-7,1.7,4,1.7);
+      k.shape(roof,red,0,6,-7,2.6,1.5,2.6);
+    }},
   {id:'kedatonTernate',name:'Kedaton Sultan Ternate',lon:127.3840254,lat:0.8004433,h:17,zoom:70,pitch:27,angle:1.57080,
     outline:[[-21,-22,21,-22,21,22,-21,22]],draw:k=>{
       k.box(stone,0,2,0,32,4,23);

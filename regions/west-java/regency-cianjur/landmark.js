@@ -3,6 +3,7 @@ import { facet, pitched, raised, round, row, wall } from '../../../src/models/ar
 
 export function plans(){
   return {
+    cibodasGarden:[19120,61400,.25,54,24,14,[[-27,-12,27,-12,27,12,-27,12]]],
     istanaCipanas:[22790,61057,1.7884,36.8,60,16,[[11.4,-27,11.4,-5.6,18.4,-5.6,18.4,10.2,9.9,10.2,9.9,30,-9.2,30,-9.2,9.4,-17.3,9.4,-17.3,-5.4,-11,-5.4,-11,-27]]],
     kolamCipanas:[22833,61054.1,1.7884,13.2,13.2,5,[[6.6,0,5.7,3.3,3.3,5.7,0,6.6,-3.3,5.7,-5.7,3.3,-6.6,0,-5.7,-3.3,-3.3,-5.7,-0,-6.6,3.3,-5.7,5.7,-3.3]]],
     gunungPadang:[24472.4,89853.9,-2.897,66,170,30,[[33,76,4,85,-4,85,-33,76,-31,34,-26,22,-20,-3,-17,-30,-17,-69.5,17,-69.5,18,-30,20,-3,26,22,29,34]]]
@@ -95,6 +96,28 @@ export function rows({ pi, drum, post, ball, spire, terrace, flank, basalt, upri
   }
 
   return [
+    {id:'cibodasGarden',group:cjr,name:'Kebun Raya Cibodas',kind:'park',h:18,pad:43,view:{zoom:155,pitch:37},draw:k=>{
+      const glass=0x8bbeb7,white=0xf7f5eb;
+      for(const x of [-17,0,17]){
+        const h=x?4:6;
+        k.box(glass,x,h/2,0,16,h,23);
+        pitched(k,x,0,24,16,h,4,glass,pi/2);
+        for(let i=-4;i<=4;i++)for(const s of [-1,1]){
+          k.box(white,x+s*8,h/2,i*2.9,.26,h,.24);
+          k.beam(white,[x+s*8,h+.42,i*2.9],[x,h+4.42,i*2.9],.16);
+          k.box(white,x+i*1.96,h/2,s*11.55,.18,h,.18);
+        }
+        k.box(white,x,h,11.6,16,.35,.34);
+      }
+      k.box(0xe5dac0,0,.18,29,5,.36,35);
+      for(const s of [-1,1])for(let i=0;i<9;i++){
+        k.tree(s*(36+7*Math.cos(i)),i*9-35,10+i%5);
+        k.box(0x497d38,s*10,.31,15+i*3,10,.62,2);
+        const petals=i%2?0xffbc58:0xe86182;
+        if(k.detail)for(let j=0;j<9;j++)k.shape(ball,petals,s*(6+j),.73,15+i*3+.3*Math.sin(j),1.2,.8,1.1);
+        else k.box(petals,s*10,.76,15+i*3,9,.4,1.5);
+      }
+    }},
     {id:'istanaCipanas',group:cjr,name:'Istana Cipanas',alias:['Istana Kepresidenan Cipanas'],kind:'culture',h:16,parts:['kolamCipanas'],pad:3,draw:istanaCipanas,view:{zoom:78,bearing:104,pitch:20}},
     {id:'gunungPadang',group:cjr,name:'Situs Gunung Padang',alias:['Situs Megalitikum Gunung Padang'],kind:'culture',h:32,pad:2,base:952,draw:gunungPadang,view:{zoom:130,bearing:214,pitch:32}}
   ];
