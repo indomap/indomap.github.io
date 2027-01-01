@@ -161,6 +161,15 @@ vec3 facade(float id, float H, float kind, vec2 wall, vec3 N, float roof, float 
       base *= 1. - .42 * r.x;
       pane *= 1. - .55 * r.y;
       winMask *= 1. - r.x;
+      // Approximate a room behind the pane by tracing the view to its back wall.
+      vec3 ray=normalize(vWPos-eye());
+      vec3 tangent=vec3(-N.z,0.,N.x);
+      vec2 aperture=(fract(q-vec2(0.,.08))-.5)/max(win.yz,vec2(.01));
+      vec2 back=aperture+vec2(dot(ray,tangent),ray.y)*.75/max(.18,abs(dot(ray,N)));
+      float insideRoom=1.-smoothstep(.44,.52,max(abs(back.x),abs(back.y)));
+      float curtain=step(.66,hash12(windowCell+id*2.))*smoothstep(.13,.21,abs(aperture.x));
+      float shade=mix(back.y<-.45 ? .64:.82,1.12,insideRoom);
+      pane=mix(pane,pane*shade+vec3(.075,.052,.034)*curtain,close);
       // Sash and transom fade before the window gets smaller than a pixel.
       vec2 frame=abs(fract(q-vec2(0.,.08))-.5);
       vec2 bars=1.-smoothstep(vec2(.012),vec2(.026)+fwidth(q),frame);
@@ -263,7 +272,7 @@ export function parcelMaterial() {
 
 export function districtMaterial() {
   const vary = 'varying vec3 vFacadeN; varying vec2 vWall; flat varying vec2 vBlock;\n';
-  return architectureMaterial(vary,`
+  return architectureMaterial('attribute float aProfile;\n'+vary,`
     float width = length(instanceMatrix[0].xyz);
     float depth = length(instanceMatrix[2].xyz);
     float h = instanceMatrix[1].y;
@@ -271,7 +280,7 @@ export function districtMaterial() {
     vBlock = vec2(h, instanceMatrix[3].x*.213 + instanceMatrix[3].z*.171);
     vFacadeN = normalize(mat3(instanceMatrix) * (normal / vec3(width,h,depth)));
     // Tall blocks flatten the hipped roof below, so light it as a flat one.
-    if (normal.y > .1 && h > 11.) vFacadeN = vec3(0.,1.,0.);
+    if (normal.y > .1 && (aProfile==3. || (h > 11. && aProfile==0.))) vFacadeN = vec3(0.,1.,0.);
     `,vary,`
     float id = 1. + fract(abs(vBlock.y)) * 49.;
     float H = vBlock.x;
@@ -300,8 +309,11 @@ export function districtMaterial() {
     #endif`, `
     if (position.y > 1.) {
       float hRoof = instanceMatrix[1].y;
-      if (hRoof > 11.) vNormal = normalize(normalMatrix * vec3(0.,1.,0.));
-      transformed.y = hRoof > 11. ? 1. : 1. + min(.36, length(instanceMatrix[2].xyz)*.22/hRoof);
+      bool flatTop=aProfile==3. || (hRoof>11. && aProfile==0.);
+      if(flatTop)vNormal = normalize(normalMatrix * vec3(0.,1.,0.));
+      if(aProfile==1.)transformed.x=sign(position.x)*.5;
+      if(aProfile==2.)transformed.x=0.;
+      transformed.y = flatTop ? 1. : 1. + min(.36, length(instanceMatrix[2].xyz)*.22/hRoof);
     }`);
 }
 
@@ -361,6 +373,13 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
     float detail = 1.0 - smoothstep(1., 8., max(fwidth(p.x),fwidth(p.y)));
     vec2 g = vec2(sin(p.x * .35 + t * 1.3) + sin(p.x * .13 + p.y * .21 + t * .7), cos(p.y * .31 - t * 1.1) + sin(p.y * .17 - p.x * .09 + t * .9)) * .05;
     if(uFine>.5&&detail>.01)g += (vec2(vnoise(p * .45 + t * .4), vnoise(p * .45 - t * .37 + 9.0)) - .5) * .3;
+    ${river?`
+    if(uFine>.5&&detail>.01){
+      float edge=clamp(abs(vRd.y)/max(.1,vRd.z),0.,1.);
+      float drift=sin(vRd.x*.84-t*2.6+sin(vRd.y*2.1));
+      g+=vec2(.054,.029)*drift*(1.-edge*edge);
+      totalEmissiveRadiance+=vec3(.036,.061,.032)*edge*edge*detail*(1.-uNight);
+    }`:''}
     vec2 rings = fract(p*.48)-.5;
     float rain = uWet * sin(length(rings)*38. - t*13.) * (1.-smoothstep(.08,.48,length(rings)));
     g = g * (.38 + .48*uWind) + vec2(.055,.038)*rain;
@@ -386,6 +405,10 @@ export function waterMaterial(layer, color = '#2a5d6e', reflK = 1, biome = 1, ti
         min(length(sea-vec2(912962.,292730.))/360.,length(sea-vec2(953528.,282067.))/190.),
         min(length(sea-vec2(955990.,284097.))/450.,length(sea-vec2(972392.,286771.))/365.))));
       foam*=.35;
+    }
+    if(uFine>.5&&reefDistance<1.&&detail>.01){
+      float light=sin(sea.x*.78+t+g.y*9.)+sin(sea.y*.94-t*.77+g.x*8.);
+      totalEmissiveRadiance+=vec3(.075,.13,.11)*smoothstep(1.47,1.98,light)*detail*(1.-reefDistance)*(1.-uNight);
     }
     if(reefDistance<1.)totalEmissiveRadiance+=vec3(.01,.32,.25)*(1.-smoothstep(.25,1.,reefDistance))
       *(.62+.38*vnoise(sea*.016))*(1.-.98*uNight);

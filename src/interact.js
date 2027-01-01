@@ -304,10 +304,10 @@ export function createInteraction({canvas,world,tall,viewport,mats,buildings,tra
 
   return {
     close,
-    solid(x,z){
+    solid(x,z,h=1.8){
       coreAt??=footprintIndex(buildings());
-      if(coreAt(x,z)?.h>1.8)return true;
-      return tall.children.some(o=>o.userData.solid?.(x,z));
+      if(coreAt(x,z)?.h>=h)return true;
+      return tall.children.some(o=>o.userData.solid?.(x,z,h));
     },
     show(r){
       if(games.spot(r)&&games.mode==='daily')return;

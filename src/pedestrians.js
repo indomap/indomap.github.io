@@ -17,6 +17,14 @@ const capacity = 720;
 // How far people show from the street or from a helicopter, in metres.
 export const sight = 380;
 
+// Dwell times in seconds per stop. Keep evacuation and greetings in control.
+export function pauseDuration(kind,hour){
+  if(kind==='market'||kind.startsWith('pasardesa:'))return hour>=5&&hour<12?4:1;
+  if(kind==='station')return hour>=6&&hour<9||hour>=16&&hour<19?3:1;
+  if(kind==='tourism'||kind==='culture'||kind==='monas')return hour>=8&&hour<18?5:0;
+  return 0;
+}
+
 export function activity(kind, hour, day) {
   const peak = (at, span) => Math.max(0, 1 - Math.abs(hour-at)/span);
   const open = hour >= 5 && hour < 22;
@@ -233,13 +241,17 @@ export function createPedestrians(world, routes) {
     let n = 0;
     outer: for (const r of visible) {
       const amount = activity(r.kind,hour,day)*factor;
+      if(amount<=0)continue;
+      const visit=events?.drill?0:pauseDuration(r.kind,hour);
       const base = r.base*view.scale + .035;
       for (const p of r.people) {
         if (n >= (view.eco ? 170 : capacity)) break outer;
         if (p.threshold>=amount) continue;
         // Someone who was tapped stops to wave, then walks on from there.
         const waving = p.wave>0;
-        if (waving) { p.wave-=dt; p.held=(p.held??0)+dt; }
+        const resting=!waving&&visit>0&&!p.idle&&p.clip===CLIP_WALK&&(time+p.seed24%31)%31<visit;
+        if(waving)p.wave-=dt;
+        if(waving||resting)p.held=(p.held??0)+dt;
         const travel = (time-(p.held??0))*p.speed;
         if (r.sample) {
           r.sample(p.offset*r.length+travel,pose);
@@ -268,7 +280,7 @@ export function createPedestrians(world, routes) {
         people.setMatrixAt(n,matrix);
         people.setColorAt(n,color.fromArray(p.rgb));
         const phase = p.phase+(p.idle ? time*.4 : travel/(CLIP_STRIDE_CYCLE_M[p.clip]*p.scale));
-        anim.setXYZW(n,running?CLIP_JOG:waving?CLIP_IDLE:p.clip,(running?events.drill.time*2+p.phase:waving?p.phase+time*.4:phase)%1,0,0);
+        anim.setXYZW(n,running?CLIP_JOG:waving||resting?CLIP_IDLE:p.clip,(running?events.drill.time*2+p.phase:waving||resting?p.phase+time*.4:phase)%1,0,0);
         upper.setXYZW(n,running?0:waving?UPPER_HAIL_WAVE:umbrella?UPPER_UMBRELLA:p.upper,waving||umbrella?1:p.upper ? .85 : 0,0,0);
         meta.setXYZW(n,p.seed24,packAgeBuildRain(p.ageNorm,p.buildNorm,wet ? 1 : 0),p.traitWord,p.speed*.8);
         shadows.setMatrixAt(n,matrix.makeScale(1.6,1,1.05).setPosition(x,y+.015,z));

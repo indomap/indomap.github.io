@@ -217,7 +217,7 @@ export function selectTiles(entries,target,view,boxes=new Map(),active) {
   // The phone's default power profile still needs the local streetscape.
   // Keep full footprints only near the focus, with the same 20-tile cap.
   const local=view.eco ? view.phone && view.height<=3500 : view.height<=4200;
-  const range=view.range??1,near=view.eco ? 1350*range : 2000;
+  const range=view.range??1,near=(view.eco?1350:2000)*range;
   const distant=10000*(.8+.2*range);
   for(const entry of entries) {
     let box=entry.box;
@@ -256,7 +256,7 @@ export function selectTiles(entries,target,view,boxes=new Map(),active) {
         item.distance+180*(1-(dx*d.x+dz*d.z)/Math.max(1,Math.hypot(dx,dz)));
     }
   }
-  return candidates.sort((a,b)=>(a.priority??a.distance)-(b.priority??b.distance)).slice(0,view.eco?20:48);
+  return candidates.sort((a,b)=>(a.priority??a.distance)-(b.priority??b.distance)).slice(0,view.eco?20:Math.round(48*range));
 }
 
 // The manifest stays resident. Geometry, traffic indexes and compressed
@@ -343,6 +343,7 @@ export function streamDistricts(tiles,mount,load=loadTile) {
     entries=entries.filter(e=>!gone.has(e.id));
     grown=true;
   };
+  update.resident=()=>active.size;
   update.loadedBlocks=()=>Array.from(active.values(),slot=>slot.roofs).filter(Boolean);
   update.busy=()=>wanted.some(({entry})=>{
     const slot=active.get(entry.id);

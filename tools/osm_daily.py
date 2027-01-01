@@ -565,9 +565,11 @@ def rollback(saved):
     return result
 
 
-def render_preview(outputs):
+def render_preview(outputs, original=Path.read_bytes):
     # The diagrams compare the exact encoded rows, including removed objects.
     from html import escape
+
+    comparisons = []
 
     def rows(data):
         raw = gzip.decompress(data)
@@ -591,7 +593,7 @@ def render_preview(outputs):
         for path, data in outputs.items():
             if "tiles" not in path.parts:
                 continue
-            before, after = rows(path.read_bytes()), rows(data)
+            before, after = rows(original(path)), rows(data)
             diff = before.keys() ^ after.keys()
             if not diff:
                 continue
@@ -601,6 +603,32 @@ def render_preview(outputs):
             span = max(right - x, top - y, 80) * 1.2
             left, bottom = (x + right - span) / 2, (y + top - span) / 2
             frame = sh.box(left, bottom, left + span, bottom + span)
+            # Reuse the preview extent. Keep the sync log bounded and never ship raw tiles.
+            def traces(scene, keys):
+                items = []
+                for key in keys:
+                    g = scene[key]
+                    if not g.intersects(frame):
+                        continue
+                    g = g.simplify(span / 900)
+                    pts = g.exterior.coords if g.geom_type == "Polygon" else g.coords
+                    items.append([key[0], [v for a, b in pts for v in (
+                        round((a-left)*400/span), round(400-(b-bottom)*400/span)
+                    )]])
+                return items
+
+            if len(comparisons) < 64:
+                folder = path.parents[2]
+                info = folder / "city.json"
+                city = json.loads(info.read_bytes())["name"] if info.exists() else folder.name
+                same = sorted(before.keys() & after.keys(), key=lambda k: (
+                    before[k].distance(frame.centroid), k
+                ))[:32]
+                sample = [city, path.name.split(".")[0], traces(before, same),
+                          traces(before, sorted(before.keys()-after.keys())),
+                          traces(after, sorted(after.keys()-before.keys()))]
+                if len(json.dumps(sample)) < 16000:
+                    comparisons.append(sample)
             page.write("<h3>" + escape(path.stem) + "</h3>")
             for title, scene, tint in [
                 ("Sebelum", before, "#bc412d"),
@@ -627,6 +655,24 @@ def render_preview(outputs):
                             f'<polyline points="{vertices}" stroke="{color}" stroke-width="2" fill="{fill}"/>'
                         )
                 page.write(f'<text x="10" y="415">{title}</text></svg>')
+
+
+    return comparisons
+
+
+def history_bytes(history):
+    # One line per tile keeps automated PRs readable.
+    rows = []
+    for entry in history:
+        meta = dict(entry)
+        scenes = meta.pop("comparison", [])
+        text = json.dumps(meta, ensure_ascii=False, indent=2)
+        if scenes:
+            data = ",\n".join("    " + json.dumps(scene, ensure_ascii=False, separators=(",", ":"))
+                              for scene in scenes)
+            text = text[:-2] + ',\n  "comparison": [\n' + data + "\n  ]\n}"
+        rows.append("\n".join("  " + line for line in text.split("\n")))
+    return ("[\n" + ",\n".join(rows) + "\n]\n").encode()
 
 
 def automatic(undo, stats, accepted):
@@ -674,11 +720,11 @@ def run(apply=False, undo=False, preflight=None):
     row = dict(
         sequence=sequence, time=stamp, run=run_id, rollback=undo, cities=cities, **stats
     )
-    outputs[HISTORY] = (
-        json.dumps([row, *history[:29]], ensure_ascii=False, indent=2) + "\n"
-    ).encode()
+    row["comparison"] = render_preview(outputs)
+    for previous in history:
+        previous.pop("comparison", None)
+    outputs[HISTORY] = history_bytes([row, *history[:29]])
     auto = automatic(undo, stats, accepted)
-    render_preview(outputs)
     lines = [
         f"## INDOMAP · OSM #{sequence}",
         stamp,

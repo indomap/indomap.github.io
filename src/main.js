@@ -965,7 +965,7 @@ function ui() {
     Object.assign(fly,{ferry:name,follow:target,elapsed:0});
   });
   explore=explorer(camera,controls,canvas,transit,traffic,vista,move,()=>{fly=null;},()=>tall.scale.y,
-    updatePedestrians.walkStart,(x,z)=>interact.solid(x,z));
+    updatePedestrians.walkStart,(x,z,h)=>interact.solid(x,z,h));
   // Orbit and zoom around the vehicle until the user releases the camera.
   transit.onTrack = run => {
     if (!run) fly = null;
@@ -1524,7 +1524,12 @@ function drawScene(now,active,height,lens) {
   shadowCam(now,!!lens);
   const focus = photo?.point ? active.getWorldDirection(focusAxis).dot(focusOffset.copy(photo.point).sub(active.position)) :
     camera.position.distanceTo(controls.target);
-  drawNearby(scene,active,at,()=>{drawRelief();paintScene(active,height,lens,focus);});
+  // Count the scene and the post-processing pass together.
+  const info=renderer.info,automaticReset=info.autoReset;
+  info.autoReset=false;
+  info.reset();
+  try{drawNearby(scene,active,at,()=>{drawRelief();paintScene(active,height,lens,focus);});}
+  finally{info.autoReset=automaticReset;}
 }
 function paintScene(active,height,lens,focus) {
   const night = G.uNight.value;
@@ -1796,7 +1801,21 @@ function loop(now, first=false) {
   const airText=weather==='smog'?`ISPU ${air.value} · ${air.name.toLowerCase()} · PM2,5 ${air.dust} µg/m³ (angka simulasi)`:'';
   if($('airQuality').textContent!==airText){$('airQuality').textContent=airText;$('airQuality').hidden=!airText;}
   fN++; fT += ms;
-  if (fT > 500) { fpsEl.textContent = Math.round(fN * 1000 / fT) + ' fps'; fN = 0; fT = 0; }
+  if (fT > 500) {
+    fpsEl.textContent = Math.round(fN * 1000 / fT) + ' fps';
+    if(!$('options').hidden&&$('renderStats').open){
+      const {render,memory}=renderer.info;
+      const heap=performance.memory?.usedJSHeapSize;
+      const en=document.documentElement.lang==='en';
+      const tiles=districts.resident?.();
+      $('frameStats').textContent=[fpsEl.textContent,(fT/fN).toFixed(1)+' ms',
+        Math.round(resolution*100)+'%',render.calls+' draw calls',
+        render.triangles.toLocaleString(en?'en':'id')+(en?' triangles':' segitiga'),
+        memory.geometries+(en?' geometries':' geometri'),memory.textures+(en?' textures':' tekstur'),
+        tiles!=null&&tiles+(en?' tiles':' petak'),heap&&'JS '+Math.round(heap/1048576)+' MiB'].filter(Boolean).join(' \u00b7 ');
+    }
+    fN = 0; fT = 0;
+  }
 }
 
 // Lines of the exodus on the map from far away, with a note that they are made up.

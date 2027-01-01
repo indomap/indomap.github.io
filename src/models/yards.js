@@ -9,7 +9,7 @@ const bush=[0x38592a,0x476b30,0x5a7438,0x2f4f2a,0xa04c5e,0xc08a38];
 // so everything here is an estimate that stays off roads, water and buildings.
 // `village` adds what src/models/village.js puts in the gardens of a region.
 // An `open` village has no fences.
-export function planYards(tile,widths,inside,blocked,village,open=false){
+export function planYards(tile,widths,inside,blocked,village,open=false,plaster=wall){
   const [west,south,east,north]=tile.bounds;
   const cols=Math.ceil((east-west)/cell)+1,rows=Math.ceil((north-south)/cell)+1;
   const grid=new Uint8Array(cols*rows);
@@ -51,7 +51,7 @@ export function planYards(tile,widths,inside,blocked,village,open=false){
     const gap=2.3+rand()*2.6,c=Math.cos(a),s=Math.sin(a),W=w+gap,D=d+gap;
     const at=(u,v)=>[x+u*c-v*s,n+u*s+v*c];
     const kind=rand(),tall=kind<.42?.95:kind<.85?1.25:1.05,thick=kind<.42?.75:.2;
-    const tone=pick(kind<.42?hedge:kind<.85?wall:timber);
+    const tone=pick(kind<.42?hedge:kind<.85?plaster:timber);
     const sides=[[0,-D,1,0,W],[0,D,1,0,W],[-W,0,0,1,D],[W,0,0,1,D]];
     // The gate faces the nearest street.
     let front=-1;
@@ -78,6 +78,9 @@ export function planYards(tile,widths,inside,blocked,village,open=false){
     for(const [u,v,angle,length] of runs){
       const [e,f]=at(u,v);
       boxes.push([e,f,angle,length,tall,thick,tone]);
+      // Use the existing fence run, never bridge an opening or a driveway.
+      if(plaster!==wall&&kind>=.42&&kind<.85&&length>=5)
+        boxes.push([e,f,angle,length,.095,thick,0x876650,tall]);
       for(let t=-length/2;t<=length/2;t+=1.5)mark(e+Math.cos(angle)*t,f+Math.sin(angle)*t,BUILT);
     }
     if(front>=0){

@@ -19,6 +19,9 @@ const versions=Object.fromEntries(terrainFiles.map(path=>[path,
   createHash('sha256').update(readFileSync(path)).digest('hex').slice(0,10)]));
 const readJson=file=>JSON.parse(readFileSync(file,'utf8'));
 const tagged=readJson('src/building-tags.json'),traditional=readJson('src/mapped-houses.json');
+const history=readJson('src/osm-history.json');
+const comparison=history[0]?.comparison??[];
+for(const row of history)delete row.comparison;
 const coverage=[];
 for(const [path,list] of Object.entries(readJson('src/map-files.json'))){
   if(!path.endsWith('/tiles/'))continue;
@@ -43,8 +46,10 @@ const {metafile,outputFiles}=await build({entryPoints:{app:'src/main.js','assets
   define:{__TERRAIN_VERSIONS__:JSON.stringify(versions)},
   // An array in define would put all districts in the shared startup chunk.
   plugins:[{name:'lazy-coverage',setup(builder){
+    builder.onLoad({filter:/osm-history\.json$/},()=>({contents:JSON.stringify(history),loader:'json'}));
     builder.onLoad({filter:/[\\/]src[\\/]coverage\.js$/},({path})=>({
       contents:readFileSync(path,'utf8').replace('__COVERAGE__',()=>JSON.stringify(coverage))
+        .replace('__COMPARISON__',()=>JSON.stringify(comparison))
     }));
   }}],
   splitting:true,format:'esm',target:'es2020',outdir:'.',chunkNames:dir+'/[name]-[hash]',metafile:true});

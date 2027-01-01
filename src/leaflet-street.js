@@ -1,7 +1,7 @@
 import {vehicleMaterial,roadModel} from './models/fleet.js';
 import {buildVehicleGeometries} from './models/traffic-models.js';
 import * as paint from './models/paint.js';
-import {blockGeometry,roofOf,PLAIN} from './building-geometry.js';
+import {blockGeometry,roofProfile,roofOf,PLAIN} from './building-geometry.js';
 import {roadCells,minibusColor} from './traffic.js';
 import {steer} from './lanes.js';
 import {districtMaterial,roadMaterial} from './shaders.js';
@@ -46,7 +46,8 @@ export function batches(group,x,z,height){
 export function structures(batch,buildings,trees,detail,library){
   const {instances,place,group,x,z,height}=batch;
   if(buildings.length){
-    const mesh=instances('buildings',blockGeometry(),buildings.length,districtMaterial());
+    const mesh=instances('buildings',blockGeometry(buildings.length),buildings.length,districtMaterial());
+    buildings.forEach((row,i)=>mesh.geometry.attributes.aProfile.setX(i,roofProfile(row[6]?.roof)));
     if(buildings.some(row=>row[6]))mesh.userData.tags=buildings.map(row=>row[6]);
     const painted=buildings.some(row=>row[6]?.color||roofOf(row[5]*1000));
     if(painted)mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(buildings.length*3),3);

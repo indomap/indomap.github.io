@@ -14,7 +14,7 @@ import {roadWidths,riverWidths} from './jakpus.js';
 import {batches,structures,decks,streetLife} from './leaflet-street.js';
 import {regionalDeck,deckIndex} from './flyovers.js';
 import {profile} from './leaflet-performance.js';
-import {mappedHouses} from './houses.js';
+import {mappedHouses,lookOf} from './houses.js';
 import {tagsFor} from './building-tags.js';
 import {localRecords,detailLayer,waterHighlights} from './local-details.js';
 import {houseRows,houseLayer} from './models/houses.js';
@@ -126,10 +126,12 @@ export function landscape(view,data,options,quality=profile('high',view.pixels.x
     if(tile.bounds&&height<(detail?1050:450)){
       const records=localRecords(tile.bounds).concat(detail?waterHighlights(tile.water):[])
         .filter(([, ,e,n])=>near(e,-n,90));
-      if(records.length)group.add(detailLayer(tile,records,widths,{
+      const faces=options.buildings&&detail&&tagsFor(tile.id,tile.blocks);
+      if(records.length||faces?.size)group.add(detailLayer(tile,records,widths,{
+        tags:faces,look:faces?.size?lookOf(tile):null,
         sea:(e,n)=>data.land.length>0&&!data.land.some(({path,bounds:[l,b,r,t]})=>
           e>=l&&e<=r&&n>=b&&n<=t&&ctx.isPointInPath(path,(e-x+w/2)*canvas.width/w,(-n-z+h/2)*canvas.height/h)),
-        height:data.height,blocked:occupied,roads:!!options.roads,trees:!!options.trees,
+        height:data.height,blocked:(a,b,h)=>!near(a,b,90)||occupied(a,b,h),roads:!!options.roads,trees:!!options.trees,
         stops:!!options.streetFurniture,water:detail
       }));
     }

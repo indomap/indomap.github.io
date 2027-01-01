@@ -1,5 +1,6 @@
 import * as T from 'three';
 import records from './local-details.json' with {type:'json'};
+import {looks} from './houses.js';
 import {G} from './shaders.js';
 import {inRing} from './footprints.js';
 
@@ -88,7 +89,20 @@ export function waterHighlights(rings){
 }
 
 // Two shared batches at most per tile, without per-frame JS updates.
-export function detailLayer(tile,rows,widths,{height,blocked=()=>false,roads=true,trees=true,water=true,stops=true,sea=()=>false}={}){
+// Only decorate a known use and the wall facing an actual road.
+export function frontage(tag,angle,w,d,dx,dn){
+  const shop=/^(retail|commercial|kiosk|cafe|bakery|pharmacy|marketplace|hardware|car_repair)$/.test(tag.kind);
+  const home=/^(apartments|hotel|dormitory|kost|residential)$/.test(tag.kind)&&tag.height>=7;
+  const shed=/^(industrial|warehouse)$/.test(tag.kind);
+  if(!shop&&!home&&!shed)return;
+  const u=dx*Math.cos(angle)+dn*Math.sin(angle),v=dn*Math.cos(angle)-dx*Math.sin(angle);
+  const side=Math.abs(u)*d>Math.abs(v)*w;
+  const width=side?d:w,depth=side?w:d;
+  if(width<4||Math.abs(side?u:v)<depth/2+1.5)return;
+  return {width,depth,angle:angle+(side?(u>0?-1:1)*Math.PI/2:v<0?Math.PI:0),shop,home,shed};
+}
+
+export function detailLayer(tile,rows,widths,{tags,look,height,blocked=()=>false,roads=true,trees=true,water=true,stops=true,sea=()=>false}={}){
   const group=new T.Group(),solid=[],sparkles=[],{x,y,blocks}=tile;
   group.position.set(x,0,-y);
   const matrix=new T.Matrix4(),scale=new T.Vector3();
@@ -116,6 +130,38 @@ export function detailLayer(tile,rows,widths,{height,blocked=()=>false,roads=tru
   function sheen(e,n,h,r){
     for(let i=-3;i<=3;i++)put(e+Math.sin(i*8)*r*.4,n+i*r*.19,h,r*.52,.025,.16,0xd2fff5,.13,0,sparkles);
   }
+  if(tags)for(const [i,tag] of tags){
+    const e=x+blocks[i]/2,n=y+blocks[i+1]/2;
+    if(blocked(e,-n,tag.height)||solid.length>180)continue;
+    const road=nearest(tile.roads,e,n,widths);
+    if(!road||road.d>55)continue;
+    const face=frontage(tag,blocks[i+4]/1000,blocks[i+2]/4,blocks[i+3]/4,road.e-e,road.m-n);
+    if(!face)continue;
+    const {width,depth,angle,home,shed}=face,c=Math.cos(angle),s=Math.sin(angle);
+    // Skip another footprint or a water edge instead of clipping into it.
+    const frontageDepth=depth/2+1.15;
+    const frontX=e-s*frontageDepth,frontN=n+c*frontageDepth;
+    if(road.d<frontageDepth+road.w/2||blocked(frontX,-frontN,tag.height)||
+      tile.water.some(p=>inRing(p,frontX,frontN)))continue;
+    const trim=looks[look]?.walls;
+    const accent=trim?.[tag.way%trim.length]??0xc9aa82;
+    const length=Math.min(width*.76,shed?6:12);
+    function part(u,v,h,w,t,d,color){
+      put(e+c*u-s*(depth/2+v),n+s*u+c*(depth/2+v),h,w,t,d,color,angle);
+    }
+    if(home){
+      for(let h=3.4;h<tag.height-1&&h<22;h+=3.4){
+        part(0,.46,h,length,.17,.95,accent);
+        part(0,.88,h+.48,length,.85,.085,0x596869);
+      }
+    }else{
+      const h=Math.min(tag.height-.3,shed?4.6:3.1);
+      part(0,.09,h/2,length,h,.2,shed?0x647684:0x375055);
+      part(0,.55,h,length+.24,.2,1.15,accent);
+      if(shed)for(let j=.4;j<h;j+=.42)part(0,.2,j,length,.05,.04,0x40505a);
+      else for(let j=-length/2;j<=length/2;j+=2)part(j,.2,h/2,.09,h,.12,accent);
+    }
+  }
   for(const [kind,id,e,n,r,end] of rows){
     if(solid.length>560||blocked(e,-n,2))continue;
     if(kind==='zebra'||kind==='stop'){
@@ -125,6 +171,19 @@ export function detailLayer(tile,rows,widths,{height,blocked=()=>false,roads=tru
       const {angle,w}=road;
       if(kind==='zebra'){
         if(road.d>w/2||w>17)continue;
+        // Approach lines on the left-hand lane, only at a mapped crossing.
+        if(w>=6&&stops)for(const sign of [-1,1]){
+          const c=Math.cos(angle),s=Math.sin(angle);
+          const u=road.e-sign*(3*c+w*.25*s),v=road.m+sign*(w*.25*c-3*s);
+          if(clear(u,v,.3))put(u,v,height ? .34:1.16,.32,.035,w*.42,0xf2efdf,angle);
+          const dx=road.e-sign*(w/2+.85)*s,dn=road.m+sign*(w/2+.85)*c;
+          if(clear(dx,dn,.67)&&!sea(dx,dn)&&!tile.water.some(p=>inRing(p,dx,dn))){
+            put(dx,dn,1.92,.095,3.1,.095,0x404b51);
+            put(dx,dn,3.17,.09,.79,.79,0x205b93,angle);
+            put(dx,dn,3.17,.11,.47,.47,0xf5f2e5,angle);
+            for(let j=-1;j<=1;j++)put(dx-s*j*.12,dn+c*j*.12,3.1,.13,.18,.06,0x205b93,angle);
+          }
+        }
         for(let i=-w/2+.45;i<w/2;i+=.77)
           put(road.e-Math.sin(angle)*i,road.m+Math.cos(angle)*i,height ? .33 : w>=6 ? 1.15 : .96,3,.034,.39,0xf7f3df,angle);
       }else if(road.d>w/2&&clear(e,n,.5)){
@@ -210,15 +269,25 @@ export function detailLayer(tile,rows,widths,{height,blocked=()=>false,roads=tru
           if(pond||tea||rice){
             const bank=pond&&(j===0||j===count-1||!inRing(end,u,v+spacing)||!inRing(end,u,v-spacing));
             const tint=Math.sin(v*.24+id+u*.025)>0;
+            // Short bund segments follow each mapped paddy's clipped rows.
+            if(rice&&used<518&&step>3&&inRing(end,u,v+1.7)&&free(a,b+1.7,step/2)){
+              put(a,b+1.7,.69,step,.29,.38,0x928751);
+              used++;
+            }
             const color=pond?(bank?0x899763:0x498b89):
               tea?(tint?0x3e7335:0x447f38):(tint?0xa3bf48:0xb8c95b);
             put(a,b,pond ? .39 : tea ? .75 : .52,step,pond ? .36 : tea ? 1.16 : .69,
               spacing*(pond ? 1 : tea ? .76 : .88),color);
             used++;
           }else{
-            if(span<6)continue;
+            if(span<6||used>506)continue;
             const mangrove=kind==='mangrove',coconut=kind==='coconut';
             const h=(mangrove?3.8:coconut?10:7)+1.4*Math.sin(id+u+v);
+            if(!mangrove&&used<505){
+              // Fruit bunches below the fronds, without another mesh.
+              put(a+.35,b,h-.68,coconut ? .56 : .8,.65,.68,coconut?0x819443:0xb56528);
+              used++;
+            }
             put(a,b,h/2,.52,h,.52,0x866246);
             for(let s=0;s<6;s++){
               const t=s*Math.PI/3+u+v;
