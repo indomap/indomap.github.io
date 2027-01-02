@@ -13,6 +13,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      TILE_CACHE: raw/compact-cache
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -22,24 +24,18 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Check raw data manifest and offline restore
-        run: python3 tools/test_raw_data.py
-      - name: Test OSM network recovery offline
-        run: python3 tools/test_osm_feed.py
-      - run: npm run build
-      # The build may only write files that Git ignores. src/places.json, for
-      # one, keeps the day a new landmark joins the daily place: commit it.
-      - name: Build leaves the repository unchanged
-        run: git status --porcelain && test -z "$(git status --porcelain)"
-      - run: node --test tools/*.test.mjs
-      - name: Check the size of the site
-        run: |
-          mkdir _site
-          cp index.html 404.html licensing.html favicon.ico visits.js embed.js leaflet-indomap.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
-          cp --parents leaflet/index.html leaflet/demo.html leaflet/playground.html leaflet/playground.js leaflet/playground.css leaflet/renderer.js leaflet/language.js leaflet/controls.js leaflet/controls.css _site/
-          cp -R assets data _site/
-          find regions -path 'regions/*/*/map/*.bin.gz' -type f -exec cp --parents -t _site/ {} +
-          cp --parents regions/special-capital-region-of-jakarta/coverage.bin.gz regions/special-capital-region-of-jakarta/landmarks.json _site/
-          node tools/compact-tiles.mjs
-          node tools/version-app.mjs _site
-          node tools/site-size.mjs _site
+      - name: Restore compacted regional tiles
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: raw/compact-cache
+          key: compact-v1-${{ hashFiles('tools/compact-tiles.mjs', 'src/metro.js', 'package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            compact-v1-${{ hashFiles('tools/compact-tiles.mjs', 'src/metro.js', 'package-lock.json') }}-
+      - run: bash tools/validate-ci.sh
+      - name: Save browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: map-smoke
+          path: raw/smoke
+          if-no-files-found: ignore

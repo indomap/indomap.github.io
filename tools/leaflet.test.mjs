@@ -161,7 +161,7 @@ test('the playground index has usable locations across Indonesia',async()=>{
 });
 
 test('Pages and local server include the Leaflet landing page, demo, playground and plugin',()=>{
-  for(const path of ['.github/workflows/check.yml','.github/workflows/pages.yml','tools/serve.mjs','tools/regions.mjs']){
+  for(const path of ['tools/validate-ci.sh','.github/workflows/pages.yml','tools/serve.mjs','tools/regions.mjs']){
     const text=readFileSync(path,'utf8');
     for(const file of ['leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet/controls.js','leaflet/controls.css','leaflet-indomap.js']){
       assert.ok(text.includes(file),`${path} missing ${file}`);

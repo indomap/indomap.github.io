@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {compact} from './compact-tiles.mjs';
+import {mkdtempSync,rmSync,readdirSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {compact,compactFolder} from './compact-tiles.mjs';
 import {decodeTile} from '../src/metro.js';
 
 test('Pages tiles preserve road vertices and signed building fields in both formats',()=>{
@@ -24,4 +27,27 @@ test('Pages tiles preserve road vertices and signed building fields in both form
       assert.deepEqual(tile,{...meta,blocks:fields});
     }
   }
+});
+
+test('tile cache isolates regions, invalidates changed inputs and recovers from corruption',()=>{
+  const cache=mkdtempSync(join(tmpdir(),'map-cache-'));
+  try{
+    function build(dir,x){
+      const header=Buffer.from(JSON.stringify({x,y:7,count:0,roads:[[1,[x,7,x+1,8]]]}));
+      const bytes=Buffer.alloc(4+header.length);
+      bytes.writeUInt32LE(header.length);
+      header.copy(bytes,4);
+      const source=gzipSync(bytes);
+      const {hit,tiles}=compactFolder(cache,dir,['a'],[source]);
+      assert.deepEqual(tiles,[compact(source)]);
+      return hit;
+    }
+    assert.equal(build('one',1),false);
+    assert.equal(build('one',1),true);
+    writeFileSync(join(cache,readdirSync(cache)[0]),'{}');
+    assert.equal(build('one',1),false);
+    assert.equal(build('two',1),false);
+    assert.equal(build('one',2),false);
+    assert.equal(build('two',1),true);
+  }finally{rmSync(cache,{recursive:true,force:true});}
 });

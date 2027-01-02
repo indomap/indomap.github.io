@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      TILE_CACHE: raw/compact-cache
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -24,6 +26,13 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Restore compacted regional tiles
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: raw/compact-cache
+          key: compact-v1-${{ hashFiles('tools/compact-tiles.mjs', 'src/metro.js', 'package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            compact-v1-${{ hashFiles('tools/compact-tiles.mjs', 'src/metro.js', 'package-lock.json') }}-
       - run: npm run build
       - run: node --test tools/*.test.mjs
       - name: Prepare public site
@@ -39,6 +48,14 @@ jobs:
           node tools/compact-tiles.mjs
           node tools/version-app.mjs _site
           node tools/site-size.mjs _site
+      - run: bash tools/smoke-map.sh
+      - name: Save browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: map-smoke
+          path: raw/smoke
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: _site

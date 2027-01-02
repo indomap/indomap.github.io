@@ -257,6 +257,8 @@ class Daily(unittest.TestCase):
             preview = (daily.OUT / "index.html").read_text(encoding="utf8")
             self.assertIn("Sebelum", preview)
             self.assertIn("Sesudah", preview)
+            self.assertIn("Cari kota atau petak", preview)
+            self.assertIn("bentuk baru", preview)
             daily.run(apply=True)
             self.assertEqual(
                 fixture.read(daily.NATIONAL),

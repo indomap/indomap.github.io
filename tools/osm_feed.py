@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 FEED = "https://download.geofabrik.de/asia/indonesia-updates/"
 AGENT = "INDOMAP/1.0 (+https://github.com/indomap/indomap.github.io)"
-DELAYS = (5, 15, 45)
+DELAYS = (5, 15, 45, 120)
 TRANSIENT = {408, 425, 429, 500, 502, 503, 504}
 
 
@@ -112,7 +112,12 @@ def fetch(name):
                     ) as summary:
                         print(message, file=summary)
                 raise Unavailable(message) from error
-            time.sleep(DELAYS[attempt])
+            delay = DELAYS[attempt]
+            if isinstance(error.__cause__, HTTPError):
+                retry = (error.__cause__.headers or {}).get("Retry-After", "")
+                if retry.isdecimal() and len(retry) < 8:
+                    delay = max(delay, min(int(retry), 300))
+            time.sleep(delay)
 
 
 def state(raw):

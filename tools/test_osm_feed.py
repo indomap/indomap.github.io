@@ -44,13 +44,18 @@ class Network(unittest.TestCase):
             ):
                 feed.fetch("000/005/017.osc.gz")
             self.assertIn("nomor urutan tetap", summary.read_text(encoding="utf8"))
-        self.assertEqual(self.sleep.call_args_list, [call(5), call(15), call(45)])
-        self.assertEqual((self.open.call_count, self.curl.call_count), (2, 2))
+        self.assertEqual(self.sleep.call_args_list, [call(5), call(15), call(45), call(120)])
+        self.assertEqual((self.open.call_count, self.curl.call_count), (3, 2))
 
     def test_transient_http(self):
         for code in (429, 503):
             self.open.side_effect = HTTPError(feed.FEED, code, "temporary", {}, None)
             self.assertEqual(feed.fetch("state.txt"), b"data")
+
+    def test_retry_after_is_bounded(self):
+        self.open.side_effect = HTTPError(feed.FEED, 429, "wait", {"Retry-After": "3600"}, None)
+        self.assertEqual(feed.fetch("state.txt"), b"data")
+        self.sleep.assert_called_once_with(300)
 
     def test_permanent_failure(self):
         for error in (

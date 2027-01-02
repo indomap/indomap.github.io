@@ -1,3 +1,4 @@
+tools/*.sh text eol=lf
 src/index.html text eol=lf
 src/sw.js text eol=lf
 assets/icons/*.svg text eol=lf

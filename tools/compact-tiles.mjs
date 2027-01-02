@@ -1,5 +1,7 @@
 // Only rewrite the staged Pages artifact. Source tiles keep their editable format.
-import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {join} from 'node:path';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
@@ -50,18 +52,44 @@ export function compact(original){
   return out;
 }
 
+// One cache entry per tile directory. Changing a tile invalidates that
+// directory only. Never copy cached filenames into the publication tree.
+const digest=data=>createHash('sha256').update(data).digest('hex');
+export function compactFolder(cache,dir,ids,originals){
+  const file=join(cache,digest(dir)+'.json');
+  const input=digest(JSON.stringify([ids,originals.map(digest)]));
+  try{
+    const saved=JSON.parse(readFileSync(file,'utf8'));
+    if(saved.input===input&&saved.tiles.length===ids.length&&
+       saved.checksum===digest(input+JSON.stringify(saved.tiles))){
+      return {hit:true,tiles:saved.tiles.map((value,i)=>value===null?originals[i]:Buffer.from(value,'base64'))};
+    }
+  }catch(error){
+    if(error.code!=='ENOENT')console.warn('Rebuilding tile cache',dir,error.message);
+  }
+  const tiles=originals.map(compact);
+  const encoded=tiles.map((tile,i)=>tile===originals[i]?null:tile.toString('base64'));
+  writeFileSync(file,JSON.stringify({input,tiles:encoded,checksum:digest(input+JSON.stringify(encoded))}));
+  return {hit:false,tiles};
+}
+
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const measure=process.argv.includes('--measure');
-  let saved=0,count=0;
-  for(const [dir,ids] of Object.entries(catalog)){
+  const cache=!measure&&process.env.TILE_CACHE;
+  if(cache)mkdirSync(cache,{recursive:true});
+  let saved=0,count=0,reused=0;
+  for(const [dir,list] of Object.entries(catalog)){
     if(!dir.includes('/tiles/'))continue;
-    for(const id of ids.split(' ')){
-      const path=(measure?'':'_site/')+dir+id+'.bin.gz';
-      const original=readFileSync(path),packed=compact(original);
-      if(!measure&&packed!==original)writeFileSync(path,packed);
-      saved+=original.length-packed.length;
+    const ids=list.split(' ');
+    const paths=ids.map(id=>(measure?'':'_site/')+dir+id+'.bin.gz');
+    const originals=paths.map(path=>readFileSync(path));
+    const {tiles,hit}=cache?compactFolder(cache,dir,ids,originals):{tiles:originals.map(compact)};
+    if(hit)reused+=ids.length;
+    tiles.forEach((packed,i)=>{
+      if(!measure&&packed!==originals[i])writeFileSync(paths[i],packed);
+      saved+=originals[i].length-packed.length;
       if(++count%25000===0)console.log(count,saved);
-    }
+    });
   }
-  console.log('Tiles',count,'bytes saved',saved);
+  console.log('Tiles',count,'reused',reused,'bytes saved',saved);
 }
