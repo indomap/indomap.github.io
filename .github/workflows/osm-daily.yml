@@ -26,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
+      TILE_CACHE: raw/compact-cache
       MODE: ${{ inputs.operation || 'sync' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -72,88 +73,42 @@ jobs:
           fi
           python tools/osm_daily.py "${args[@]}"
           cat raw/osm-daily/summary.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Restore compacted regional tiles
+        if: steps.daily.outputs.sequence != ''
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
-          name: osm-indonesia
-          path: raw/osm-daily
-      - name: Check raw data manifest and offline restore
-        if: steps.daily.outputs.sequence != ''
-        run: python3 tools/test_raw_data.py
-      - name: Test OSM network recovery offline
-        if: steps.daily.outputs.sequence != ''
-        run: python3 tools/test_osm_feed.py
-      - name: Test proposed map and Pages bundle
+          path: raw/compact-cache
+          key: compact-v1-${{ hashFiles('tools/compact-tiles.mjs', 'src/metro.js', 'package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            compact-v1-${{ hashFiles('tools/compact-tiles.mjs', 'src/metro.js', 'package-lock.json') }}-
+      - name: Validate proposed map and Pages bundle
         if: steps.daily.outputs.sequence != ''
         run: |
           git add -- regions data/java.bin.gz osm/daily.json.gz src/osm-history.json
           git diff --cached --check
-          # Only the staged OSM changes may differ from main after the build.
-          proposed=$(git write-tree)
-          npm run build
-          check_tree() {
-            git diff --exit-code
-            git diff --cached --exit-code "$proposed"
-            local untracked
-            untracked=$(git ls-files --others --exclude-standard)
-            if [[ -n "$untracked" ]]; then
-              printf 'Unexpected untracked files:\n%s\n' "$untracked"
-              return 1
-            fi
-          }
-          check_tree
-          node --test tools/*.test.mjs
-          check_tree
-          mkdir _site
-          cp index.html 404.html licensing.html favicon.ico visits.js embed.js leaflet-indomap.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
-          cp --parents leaflet/index.html leaflet/demo.html leaflet/playground.html leaflet/playground.js leaflet/playground.css leaflet/renderer.js leaflet/language.js leaflet/controls.js leaflet/controls.css _site/
-          cp -R assets data _site/
-          find regions -path 'regions/*/*/map/*.bin.gz' -type f -exec cp --parents -t _site/ {} +
-          cp --parents regions/special-capital-region-of-jakarta/coverage.bin.gz regions/special-capital-region-of-jakarta/landmarks.json _site/
-          node tools/compact-tiles.mjs
-          node tools/version-app.mjs _site
-          node tools/site-size.mjs _site
+          bash tools/validate-ci.sh
       - name: Propose changes and publish eligible batches
         if: steps.daily.outputs.sequence != ''
         env:
           GH_TOKEN: ${{ github.token }}
           SEQUENCE: ${{ steps.daily.outputs.sequence }}
           SAFE: ${{ steps.daily.outputs.auto }}
-        run: |
-          branch="osm/$MODE-$SEQUENCE"
-          pending=$(gh pr list --state open --base main --limit 100 --json headRefName,url --jq '.[] | select(.headRefName | test("^osm/(sync|rollback)-[0-9]+(-[0-9]+-[0-9]+)?$")) | .url')
-          if [[ -n "$pending" ]]; then
-            echo "Existing OSM PR needs review. $pending" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git switch -c "$branch"
-          # This commit already passed the check.yml validations above. Skip
-          # the approval-gated pull_request run, not subsequent human commits.
-          git commit -m "OSM Indonesia $MODE $SEQUENCE" -m "[skip ci]"
-          gh auth setup-git
-          # A previous push may have succeeded before PR creation failed.
-          existing=$(git ls-remote --heads origin "refs/heads/$branch")
-          if [[ -n "$existing" ]]; then
-            branch="$branch-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          fi
-          git push origin "HEAD:refs/heads/$branch"
-          echo "Laporan dan pratinjau: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> raw/osm-daily/summary.md
-          flags=()
-          if [[ "$SAFE" != true ]]; then flags+=(--draft); fi
-          if ! url=$(gh pr create --base main --head "$branch" --title "OSM Indonesia · $MODE $SEQUENCE" --body-file raw/osm-daily/summary.md "${flags[@]}"); then
-            {
-              echo "Push berhasil, tetapi PR gagal dibuat. [Tinjau perubahan]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)."
-              echo "Jika GitHub menolak izin membuat PR, periksa [Workflow permissions]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/actions)."
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          echo "$url" >> "$GITHUB_STEP_SUMMARY"
-          if [[ "$SAFE" != true ]]; then exit 0; fi
-          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
-            echo "Main advanced during validation. Review required." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/${url##*/}/merge" -f sha="$(git rev-parse HEAD)" -f merge_method=merge --jq .merged | grep -qx true
-          # GITHUB_TOKEN pushes do not trigger a second push workflow.
-          gh workflow run pages.yml --ref main
+        run: python3 tools/osm_publish.py
+      - name: Report sync health
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ job.status }}
+        run: python3 tools/osm_health.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: osm-indonesia
+          path: raw/osm-daily
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: map-smoke
+          path: raw/smoke
+          if-no-files-found: ignore

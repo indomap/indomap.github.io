@@ -588,9 +588,11 @@ def render_preview(outputs, original=Path.read_bytes):
 
     with (OUT / "index.html").open("w", encoding="utf8") as page:
         page.write(
-            '<!doctype html><meta charset="utf-8"><title>INDOMAP · OSM</title><style>body{font:15px system-ui}svg{width:48%;max-width:470px;background:#eff4ed}</style><p>© OpenStreetMap contributors · Geofabrik · ODbL</p>'
+            '<!doctype html><meta charset="utf-8"><title>INDOMAP · OSM</title><style>body{font:15px system-ui;margin:auto;max-width:1040px;padding:16px;color:#163533}svg{width:49%;background:#eff4ed}section{border-top:1px solid #abc;padding:10px 0}input{padding:8px;width:90%}</style><p>© OpenStreetMap contributors · Geofabrik · ODbL</p>'
         )
-        for path, data in outputs.items():
+        page.write('<h1>Perubahan petak OSM</h1><p>Merah menunjukkan objek lama, hijau menunjukkan objek baru. Abu-abu tetap sama.</p>'
+                   '<input type="search" aria-label="Cari kota atau petak" placeholder="Cari kota atau petak">')
+        for path, data in sorted(outputs.items()):
             if "tiles" not in path.parts:
                 continue
             before, after = rows(original(path)), rows(data)
@@ -617,10 +619,10 @@ def render_preview(outputs, original=Path.read_bytes):
                     )]])
                 return items
 
+            folder = path.parents[2]
+            info = folder / "city.json"
+            city = json.loads(info.read_bytes())["name"] if info.exists() else folder.name
             if len(comparisons) < 64:
-                folder = path.parents[2]
-                info = folder / "city.json"
-                city = json.loads(info.read_bytes())["name"] if info.exists() else folder.name
                 same = sorted(before.keys() & after.keys(), key=lambda k: (
                     before[k].distance(frame.centroid), k
                 ))[:32]
@@ -629,7 +631,8 @@ def render_preview(outputs, original=Path.read_bytes):
                           traces(after, sorted(after.keys()-before.keys()))]
                 if len(json.dumps(sample)) < 16000:
                     comparisons.append(sample)
-            page.write("<h3>" + escape(path.stem) + "</h3>")
+            page.write(f"<section><h3>{escape(city)} ? {escape(path.stem)}</h3>"
+                       f"<p>{len(before.keys()-after.keys())} bentuk lama ? {len(after.keys()-before.keys())} bentuk baru</p>")
             for title, scene, tint in [
                 ("Sebelum", before, "#bc412d"),
                 ("Sesudah", after, "#007961"),
@@ -655,8 +658,12 @@ def render_preview(outputs, original=Path.read_bytes):
                             f'<polyline points="{vertices}" stroke="{color}" stroke-width="2" fill="{fill}"/>'
                         )
                 page.write(f'<text x="10" y="415">{title}</text></svg>')
-
-
+            page.write("</section>")
+        page.write("""<script>
+const search=document.querySelector('input'),rows=document.querySelectorAll('section');
+if(!rows.length)search.replaceWith('Tidak ada perubahan geometri.');
+search.oninput=()=>rows.forEach(row=>row.hidden=!row.querySelector('h3').textContent.toLowerCase().includes(search.value.toLowerCase()));
+</script>""")
     return comparisons
 
 
