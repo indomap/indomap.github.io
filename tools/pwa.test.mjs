@@ -41,7 +41,7 @@ test('the manifest can be installed and its pictures have the sizes it names',()
 
 test('search engines find the page and its description',()=>{
   const pages=[...read('sitemap.xml').matchAll(/<loc>([^<]+)</g)].map(m=>m[1]);
-  assert.deepEqual(pages,[site,site+'leaflet/',site+'leaflet/demo.html',site+'leaflet/playground.html']);
+  assert.deepEqual(pages,[site,site+'licensing.html',site+'leaflet/',site+'leaflet/demo.html',site+'leaflet/playground.html']);
   assert.match(read('robots.txt'),new RegExp('Sitemap: '+site+'sitemap.xml'));
   for(const page of pages){
     const html=read(page.slice(site.length)+(page.endsWith('/')?'index.html':''));
@@ -56,7 +56,7 @@ test('search engines find the page and its description',()=>{
 
 test('the published site holds every root file, and sw.js belongs to this build',()=>{
   const copied=read('.github/workflows/pages.yml').match(/cp (.*) _site\//)[1].split(' ');
-  for(const file of ['index.html','404.html','favicon.ico','visits.js','app.js','sw.js','robots.txt','sitemap.xml'])assert.ok(copied.includes(file),file);
+  for(const file of ['index.html','404.html','licensing.html','favicon.ico','visits.js','app.js','sw.js','robots.txt','sitemap.xml'])assert.ok(copied.includes(file),file);
   assert.ok(read('sw.js').includes(stamps({read:snapshot}).lines));
 });
 

@@ -30,7 +30,7 @@ const types = {
 };
 
 // Hanya berkas publik diorama. Jangan sajikan raw, kode sumber, atau metadata Git.
-const pages = new Set(['index.html', 'app.js', 'assets/transport.js', 'assets/leaflet/leaflet.js', '404.html','favicon.ico', 'visits.js', 'embed.js','leaflet-indomap.js','leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet/controls.js','leaflet/controls.css', 'sw.js', 'robots.txt', 'sitemap.xml', 'THIRD_PARTY_NOTICES.txt']);
+const pages = new Set(['index.html', 'app.js', 'assets/transport.js', 'assets/leaflet/leaflet.js', '404.html','licensing.html','favicon.ico', 'visits.js', 'embed.js','leaflet-indomap.js','leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet/controls.js','leaflet/controls.css', 'sw.js', 'robots.txt', 'sitemap.xml', 'THIRD_PARTY_NOTICES.txt']);
 const asset = /^assets\/(?:[\w-]+\/)*[\w.-]+\.(?:css|svg|webp|png|jpg|json|webmanifest|txt|bin\.gz)$|^assets\/(?:model|modules)\/[\w-]+\.js$/;
 const cityMap = /^regions\/[a-z0-9-]+\/[a-z0-9-]+\/map\/(?:(?:tiles(?:\/east)?|small-houses|landmarks)\/[a-z0-9_-]+|core|overview|infra|city|village)\.bin\.gz$/;
 const dataset = /^data\/[\w-]+\.bin\.gz$/;
@@ -49,7 +49,7 @@ createServer((req, res) => {
     if(!req.headers.accept?.includes('text/html'))return res.writeHead(404).end();
     res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'});
     if(req.method==='HEAD')return res.end();
-    createReadStream(new URL('404.html','favicon.ico',root)).on('error',()=>res.end()).pipe(res);
+    createReadStream(new URL('404.html',root)).on('error',()=>res.end()).pipe(res);
   }
   if(path==='/leaflet')return res.writeHead(301,{Location:'/leaflet/'}).end();
   const file = path === '/' ? 'index.html' : path === '/leaflet/' ? 'leaflet/index.html' : path.slice(1);

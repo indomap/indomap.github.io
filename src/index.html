@@ -880,6 +880,7 @@
   #about ul{padding-left:18px}#about li{margin-top:3px}
   #about .link{color:var(--text)}
   #about a:not(.link){color:var(--accent);text-underline-offset:2px}
+  html[lang=en] #aboutLicenses [lang=id],html:not([lang=en]) #aboutLicenses [lang=en]{display:none}
   #aboutProvinces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
   #aboutProvinces button,#aboutProvinces .comingSoon{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;overflow:hidden;border-radius:14px;background:var(--well);text-align:left;white-space:normal}
   #recordDialog{margin:auto;border:0;padding:20px;width:min(410px,calc(94 * var(--vw)));max-height:calc(92 * var(--dvh));overflow:auto;
@@ -1451,6 +1452,10 @@
   <div id="aboutBody">
     <h2 id="aboutTitle">Tentang diorama ini</h2>
     <p>Jelajahi 38 provinsi Indonesia dalam miniatur 3D interaktif. Bangunan, jalan, sungai, dan rel mengikuti data peta. Saksikan kereta, bus, kendaraan, dan orang bergerak sepanjang hari.</p>
+    <p id="aboutLicenses" translate="no">
+      <a lang="id" href="licensing.html" target="_blank" rel="noopener">Lisensi dan cara memberi kredit ↗</a>
+      <a lang="en" href="licensing.html#en" target="_blank" rel="noopener">Licences and attribution ↗</a>
+    </p>
     <details id="mapUpdates" translate="no">
       <summary>Pembaruan peta</summary>
       <div></div>

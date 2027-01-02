@@ -10,6 +10,8 @@ mkdirSync('assets/leaflet',{recursive:true});
 for(const file of ['leaflet.js','leaflet.css','images'])
   cpSync('node_modules/leaflet/dist/'+file,'assets/leaflet/'+file,{recursive:true});
 cpSync('node_modules/leaflet/LICENSE','assets/leaflet/LICENSE.txt');
+cpSync('LICENSE','assets/MIT.txt');
+cpSync('node_modules/three/LICENSE','assets/three-LICENSE.txt');
 
 const dir='assets/modules';
 // The browser may still have the previous island outlines after a deployment.
