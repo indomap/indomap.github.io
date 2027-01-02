@@ -15,11 +15,20 @@ export const walkLines=rows=>rows.filter(r=>r.w>=6).map(({pts,w})=>({pts,w:w+2*W
 
 // Middle of the strip between two carriageways that run side by side:
 // [east, north, angle, half width].
-export function medianSpots(rows,blocked=()=>false,step=5) {
+export function medianSpots(...args) {
+  const work=medianSteps(...args);
+  let result;
+  do result=work.next(); while(!result.done);
+  return result.value;
+}
+
+// City-wide scans can yield between batches without losing neighbouring roads.
+export function* medianSteps(rows,blocked=()=>false,step=5) {
   const spots=[],grid=new Map(),CELL=24;
   const key=(x,n)=>Math.floor(x/CELL)*1048576+Math.floor(n/CELL);
   const points=[];
-  rows.forEach(({pts,w},road)=>{
+  for(const [road,{pts,w}] of rows.entries()){
+    if(road && road%128===0)yield;
     let left=step/2;
     for(let i=2;i<pts.length;i+=2){
       const x=pts[i-2],n=pts[i-1],dx=pts[i]-x,dn=pts[i+1]-n,len=Math.hypot(dx,dn);
@@ -33,11 +42,13 @@ export function medianSpots(rows,blocked=()=>false,step=5) {
       }
       left-=len;
     }
-  });
+  }
   const around=function*(x,n){
     for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)yield* grid.get(key(x+i*CELL,n+j*CELL))??[];
   };
+  let scanned=0;
   for(const p of points){
+    if(++scanned%256===0)yield;
     if(p.r<3)continue;
     let near=null,best=Infinity;
     for(const q of around(p.x,p.n)){

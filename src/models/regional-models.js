@@ -24,8 +24,9 @@ async function fetchModels({file}) {
 // Give the places in the catalogue their model. Without one, as when the network
 // is gone, the ordinary buildings of the map stay.
 export function attach(rows,sites) {
+  const byId=new Map(sites.map(s=>[s.id,s]));
   for(const row of rows){
-    const site=sites.find(s=>s.id===row.id);
+    const site=byId.get(row.id);
     if(site)({draw:site.draw,mask:site.mask,base:site.base}=planned(row,outline));
   }
 }
@@ -38,6 +39,8 @@ export function bringLandmark({area},sites,load=fetchModels) {
 
 // Everything that stands on a tile, or close enough to change it.
 export function landmarksOf({bounds:[x0,n0,x1,n1]},sites) {
+  const areas=new Set();
   return Promise.all(sites.filter(({area,draw,bounds:b})=>area&&!draw&&b.max.x>=x0-160&&b.min.x<=x1+160&&b.max.z>=-n1-160&&b.min.z<=-n0+160)
+    .filter(s=>{if(areas.has(s.area))return false;areas.add(s.area);return true;})
     .map(s=>bringLandmark(s,sites)));
 }

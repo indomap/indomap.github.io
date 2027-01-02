@@ -1,3 +1,5 @@
+import { splitBands } from '../src/detail-bands.js';
+import { packMap } from './pack-map.mjs';
 import { build } from 'esbuild';
 import {gunzipSync} from 'node:zlib';
 import { createHash } from 'node:crypto';
@@ -48,6 +50,20 @@ const {metafile,outputFiles}=await build({entryPoints:{app:'src/main.js','assets
   define:{__TERRAIN_VERSIONS__:JSON.stringify(versions)},
   // An array in define would put all districts in the shared startup chunk.
   plugins:[{name:'lazy-coverage',setup(builder){
+    const bands=splitBands(readJson('src/local-details.json'));
+    builder.onResolve({filter:/^detail-band:/},({path})=>({path:path.slice(12),namespace:'band'}));
+    builder.onLoad({filter:/.*/,namespace:'band'},({path})=>({
+      contents:JSON.stringify(bands.get(Number(path))),loader:'json'
+    }));
+    builder.onLoad({filter:/[\\/]src[\\/]tile-details\.js$/},()=>{
+      const loaders=[...bands.keys()].map(k=>'"'+k+'":bandLoader(()=>import("detail-band:'+k+'"))');
+      return {contents:`import {bandLoader,recordsIn} from './detail-bands.js';
+        const loaders={${loaders.join(',')}};
+        export const tileDetails=bounds=>recordsIn(bounds,loaders);`};
+    });
+    builder.onLoad({filter:/map-files\.json$/},({path})=>({
+      contents:JSON.stringify(packMap(readJson(path))),loader:'json'
+    }));
     builder.onLoad({filter:/osm-history\.json$/},()=>({contents:JSON.stringify(history),loader:'json'}));
     builder.onLoad({filter:/[\\/]src[\\/]coverage\.js$/},({path})=>({
       contents:readFileSync(path,'utf8').replace('__COVERAGE__',()=>JSON.stringify(coverage))

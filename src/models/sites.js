@@ -280,10 +280,11 @@ export function clearCore(buildings){
 // Roadside props give way to a dedicated model. A generic hospital in front of
 // a modelled one is the same place, so it needs a wider margin.
 export function uncovered(rows,sites){
-  const own=sites.filter(s=>s.upgrade&&s.bounds);
+  const nearby=localRows(330);
+  for(const s of sites)if(s.upgrade&&s.bounds)nearby.add(s.x,s.z,s);
   return rows.filter(([x,n,a,type,w=7,d=6])=>{
     const care=type==='hospital'||type==='clinic',m=care?1.6:.8,c=Math.cos(a),q=Math.sin(a);
-    const near=own.filter(s=>(!care||s.kind==='health')&&Math.abs(s.x-x)<330&&Math.abs(s.z+n)<330);
+    const near=nearby.at(x,-n).filter(s=>(!care||s.kind==='health')&&Math.abs(s.x-x)<330&&Math.abs(s.z+n)<330);
     return !near.some(s=>[-1,-.5,0,.5,1].some(i=>[-1,-.5,0,.5,1].some(j=>{
       const u=i*w*m,v=j*d*m;
       return s.contains(x+u*c-v*q,-n-u*q-v*c);
@@ -309,6 +310,27 @@ export function samePlace(s,name,x,z,kind){
   return other.length>0&&other.join('').length>=5&&other.every(w=>own.includes(w));
 }
 
+// Search the nine cells touching the query square. Callers retain their exact
+// distance and footprint tests, including across cell boundaries.
+function localRows(size){
+  const grid=new Map();
+  return {
+    add(x,z,row){
+      const key=Math.floor(x/size)+','+Math.floor(z/size);
+      if(!grid.has(key))grid.set(key,[]);
+      grid.get(key).push(row);
+    },
+    at(x,z){
+      const rows=[],i=Math.floor(x/size),j=Math.floor(z/size);
+      for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++){
+        const cell=grid.get(a+','+b);
+        if(cell)rows.push(...cell);
+      }
+      return rows;
+    }
+  };
+}
+
 export function mountSites(catalog,viewport,tall,world,places,select,addRoads){
   // The base POIs also identify the whole resort and marine park as "Ancol".
   for(let i=places.length-1;i>=0;i--){
@@ -332,7 +354,8 @@ export function mountSites(catalog,viewport,tall,world,places,select,addRoads){
     if(alias)option.dataset.alias=alias.join(' ');
     groups.get(group).append(option);
   }
-  const animated=[],own=new Set();
+  const animated=[],removed=new Set(),nearby=localRows(220);
+  for(const p of places)nearby.add(p[1],p[2],p);
   for(const s of catalog.sites){
     const patch=patchOf(s.id);
     const fixed=s.fixed || patch || s.draw===station || s.draw===islandBridge || s.draw===depot;
@@ -355,20 +378,21 @@ export function mountSites(catalog,viewport,tall,world,places,select,addRoads){
     if(s.fixed)animated.push({layer,id:s.id,elapsed:0});
     if(!s.name || s.stop)continue;
     if(s.draw===skytrain){
-      places.push([s.name,...cgkPoint(-642,1260),'transit',1,20]);
+      const p=[s.name,...cgkPoint(-642,1260),'transit',1,20];
+      places.push(p);
+      nearby.add(p[1],p[2],p);
       continue;
     }
     // One label per site. Labels already claimed by a neighbour stay.
-    for(let i=places.length-1;i>=0;i--){
-      const p=places[i];
-      // Thousands of sites meet thousands of names. Most are far apart.
-      if(Math.abs(s.x-p[1])>220||Math.abs(s.z-p[2])>220)continue;
-      if(!own.has(p)&&samePlace(s,p[0],p[1],p[2],p[3]))places.splice(i,1);
+    for(const p of nearby.at(s.x,s.z)){
+      if(!removed.has(p)&&samePlace(s,p[0],p[1],p[2],p[3]))removed.add(p);
     }
     const row=[s.name,s.x,s.z,s.kind,s.draw===terminal?0:1,s.h+3];
-    own.add(row);
     places.push(row);
   }
+  let kept=0;
+  for(const p of places)if(!removed.has(p))places[kept++]=p;
+  places.length=kept;
   return (dt,preset,preview)=>{
     for(const item of animated){
       if(item.id===preset?.strip)item.elapsed=preset.start;

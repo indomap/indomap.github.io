@@ -15,7 +15,8 @@ import { villageDataFor, villageTile, mountVillageLayer } from './village.js';
 import { chance, codeAt, lookOf, mappedHouses, looks, plotFinder, typicalHouses } from './houses.js';
 import { houseLayer, houseRows } from './models/houses.js';
 import {tagsFor} from './building-tags.js';
-import { localRecords, detailLayer, waterHighlights } from './local-details.js';
+import {tileDetails} from './tile-details.js';
+import { detailLayer, waterHighlights } from './detail-layer.js';
 import { annexes, gardenPlan, saltWorks } from './models/village.js';
 import { smallBlocks, smallOf } from './small-houses.js';
 import { addMouths } from './coast.js';
@@ -318,7 +319,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     const detach=()=>{removeRoads();removePlaces?.();removeUrbanLayer();removeWalks?.();removeVillageLayer();removeMouths();gone=true;};
     const [x0,y0,x1,y1]=tile.bounds;
     const forestBox=new THREE.Box3(new THREE.Vector3(x0,0,-y1),new THREE.Vector3(x1,32,-y0)).expandByScalar(40);
-    const details=a?[]:localRecords(tile.bounds);
+    const details=a?[]:tile.details;
     const facades=!a&&tagsFor(slot.entry.id,tile.blocks);
     if(!a&&(details.length||tile.water.length||facades?.size))viewport.add(world,forestBox.clone().expandByScalar(90),
       ()=>detailLayer(tile,details.concat(waterHighlights(tile.water)),widths,{
@@ -345,7 +346,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
           const [e,n]=trees[i];
           if(!view.visible(e,10,-n,24,false)||bareCliff(e,n)||inHut(e,n))continue;
           const s=.8+(i%7)*.08;
-          mesh.put(matrix.makeScale(s,s,s).setPosition(e-x,0,y-n),view.eco?PLAIN_TREE:treeDetail(view.span(e,6,-n)));
+          mesh.put(matrix.makeScale(s,s,s).setPosition(e-x,0,y-n),view.eco?PLAIN_TREE:treeDetail(view.span(e,6,-n),view.range));
         }
         mesh.end(view.height<6000);
       }
@@ -366,7 +367,7 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
             const e=trees[i],n=trees[i+1];
             if(!view.visible(e,10,-n,24,false)||bareCliff(e,n)||onDeck(e,n)||inIcon(e,-n)||inSite(e,-n)||inHut(e,n))continue;
             const s=.85+(i%14)*.045;
-            mesh.put(matrix.makeScale(s,s,s).setPosition(e-x,0,y-n),view.eco?PLAIN_TREE:treeDetail(view.span(e,6,-n)));
+            mesh.put(matrix.makeScale(s,s,s).setPosition(e-x,0,y-n),view.eco?PLAIN_TREE:treeDetail(view.span(e,6,-n),view.range));
           }
           mesh.end(view.height<1800);
         }
@@ -509,7 +510,14 @@ export function addDistricts(region, root, world, tall, mats, {surfaces,rail,ins
     return detach;
   },async(entry,signal)=>{
     // The landmarks come first: they decide which buildings of the tile stay.
-    const [tile,urbanData,villageData]=await Promise.all([loadTile(entry,signal),urbanDataFor(entry),villageDataFor(entry),loadVenues(entry),landmarksOf(entry,sites)]);
+    const [tile,urbanData,villageData]=await Promise.all([
+      loadTile(entry,signal),urbanDataFor(entry),villageDataFor(entry),
+      loadVenues(entry),landmarksOf(entry,sites)
+    ]);
+    if(!signal.aborted&&!tile.landscape&&!tile.ancol){
+      try{tile.details=await tileDetails(tile.bounds);}
+      catch(error){console.warn('Detail petak belum tersedia',error);tile.details=[];}
+    }
     tile.urbanData=urbanData;
     tile.villageData=villageData;
     return tile;

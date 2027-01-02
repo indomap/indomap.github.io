@@ -468,7 +468,11 @@ export async function cityDetails(parent, at, refresh) {
         tile.near=near;
         for(const part of tile.parts){
           const detail=!!part.twin;
-          part.wanted=view.eco ? near && !detail : wantsTile(part.k,view.height,view.spanTo(part.box),!!part.mesh&&!resting.has(part));
+          // Preserve the focus tile and let an in-flight decode finish before
+          // switching to its twin. Frustum and zoom changes still cancel it.
+          const range=detail && distance>600 && !part.request ? view.range : 1;
+          part.wanted=view.eco ? near && !detail :
+            wantsTile(part.k,view.height,view.spanTo(part.box),!!part.mesh&&!resting.has(part),range);
         }
         const [fine,rough]=['d','c'].map(k=>tile.parts.find(p=>p.k===k));
         if(fine?.wanted)rough.wanted=false;

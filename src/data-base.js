@@ -2,20 +2,13 @@
 // Change this one value and build to move them: version-app.mjs copies it to
 // sw.js and to the preloads in index.html. Another host must send the header
 // Access-Control-Allow-Origin.
+import {mapIndex} from './map-index.js';
 import catalog from './map-files.json' with {type:'json'};
 import regions from './regions.json' with {type:'json'};
 export const DATA_BASE='./';
 
 // Keep the numeric IDs of new city-only maps local to their folder.
-const paths=new Map();
-for(const [dir,list] of Object.entries(catalog)){
-  const kind=dir.split('/map/')[1].split('/')[0];
-  for(const id of list.split(' ')){
-    const key=kind+'/'+id;
-    if(paths.has(key))throw Error('Duplicate city map file '+key);
-    paths.set(key,dir);
-  }
-}
+const folderFor=mapIndex(catalog);
 const folders=new Map(regions.filter(r=>r.mapFolder).map(r=>[r.id,r.mapFolder]));
 // Keep logical names stable for saved trips, tile IDs and the island index.
 export function mapPath(path){
@@ -29,7 +22,7 @@ export function mapPath(path){
   if(file){
     const tile=file[1].startsWith('metro');
     const id=tile?file[2].slice(6):file[2];
-    const dir=paths.get((tile?'tiles':file[1])+'/'+id);
+    const dir=folderFor(tile?'tiles':file[1],id);
     if(dir)return dir+id+'.bin.gz';
   }
   return path;

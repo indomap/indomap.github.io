@@ -45,7 +45,8 @@
   const scripts=[...document.querySelectorAll('link[rel=modulepreload]')],base=document.querySelector('link[rel=preload]').getAttribute('href').split('regions/')[0];
   let left=scripts.length;
   const next=()=>{
-    if(--left)return;
+    // A cached module can finish evaluating before its preload event fires.
+    if(--left || document.mapRequestsStarted)return;
     for(const path of ['data/infrastructure.bin.gz','data/flyovers.bin.gz','data/dining.bin.gz','data/fuel.bin.gz','data/transit.bin.gz?v=6','data/traffic.bin.gz','data/places.bin.gz','data/grades.bin.gz','regions/special-capital-region-of-jakarta/landmarks.json','regions/special-capital-region-of-jakarta/coverage.bin.gz','data/metro.bin.gz']){
       const link=document.createElement('link');
       Object.assign(link,{rel:'preload',as:'fetch',crossOrigin:'',href:base+path});
