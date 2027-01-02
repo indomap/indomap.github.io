@@ -10,7 +10,9 @@ export const PLAIN=STEPS.length;
 // How many trees of one layer may have that much detail. The rest falls back.
 const MOST=[40,400,2000];
 
-export const treeDetail=span=>{
+export const treeDetail=(span,range=1)=>{
+  // Keep close branches. Reduce distant foliage only under sustained load.
+  if(span>=STEPS[0])span/=range;
   let detail=0;
   while(detail<PLAIN&&span>=STEPS[detail])detail++;
   return detail;

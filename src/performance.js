@@ -22,7 +22,10 @@ export function nearLandmark(distance,height,resident) {
 // down the street cover less than a pixel. The tile under the camera always
 // counts, and a loaded one stays a little longer.
 const REACH={d:[600,450],c:[910,1600]}, MODELS=[3400,2600];
-export function wantsTile(layer,height,span,resident) {
+export function wantsTile(layer,height,span,resident,range=1) {
+  // Only the fine layer has a coarse twin. Retain the current mesh across
+  // small quality changes so it does not oscillate between the two.
+  if(layer==='d' && height>260 && range<(resident ? .82 : .91))return false;
   const [zoom,far]=REACH[layer]??MODELS;
   return height<zoom && span<Math.max(far,height*1.05)*(resident?1.12:1);
 }

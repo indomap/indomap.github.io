@@ -160,6 +160,14 @@ test('one value moves the map files to another host, offline copies included',as
   assert.equal(asked.length,0);
   modules[1].onerror();
   assert.ok(asked.includes(base+'data/metro.bin.gz')&&asked.every(url=>url.startsWith(base)));
+  const late=[];
+  new Function('document',script)({
+    mapRequestsStarted:true,querySelectorAll:()=>modules,createElement:()=>({}),
+    head:{append:link=>late.push(link.href)},querySelector:()=>({getAttribute:()=>base+'regions/'})
+  });
+  modules[0].onload();
+  modules[1].onload();
+  assert.deepEqual(late,[]);
   // Nothing in the app names the folders without dataUrl.
   for(const file of readdirSync(new URL('src',root),{recursive:true}).filter(f=>f.endsWith('.js')))
     for(const line of read('src/'+file).split('\n'))

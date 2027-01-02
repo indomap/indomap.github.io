@@ -17,7 +17,7 @@ import { regions, regionView, mountainView, mountains } from './regions.js';
 import { drawNearby, home, originMoved, place, settle } from './origin.js';
 import { Viewport, mapBounds } from './viewport.js';
 import { PLAIN as PLAIN_TREE, treeDetail, treeGroup } from './trees.js';
-import { addMedians, addYards, medianSpots, paved, walkLines, walkMaterial, yardAround } from './pavements.js';
+import { addMedians, addYards, medianSteps, paved, walkLines, walkMaterial, yardAround } from './pavements.js';
 import { createSkylight } from './skylight.js';
 import { airport } from './airport.js';
 import { createHelicopter } from './models/helicopter.js';
@@ -559,7 +559,7 @@ async function buildMap() {
   $('stage').textContent = 'Menyusun gedung dan jembatan…';
   await show();
   B_COUNT=D.buildings.length;
-  if(!phone)opened.then(async()=>{await raf();addCentreGrounds(onDeck);viewport.scale=null;});
+  if(!phone)opened.then(async()=>{await raf();await addCentreGrounds(onDeck);viewport.scale=null;});
   const facade=fallbackMaterial(buildingMaterial());
   viewport.batch(tall,D.buildings,b=>mapBounds(b.rings[0],b.h+7,2),(items,mode)=>{
     const mesh=surfaceMesh(buildingGeometry(items,mode),facade,true);
@@ -578,7 +578,7 @@ async function buildMap() {
 }
 
 // Medians and paved yards of the centre, see pavements.js. Squares of 1.1 km.
-function addCentreGrounds(onDeck) {
+async function addCentreGrounds(onDeck) {
   const split=rows=>{
     const cells=new Map();
     for(const r of rows){
@@ -588,14 +588,29 @@ function addCentreGrounds(onDeck) {
     }
     return cells.values();
   };
-  for(const rows of split(D.buildings.map(b=>yardAround(b.rings[0],b.h)).filter(Boolean)))addYards(world,viewport,rows);
+  const yards=[];
+  let due=performance.now()+6;
+  for(const [i,b] of D.buildings.entries()){
+    const yard=yardAround(b.rings[0],b.h);
+    if(yard)yards.push(yard);
+    if(i%512===0 && performance.now()>=due){await raf();due=performance.now()+6;}
+  }
+  for(const rows of split(yards))addYards(world,viewport,rows);
+  viewport.waiting=true;
   const major=D.roads.filter(r=>r.cls<5).map(r=>({pts:r.pts,w:RW[r.cls]}));
-  for(const rows of split(medianSpots(major,onDeck)))addMedians(world,viewport,rows);
+  const scan=medianSteps(major,onDeck);
+  let result;
+  while(!(result=scan.next()).done){
+    if(performance.now()>=due){await raf();due=performance.now()+6;}
+  }
+  for(const rows of split(result.value))addMedians(world,viewport,rows);
 }
 
 async function build() {
+  document.mapRequestsStarted=true;
   layMeadow();
-  drawMap(await raf());
+  // Start the requests before shader compilation can block the first frame.
+  requestAnimationFrame(drawMap);
   const [{flyovers,props,inLot,onDeck},locations,network,flow] = await Promise.all([
     buildMap(), loadPlaces().catch(error => { console.warn(error); return [[],[]]; }), loadTransit(),
     fetch(dataUrl('data/traffic.bin.gz')).then(response=>{
@@ -614,11 +629,13 @@ async function build() {
   gameData={onDeck,dining:props.dining,places:places.slice()};
   destinations=siteCatalog(network);
   for(const key of ['life','lots'])props[key]=uncovered(props[key],destinations.sites);
+  await raf();
   controlsRoad=infrastructure(props,world,viewport,network,destinations.jumps);
   places.push(...diningPlaces(props.dining),...fuelPlaces(props.fuel));
   updateSites=mountSites(destinations,viewport,tall,world,places,$('region'),(...args)=>traffic.addRoads(...args));
   // The timetables know the holidays of a few months only.
   network.holidays=[...new Set([...network.holidays,...nationalDays.filter(d=>!d[2]).map(d=>d[0].replaceAll('-',''))])].sort();
+  await raf();
   transit = createTransit(world,viewport,network);
   transit.cgkPlanes=[];
   transit.regionalPlanes=[];
@@ -694,7 +711,7 @@ function plantTrees(onDeck) {
           if(!view.visible(x,bound.center.y*h,z,radius))continue;
           q.setFromAxisAngle(yAxis,data[i+3]);
           matrix.compose(pos.set(x,0,z),q,size.set(k,h,k));
-          im.put(matrix,view.eco?PLAIN_TREE:treeDetail(view.span(x,h*6,z)));
+          im.put(matrix,view.eco?PLAIN_TREE:treeDetail(view.span(x,h*6,z),view.range));
         }
         im.end(true);
       }
@@ -1555,6 +1572,7 @@ function paintScene(active,height,lens,focus) {
 // screen, new objects are spread over the frames. A slow graphics card draws
 // less often, so that most of the time goes to the building itself.
 let building = true, drawnLayers = 0, detailed = false;
+const previewAt=performance.now()+350;
 const drawing = {from:-Infinity, cost:0, due:true, open:false, now:false};
 // Put what was just made on screen before the next long step.
 async function show() {
@@ -1576,10 +1594,13 @@ function drawMap(now) {
   const {active,height,changed}=prepareView(now);
   const refresh = changed || viewport.waiting || drawnLayers !== viewport.layers.length;
   drawnLayers = viewport.layers.length;
-  if (refresh && viewport.update(viewport,performance.now()+(drawing.now ? 150 : 24))) lastShadow=null;
+  if (refresh && viewport.update(viewport,performance.now()+(drawing.now ? 32 : 12))) lastShadow=null;
   updateDetails?.(controls.target,viewport,refresh || !detailed);
   detailed = !!updateDetails;
   if (changed || lastShadow === null) drawing.due = true;
+  // Avoid compiling a temporary grass-only scene on a fast connection.
+  // A slow network still gets a preview, and dragging always takes priority.
+  if(!drawnLayers && !drawing.now && !interacting && now<previewAt)return;
   if (!drawing.due || !interacting && !drawing.now && performance.now() - drawing.from < drawing.cost * 3) return;
   drawing.now = false;
   drawing.from = performance.now(); drawing.due = false; drawing.open = true;
