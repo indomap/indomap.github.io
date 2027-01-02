@@ -76,13 +76,33 @@ jobs:
         with:
           name: osm-indonesia
           path: raw/osm-daily
+      - name: Check raw data manifest and offline restore
+        if: steps.daily.outputs.sequence != ''
+        run: python3 tools/test_raw_data.py
+      - name: Test OSM network recovery offline
+        if: steps.daily.outputs.sequence != ''
+        run: python3 tools/test_osm_feed.py
       - name: Test proposed map and Pages bundle
         if: steps.daily.outputs.sequence != ''
         run: |
           git add -- regions data/java.bin.gz osm/daily.json.gz src/osm-history.json
           git diff --cached --check
-          npm test
-          git diff --exit-code
+          # Only the staged OSM changes may differ from main after the build.
+          proposed=$(git write-tree)
+          npm run build
+          check_tree() {
+            git diff --exit-code
+            git diff --cached --exit-code "$proposed"
+            local untracked
+            untracked=$(git ls-files --others --exclude-standard)
+            if [[ -n "$untracked" ]]; then
+              printf 'Unexpected untracked files:\n%s\n' "$untracked"
+              return 1
+            fi
+          }
+          check_tree
+          node --test tools/*.test.mjs
+          check_tree
           mkdir _site
           cp index.html 404.html licensing.html favicon.ico visits.js embed.js leaflet-indomap.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
           cp --parents leaflet/index.html leaflet/demo.html leaflet/playground.html leaflet/playground.js leaflet/playground.css leaflet/renderer.js leaflet/language.js leaflet/controls.js leaflet/controls.css _site/
@@ -108,7 +128,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$branch"
-          git commit -m "OSM Indonesia $MODE $SEQUENCE"
+          # This commit already passed the check.yml validations above. Skip
+          # the approval-gated pull_request run, not subsequent human commits.
+          git commit -m "OSM Indonesia $MODE $SEQUENCE" -m "[skip ci]"
           gh auth setup-git
           # A previous push may have succeeded before PR creation failed.
           existing=$(git ls-remote --heads origin "refs/heads/$branch")
