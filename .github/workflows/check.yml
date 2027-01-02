@@ -35,7 +35,7 @@ jobs:
       - name: Check the size of the site
         run: |
           mkdir _site
-          cp index.html 404.html favicon.ico visits.js embed.js leaflet-indomap.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
+          cp index.html 404.html licensing.html favicon.ico visits.js embed.js leaflet-indomap.js app.js sw.js robots.txt sitemap.xml THIRD_PARTY_NOTICES.txt _site/
           cp --parents leaflet/index.html leaflet/demo.html leaflet/playground.html leaflet/playground.js leaflet/playground.css leaflet/renderer.js leaflet/language.js leaflet/controls.js leaflet/controls.css _site/
           cp -R assets data _site/
           find regions -path 'regions/*/*/map/*.bin.gz' -type f -exec cp --parents -t _site/ {} +

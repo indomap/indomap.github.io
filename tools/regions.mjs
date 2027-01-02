@@ -44,7 +44,7 @@ export function prefixes(at=root){
 // Files of the page and data that every region needs are 'shared'.
 export const regionOf=(path,table)=>table.find(([prefix])=>path.startsWith(prefix))?.[1]??'shared';
 
-const pages=['index.html','404.html','favicon.ico','visits.js','embed.js','leaflet-indomap.js','leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet/controls.js','leaflet/controls.css','app.js','sw.js','robots.txt','sitemap.xml','THIRD_PARTY_NOTICES.txt'];
+const pages=['index.html','404.html','licensing.html','favicon.ico','visits.js','embed.js','leaflet-indomap.js','leaflet/index.html','leaflet/demo.html','leaflet/playground.html','leaflet/playground.js','leaflet/playground.css','leaflet/renderer.js','leaflet/language.js','leaflet/controls.js','leaflet/controls.css','app.js','sw.js','robots.txt','sitemap.xml','THIRD_PARTY_NOTICES.txt'];
 
 const walk=(at,dir)=>readdirSync(join(at,dir),{withFileTypes:true}).flatMap(f=>{
   const path=(dir?dir+'/':'')+f.name;

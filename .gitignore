@@ -21,6 +21,8 @@ __pycache__/
 
 # Built from the city layers and shared view geometry
 /assets/leaflet/
+/assets/MIT.txt
+/assets/three-LICENSE.txt
 /src/map-files.json
 /data/metro*.bin.gz
 /data/city-*.bin.gz

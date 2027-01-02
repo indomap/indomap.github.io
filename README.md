@@ -1,5 +1,11 @@
 # INDOMAP
 
+[![Kode MIT](https://img.shields.io/badge/kode-MIT-116859)](LICENSE)
+[![Karya asli CC BY-SA 4.0](https://img.shields.io/badge/karya_asli-CC_BY--SA_4.0-116859)](LICENSE-ASSETS.md)
+[![Data OSM ODbL](https://img.shields.io/badge/data_OSM-ODbL_1.0-116859)](https://www.openstreetmap.org/copyright)
+
+Kode dan karya asli INDOMAP boleh digunakan gratis untuk tujuan komersial maupun nonkomersial. Kode memakai MIT. Model 3D, cerita, dan materi edukasi orisinal memakai CC BY-SA 4.0. Data dan aset pihak ketiga mengikuti ketentuan sumbernya. Baca [panduan penggunaan dan kredit / reuse and attribution](LICENSING.md).
+
 **[Buka diorama](https://indomap.github.io/)**
 
 Buka **Setelan** untuk memilih bahasa Indonesia atau Inggris dan ukuran tulisan. Kamera mengikuti preferensi pengurangan gerakan perangkat. Atur suara di **Setelan → Suara kota**. Gunakan **Peta → Label lokasi** untuk menyaring lokasi dan **Transport** untuk memilih kereta, bus, pesawat, atau kapal.
