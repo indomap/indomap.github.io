@@ -100,7 +100,7 @@ jobs:
           SAFE: ${{ steps.daily.outputs.auto }}
         run: |
           branch="osm/$MODE-$SEQUENCE"
-          pending=$(gh pr list --state open --base main --limit 100 --json headRefName,url --jq '.[] | select(.headRefName | test("^osm/(sync|rollback)-[0-9]+$")) | .url')
+          pending=$(gh pr list --state open --base main --limit 100 --json headRefName,url --jq '.[] | select(.headRefName | test("^osm/(sync|rollback)-[0-9]+(-[0-9]+-[0-9]+)?$")) | .url')
           if [[ -n "$pending" ]]; then
             echo "Existing OSM PR needs review. $pending" >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -110,11 +110,22 @@ jobs:
           git switch -c "$branch"
           git commit -m "OSM Indonesia $MODE $SEQUENCE"
           gh auth setup-git
-          git push origin "$branch"
+          # A previous push may have succeeded before PR creation failed.
+          existing=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$existing" ]]; then
+            branch="$branch-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          fi
+          git push origin "HEAD:refs/heads/$branch"
           echo "Laporan dan pratinjau: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> raw/osm-daily/summary.md
           flags=()
           if [[ "$SAFE" != true ]]; then flags+=(--draft); fi
-          url=$(gh pr create --base main --head "$branch" --title "OSM Indonesia · $MODE $SEQUENCE" --body-file raw/osm-daily/summary.md "${flags[@]}")
+          if ! url=$(gh pr create --base main --head "$branch" --title "OSM Indonesia · $MODE $SEQUENCE" --body-file raw/osm-daily/summary.md "${flags[@]}"); then
+            {
+              echo "Push berhasil, tetapi PR gagal dibuat. [Tinjau perubahan]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)."
+              echo "Jika GitHub menolak izin membuat PR, periksa [Workflow permissions]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/settings/actions)."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
           echo "$url" >> "$GITHUB_STEP_SUMMARY"
           if [[ "$SAFE" != true ]]; then exit 0; fi
           if [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]]; then
